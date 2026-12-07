@@ -45,3 +45,22 @@ end
 function add_noise!(vec, ::ContinuousDistribution)
   return vec
 end
+
+# Lehmer codes of the ordinal patterns of `data` with pattern length `m` and delay `d`,
+# one code in `1:factorial(m)` per pattern, in the order of the series.
+function _op_codes(data::AbstractVector{<:Real}, m::Int, d::Int)
+  n_patterns = length(data) - (m - 1) * d
+  n_patterns >= 1 || throw(ArgumentError(
+    "the series has $(length(data)) observations, too few for patterns of length " *
+    "$m with delay $d."
+  ))
+  codes = Vector{Int}(undef, n_patterns)
+  win = zeros(Int, m)
+  idx_used = zeros(Int, m)
+  for i in 1:n_patterns
+    sortperm!(win, view(data, i:d:(i+(m-1)*d)))
+    fill!(idx_used, 0)
+    codes[i] = perm_to_lehm_idx!(win, idx_used)
+  end
+  return codes
+end

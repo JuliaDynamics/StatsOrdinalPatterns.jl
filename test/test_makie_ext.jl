@@ -84,6 +84,7 @@ end
     test_acf_bootstrap(x, n_boot, 1),
     test_sacf_bootstrap(img, n_boot, 1, 1),
     test_sacf_bp_bootstrap(img, n_boot, 2),
+    test_op_majorization(x, ar1_series(200, 0.5, 7), n_boot),
   ]
 
   for r in results
@@ -115,6 +116,7 @@ end
   @test StatsOrdinalPatterns.rejection_tail(results[3]) === :upper
   @test StatsOrdinalPatterns.rejection_tail(results[8]) === :upper   # SOP Shannon is rescaled
   @test StatsOrdinalPatterns.rejection_tail(results[10]) === :two_sided
+  @test StatsOrdinalPatterns.rejection_tail(results[end]) === :lower   # majorization
 
   # The stored sample is the one the critical value was computed from
   r = results[3]

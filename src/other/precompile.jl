@@ -51,6 +51,9 @@ PrecompileTools.@setup_workload begin
     end
     test_op_bootstrap(ts, n_boot; chart_choice=Shannon())
     test_op_bp_bootstrap(ts, n_boot, 3; chart_choice=Shannon())
+    test_op_majorization(ts, ts2, n_boot)
+    test_op_majorization(ts, ts2, n_boot; block_size=5)
+    test_op_majorization([0.5, 0.3, 0.2], [0.4, 0.35, 0.25], 100, 100, n_boot)
     cl_op(ic_cont, lam, L0, 1.57; chart_choice=Shannon(),
       reps_final=reps, reps_bracket=reps, bracket_step=0.1)
     dependence_op(ts, ts2)

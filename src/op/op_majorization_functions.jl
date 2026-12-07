@@ -4,41 +4,12 @@ export test_op_majorization, OPMajorizationTestResult
 # 1. HELPERS
 # ------------------------------------------------------------------------------
 
-# Partial sums of the probabilities sorted in decreasing order. `p` majorizes `q` when the
-# curve of `p` lies above the curve of `q` at every index.
-# This may be replaced by `ComplexityMeasures.lorenz_curve` once it is released.
-_lorenz_curve(p::AbstractVector{<:Real}) = cumsum(sort(p; rev=true))
+# The pattern codes of a series come from `_op_codes` in op_help_functions.jl.
 
-# Lehmer codes of the ordinal patterns of `data` with pattern length `m` and delay `d`,
-# one code per pattern, in the order of the series.
-function _op_codes(data::AbstractVector{<:Real}, m::Int, d::Int)
-  n_patterns = length(data) - (m - 1) * d
-  n_patterns >= 1 || throw(ArgumentError(
-    "the series has $(length(data)) observations, too few for patterns of length " *
-    "$m with delay $d."
-  ))
-  codes = Vector{Int}(undef, n_patterns)
-  win = zeros(Int, m)
-  idx_used = zeros(Int, m)
-  for i in 1:n_patterns
-    sortperm!(win, view(data, i:d:(i+(m-1)*d)))
-    fill!(idx_used, 0)
-    codes[i] = perm_to_lehm_idx!(win, idx_used)
-  end
-  return codes
-end
-
-# Relative frequencies of the codes `1:length(p)` in `codes`, written into `p`.
-function _code_frequencies!(p::Vector{Float64}, codes::Vector{Int})
-  fill!(p, 0.0)
-  @inbounds for c in codes
-    p[c] += 1.0
-  end
-  p ./= length(codes)
-  return p
-end
-
-# Moving-block resampling of a code sequence into `out`, same scheme as `bootstrap_op`.
+# Moving-block resample of the code sequence `codes` into `out`: blocks of `block_size`
+# consecutive codes with uniformly drawn starting points are concatenated, and the last
+# block is truncated to fit. This is the block scheme `bootstrap_op` applies to the raw
+# series, applied here to the codes instead.
 function _block_resample!(out::Vector{Int}, codes::Vector{Int}, block_size::Int)
   n = length(codes)
   i = 1
@@ -53,12 +24,18 @@ function _block_resample!(out::Vector{Int}, codes::Vector{Int}, block_size::Int)
   return out
 end
 
-# Relative frequencies of one multinomial resample of `n` patterns with probabilities
-# `p`, written into `out`. Equivalent to an i.i.d. resample of the pattern sequence.
-function _multinomial_resample!(out::Vector{Float64}, p::Vector{Float64}, n::Int)
-  rand!(Multinomial(n, p), out)
-  out ./= n
-  return out
+# Partial sums of the probabilities sorted in decreasing order. `p` majorizes `q` when the
+# curve of `p` lies above the curve of `q` at every index.
+# This may be replaced by `ComplexityMeasures.lorenz_curve` once it is released.
+_lorenz_curve(p::AbstractVector{<:Real}) = cumsum(sort(p; rev=true))
+
+# In-place version of `_lorenz_curve`, writing the curve of `p` into `S`.
+function _lorenz_curve!(S::Vector{Float64}, p::Vector{Float64})
+  sort!(copyto!(S, p); rev=true)
+  @inbounds for k in 2:length(S)
+    S[k] += S[k-1]
+  end
+  return S
 end
 
 # ------------------------------------------------------------------------------
@@ -68,11 +45,23 @@ end
 # gaps S_k(p*) - S_k(q*) for k = 1, …, n_pat - 1. The last partial sum of each curve is
 # always 1, so the last gap is dropped.
 
-# Gaps of the Lorenz curves of `p` and `q`, written into row `b` of `gaps`.
-function _lorenz_gaps!(gaps::Matrix{Float64}, b::Int, p::Vector{Float64},
-  q::Vector{Float64})
-  S_p = _lorenz_curve(p)
-  S_q = _lorenz_curve(q)
+# Buffers for the two resampled distributions and their Lorenz curves.
+struct MajorizationBuffer
+  p_star::Vector{Float64}
+  q_star::Vector{Float64}
+  S_p::Vector{Float64}
+  S_q::Vector{Float64}
+end
+
+MajorizationBuffer(n_pat::Int) =
+  MajorizationBuffer(zeros(n_pat), zeros(n_pat), zeros(n_pat), zeros(n_pat))
+
+# Gaps between the Lorenz curves of `buffer.p_star` and `buffer.q_star`, written into
+# row `b` of `gaps`.
+function _lorenz_gaps!(gaps::Matrix{Float64}, b::Int, buffer::MajorizationBuffer)
+  (; p_star, q_star, S_p, S_q) = buffer
+  _lorenz_curve!(S_p, p_star)
+  _lorenz_curve!(S_q, q_star)
   @inbounds for k in 1:size(gaps, 2)
     gaps[b, k] = S_p[k] - S_q[k]
   end
@@ -80,37 +69,55 @@ function _lorenz_gaps!(gaps::Matrix{Float64}, b::Int, p::Vector{Float64},
 end
 
 # i.i.d. patterns (`block_size == 1`): multinomial resampling of the pattern counts from
-# the observed frequencies `p` and `q`, with `n_p` and `n_q` patterns respectively.
-function _bootstrap_gaps(p::Vector{Float64}, q::Vector{Float64}, n_p::Int, n_q::Int,
-  n_boot::Int)
+# the observed frequencies `p` and `q`, with `n_p` and `n_q` patterns respectively. This
+# has the same distribution as an i.i.d. resample of the pattern sequences.
+function _bootstrap_gaps(
+  p::Vector{Float64},
+  q::Vector{Float64},
+  n_p::Int,
+  n_q::Int,
+  n_boot::Int
+)
   n_pat = length(p)
   gaps = Matrix{Float64}(undef, n_boot, n_pat - 1)
-  p_star = similar(p)
-  q_star = similar(q)
+  buffer = MajorizationBuffer(n_pat)
+  dist_p = Multinomial(n_p, p)
+  dist_q = Multinomial(n_q, q)
   for b in 1:n_boot
-    _multinomial_resample!(p_star, p, n_p)
-    _multinomial_resample!(q_star, q, n_q)
-    _lorenz_gaps!(gaps, b, p_star, q_star)
+    rand!(dist_p, buffer.p_star)
+    rand!(dist_q, buffer.q_star)
+    buffer.p_star ./= n_p
+    buffer.q_star ./= n_q
+    _lorenz_gaps!(gaps, b, buffer)
   end
   return gaps
 end
 
 # Serially dependent patterns (`block_size > 1`): moving-block resampling of the two code
-# sequences, then counting. Cheaper than resampling the raw series and re-encoding, and
-# it does not create spurious patterns at the block joints.
-function _bootstrap_gaps(codes_x::Vector{Int}, codes_y::Vector{Int}, n_pat::Int,
-  n_boot::Int, block_size::Int)
+# sequences, then counting. Unlike `bootstrap_op`, which resamples the raw series and
+# encodes it again, this resamples the codes: it is cheaper and does not create spurious
+# patterns at the block joints.
+function _bootstrap_gaps(
+  codes_x::Vector{Int},
+  codes_y::Vector{Int},
+  n_pat::Int,
+  n_boot::Int,
+  block_size::Int
+)
   gaps = Matrix{Float64}(undef, n_boot, n_pat - 1)
+  buffer = MajorizationBuffer(n_pat)
   x_star = similar(codes_x)
   y_star = similar(codes_y)
-  p_star = zeros(n_pat)
-  q_star = zeros(n_pat)
   for b in 1:n_boot
     _block_resample!(x_star, codes_x, block_size)
     _block_resample!(y_star, codes_y, block_size)
-    _code_frequencies!(p_star, x_star)
-    _code_frequencies!(q_star, y_star)
-    _lorenz_gaps!(gaps, b, p_star, q_star)
+    fill!(buffer.p_star, 0.0)
+    fill!(buffer.q_star, 0.0)
+    addcounts!(buffer.p_star, x_star, 1:n_pat)
+    addcounts!(buffer.q_star, y_star, 1:n_pat)
+    buffer.p_star ./= length(x_star)
+    buffer.q_star ./= length(y_star)
+    _lorenz_gaps!(gaps, b, buffer)
   end
   return gaps
 end
@@ -175,11 +182,18 @@ end
 # 4. INFERENCE FROM THE OBSERVED CURVES AND THE BOOTSTRAPPED GAPS
 # ------------------------------------------------------------------------------
 # Shared by both resampling schemes. `S_p`, `S_q` are the observed Lorenz curves and
-# `gaps_boot` the matrix from `_bootstrap_gaps`. The test is the generalized moment
-# selection (GMS) test of Andrews and Soares (2010) for the moment inequalities
-# S_k(p) - S_k(q) >= 0, with a bootstrap in place of the asymptotic distribution.
-function _majorization_inference(S_p::Vector{Float64}, S_q::Vector{Float64},
-  gaps_boot::Matrix{Float64}, n_eff::Float64, alpha::Float64, c::Float64, block_size::Int)
+# `gaps_boot` the matrix from `_bootstrap_gaps`. The test is that of Sapienza (2026), a
+# bootstrap test of the moment inequalities S_k(p) - S_k(q) >= 0 in which only the
+# near-binding inequalities enter the bootstrap minimum (moment selection).
+function _majorization_inference(
+  S_p::Vector{Float64},
+  S_q::Vector{Float64},
+  gaps_boot::Matrix{Float64},
+  n_eff::Float64,
+  alpha::Float64,
+  c::Float64,
+  block_size::Int
+)
   n_boot, K = size(gaps_boot)
   gaps = S_p[1:K] .- S_q[1:K]
 
@@ -201,8 +215,8 @@ function _majorization_inference(S_p::Vector{Float64}, S_q::Vector{Float64},
   z = gaps[valid] ./ sigma[valid]
   stat = minimum(z)
 
-  # GMS: only the near-binding constraints enter the bootstrap minimum. The threshold
-  # must grow with the sample size, but slower than its square root.
+  # Moment selection: only the near-binding constraints enter the bootstrap minimum. The
+  # threshold must grow with the sample size, but slower than its square root.
   kappa = c * sqrt(log(n_eff))
   sel = findall(<=(kappa), z)
   isempty(sel) && (sel = collect(eachindex(z)))
@@ -229,8 +243,7 @@ end
 # 5. MAJORIZATION TEST
 # ------------------------------------------------------------------------------
 """
-    test_op_majorization(x, y, n_boot; method=:multinomial, m=3, d=1, block_size=nothing,
-                         alpha=0.05, c=1.0)
+    test_op_majorization(x, y, n_boot; m=3, d=1, alpha=0.05, block_size=1, c=1.0)
     test_op_majorization(p, q, n_p, n_q, n_boot; alpha=0.05, c=1.0)
 
 Bootstrap test of H₀: the ordinal pattern distribution of `x` majorizes that of `y`,
@@ -240,34 +253,34 @@ In the first form `x` and `y` are time series, encoded into ordinal patterns of 
 `m` with delay `d`; they need not have the same length. In the second form `p` and `q`
 are the two estimated pattern distributions, vectors of the same length summing to one,
 and `n_p`, `n_q` the numbers of patterns they were estimated from. The second form always
-uses multinomial resampling, since the pattern sequences are not available.
+treats the patterns as i.i.d., since the pattern sequences are not available.
 
 A distribution `p` majorizes `q`, written ``p \\succ q``, when the partial sums of `p`
 sorted in decreasing order dominate those of `q` at every index,
 ``S_k(p) \\geq S_k(q)`` for ``k = 1, …, m!``: `p` is at least as concentrated as `q`.
 Additive observational noise acts on the pattern distribution through a doubly
 stochastic map, so the distribution of a noiseless series majorizes that of its noisy
-version. The test is one sided: rejection says that `x` is not the cleaner of the two.
+version; see Sapienza (2026). The test is one sided: rejection says that `x` is not the
+cleaner of the two.
 
 - `n_boot`: number of bootstrap replications.
-- `method`: resampling scheme, first form only.
-  - `:multinomial` (default): the patterns are treated as i.i.d. and the pattern counts
-    of each series are resampled from a multinomial distribution.
-  - `:blockbootstrap`: the two pattern sequences are resampled with a moving-block
-    bootstrap of length `block_size`, which preserves the serial dependence between
-    consecutive patterns. `block_size` is required with this method and must not be
-    given with `:multinomial`.
+- `m=3`, `d=1`: pattern length and delay, first form only.
 - `alpha`: significance level (default `0.05`).
-- `c`: scale of the constraint selection threshold, see below.
+- `block_size=1`: block length of the resampling, first form only. With `1` the patterns
+  are treated as i.i.d. and the pattern counts of each series are resampled from a
+  multinomial distribution. Values `> 1` resample the two pattern sequences with a
+  moving-block bootstrap, which preserves the serial dependence between consecutive
+  patterns. It must not exceed the number of patterns of either series.
+- `c=1.0`: scale of the constraint selection threshold, see below.
 
 # Details
 The statistic is ``T = \\min_k (S_k(\\hat p) - S_k(\\hat q)) / \\hat\\sigma_k`` over the
 non-degenerate constraints, with ``\\hat\\sigma_k`` the bootstrap standard error of the
-``k``-th gap. Negative values are evidence against H₀. Following the generalized moment
-selection principle of Andrews and Soares (2010), only the near-binding constraints with
+``k``-th gap. Negative values are evidence against H₀. Following Sapienza (2026), only
+the near-binding constraints with
 ``(S_k(\\hat p) - S_k(\\hat q)) / \\hat\\sigma_k \\leq c \\sqrt{\\log n_{\\mathrm{eff}}}``
-enter the bootstrap minimum, where ``n_{\\mathrm{eff}} = n_p n_q / (n_p + n_q)`` is the
-harmonic mean of the two numbers of patterns. Constraints at which both curves have
+enter the bootstrap minimum, where ``n_{\\mathrm{eff}} = n_p n_q / (n_p + n_q)`` is half
+the harmonic mean of the two numbers of patterns. Constraints at which both curves have
 reached one up to ``1 / n_{\\mathrm{eff}}`` are excluded. The bootstrap distribution is
 that of the recentred minimum over the selected constraints, and the test rejects for
 small values of ``T``. At the boundary of H₀ (equal distributions) the test attains its
@@ -278,10 +291,8 @@ patterns, so the selection threshold does not account for the reduced informatio
 dependent patterns.
 
 # References
-- Andrews, D. W. K. and Soares, G. (2010). Inference for parameters defined by moment
-  inequalities using generalized moment selection. *Econometrica*, 78(1), 119–157.
-- Linton, O., Maasoumi, E. and Whang, Y.-J. (2005). Consistent testing for stochastic
-  dominance under general sampling schemes. *Review of Economic Studies*, 72(3), 735–765.
+- Sapienza, F. (2026). Noise effects on ordinal pattern statistics via majorization.
+  *arXiv preprint* arXiv:2608.22463.
 
 # Examples
 ```julia
@@ -289,7 +300,7 @@ x = sin.(range(0, 20π; length=2000))
 y = x .+ 0.5 .* randn(2000)          # noisy version: the patterns of x majorize those of y
 test_op_majorization(x, y, 999; m=3)  # H₀ holds, not rejected
 test_op_majorization(y, x, 999; m=3)  # reverse hypothesis, rejected
-test_op_majorization(x, y, 999; m=3, method=:blockbootstrap, block_size=20)
+test_op_majorization(x, y, 999; m=3, block_size=20)
 
 # From estimated pattern distributions and their numbers of patterns
 test_op_majorization([0.5, 0.3, 0.2], [0.4, 0.35, 0.25], 500, 500, 999)
@@ -299,43 +310,35 @@ function test_op_majorization(
   x::AbstractVector{<:Real},
   y::AbstractVector{<:Real},
   n_boot::Int;
-  method::Symbol=:multinomial,
   m::Int=3,
   d::Int=1,
-  block_size::Union{Nothing,Int}=nothing,
   alpha::Float64=0.05,
-  c::Float64=1.0
+  block_size::Int=1,
+  c::Real=1.0
 )
   n_boot >= 1 || throw(ArgumentError("n_boot must be at least 1, got $n_boot."))
-  if method == :multinomial
-    isnothing(block_size) || throw(ArgumentError(
-      "block_size applies to method=:blockbootstrap only."
-    ))
-  elseif method == :blockbootstrap
-    isnothing(block_size) && throw(ArgumentError(
-      "block_size is required with method=:blockbootstrap."
-    ))
-    block_size >= 1 || throw(ArgumentError("block_size must be at least 1, got $block_size."))
-  else
-    throw(ArgumentError("method must be :multinomial or :blockbootstrap, got :$method."))
-  end
+  block_size >= 1 || throw(ArgumentError("block_size must be at least 1, got $block_size."))
 
   n_pat = factorial(m)
   codes_x = _op_codes(x, m, d)
   codes_y = _op_codes(y, m, d)
-  p = _code_frequencies!(zeros(n_pat), codes_x)
-  q = _code_frequencies!(zeros(n_pat), codes_y)
   n_x, n_y = length(codes_x), length(codes_y)
+  block_size <= min(n_x, n_y) || throw(ArgumentError(
+    "block_size must not exceed the number of patterns of either series " *
+    "($n_x and $n_y), got $block_size."
+  ))
+  p = proportions(codes_x, 1:n_pat)
+  q = proportions(codes_y, 1:n_pat)
   n_eff = n_x * n_y / (n_x + n_y)
 
-  if method == :multinomial
-    gaps_boot = _bootstrap_gaps(p, q, n_x, n_y, n_boot)
-    block_size = 1
+  gaps_boot = if block_size == 1
+    _bootstrap_gaps(p, q, n_x, n_y, n_boot)
   else
-    gaps_boot = _bootstrap_gaps(codes_x, codes_y, n_pat, n_boot, block_size)
+    _bootstrap_gaps(codes_x, codes_y, n_pat, n_boot, block_size)
   end
-  return _majorization_inference(_lorenz_curve(p), _lorenz_curve(q), gaps_boot, n_eff,
-    alpha, c, block_size)
+  return _majorization_inference(
+    _lorenz_curve(p), _lorenz_curve(q), gaps_boot, n_eff, alpha, Float64(c), block_size
+  )
 end
 
 function test_op_majorization(
@@ -345,7 +348,7 @@ function test_op_majorization(
   n_q::Int,
   n_boot::Int;
   alpha::Float64=0.05,
-  c::Float64=1.0
+  c::Real=1.0
 )
   n_boot >= 1 || throw(ArgumentError("n_boot must be at least 1, got $n_boot."))
   length(p) == length(q) || throw(ArgumentError(
@@ -359,6 +362,7 @@ function test_op_majorization(
   qv = Vector{Float64}(q)
   n_eff = n_p * n_q / (n_p + n_q)
   gaps_boot = _bootstrap_gaps(pv, qv, n_p, n_q, n_boot)
-  return _majorization_inference(_lorenz_curve(pv), _lorenz_curve(qv), gaps_boot, n_eff,
-    alpha, c, 1)
+  return _majorization_inference(
+    _lorenz_curve(pv), _lorenz_curve(qv), gaps_boot, n_eff, alpha, Float64(c), 1
+  )
 end

@@ -291,6 +291,14 @@ arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typema
 ---
 
 
+[test_op_majorization(x, y, n_boot; m=3, d=1, alpha=0.05, block_size=1, c=1.0)
+test_op_majorization(p, q, n_p, n_q, n_boot; alpha=0.05, c=1.0)](reference/test_op_majorization.qmd)
+
+> Bootstrap test of H₀: the ordinal pattern distribution of `x` majorizes that of `y`, against H₁: it does not. Return an [`OPMajorizationTestResult`](@ref).
+
+---
+
+
 [bootstrap_sop(
   data::Matrix{<:Real}, n_boot::Int, d1::Int, d2::Int;
   chart_choice=TauTilde(), refinement=OrdinaryType(), block_size::Int=1
@@ -1280,6 +1288,13 @@ stat_gop(data, null_dist, lam, chart_choice, m=3, d=1)](reference/stat_gop.qmd)
 [OPTestResultBoot](reference/OPTestResultBoot.qmd)
 
 > Result of the bootstrap ordinal-pattern test [`test_op_bootstrap`](@ref).
+
+---
+
+
+[OPMajorizationTestResult](reference/OPMajorizationTestResult.qmd)
+
+> Result of the bootstrap majorization test [`test_op_majorization`](@ref).
 
 ---
 
