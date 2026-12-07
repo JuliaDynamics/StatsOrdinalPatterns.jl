@@ -1,0 +1,35 @@
+---
+engine: markdown
+---
+
+# OPMajorizationTestResult {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+OPMajorizationTestResult
+```
+Result of the bootstrap majorization test [`test_op_majorization`](test_op_majorization.qmd).
+
+Fields:
+
+  * `stat::Float64`: value of the test statistic, the smallest studentised gap between the two Lorenz curves over the non-degenerate constraints. Negative values are evidence against H₀.
+  * `boot_crit::Float64`: bootstrap critical value (lower tail).
+  * `boot_pval::Float64`: bootstrap p-value.
+  * `boot_reject::Bool`: whether H₀ (the first distribution majorizes the second) is rejected at the chosen level.
+  * `n_boot::Int`: number of bootstrap replications.
+  * `boot_dist::Vector{Float64}`: the `n_boot` resampled statistics, i.e. the bootstrap null distribution the critical value and the p-value were computed from.
+  * `gaps::Vector{Float64}`: observed gaps $S_k(\hat p) - S_k(\hat q)$, $k = 1, …, m! - 1$, between the two Lorenz curves.
+  * `sigma::Vector{Float64}`: bootstrap standard error of each gap.
+  * `selected::Vector{Int}`: indices of the near-binding constraints that enter the bootstrap minimum.
+  * `n_eff::Float64`: effective sample size used for the selection threshold.
+  * `block_size::Int`: block length of the resampling, `1` for multinomial resampling.
+With Makie loaded, `plot(res)` draws a histogram of `boot_dist` with the rejection region, the critical value and the observed statistic; see the plotting tutorial in the docs.
+
+
+
+:::
+
+
