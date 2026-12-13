@@ -1,5 +1,3 @@
-export test_op_surrogate, OPTestResultSurrogate
-
 # ------------------------------------------------------------------------------
 # SURROGATE TEST (implementation in ext/StatsOrdinalPatternsTimeseriesSurrogatesExt.jl)
 # ------------------------------------------------------------------------------

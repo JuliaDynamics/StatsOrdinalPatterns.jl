@@ -1,5 +1,3 @@
-export bootstrap_sacf, bootstrap_sacf_bp, test_sacf_bootstrap, test_sacf_bp_bootstrap, SACFTestResultBoot, SACFBPTestResultBoot
-
 # ------------------------------------------------------------------------------
 # 1. BUFFER MANAGEMENT
 # ------------------------------------------------------------------------------

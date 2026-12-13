@@ -1,5 +1,3 @@
-export bootstrap_sop, test_sop_bootstrap, SOPTestResultBoot
-
 # ------------------------------------------------------------------------------
 # 1. 2D RESAMPLING (shared with sop_bp_bootstrap_functions.jl and sacf_bootstrap_functions.jl)
 # ------------------------------------------------------------------------------
