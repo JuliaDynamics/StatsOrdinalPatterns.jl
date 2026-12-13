@@ -3,10 +3,17 @@ on:
   schedule:
     - cron: 0 0 * * *
   workflow_dispatch:
+permissions: # needed to push the compat branch and open the pull request
+  contents: write
+  pull-requests: write
 jobs:
   CompatHelper:
     runs-on: ubuntu-latest
     steps:
+      # ubuntu-latest does not ship Julia, so install it first.
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1'
       - name: Pkg.add("CompatHelper")
         run: julia -e 'using Pkg; Pkg.add("CompatHelper")'
       - name: CompatHelper.main()
