@@ -11,6 +11,8 @@ execute:
   cache: true
   warning: false
 website:
+  site-url: https://juliadynamics.github.io/StatsOrdinalPatterns.jl/
+  repo-url: https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl
   page-navigation: true
   bread-crumbs: true
 
@@ -43,7 +45,7 @@ website:
 
     tools:
     - icon: github
-      href: https://github.com/AdaemmerP/StatsOrdinalPatterns.jl
+      href: https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl
       text: "StatsOrdinalPatterns.jl"
 
   sidebar:

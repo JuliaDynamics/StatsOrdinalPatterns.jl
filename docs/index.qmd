@@ -20,7 +20,7 @@ julia:
 
 ::: {.sop-buttons}
 [Get started](page_files/op_tutorial.qmd){.sop-btn .sop-btn-primary role="button"}
-[View on GitHub](https://github.com/AdaemmerP/StatsOrdinalPatterns.jl){.sop-btn .sop-btn-secondary role="button"}
+[View on GitHub](https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl){.sop-btn .sop-btn-secondary role="button"}
 :::
 
 :::
@@ -111,7 +111,7 @@ critical value by a bootstrap one and lifts the restriction to pattern lengths
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/AdaemmerP/StatsOrdinalPatterns.jl")
+Pkg.add(url = "https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl")
 ```
 
 :::

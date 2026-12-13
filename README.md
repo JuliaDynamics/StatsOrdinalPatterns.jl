@@ -2,9 +2,9 @@
 
 #  StatsOrdinalPatterns.jl 
 
-[![CI](https://github.com/AdaemmerP/StatsOrdinalPatterns.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/AdaemmerP/StatsOrdinalPatterns.jl/actions/workflows/CI.yml)
-[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://adaemmerp.github.io/StatsOrdinalPatterns.jl/)
-[![Coverage](https://codecov.io/gh/AdaemmerP/StatsOrdinalPatterns.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/AdaemmerP/StatsOrdinalPatterns.jl)
+[![CI](https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl/actions/workflows/CI.yml)
+[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://juliadynamics.github.io/StatsOrdinalPatterns.jl/)
+[![Coverage](https://codecov.io/gh/JuliaDynamics/StatsOrdinalPatterns.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/JuliaDynamics/StatsOrdinalPatterns.jl)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 StatsOrdinalPatterns.jl provides (sequential) tests and control charts for time series and spatial data based on ordinal patterns, building on the seminal work of Bandt and Pompe (2002). It covers:
@@ -14,7 +14,7 @@ StatsOrdinalPatterns.jl provides (sequential) tests and control charts for time 
 - **Spatial ordinal patterns (SOP)** — the 2D analogue of OP, for image-like / spatial lattice data.
 - **Spatial autocorrelation (SACF)** — complementary tools for spatial and qualitative process monitoring.
 
-For most tests, three variants are available: an asymptotic test, a bootstrap test, and (for OP) a surrogate-data test — see the [documentation](https://adaemmerp.github.io/StatsOrdinalPatterns.jl/) for details and worked examples.
+For most tests, three variants are available: an asymptotic test, a bootstrap test, and (for OP) a surrogate-data test — see the [documentation](https://juliadynamics.github.io/StatsOrdinalPatterns.jl/) for details and worked examples.
 
 With Makie loaded, control chart results and bootstrap null distributions can be plotted with `plot(res)`; the plotting code is a package extension, so Makie is not a dependency.
 
@@ -31,7 +31,7 @@ Until then, install the development version directly from GitHub:
 
 ```julia
 using Pkg
-Pkg.add(url="https://github.com/AdaemmerP/StatsOrdinalPatterns.jl")
+Pkg.add(url="https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl")
 ```
 
 ## Authors
