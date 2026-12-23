@@ -1,0 +1,28 @@
+---
+engine: markdown
+---
+
+# bootstrap_gop {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+bootstrap_gop(data, n_boot; chart_choice=L2Distance(), grouped=false, m=3, d=1,
+  block_size=1)
+```
+Generate the bootstrap distribution of the distance between the observed and the expected distribution of the generalized ordinal patterns (GOPs) of `data`, see [`test_gop_bootstrap`](test_gop_bootstrap.qmd). Returns the vector of the `n_boot` resampled statistics.
+ 
+  * `data`: count or ordinal time series with integer values.
+  * `n_boot::Int`: number of bootstrap replications.
+  * `chart_choice`: [`L1Distance`](L1Distance.qmd)`()`, [`L2Distance`](L2Distance.qmd)`()`, or [`HellingerDistance`](HellingerDistance.qmd)`()`.
+  * `grouped::Bool=false`: use three groups of patterns instead of all 13 patterns.
+  * `m::Int=3`: length of the patterns. Only `3` is supported.
+  * `d::Int=1`: delay between observations of a pattern.
+  * `block_size::Int=1`: set `> 1` to resample blocks and preserve serial dependence.
+
+
+:::
+
+

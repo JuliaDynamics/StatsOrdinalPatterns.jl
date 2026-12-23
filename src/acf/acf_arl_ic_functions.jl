@@ -27,20 +27,9 @@ end
 # -----------------------------------------------------------------------------#
 function arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max::Int=typemax(Int))
 
-  # Number of chunks for load balancing
-  n_chunks = Threads.nthreads() * 4
-
-  # Make chunks for separate tasks (based on number of threads)
-  chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-  par_results = map(chunks) do i
-    Threads.@spawn rl_acf_ic(lam, cl, i, acf_dgp, acf_dgp.dist, acf_version; ced=ced, ad=ad, rl_max=rl_max)
+  return _simulate_arl(reps) do i
+    rl_acf_ic(lam, cl, i, acf_dgp, acf_dgp.dist, acf_version; ced=ced, ad=ad, rl_max=rl_max)
   end
-
-  # Collect results from tasks
-  rls = fetch.(par_results)
-  rlvec = Iterators.flatten(rls) |> collect
-  return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 
@@ -148,7 +137,7 @@ function rl_acf_ic(lam, cl, p_reps, acf_dgp, acf_dgp_dist, acf_version; ced=fals
     # 2. Run Length (RL) Phase
     # -------------------------------------------------------------------------#
     rl = 0
-    while abs(acf_stat) < cl
+    while _in_control(acf_stat, cl, :two_sided)
       rl += 1
 
       if acf_version == 1

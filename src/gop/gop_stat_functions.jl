@@ -114,3 +114,7 @@ function stat_gop(data, null_dist::DiscreteUnivariateDistribution, lam, chart_ch
   return stats_all
 
 end
+
+# The distances of the bootstrap test are not chart statistics.
+stat_gop(data, null_dist, lam, chart_choice::GOPDistance, m::Int=3, d=1) =
+  _check_ewma_gop_chart("stat_gop", chart_choice)

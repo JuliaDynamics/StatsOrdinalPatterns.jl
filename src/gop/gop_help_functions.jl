@@ -187,6 +187,6 @@ chart signals an alarm) for the given chart choice ([`D_Chart`](@ref)`()`, `G_Ch
 function abort_criterium_gop(stat, cl, ::Union{D_Chart,G_Chart,Persistence})
 
     # D-chart: Equation (18), page 7 in the paper      
-    return stat > cl
+    return _signals(stat, cl, :upper)
 
 end

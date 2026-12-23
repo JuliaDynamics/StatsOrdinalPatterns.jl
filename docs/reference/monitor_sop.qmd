@@ -10,23 +10,31 @@ engine: markdown
 
 ```julia
 monitor_sop(data, lam, cl, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(),
-  add_noise=false, noise_dist=Uniform(0, 1))
+  add_noise=false, noise_dist=Uniform(0, 1), phase1=nothing, type_freq_init=nothing,
+  stat_ic=0.0)
 ```
 Monitor the image sequence `data` (a 3D array, rows × columns × time) with the EWMA control chart based on spatial ordinal patterns and return a [`ControlChartResult`](ControlChartResult.qmd) with the chart statistics, the control limit and the first alarm.
  
-The statistics are those of [`stat_sop(data, lam, d1, d2; ...)`](stat_sop.qmd). All four monitoring statistics are two sided, so the chart signals when `abs(stat) > cl`.
+The statistics are those of [`stat_sop(data, lam, d1, d2; ...)`](stat_sop.qmd). All four monitoring statistics are two sided, so the chart signals when `abs(stat - stat_ic) > cl`.
  
   * `data::Array{<:Real,3}`: the image sequence.
   * `lam::Float64`: EWMA smoothing parameter.
-  * `cl::Float64`: control limit, typically obtained from [`cl_sop`](cl_sop.qmd).
+  * `cl::Float64`: control limit, typically obtained from [`cl_sop`](cl_sop.qmd) or [`cl_sop_bootstrap`](cl_sop_bootstrap.qmd).
   * `d1::Int`, `d2::Int`: row and column delays.
   * `chart_choice`: one of [`TauHat`](TauHat.qmd)`()`, [`KappaHat`](KappaHat.qmd)`()`, [`TauTilde`](TauTilde.qmd)`()`, [`KappaTilde`](KappaTilde.qmd)`()`.
-  * `refinement`: [`OrdinaryType`](OrdinaryType.qmd)`()` for the classical SOP classification, or one of [`RotationType`](RotationType.qmd)`()`, [`DirectionType`](DirectionType.qmd)`()`, [`DiagonalType`](DiagonalType.qmd)`()`. Must be the same as in the [`cl_sop`](cl_sop.qmd) call that produced `cl`.
+  * `refinement`: [`OrdinaryType`](OrdinaryType.qmd)`()` for the classical SOP classification, or one of [`RotationType`](RotationType.qmd)`()`, [`DirectionType`](DirectionType.qmd)`()`, [`DiagonalType`](DiagonalType.qmd)`()`. Must be the same as in the call that produced `cl`.
   * `add_noise::Bool=false`, `noise_dist`: add noise to break ties, as in [`stat_sop`](stat_sop.qmd).
+  * `phase1::Array{<:Real,3}`: the Phase I images that were passed to [`cl_sop_bootstrap`](cl_sop_bootstrap.qmd). **Required for a bootstrap limit.** The chart then starts at the mean type frequencies of these images and is centered at their statistic, as in the simulation of the limit. `add_noise` is not applied to `phase1`.
+  * `type_freq_init=nothing`, `stat_ic=0.0`: the initial type frequencies and the in-control value of the statistic, for in-control values that are not computed from `phase1`. The defaults belong to limits from [`cl_sop`](cl_sop.qmd), where the images are spatially independent.
 
 ```julia
 images = randn(11, 11, 40)
 res = monitor_sop(images, 0.1, 0.03, 1, 1; chart_choice=TauTilde())
+
+# Limit from Phase I images
+phase1 = randn(11, 11, 200)
+cl = cl_sop_bootstrap(phase1, 0.1, 200.0, 0.03, 1, 1)
+res = monitor_sop(images, 0.1, cl, 1, 1; phase1=phase1)
 ```
 
 

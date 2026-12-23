@@ -8,11 +8,9 @@
 #
 # Runtime is kept small by `rl_max`: each replication is stopped after at most
 # `_ARL_RL_MAX` steps, so a loose control limit cannot make the test hang.
-# `reps` must exceed the `Threads.nthreads() * 4` chunk count that the arl_
-# functions assert on (see the header of test_cl_functions.jl).
 
 const _ARL_LAM = 0.1
-const _ARL_REPS = max(40, 8 * Threads.nthreads())
+const _ARL_REPS = 40
 const _ARL_RL_MAX = 25
 
 # `OrdinaryType()` is the classical SOP classification; the three RefinedType
@@ -138,6 +136,37 @@ const _ARL_OP_OC_DGPS = (
         res = arl_op_oc(dgp, _ARL_LAM, 0.25, _ARL_REPS;
             chart_choice=Persistence(), m=3, d=dd, rl_max=_ARL_RL_MAX)
         @test _arl_ok(res)
+    end
+end
+
+# The window of a pattern covers `1 + (m - 1) * d` observations. The buffer had length `m + d`,
+# which is too short for `d >= 3` (and for `m = 4, d = 2`), so `sortperm!` failed, and too
+# long for `m = 2, d >= 2`.
+@testset "arl_op_ic and arl_op_oc: every pattern length and delay" begin
+    iid, ma1 = ContinuousDGPIC(Normal(0, 1)), StatsOrdinalPatterns.MA1(0.5, Normal(0, 1))
+    ar1 = StatsOrdinalPatterns.AR1(0.5, Normal(0, 1))
+    for mm in (2, 3, 4), dd in 1:4, ced in (false, true)
+        kwargs = (chart_choice=DistanceToWhiteNoise(), m=mm, d=dd, ced=ced, ad=5, rl_max=_ARL_RL_MAX)
+        @test _arl_ok(arl_op_ic(iid, _ARL_LAM, 0.25, _ARL_REPS; kwargs...))
+        @test _arl_ok(arl_op_oc(ar1, _ARL_LAM, 0.25, _ARL_REPS; kwargs...))
+        @test _arl_ok(arl_op_oc(ma1, _ARL_LAM, 0.25, _ARL_REPS; kwargs...))
+    end
+    # The ARL agrees with the average first alarm of the monitoring function
+    Random.seed!(1)
+    arl, se = arl_op_ic(iid, 0.1, 0.12, 4000; chart_choice=Persistence(), d=3)
+    alarms = [monitor_op(randn(500), 0.1, 0.12; chart_choice=Persistence(), d=3).alarm for _ in 1:1000]
+    @test abs(arl - mean(alarms)) < 4 * sqrt(se^2 + var(alarms) / 1000)
+end
+
+# Regression: the worker allocated 3 type frequencies, also for a refined classification.
+@testset "cl_sop_bp_bootstrap: every refinement" begin
+    data = randn(MersenneTwister(1), 8, 8, 60)
+    for rf in _ARL_REFINEMENTS, cc in (TauTilde(), KappaTilde())
+        p_array = compute_p_array_bp(data, 2; chart_choice=cc, refinement=rf)
+        @test _arl_ok(arl_sop_bp_bootstrap(p_array, _ARL_LAM, 0.005, 2, _ARL_REPS; chart_choice=cc, rl_max=_ARL_RL_MAX))
+        cl = cl_sop_bp_bootstrap(data, _ARL_LAM, 10.0, 0.004, 2; chart_choice=cc, refinement=rf,
+            reps_bracket=200, reps_final=200, bracket_step=0.002, seed=1)
+        @test 0 < cl < 0.1
     end
 end
 

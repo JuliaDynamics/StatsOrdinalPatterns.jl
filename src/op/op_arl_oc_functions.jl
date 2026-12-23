@@ -30,23 +30,12 @@ function arl_op_oc(
   op_dgp, lam, cl, reps=10_000; chart_choice, d::Int=1, m::Int=3, ced=false, ad=100, rl_max::Int=typemax(Int)
 )
 
-  # Number of chunks for load balancing
-  n_chunks = Threads.nthreads() * 4
-
-  # Make chunks for separate tasks (based on number of threads)
-  chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-  par_results = map(chunks) do i
-    Threads.@spawn rl_op_oc(
+  return _simulate_arl(reps) do i
+    rl_op_oc(
       op_dgp, lam, cl, i, op_dgp.dist, chart_choice,
       d, m, ced, ad, rl_max
     )
   end
-
-  # Collect results from tasks
-  rls = fetch.(par_results)
-  rlvec = Iterators.flatten(rls) |> collect
-  return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 
@@ -89,7 +78,7 @@ function rl_op_oc(
     pool_vector = Float64[]
   end
 
-  x_seq = Vector{Float64}(undef, m + (d > 1 ? d : 0))
+  x_seq = Vector{Float64}(undef, _op_window_length(m, d))
   # xbiv not needed for generic OP DGPs
 
   for r in axes(p_reps, 1)
@@ -167,7 +156,7 @@ function rl_op_oc(
   # Determine sequence lengths: the MA states start at index 2 (MA1) resp. 3 (MA2),
   # the autoregressive-type states at index 1.
   offset = op_dgp isa Union{MA1,MA2} ? _ma_offset(op_dgp) : 0
-  x_seq = Vector{Float64}(undef, m + (d > 1 ? d : 0) + offset)
+  x_seq = Vector{Float64}(undef, _op_window_length(m, d) + offset)
   eps_long = similar(x_seq)
   rand!(op_dgp_dist, eps_long)
   # Burn-in vector; only used by the AAR(1) and QAR(1) initialization.

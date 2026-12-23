@@ -1,0 +1,19 @@
+---
+engine: markdown
+---
+
+# GOPDistance {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+GOPDistance
+```
+Abstract type for the distances between the observed and the expected distribution of the generalized ordinal patterns (GOPs) used by [`test_gop_bootstrap`](test_gop_bootstrap.qmd): [`L1Distance`](L1Distance.qmd), [`L2Distance`](L2Distance.qmd), and [`HellingerDistance`](HellingerDistance.qmd).
+
+
+:::
+
+

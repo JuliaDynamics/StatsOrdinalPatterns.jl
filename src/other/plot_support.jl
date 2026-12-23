@@ -16,6 +16,7 @@ rejection_tail(r::SOPTestResultBoot) =
   r.chart isa Union{TauHat,KappaHat,TauTilde,KappaTilde} ? :two_sided : :upper
 rejection_tail(::SOPBPTestResultBoot) = :upper
 rejection_tail(::ACFTestResultBoot) = :two_sided
+rejection_tail(::GOPTestResultBoot) = :upper
 rejection_tail(::SACFTestResultBoot) = :two_sided
 rejection_tail(::SACFBPTestResultBoot) = :upper
 rejection_tail(r::ControlChartResult) = r.tail
@@ -23,7 +24,7 @@ rejection_tail(r::ControlChartResult) = r.tail
 # --- Resampled null distribution and the values that go with it ----------------------
 const _BootResult = Union{
   OPTestResultBoot, OPBPTestResultBoot, SOPTestResultBoot, SOPBPTestResultBoot,
-  ACFTestResultBoot, SACFTestResultBoot, SACFBPTestResultBoot
+  ACFTestResultBoot, SACFTestResultBoot, SACFBPTestResultBoot, GOPTestResultBoot
 }
 
 null_sample(r::_BootResult) = r.boot_dist
@@ -43,6 +44,8 @@ null_label(r::OPTestResultSurrogate) =
   "Surrogate null ($(r.method)), OP $(r.chart), n_surrogates = $(r.n_surrogates)"
 null_label(r::SOPTestResultBoot) = "Bootstrap null, SOP $(r.chart), n_boot = $(r.n_boot)"
 null_label(r::SOPBPTestResultBoot) = "Bootstrap null, SOP Box-Pierce $(r.chart), n_boot = $(r.n_boot)"
+null_label(r::GOPTestResultBoot) =
+  "Bootstrap null, $(r.grouped ? "grouped GOP" : "GOP") $(r.chart), n_boot = $(r.n_boot)"
 null_label(r::ACFTestResultBoot) = "Bootstrap null, ACF, n_boot = $(r.n_boot)"
 null_label(r::SACFTestResultBoot) = "Bootstrap null, SACF, n_boot = $(r.n_boot)"
 null_label(r::SACFBPTestResultBoot) = "Bootstrap null, SACF Box-Pierce, n_boot = $(r.n_boot)"

@@ -35,7 +35,7 @@ function Base.show(io::IO, r::OPTestResultSurrogate)
   println(io, "  ─────────────────────────────")
   println(io, "  Surrogate  (", r.method, ", n_surrogates = ", r.n_surrogates, ")")
   println(io, "    Critical value: ", round(r.surr_crit, digits=4))
-  println(io, "    p-value:        ", round(r.surr_pval, digits=4))
+  println(io, "    p-value:        ", _fmt_pval(r.surr_pval, r.n_surrogates))
   print(io,   "    Reject H₀:      ", r.surr_reject)
 end
 

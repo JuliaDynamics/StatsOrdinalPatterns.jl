@@ -21,14 +21,15 @@ a package extension that is loaded automatically as soon as Makie, or one of its
 such as `CairoMakie` or `GLMakie`, is loaded next to the package. The extension adds
 methods to `plot` for two kinds of result objects:
 
-- **Control charts.** [`monitor_op`](../reference/monitor_op.qmd) and [`monitor_sop`](../reference/monitor_sop.qmd) run the EWMA chart over an observed
-  series or image sequence and return a [`ControlChartResult`](../reference/ControlChartResult.qmd). Its plot shows the chart
+- **Control charts.** The `monitor_` functions of all families, such as
+  [`monitor_op`](../reference/monitor_op.qmd) and [`monitor_sop`](../reference/monitor_sop.qmd), run the EWMA chart over an observed series or
+  image sequence and return a [`ControlChartResult`](../reference/ControlChartResult.qmd). Its plot shows the chart
   statistics against the control limit, shades the rejection region and marks the first
   alarm.
 - **Resampled null distributions.** The results of the bootstrap tests
   ([`test_op_bootstrap`](../reference/test_op_bootstrap.qmd), [`test_op_bp_bootstrap`](../reference/test_op_bp_bootstrap.qmd), [`test_sop_bootstrap`](../reference/test_sop_bootstrap.qmd),
   [`test_sop_bp_bootstrap`](../reference/test_sop_bp_bootstrap.qmd), [`test_acf_bootstrap`](../reference/test_acf_bootstrap.qmd), [`test_sacf_bootstrap`](../reference/test_sacf_bootstrap.qmd),
-  [`test_sacf_bp_bootstrap`](../reference/test_sacf_bp_bootstrap.qmd)) and of the surrogate test [`test_op_surrogate`](../reference/test_op_surrogate.qmd) store the
+  [`test_sacf_bp_bootstrap`](../reference/test_sacf_bp_bootstrap.qmd), [`test_gop_bootstrap`](../reference/test_gop_bootstrap.qmd)) and of the surrogate test [`test_op_surrogate`](../reference/test_op_surrogate.qmd) store the
   resampled statistics in their `boot_dist` or `surr_dist` field. Their plot is a
   histogram of that null distribution with the rejection region, the critical value and
   the observed statistic.

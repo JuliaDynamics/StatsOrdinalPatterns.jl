@@ -17,7 +17,8 @@ module StatsOrdinalPatternsMakieExt
 
 using StatsOrdinalPatterns
 using StatsOrdinalPatterns: ControlChartResult, rejection_tail, null_sample, null_crit,
-  null_pval, null_reject, null_label, _BootResult
+  null_pval, null_reject, null_label, _BootResult, _fmt_pval, _fmt_sig,
+  _chart_limits, _CHART_FAMILIES
 using Makie
 
 const _NullResult = Union{_BootResult,OPTestResultSurrogate}
@@ -29,7 +30,7 @@ const _NullResult = Union{_BootResult,OPTestResultSurrogate}
 # Range of `values` extended by `pad` on both sides, so that shaded regions and limit
 # lines never sit on the axis border. A constant vector gets a range of its own.
 function _padded_range(values; pad=0.06)
-  lo, hi = extrema(values)
+  lo, hi = extrema(filter(isfinite, values))
   width = hi - lo
   width == 0 && (width = max(abs(lo), 1.0))
   return lo - pad * width, hi + pad * width
@@ -38,16 +39,17 @@ end
 # The limit(s) to draw: one line for a one-sided rule, ±limit for a two-sided one.
 _limit_values(limit, tail::Symbol) = tail === :two_sided ? [-limit, limit] : [limit]
 
-# Shade the rejection region along one axis direction. `span!` is `hspan!` for a limit on
-# the y axis (control charts) and `vspan!` for a limit on the x axis (null distributions).
-function _shade_rejection!(span!, ax, limit, tail::Symbol, lo, hi, color)
+# Shade the rejection region beyond the limit(s) along one axis direction. `span!` is
+# `hspan!` for a limit on the y axis (control charts) and `vspan!` for a limit on the x axis
+# (null distributions).
+function _shade_rejection!(span!, ax, limits, tail::Symbol, lo, hi, color)
   if tail === :two_sided
-    span!(ax, limit, hi; color=color, label="rejection region")
-    span!(ax, lo, -limit; color=color)
+    span!(ax, limits[2], hi; color=color, label="rejection region")
+    span!(ax, lo, limits[1]; color=color)
   elseif tail === :upper
-    span!(ax, limit, hi; color=color, label="rejection region")
+    span!(ax, limits[1], hi; color=color, label="rejection region")
   else
-    span!(ax, lo, limit; color=color, label="rejection region")
+    span!(ax, lo, limits[1]; color=color, label="rejection region")
   end
   return nothing
 end
@@ -67,13 +69,15 @@ end
 # 2. CONTROL CHART: statistics against the control limit(s)
 # ------------------------------------------------------------------------------
 
-_time_label(r::ControlChartResult) = r.family === :sop ? "image t" : "observation t"
+_time_label(r::ControlChartResult) = "$(_CHART_FAMILIES[r.family].unit) t"
 
-_stat_label(r::ControlChartResult) = "EWMA chart statistic ($(r.chart))"
+_stat_label(r::ControlChartResult) =
+  isnothing(r.chart) ? "EWMA chart statistic" : "EWMA chart statistic ($(r.chart))"
 
 function _chart_title(r::ControlChartResult)
-  family = r.family === :sop ? "SOP" : "OP"
-  return "$family control chart, λ = $(r.lam), cl = $(_fmt(r.cl))"
+  settings = String["$key = $value" for (key, value) in pairs(r.params)]
+  push!(settings, "λ = $(r.lam)", "cl = $(_fmt_sig(r.cl))")
+  return "$(_CHART_FAMILIES[r.family].short) control chart, " * join(settings, ", ")
 end
 
 function _chart_subtitle(r::ControlChartResult)
@@ -104,10 +108,10 @@ function Makie.plot!(
   legend=:rt
 )
   t = collect(r.time)
-  limits = _limit_values(r.cl, r.tail)
+  limits = _chart_limits(r)
   lo, hi = _padded_range(vcat(r.stats, limits))
 
-  _shade_rejection!(Makie.hspan!, ax, r.cl, r.tail, lo, hi, region_color)
+  _shade_rejection!(Makie.hspan!, ax, limits, r.tail, lo, hi, region_color)
   Makie.hlines!(ax, limits; color=limit_color, linestyle=:dash, label="control limit")
   Makie.lines!(ax, t, r.stats; color=color, linewidth=linewidth, label="chart statistic")
 
@@ -128,8 +132,10 @@ end
 # ------------------------------------------------------------------------------
 
 function _null_subtitle(r::_NullResult)
+  pval = _fmt_pval(null_pval(r), length(null_sample(r)))
+  pval = startswith(pval, "<") ? "p $pval" : "p = $pval"
   return "stat = $(_fmt(r.stat)), crit = $(_fmt(null_crit(r))), " *
-         "p = $(_fmt(null_pval(r))), reject H₀: $(null_reject(r))"
+         "$pval, reject H₀: $(null_reject(r))"
 end
 
 _axis_defaults(r::_NullResult) = (
@@ -158,12 +164,11 @@ function Makie.plot!(
   region_color=(:firebrick, 0.12), legend=:rt
 )
   sample = null_sample(r)
-  crit = null_crit(r)
   tail = rejection_tail(r)
-  limits = _limit_values(crit, tail)
+  limits = _limit_values(null_crit(r), tail)
   lo, hi = _padded_range(vcat(sample, r.stat, limits))
 
-  _shade_rejection!(Makie.vspan!, ax, crit, tail, lo, hi, region_color)
+  _shade_rejection!(Makie.vspan!, ax, limits, tail, lo, hi, region_color)
   Makie.hist!(ax, sample; bins=nbins, color=color, strokewidth=0.5, strokecolor=:white,
     label="resampled statistics")
   Makie.vlines!(ax, limits; color=crit_color, linestyle=:dash, label="critical value")

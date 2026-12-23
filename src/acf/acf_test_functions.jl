@@ -25,7 +25,7 @@ function Base.show(io::IO, r::ACFTestResult)
   println(io, "  ─────────────────────────────")
   println(io, "  Asymptotic test")
   println(io, "    Critical value: ", round(r.asymp_crit, digits=4))
-  println(io, "    p-value:        ", round(r.asymp_pval, digits=4))
+  println(io, "    p-value:        ", _fmt_pval(r.asymp_pval))
   print(io,   "    Reject H₀:      ", r.asymp_reject)
 end
 
@@ -51,7 +51,7 @@ function crit_val_acf(n; alpha=0.05)
 end
 
 function _acf_asymp_pval(test_stat, n)
-  return 2.0 * (1.0 - cdf(Normal(), abs(test_stat) * sqrt(n)))
+  return 2.0 * ccdf(Normal(), abs(test_stat) * sqrt(n))
 end
 
 # --- User-facing test function ---

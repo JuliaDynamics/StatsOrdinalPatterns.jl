@@ -11,35 +11,18 @@
 # 1. `_CL_TEST_L0 = 50` — a low target ARL. Each replication simulates ~L0
 #    steps, so this is the single largest cost factor.
 #
-# 2. `_CL_TEST_REPS` — few replications. Two constraints:
-#      * `reps_final` and `reps_bracket` must stay EQUAL. The two phases
-#        evaluate the same noisy ARL function; at low reps a bracket found
-#        under one rep count need not be a bracket under another, and
-#        `find_zero` then throws "not a bracketing interval".
-#      * The floor scales with the thread count. The arl_ functions chunk work
-#        as `div(reps, Threads.nthreads() * 4)` and assert `reps > n_chunks`,
-#        so `reps` must exceed `4 * nthreads`.
+# 2. `_CL_TEST_REPS`: few replications.
 #
-# 3. `cl_init` / `bracket_step` — each `cl_init` sits one `bracket_step` BELOW
+# 3. `cl_init` / `bracket_step`: each `cl_init` sits one `bracket_step` BELOW
 #    the root for this `L0`, chosen so that the ARL at BOTH ends of the
 #    resulting bracket is several standard errors clear of `L0`. Bracketing
-#    then finishes in two evaluations, which is fast, and — more importantly —
-#    the test does not depend on any particular random draw. An endpoint whose
-#    ARL sits close to `L0` can flip sign between the bracketing and the
-#    refinement phase, which makes `find_zero` throw and the test fail
-#    intermittently; wide margins are what prevent that.
+#    then finishes in two evaluations, which is fast. The case of an end that is
+#    too close to `L0` is tested in test_cl_search.jl.
 #
 # These tests deliberately do NOT pin a seed. The assertions are properties
 # that hold for every draw (finite, positive, Float64), not golden values, so
-# a fixed seed would only narrow the test to a single realisation — and it
-# could not deliver reproducibility anyway: the arl_ functions are not
-# reproducible once Julia runs with more than one thread, because the RNG
-# streams depend on how chunks get scheduled across tasks. Note that `cl_*`
-# still uses common random numbers internally either way: with `seed=nothing`
-# it draws one seed (`seed = isnothing(seed) ? rand(Int) : seed`) and reuses it
-# across every ARL evaluation of that call, which is what keeps the objective
-# smooth for the root finder. The one place a seed is passed below is the test
-# that checks the documented `seed` contract itself.
+# a fixed seed would only narrow the test to a single realization. That seeded
+# results do not depend on the number of threads is tested in test_seeds.jl.
 #
 # If you change `L0`, a DGP, or a chart here, re-measure the root and re-tune
 # the matching `cl_init` / `bracket_step`, or the bracket search will crawl
@@ -48,7 +31,7 @@
 # ── Shared parameters ────────────────────────────────────────────────────────
 const _CL_TEST_LAM = 0.1
 const _CL_TEST_L0 = 50
-const _CL_TEST_REPS = max(40, 8 * Threads.nthreads())
+const _CL_TEST_REPS = 40
 const _CL_TEST_REPS_FINAL = _CL_TEST_REPS
 const _CL_TEST_REPS_BRACKET = _CL_TEST_REPS
 const _CL_TEST_SEED = 42
@@ -264,18 +247,12 @@ end
 
 # ── Seed contract ────────────────────────────────────────────────────────────
 # The cl_ docstrings promise that a fixed `seed` makes the result reproducible.
-# That only holds single-threaded: with more threads the arl_ functions split
-# work into `Threads.nthreads() * 4` chunks whose RNG streams depend on task
-# scheduling, so the same seed gives different answers run to run. Assert the
-# guarantee where it actually applies.
-if Threads.nthreads() == 1
-    @testset "cl_ seed is reproducible (single-threaded)" begin
-        dgp = ContinuousDGPIC(Normal(0, 1))
-        args = (dgp, _CL_TEST_LAM, _CL_TEST_L0, 0.253)
-        kwargs = (acf_version=1, reps_final=_CL_TEST_REPS_FINAL,
-            reps_bracket=_CL_TEST_REPS_BRACKET, bracket_step=0.15,
-            verbose=_CL_TEST_VERBOSE)
-        @test cl_acf(args...; seed=_CL_TEST_SEED, kwargs...) ==
-              cl_acf(args...; seed=_CL_TEST_SEED, kwargs...)
-    end
+@testset "cl_ seed is reproducible" begin
+    dgp = ContinuousDGPIC(Normal(0, 1))
+    args = (dgp, _CL_TEST_LAM, _CL_TEST_L0, 0.253)
+    kwargs = (acf_version=1, reps_final=_CL_TEST_REPS_FINAL,
+        reps_bracket=_CL_TEST_REPS_BRACKET, bracket_step=0.15,
+        verbose=_CL_TEST_VERBOSE)
+    @test cl_acf(args...; seed=_CL_TEST_SEED, kwargs...) ==
+          cl_acf(args...; seed=_CL_TEST_SEED, kwargs...)
 end

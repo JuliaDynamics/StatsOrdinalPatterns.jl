@@ -1,0 +1,39 @@
+---
+engine: markdown
+---
+
+# monitor_sop_bp {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+monitor_sop_bp(data, lam, cl, w; chart_choice=TauTilde(), refinement=OrdinaryType(),
+  add_noise=false, noise_dist=Uniform(0, 1), phase1=nothing, type_freq_init=nothing,
+  stat_ic=0.0)
+```
+Monitor the image sequence `data` (a 3D array, rows × columns × time) with the EWMA control chart based on the Box-Pierce type statistic for spatial ordinal patterns and return a [`ControlChartResult`](ControlChartResult.qmd) with the chart statistics, the control limit and the first alarm.
+ 
+The statistics are those of [`stat_sop_bp(data, lam, w; ...)`](stat_sop_bp.qmd). The chart signals when the statistic exceeds `cl`.
+ 
+  * `data::Array{<:Real,3}`: the image sequence.
+  * `lam::Float64`: EWMA smoothing parameter.
+  * `cl::Float64`: control limit, typically obtained from [`cl_sop_bp`](cl_sop_bp.qmd) or [`cl_sop_bp_bootstrap`](cl_sop_bp_bootstrap.qmd).
+  * `w::Int`: window size. Delays `1:w` in both directions are used.
+  * `chart_choice`, `refinement`, `add_noise`, `noise_dist`: as in [`monitor_sop`](monitor_sop.qmd).
+  * `phase1::Array{<:Real,3}`: the Phase I images that were passed to [`cl_sop_bp_bootstrap`](cl_sop_bp_bootstrap.qmd). **Required for a bootstrap limit.** The chart then starts at the mean type frequencies of these images, and the statistic of every delay combination is centered at its Phase I value before it is squared. `add_noise` is not applied to `phase1`.
+  * `type_freq_init=nothing`, `stat_ic=0.0`: initial type frequencies and in-control values of the statistics, passed to [`stat_sop_bp`](stat_sop_bp.qmd), for in-control values that are not computed from `phase1`.
+[`TauHat()`](TauHat.qmd) and [`TauTilde()`](TauTilde.qmd) do not have the in-control value 0 for a refined classification. They can only be used with a `refinement` if the in-control values are given by `phase1` or `stat_ic`.
+ 
+
+```julia
+images = randn(11, 11, 40)
+cl = 0.0037   # in-control ARL of about 200, see the example of cl_sop_bp
+res = monitor_sop_bp(images, 0.1, cl, 3)
+```
+
+
+:::
+
+

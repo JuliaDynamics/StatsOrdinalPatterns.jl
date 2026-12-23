@@ -287,7 +287,7 @@ function changepoint_op(tsx, tsy; conf_level=0.95, weight=true, bn=log(length(ts
   Tn_max = findmax(Tn)
   changepoint = Tn_max[2]
   Tnmax = Tn_max[1]
-  p_value = 1 - cdf(Kolmogorov(), Tnmax)
+  p_value = ccdf(Kolmogorov(), Tnmax)
   conf_iv = (-1, 1) .* quantile(Kolmogorov(), conf_level)
 
   return (Tnmax, changepoint, p_value, conf_iv)

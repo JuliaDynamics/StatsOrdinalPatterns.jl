@@ -12,7 +12,7 @@ StatsOrdinalPatterns.jl provides (sequential) tests and control charts for time 
 - **Ordinal patterns (OP)** — tests, control charts, and dependence/changepoint detection for univariate time series.
 - **Generalized ordinal patterns (GOP)** — extends OP to account for ties, for discrete-valued (count) series.
 - **Spatial ordinal patterns (SOP)** — the 2D analogue of OP, for image-like / spatial lattice data.
-- **Spatial autocorrelation (SACF)** — complementary tools for spatial and qualitative process monitoring.
+- **Autocorrelation (ACF), spatial autocorrelation (SACF), and kappa statistics** — complementary tools for time series, spatial data, and qualitative processes.
 
 For most tests, three variants are available: an asymptotic test, a bootstrap test, and (for OP) a surrogate-data test — see the [documentation](https://juliadynamics.github.io/StatsOrdinalPatterns.jl/) for details and worked examples.
 
@@ -20,19 +20,23 @@ With Makie loaded, control chart results and bootstrap null distributions can be
 
 ## Installation
 
-Once registered, install the latest release from the General registry:
+Install the latest release from the General registry:
 
 ```julia
 using Pkg
 Pkg.add("StatsOrdinalPatterns")
 ```
 
-Until then, install the development version directly from GitHub:
+The development version can be installed directly from GitHub:
 
 ```julia
 using Pkg
 Pkg.add(url="https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl")
 ```
+
+## Citation
+
+If you use this package, please cite this repository. The BibTeX entry is in [`CITATION.bib`](CITATION.bib).
 
 ## Authors
 

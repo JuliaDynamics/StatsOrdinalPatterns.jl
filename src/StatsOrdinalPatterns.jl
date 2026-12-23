@@ -5,6 +5,7 @@ using Combinatorics
 using ComplexityMeasures: ComplexityEstimator, Shannon, ShannonExtropy
 using Distributions
 using LinearAlgebra
+using QuadGK: quadgk
 using Random
 using Reexport
 using Roots
@@ -133,7 +134,13 @@ export compute_lookup_array_gop
 export stat_gop
 
 # gop/gop_bootstrap_functions.jl
-export test_gop_bootstrap
+export bootstrap_gop,
+  test_gop_bootstrap,
+  GOPTestResultBoot,
+  GOPDistance,
+  L1Distance,
+  L2Distance,
+  HellingerDistance
 
 # ---------------------------------------------#
 # SOP related functions and structs to export  #
@@ -299,7 +306,13 @@ export stat_kappa
 # other/control_chart.jl (plotted by ext/StatsOrdinalPatternsMakieExt.jl)
 export ControlChartResult,
   monitor_op,
-  monitor_sop
+  monitor_gop,
+  monitor_acf,
+  monitor_kappa,
+  monitor_sop,
+  monitor_sop_bp,
+  monitor_sacf,
+  monitor_sacf_bp
 
 
 # -----------------------------------------------#
@@ -313,11 +326,16 @@ export ControlChartResult,
 include("vendor/GeneralizedChisqDistribution.jl")
 
 const _GChisqDist = GeneralizedChisqDistribution.GeneralizedChisq
+include("other/gchisq_tail.jl")
 
 # -----------------------------------------------#
 #  General helper functions and structs to include#
 # -----------------------------------------------#
 include("algorithms_and_types/lehmer_function.jl")
+include("other/formatting.jl")
+include("other/alarm_rule.jl")
+include("other/parallel.jl")
+include("other/cl_search.jl")
 
 # ---------------------------------------------#
 #  OP related functions and structs to include #
@@ -355,8 +373,8 @@ include("gop/gop_arl_ic_functions.jl")
 include("gop/gop_arl_oc_functions.jl")
 include("gop/gop_cl_functions.jl")
 include("gop/gop_help_functions.jl")
-include("gop/gop_stat_functions.jl")
 include("gop/gop_bootstrap_functions.jl")
+include("gop/gop_stat_functions.jl")
 
 # ---------------------------------------------#
 # SOP related functions and structs to include #

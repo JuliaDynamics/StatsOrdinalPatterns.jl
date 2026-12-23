@@ -1,0 +1,30 @@
+---
+engine: markdown
+---
+
+# GOPTestResultBoot {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+GOPTestResultBoot
+```
+Result of the bootstrap test based on generalized ordinal patterns [`test_gop_bootstrap`](test_gop_bootstrap.qmd).
+ 
+Fields:
+ 
+  * `chart`: the distance the test was computed for.
+  * `stat::Float64`: value of the test statistic.
+  * `boot_crit::Float64`: bootstrap critical value.
+  * `boot_pval::Float64`: bootstrap p-value.
+  * `boot_reject::Bool`: whether the null hypothesis is rejected at the chosen level.
+  * `n_boot::Int`: number of bootstrap replications.
+  * `boot_dist::Vector{Float64}`: the `n_boot` resampled statistics (bootstrap null distribution). With Makie loaded, `plot(res)` draws it as a histogram.
+  * `grouped::Bool`: whether the three groups of patterns were used.
+
+
+:::
+
+

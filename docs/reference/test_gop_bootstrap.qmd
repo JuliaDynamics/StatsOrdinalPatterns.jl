@@ -9,24 +9,27 @@ engine: markdown
 
 
 ```julia
-test_gop_bootstrap(
-  data::Vector{Float64}, n_boot::Int,
-  null_dist::DiscreteUnivariateDistribution, lam::Float64;
-  chart_choice, m::Int=3, d::Int=1,
-  block_size::Int=1, reduce=maximum
-)
+test_gop_bootstrap(data, n_boot; chart_choice=L2Distance(), grouped=false, m=3, d=1,
+  alpha=0.05, block_size=1)
 ```
-Generate a bootstrap distribution of the GOP statistic. Each resampled series is monitored with the EWMA chart, and its sequence of chart statistics is summarized by `reduce`. Returns the vector of the `n_boot` resampled summaries.
+Test the null hypothesis that the count or ordinal time series `data` is serially independent with the bootstrap test based on generalized ordinal patterns (GOPs) of Weiß and Schnurr (2024, Scheme 3). Returns a [`GOPTestResultBoot`](GOPTestResultBoot.qmd).
  
-  * `data`: The in-control time series.
-  * `n_boot`: Number of bootstrap replications.
-  * `null_dist`: The null (in-control) discrete distribution.
-  * `lam`: EWMA smoothing parameter.
-  * `chart_choice`: [`D_Chart`](D_Chart.qmd)`()` or [`Persistence()`](Persistence.qmd).
-  * `m::Int=3`: length of the ordinal patterns.
+The statistic is the distance between the relative frequencies of the 13 GOPs in `data` and the pattern distribution that is expected under independence. The latter is computed from the relative frequencies of the values in `data` (see [`fill_p0!`](fill_p0!.qmd)), so no null distribution has to be specified. The same expected distribution is used for the series resampled from `data`. The test rejects for large values of the statistic. The p-value is the share of resampled statistics that are at least as large as the observed one.
+ 
+  * `data`: count or ordinal time series with integer values (integers or floats such as `3.0`).
+  * `n_boot::Int`: number of bootstrap replications.
+  * `chart_choice`: [`L1Distance`](L1Distance.qmd)`()`, [`L2Distance`](L2Distance.qmd)`()`, or [`HellingerDistance`](HellingerDistance.qmd)`()`.
+  * `grouped::Bool=false`: compare the frequencies of three groups of patterns instead of all 13 patterns: the monotone upward patterns {123, 122, 112}, the monotone downward patterns {321, 221, 211}, and all others.
+  * `m::Int=3`: length of the patterns. Only `3` is supported.
   * `d::Int=1`: delay between observations of a pattern.
-  * `block_size`: Set > 1 to use block bootstrap and preserve time-series dependencies.
-  * `reduce=maximum`: function that maps the vector of EWMA chart statistics of one resampled series to a single number.
+  * `alpha=0.05`: significance level.
+  * `block_size::Int=1`: set `> 1` to resample blocks and preserve serial dependence.
+
+```julia
+data = rand(Poisson(2), 200)
+test_gop_bootstrap(data, 1000; chart_choice=L2Distance())
+test_gop_bootstrap(data, 1000; chart_choice=HellingerDistance(), grouped=true)
+```
 
 
 :::

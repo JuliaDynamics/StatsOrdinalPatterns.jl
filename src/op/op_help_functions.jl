@@ -1,24 +1,11 @@
 
 
 # --- Function to select abort criterium --- #
-# see Equation (6), page 342, Weiss and Testik (2023)
-function abort_criterium_op(stat, cl, ::Union{Shannon,ShannonExtropy})
-  # Permutation Entropy-H chart: Equation (3), page 342, Weiss and Testik (2023)
-  return stat < cl
+# see Equations (3) and (6), page 342, Weiss and Testik (2023)
+abort_criterium_op(stat, cl, chart_choice) = _signals(stat, cl, _tail_op(chart_choice))
 
-end
-
-function abort_criterium_op(stat, cl, ::DistanceToWhiteNoise)
-  # Permutation Entropy-H chart: Equation (3), page 342, Weiss and Testik (2023)
-  return stat > cl
-
-end
-
-function abort_criterium_op(stat, cl, ::Union{UpDownBalance,Persistence,RotationalAsymmetry,UpDownScaling})
-  # Permutation Entropy-H chart: Equation (3), page 342, Weiss and Testik (2023)
-  return abs(stat) > cl
-
-end
+# Number of consecutive observations covered by one ordinal pattern of length `m` and delay `d`
+_op_window_length(m::Int, d::Int) = 1 + (m - 1) * d
 
 # Side of the rejection region of an OP chart, as a symbol: `:lower` (signal when the
 # statistic falls below the limit), `:upper` (above) or `:two_sided` (absolute value

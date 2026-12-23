@@ -11,20 +11,25 @@ engine: markdown
 ```julia
 ControlChartResult
 ```
-Result of monitoring an observed series or image sequence with an EWMA control chart; returned by [`monitor_op`](monitor_op.qmd) and [`monitor_sop`](monitor_sop.qmd).
+Result of monitoring an observed series or image sequence with an EWMA control chart. Returned by all monitoring functions:
  
+  * time series: [`monitor_op`](monitor_op.qmd), [`monitor_gop`](monitor_gop.qmd), [`monitor_acf`](monitor_acf.qmd), [`monitor_kappa`](monitor_kappa.qmd),
+  * image sequences: [`monitor_sop`](monitor_sop.qmd), [`monitor_sop_bp`](monitor_sop_bp.qmd), [`monitor_sacf`](monitor_sacf.qmd), [`monitor_sacf_bp`](monitor_sacf_bp.qmd).
 Fields:
  
-  * `family::Symbol`: `:op` for a time series monitored with ordinal patterns, `:sop` for an image sequence monitored with spatial ordinal patterns.
-  * `chart`: the chart choice the statistics were computed for.
+  * `family::Symbol`: `:op`, `:gop`, `:acf`, `:kappa`, `:sop`, `:sop_bp`, `:sacf`, or `:sacf_bp`, as in the name of the monitoring function.
+  * `chart`: the chart choice the statistics were computed for, or `nothing` for the families without a choice (ACF and SACF).
   * `lam::Float64`: EWMA smoothing parameter.
   * `cl::Float64`: control limit.
   * `stats::Vector{Float64}`: the sequentially computed EWMA chart statistics.
-  * `time::UnitRange{Int}`: for each entry of `stats`, the index of the observation at which it becomes available. For ordinal patterns this is the last observation of the pattern window, so `time` starts at `(m - 1) * d + 1`; for image sequences it is the image index.
+  * `time::UnitRange{Int}`: for each entry of `stats`, the index of the observation at which it becomes available. For ordinal patterns this is the last observation of the pattern window, so `time` starts at `(m - 1) * d + 1`. The ACF and kappa charts use pairs of observations, so `time` starts at 2. For image sequences it is the image index.
   * `alarm::Union{Int,Nothing}`: position in `stats` of the first signal, or `nothing` if the chart never signals. The corresponding observation index is `time[alarm]`.
-  * `tail::Symbol`: side of the rejection region, `:lower` (signal when `stats[t] < cl`), `:upper` (`stats[t] > cl`) or `:two_sided` (`abs(stats[t]) > cl`).
-With Makie loaded, `plot(res)` draws the statistics against the control limit(s) with the rejection region shaded and the first alarm marked; see the plotting tutorial in the docs.
+  * `tail::Symbol`: side of the rejection region, `:lower` (signal when `stats[t] < cl`), `:upper` (`stats[t] > cl`) or `:two_sided` (`abs(stats[t] - center) > cl`).
+  * `center::Float64`: in-control value of the statistic. It is 0 except for [`monitor_sop`](monitor_sop.qmd) with in-control values from Phase I images. The limits of a two-sided chart are `center - cl` and `center + cl`.
+  * `params::NamedTuple`: further settings, namely `w` for the Box-Pierce type charts and `acf_version` for the ACF chart.
+The last two fields can be left out of the constructor.
  
+With Makie loaded, `plot(res)` draws the statistics against the control limit(s) with the rejection region shaded and the first alarm marked; see the plotting tutorial in the docs.
 
 
 :::

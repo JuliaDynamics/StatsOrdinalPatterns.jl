@@ -1,0 +1,37 @@
+---
+engine: markdown
+---
+
+# monitor_gop {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+monitor_gop(data, lam, cl, null_dist; chart_choice=D_Chart(), d=1)
+```
+Monitor the discrete-valued time series `data` with the EWMA control chart based on generalized ordinal patterns (GOPs) of length 3 and return a [`ControlChartResult`](ControlChartResult.qmd) with the chart statistics, the control limit and the first alarm.
+ 
+The statistics are those of [`stat_gop(data, null_dist, lam, chart_choice, 3, d)`](stat_gop.qmd). The chart signals when the statistic exceeds `cl`.
+ 
+  * `data`: the discrete-valued time series.
+  * `lam::Float64`: EWMA smoothing parameter.
+  * `cl::Float64`: control limit, typically obtained from [`cl_gop`](cl_gop.qmd).
+  * `null_dist`: in-control distribution, a discrete distribution with integer support from Distributions.jl. It must be the distribution `cl` was computed for with [`cl_gop`](cl_gop.qmd) and must not be estimated from the monitored data. It can be a known distribution, a model fitted to Phase I data, or the relative frequencies of Phase I data (see the example).
+  * `chart_choice`: [`D_Chart`](D_Chart.qmd)`()` or [`Persistence()`](Persistence.qmd).
+  * `d::Int=1`: delay between observations of a pattern.
+
+```julia
+phase1 = rand(Poisson(2), 500)
+values = sort(unique(phase1))
+null_dist = DiscreteNonParametric(values, [count(==(v), phase1) / 500 for v in values])
+cl = cl_gop(DiscreteDGPIC(null_dist, false), 0.1, 200.0, 0.1; chart_choice=D_Chart())
+
+res = monitor_gop(rand(Poisson(2), 300), 0.1, cl, null_dist; chart_choice=D_Chart())
+```
+
+
+:::
+
+

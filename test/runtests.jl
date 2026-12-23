@@ -7,6 +7,10 @@ using Random
 include("test_helpers.jl")
 
 my_tests = ["test_frequencies.jl",
+  "test_p_values.jl",
+  "test_formatting.jl",
+  "test_seeds.jl",
+  "test_cl_search.jl",
   "test_log_base.jl",
   "test_complexitymeasures_api.jl",
   "test_op_test_functions.jl",
@@ -22,6 +26,7 @@ my_tests = ["test_frequencies.jl",
   "test_op_bp_functions.jl",
   "test_sop_bp_bootstrap_functions.jl",
   "test_monitor_functions.jl",
+  "test_gop_bootstrap.jl",
   "test_makie_ext.jl"]
 
 println("Running tests:")
