@@ -12,10 +12,11 @@ Function names are built from a *verb* and a *method family*:
 | `bootstrap_` | the vector of resampled statistics under $H_0$ |
 | `cl_` | a control limit calibrated to a target in-control ARL |
 | `arl_` | an average run length; `rl_` returns the individual run lengths |
+| `monitor_` | a result object with the chart statistics of observed data, the control limit, and the first alarm |
 
 The family suffixes are `op` (ordinal patterns), `gop` (generalized ordinal patterns,
 for tied/count data), `sop` (spatial ordinal patterns), `acf` (autocorrelation function)
-and [`sacf`](../reference/sacf.qmd) (spatial autocorrelation function). Further suffixes qualify the variant:
+[`sacf`](../reference/sacf.qmd) (spatial autocorrelation function), and `kappa` (kappa statistics for qualitative data). Further suffixes qualify the variant:
 `_bp` for Box-Pierce type aggregation over several delays, `_bootstrap` for the bootstrap
 counterpart of an asymptotic procedure, and `_ic` / `_oc` for in-control and
 out-of-control run lengths.
@@ -74,9 +75,43 @@ fields are prefixed `boot_` and `surr_` instead of `asymp_` and which additional
 the number of replications and the resampled statistics themselves (`boot_dist`,
 `surr_dist`).
 
-Monitoring an observed series or image sequence with a calibrated chart is done by
-[`monitor_op`](../reference/monitor_op.qmd) and [`monitor_sop`](../reference/monitor_sop.qmd), which return a [`ControlChartResult`](../reference/ControlChartResult.qmd) with the chart
-statistics, the control limit and the first alarm.
+A p-value below 0.0001 is printed in scientific notation. If none of the resampled
+statistics is as extreme as the observed one, the bootstrap p-value is 0 and is printed as
+less than one divided by the number of replications, for example `< 0.001`.
+
+## Monitoring observed data
+
+Every family has a function that applies a calibrated chart to observed data and returns a
+[`ControlChartResult`](../reference/ControlChartResult.qmd) with the chart statistics, the control limit and the first alarm. The
+arguments always start with `data, lam, cl`:
+
+| Function | Data | Further arguments | Signals when |
+|:---|:---|:---|:---|
+| [`monitor_op`](../reference/monitor_op.qmd) | time series | | depends on the chart |
+| [`monitor_gop`](../reference/monitor_gop.qmd) | count or ordinal series | `null_dist` | `stat > cl` |
+| [`monitor_acf`](../reference/monitor_acf.qmd) | time series | `null_dist` | `abs(stat) > cl` |
+| [`monitor_kappa`](../reference/monitor_kappa.qmd) | qualitative or count series | `null_dist` | `abs(stat) > cl` |
+| [`monitor_sop`](../reference/monitor_sop.qmd) | image sequence | `d1, d2` | `abs(stat - center) > cl` |
+| [`monitor_sop_bp`](../reference/monitor_sop_bp.qmd) | image sequence | `w` | `stat > cl` |
+| [`monitor_sacf`](../reference/monitor_sacf.qmd) | image sequence | `d1, d2` | `abs(stat) > cl` |
+| [`monitor_sacf_bp`](../reference/monitor_sacf_bp.qmd) | image sequence | `w` | `stat > cl` |
+
+A chart signals only when the statistic is beyond the limit. A statistic that is equal to the
+limit is no alarm. The `arl_` and `cl_` functions use the same rule.
+
+`null_dist` is the in-control distribution the limit was computed for. It comes from the
+model of the process or from Phase I data, never from the monitored data. Limits from
+[`cl_sop_bootstrap`](../reference/cl_sop_bootstrap.qmd) and [`cl_sop_bp_bootstrap`](../reference/cl_sop_bp_bootstrap.qmd) need the Phase I images as keyword `phase1` of the
+monitoring function, because the simulated chart starts at the values of these images.
+
+## Random numbers
+
+The simulations of the `arl_` and `cl_` functions run in parallel. The replications are split
+into 112 chunks with their own random numbers, whatever the number of threads. After the same
+`Random.seed!`, or with the same `seed` of a `cl_` function, the results are therefore the same
+on every machine with the same version of Julia and its packages. The `cl_` functions do not
+change the state of the global random number generator, except for drawing one seed if none is
+given.
 
 ## Plotting
 

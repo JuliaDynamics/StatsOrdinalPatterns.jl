@@ -67,6 +67,10 @@ website:
         - section: "Types for generalized ordinal patterns"
           contents:
             - reference/D_Chart.qmd
+            - reference/GOPDistance.qmd
+            - reference/L1Distance.qmd
+            - reference/L2Distance.qmd
+            - reference/HellingerDistance.qmd
         - section: "SOP classifications"
           contents:
             - reference/SOPClassification.qmd
@@ -96,6 +100,8 @@ website:
             - reference/stat_gop.qmd
             - reference/chart_stat_gop.qmd
             - reference/test_gop_bootstrap.qmd
+            - reference/bootstrap_gop.qmd
+            - reference/GOPTestResultBoot.qmd
         - section: "Functions for spatial ordinal patterns"
           contents:
             - reference/arl_sop_ic.qmd
@@ -107,7 +113,13 @@ website:
           contents:
             - reference/ControlChartResult.qmd
             - reference/monitor_op.qmd
+            - reference/monitor_gop.qmd
+            - reference/monitor_acf.qmd
+            - reference/monitor_kappa.qmd
             - reference/monitor_sop.qmd
+            - reference/monitor_sop_bp.qmd
+            - reference/monitor_sacf.qmd
+            - reference/monitor_sacf_bp.qmd
     - title: "SOPs"
       style: "docked"
       background: light

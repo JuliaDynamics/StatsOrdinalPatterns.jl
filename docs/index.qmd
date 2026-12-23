@@ -107,11 +107,11 @@ critical value by a bootstrap one and lifts the restriction to pattern lengths
 
 [Installation]{.sop-section-title}
 
-[The package is not registered yet, so install it directly from GitHub.]{.sop-section-sub}
+[The package is in the General registry of Julia.]{.sop-section-sub}
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl")
+Pkg.add("StatsOrdinalPatterns")
 ```
 
 :::

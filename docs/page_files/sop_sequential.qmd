@@ -190,6 +190,46 @@ control limits, shades the rejection region and marks the first alarm. See the
 plot(res)
 ```
 
+## Control limits from Phase I images
+
+If the images are spatially dependent also when the process is in control,
+[`cl_sop_bootstrap`](../reference/cl_sop_bootstrap.qmd) computes the limit from in-control Phase I images. The simulated chart then
+starts at the mean type frequencies of these images and is centered at their statistic. The
+monitoring function has to do the same and needs the Phase I images as `phase1`:
+
+```{julia}
+Random.seed!(1)
+smooth(T) = (z = randn(M + 1, N + 1, T);
+    z[1:M, 1:N, :] .+ z[2:M+1, 1:N, :] .+ z[1:M, 2:N+1, :] .+ z[2:M+1, 2:N+1, :])
+
+images_phase1 = smooth(500)
+cl_boot = cl_sop_bootstrap(images_phase1, lam, 100.0, 0.015, d1, d2; seed=42)
+res_boot = monitor_sop(smooth(40), lam, cl_boot, d1, d2; phase1=images_phase1)
+```
+
+The result shows the center and both limits. Without `phase1`, the chart starts at the values
+for spatially independent images and usually signals within a few images, although nothing has
+changed.
+
+## Box-Pierce type and autocorrelation charts
+
+The Box-Pierce type charts combine all delays up to `w`, and the SACF charts use the spatial
+autocorrelation instead of ordinal patterns. Their monitoring functions are
+[`monitor_sop_bp`](../reference/monitor_sop_bp.qmd), [`monitor_sacf`](../reference/monitor_sacf.qmd), and [`monitor_sacf_bp`](../reference/monitor_sacf_bp.qmd). The limits of the Box-Pierce type charts are
+small and need a small `bracket_step` and `cl_tol`.
+
+```{julia}
+cl_bp = cl_sop_bp(ICSTS(M, N, Normal(0, 1)), lam, 100.0, 0.003, 2;
+    bracket_step=0.0002, cl_tol=1e-6, reps_final=1_000, seed=42)
+monitor_sop_bp(images, lam, cl_bp, 2)
+```
+
+```{julia}
+cl_s = cl_sacf(ICSTS(M, N, Normal(0, 1)), lam, 100.0, 0.035, d1, d2;
+    reps_final=1_000, seed=42)
+monitor_sacf(images, lam, cl_s, d1, d2)
+```
+
 ## References
 
 ::: {#refs}

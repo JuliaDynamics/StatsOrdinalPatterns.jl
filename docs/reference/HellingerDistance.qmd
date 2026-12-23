@@ -1,0 +1,19 @@
+---
+engine: markdown
+---
+
+# HellingerDistance {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+HellingerDistance()
+```
+Distance for [`test_gop_bootstrap`](test_gop_bootstrap.qmd): the sum of the squared differences of the square roots, $\sum_i (\sqrt{p_i} - \sqrt{p_{0,i}})^2$, as in Weiß and Schnurr (2024). Other definitions of the Hellinger distance take the square root of this sum or multiply it by 1/2.
+
+
+:::
+
+

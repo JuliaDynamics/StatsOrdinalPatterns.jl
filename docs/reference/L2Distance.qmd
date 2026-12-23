@@ -1,0 +1,19 @@
+---
+engine: markdown
+---
+
+# L2Distance {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+L2Distance()
+```
+Distance for [`test_gop_bootstrap`](test_gop_bootstrap.qmd): the Euclidean distance, $\sqrt{\sum_i (p_i - p_{0,i})^2}$.
+
+
+:::
+
+

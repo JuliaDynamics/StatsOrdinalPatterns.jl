@@ -1,3 +1,15 @@
 # Installation
 
-The package is currently not registered and has to be installed manually from GitHub.
+Install the latest release from the General registry:
+
+```julia
+using Pkg
+Pkg.add("StatsOrdinalPatterns")
+```
+
+The development version can be installed directly from GitHub:
+
+```julia
+using Pkg
+Pkg.add(url="https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl")
+```

@@ -1,0 +1,34 @@
+---
+engine: markdown
+---
+
+# monitor_acf {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+monitor_acf(data, lam, cl, null_dist; acf_version=1)
+```
+Monitor the time series `data` with the EWMA control chart based on the lag-1 autocorrelation (ACF) and return a [`ControlChartResult`](ControlChartResult.qmd) with the chart statistics, the control limit and the first alarm.
+ 
+The statistics are those of [`stat_acf(data, lam, null_dist, acf_version)`](stat_acf.qmd). The chart signals when `abs(stat) > cl`.
+ 
+  * `data`: the time series.
+  * `lam::Float64`: EWMA smoothing parameter.
+  * `cl::Float64`: control limit, typically obtained from [`cl_acf`](cl_acf.qmd).
+  * `null_dist`: in-control distribution, a continuous or discrete univariate distribution from Distributions.jl. Only its mean and variance are used here. It must be the distribution `cl` was computed for with [`cl_acf`](cl_acf.qmd) and must not be estimated from the monitored data. It can be a known distribution or a model fitted to Phase I data (see the example).
+  * `acf_version::Int=1`: version of the statistic (1, 2, or 3), see [`stat_acf`](stat_acf.qmd). Must be the same as in [`cl_acf`](cl_acf.qmd).
+
+```julia
+null_dist = fit(Normal, randn(500))      # Phase I data
+cl = cl_acf(ContinuousDGPIC(null_dist), 0.1, 200.0, 0.3)
+
+res = monitor_acf(randn(300), 0.1, cl, null_dist)
+```
+
+
+:::
+
+

@@ -261,7 +261,7 @@ arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typema
 [stat_sop(data, d1, d2; chart_choice, refinement=OrdinaryType(), add_noise=false,
   noise_dist=Uniform(0, 1))](reference/stat_sop.qmd)
 
-> Compute the test statistic based on spatial ordinal patterns (SOPs) for a single picture (matrix). Returns the tuple `(stat, p_hat)` with the chart statistic and the vector of relative SOP type freque...
+> Compute the test statistic based on spatial ordinal patterns (SOPs) for a single picture (matrix). Returns the tuple `(stat, p_hat)` with the chart statistic and the vector of relative SOP type frequencies.
 
 ---
 
@@ -784,14 +784,10 @@ chart_stat_gop(p_p0, G1G, ::G_Chart)](reference/chart_stat_gop.qmd)
 ---
 
 
-[test_gop_bootstrap(
-  data::Vector{Float64}, n_boot::Int,
-  null_dist::DiscreteUnivariateDistribution, lam::Float64;
-  chart_choice, m::Int=3, d::Int=1,
-  block_size::Int=1, reduce=maximum
-)](reference/test_gop_bootstrap.qmd)
+[test_gop_bootstrap(data, n_boot; chart_choice=L2Distance(), grouped=false, m=3, d=1,
+  alpha=0.05, block_size=1)](reference/test_gop_bootstrap.qmd)
 
-> Generate a bootstrap distribution of the GOP statistic. Each resampled series is monitored with the EWMA chart, and its sequence of chart statistics is summarized by `reduce`. Returns the vector of th...
+> Test the null hypothesis that the count or ordinal time series `data` is serially independent with the bootstrap test based on generalized ordinal patterns (GOPs) of Weiß and Schnurr (2024, Scheme 3). Returns a `GOPTestResultBoot`.
 
 ---
 
@@ -905,9 +901,10 @@ stat_op(data, lam; chart_choice, m=3, d=1, add_noise=false)](reference/stat_op.q
 
 
 [monitor_sop(data, lam, cl, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(),
-  add_noise=false, noise_dist=Uniform(0, 1))](reference/monitor_sop.qmd)
+  add_noise=false, noise_dist=Uniform(0, 1), phase1=nothing, type_freq_init=nothing,
+  stat_ic=0.0)](reference/monitor_sop.qmd)
 
-> Monitor the image sequence `data` (a 3D array, rows × columns × time) with the EWMA control chart based on spatial ordinal patterns and return a [`ControlChartResult`](@ref) with the chart statistics,...
+> Monitor the image sequence `data` (a 3D array, rows × columns × time) with the EWMA control chart based on spatial ordinal patterns and return a `ControlChartResult` with the chart statistics, the control limit and the first alarm.
 
 ---
 
@@ -927,7 +924,7 @@ stat_op(data, lam; chart_choice, m=3, d=1, add_noise=false)](reference/stat_op.q
 ---
 
 
-[cl_sop_bp_bootstrap(data::Array{T,3}, lam, L0, cl_init, w, reps;
+[cl_sop_bp_bootstrap(data::Array{T,3}, lam, L0, cl_init, w;
                     reps_final, reps_bracket, bracket_step,
                     arl_truncation_factor, chart_choice, refinement,
                     verbose, cl_tol, seed) where {T<:Real}](reference/cl_sop_bp_bootstrap.qmd)
@@ -974,7 +971,7 @@ stat_op(data, lam; chart_choice, m=3, d=1, add_noise=false)](reference/stat_op.q
 
 [ControlChartResult](reference/ControlChartResult.qmd)
 
-> Result of monitoring an observed series or image sequence with an EWMA control chart; returned by [`monitor_op`](@ref) and [`monitor_sop`](@ref).
+> Result of monitoring an observed series or image sequence with an EWMA control chart. Returned by all monitoring functions:
 
 ---
 
@@ -1306,3 +1303,88 @@ stat_gop(data, null_dist, lam, chart_choice, m=3, d=1)](reference/stat_gop.qmd)
 ---
 
 
+[GOPDistance](reference/GOPDistance.qmd)
+
+> Abstract type for the distances between the observed and the expected distribution of the generalized ordinal patterns (GOPs) used by `test_gop_bootstrap`: `L1Distance`, `L2Distance`, and `HellingerDistance`.
+
+---
+
+
+[GOPTestResultBoot](reference/GOPTestResultBoot.qmd)
+
+> Result of the bootstrap test based on generalized ordinal patterns `test_gop_bootstrap`.
+
+---
+
+
+[HellingerDistance()](reference/HellingerDistance.qmd)
+
+> Distance for `test_gop_bootstrap`: the sum of the squared differences of the square roots, $\sum_i (\sqrt{p_i} - \sqrt{p_{0,i}})^2$, as in Weiß and Schnurr (2024). Other definitions of the Hellinger distance take the square root of this sum or multiply it by 1/2.
+
+---
+
+
+[L1Distance()](reference/L1Distance.qmd)
+
+> Distance for `test_gop_bootstrap`: the sum of the absolute differences, $\sum_i |p_i - p_{0,i}|$.
+
+---
+
+
+[L2Distance()](reference/L2Distance.qmd)
+
+> Distance for `test_gop_bootstrap`: the Euclidean distance, $\sqrt{\sum_i (p_i - p_{0,i})^2}$.
+
+---
+
+
+[bootstrap_gop(data, n_boot; chart_choice=L2Distance(), grouped=false, m=3, d=1,
+  block_size=1)](reference/bootstrap_gop.qmd)
+
+> Generate the bootstrap distribution of the distance between the observed and the expected distribution of the generalized ordinal patterns (GOPs) of `data`, see `test_gop_bootstrap`. Returns the vector of the `n_boot` resampled statistics.
+
+---
+
+
+[monitor_acf(data, lam, cl, null_dist; acf_version=1)](reference/monitor_acf.qmd)
+
+> Monitor the time series `data` with the EWMA control chart based on the lag-1 autocorrelation (ACF) and return a `ControlChartResult` with the chart statistics, the control limit and the first alarm.
+
+---
+
+
+[monitor_gop(data, lam, cl, null_dist; chart_choice=D_Chart(), d=1)](reference/monitor_gop.qmd)
+
+> Monitor the discrete-valued time series `data` with the EWMA control chart based on generalized ordinal patterns (GOPs) of length 3 and return a `ControlChartResult` with the chart statistics, the control limit and the first alarm.
+
+---
+
+
+[monitor_kappa(data, lam, cl, null_dist; chart_choice)](reference/monitor_kappa.qmd)
+
+> Monitor the qualitative or discrete-valued time series `data` with the EWMA control chart based on a κ statistic and return a `ControlChartResult` with the chart statistics, the control limit and the first alarm.
+
+---
+
+
+[monitor_sacf(data, lam, cl, d1, d2)](reference/monitor_sacf.qmd)
+
+> Monitor the image sequence `data` (a 3D array, rows × columns × time) with the EWMA control chart based on the spatial autocorrelation (SACF) and return a `ControlChartResult` with the chart statistics, the control limit and the first alarm.
+
+---
+
+
+[monitor_sacf_bp(data, lam, cl, w)](reference/monitor_sacf_bp.qmd)
+
+> Monitor the image sequence `data` (a 3D array, rows × columns × time) with the EWMA control chart based on the Box-Pierce type statistic for the spatial autocorrelation (SACF) and return a `ControlChartResult` with the chart statistics, the control limit and the first alarm.
+
+---
+
+
+[monitor_sop_bp(data, lam, cl, w; chart_choice=TauTilde(), refinement=OrdinaryType(),
+  add_noise=false, noise_dist=Uniform(0, 1), phase1=nothing, type_freq_init=nothing,
+  stat_ic=0.0)](reference/monitor_sop_bp.qmd)
+
+> Monitor the image sequence `data` (a 3D array, rows × columns × time) with the EWMA control chart based on the Box-Pierce type statistic for spatial ordinal patterns and return a `ControlChartResult` with the chart statistics, the control limit and the first alarm.
+
+---

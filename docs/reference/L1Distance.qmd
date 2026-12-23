@@ -1,0 +1,19 @@
+---
+engine: markdown
+---
+
+# L1Distance {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+L1Distance()
+```
+Distance for [`test_gop_bootstrap`](test_gop_bootstrap.qmd): the sum of the absolute differences, $\sum_i |p_i - p_{0,i}|$.
+
+
+:::
+
+

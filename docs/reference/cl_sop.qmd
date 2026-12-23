@@ -19,7 +19,7 @@ Compute the critical limit `cl` for a EWMA control chart such that the in-contro
 The search proceeds in two phases:
  
 1. **Bracketing**: A coarse Monte Carlo estimate (using `reps_bracket` replications) steps away from `cl_init` in increments of `bracket_step` until an interval `[a, b]` is found where the ARL crosses `L0`.
-2. **Refinement**: The ITP root-finding algorithm narrows the bracket to within `cl_tol` using full Monte Carlo estimates (`reps_final` replications).
+2. **Refinement**: The ITP root-finding algorithm narrows the bracket to within `cl_tol` using full Monte Carlo estimates (`reps_final` replications). The bracket is checked with `reps_final` replications first and widened if needed.
 Using a fixed `seed` ensures the ARL function behaves smoothly across evaluations within a single call, which is required for the root finder to work reliably. With large `reps_final`, the result is accurate regardless of which seed is used. Pass `seed=nothing` (default) for independent results across calls, or fix the seed for reproducibility.
  
 
@@ -40,7 +40,7 @@ Using a fixed `seed` ensures the ARL function behaves smoothly across evaluation
   * `chart_choice=TauTilde()`: Control chart statistic to use.
   * `refinement=OrdinaryType()`: SOP classification; a [`RefinedType`](RefinedType.qmd) applies a refined chart computation.
   * `cl_tol=1e-4`: Absolute convergence tolerance on `cl` for the ITP phase.
-  * `seed=nothing`: Random seed for reproducibility. If `nothing`, a fresh seed is drawn each call. Fix to an integer (e.g. `seed=42`) to get the same result across runs.
+  * `seed=nothing`: Random seed. The same integer (e.g. `seed=42`) gives the same limit for any number of threads. With `nothing`, the seed is drawn from the global random number generator. Apart from this draw, the state of the generator is not changed. is drawn each call. Fix to an integer (e.g. `seed=42`) to get the same result across runs.
   * `verbose=false`: If `true`, prints `cl` and ARL at each function evaluation.
 
 ### Returns
@@ -51,7 +51,8 @@ Using a fixed `seed` ensures the ARL function behaves smoothly across evaluation
 
 
 ```julia
-cl = cl_sop(dgp, 0.1, 370.0, 2.5, 3, 5; reps_final=50_000, seed=42)
+sop_dgp = ICSTS(20, 20, Normal(0, 1))
+cl = cl_sop(sop_dgp, 0.1, 370.0, 0.016, 1, 1; reps_final=2_000, seed=42)
 ```
 
 
