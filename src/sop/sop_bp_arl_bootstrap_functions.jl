@@ -25,20 +25,9 @@ function arl_sop_bp_bootstrap(
     p_array::Array{T,3}, lam, cl, w, reps; chart_choice=TauTilde(), rl_max::Int=typemax(Int)
 ) where {T<:Real}
 
-    # Number of chunks for load balancing
-    n_chunks = Threads.nthreads() * 4
-
-    # Make chunks for separate tasks (based on number of threads)
-    chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-    par_results = map(chunks) do i
-        Threads.@spawn rl_sop_bp_bootstrap(p_array, lam, cl, i, chart_choice, rl_max)
+    return _simulate_arl(reps) do i
+        rl_sop_bp_bootstrap(p_array, lam, cl, i, chart_choice, rl_max)
     end
-
-    # Collect results from tasks
-    rls = fetch.(par_results)
-    rlvec::Vector{Int} = Iterators.flatten(rls) |> collect
-    return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 
@@ -66,13 +55,7 @@ function rl_sop_bp_bootstrap(
 ) where {T<:Real}
 
     # Pre-allocate
-    if chart_choice isa Union{TauHat, KappaHat, TauTilde, KappaTilde}
-        # classical approach
-        p_hat = zeros(3)
-    else
-        # refined approach
-        p_hat = zeros(6)
-    end
+    p_hat = zeros(size(p_array, 2)) # 3 types, or 6 for a refined classification
     rls = zeros(Int, length(reps_range))
     p_array_mean = mean(p_array, dims=1)
     range_index = axes(p_array, 1) # Range for number of images
@@ -90,7 +73,7 @@ function rl_sop_bp_bootstrap(
         bp_stat = 0.0 # in-control value
         rl = 0
 
-        while bp_stat < cl
+        while _in_control(bp_stat, cl, :upper)
             rl += 1
 
             # sample from p_vec

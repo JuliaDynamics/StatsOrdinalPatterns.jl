@@ -23,25 +23,16 @@ function arl_gop_ic(
     gop_dgp, lam, cl, reps; chart_choice, d=1, ced=false, ad=100, rl_max::Int=typemax(Int)
 )
 
+    _check_ewma_gop_chart("arl_gop_ic", chart_choice)
+
     # Compute lookup array and number of ops
     lookup_array_gop = _LOOKUP_GOP
 
-    # Number of chunks for load balancing
-    n_chunks = Threads.nthreads() * 4
-
-    # Make chunks for separate tasks (based on number of threads)
-    chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-    par_results = map(chunks) do i
-        Threads.@spawn rl_gop_ic(
+    return _simulate_arl(reps) do i
+        rl_gop_ic(
             lam, cl, lookup_array_gop, i, gop_dgp, gop_dgp.dist, chart_choice, d, ced, ad, rl_max
         )
     end
-
-    # Collect results from tasks
-    rls = fetch.(par_results)
-    rlvec = Iterators.flatten(rls) |> collect
-    return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 """

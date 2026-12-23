@@ -36,22 +36,11 @@ function arl_op_ic(
   op_dgp::Union{ContinuousDGPIC,DiscreteDGPIC}, lam, cl, reps=10_000; chart_choice, d::Int=1, m::Int=3, ced=false, ad=100, rl_max::Int=typemax(Int)
 )
 
-  # Number of chunks for load balancing
-  n_chunks = Threads.nthreads() * 4
-
-  # Make chunks for separate tasks (based on number of threads)
-  chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-  par_results = map(chunks) do i
-    Threads.@spawn rl_op_ic(
+  return _simulate_arl(reps) do i
+    rl_op_ic(
       op_dgp, lam, cl, i, op_dgp.dist, chart_choice; d=d, m=m, ced=ced, ad=ad, rl_max=rl_max
     )
   end
-
-  # Collect results from tasks
-  rls = fetch.(par_results)
-  rlvec = Iterators.flatten(rls) |> collect
-  return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 
@@ -89,12 +78,7 @@ function rl_op_ic(
   win = zeros(Int, m)
   idx_used = zeros(Int, m)
 
-  # Compute vector length based on delay d
-  if d isa Int && d == 1
-    x_vec = Vector{Float64}(undef, m)
-  elseif d isa Int && d > 1
-    x_vec = Vector{Float64}(undef, m + d)
-  end
+  x_vec = Vector{Float64}(undef, _op_window_length(m, d))
 
   for r in axes(p_reps, 1)
 

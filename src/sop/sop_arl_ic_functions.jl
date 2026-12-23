@@ -34,24 +34,9 @@ function arl_sop_ic(
   # Compute lookup array and number of sops
   lookup_array_sop = compute_lookup_array_sop()
 
-  # Number of chunks
-  n_chunks = Threads.nthreads() * 4
-
-  # Assert that reps is bigger than
-  @assert reps > n_chunks "Number of repetitions must be greater than number of chunks, which equal number of threads times 4. Current number of repetitions: $reps, number of chunks: $n_chunks."
-
-  # Make chunks for separate tasks (based on number of threads)        
-  chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-  # Run tasks: "Threads.@spawn" for threading, "pmap()" for multiprocessing
-  par_results = map(chunks) do i
-    Threads.@spawn rl_sop_ic(lam, cl, lookup_array_sop, i, dist, chart_choice, refinement, m, n, d1, d2, rl_max)
+  return _simulate_arl(reps) do i
+    rl_sop_ic(lam, cl, lookup_array_sop, i, dist, chart_choice, refinement, m, n, d1, d2, rl_max)
   end
-
-  # Collect results from tasks
-  rls = fetch.(par_results)
-  rlvec = Iterators.flatten(rls) |> collect
-  return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 
@@ -105,7 +90,7 @@ function rl_sop_ic(
 
     rl = 0
 
-    while abs(stat) < cl
+    while _in_control(stat, cl, :two_sided)
       rl += 1
 
       # Fill data 

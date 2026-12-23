@@ -21,20 +21,9 @@ function arl_sacf_bp_oc(sp_dgp::SpatialDGP, lam, cl, w::Int, reps = 10_000; rl_m
     dist_error = sp_dgp.dist
     dist_ao = sp_dgp.dist_ao
 
-    # Number of chunks for load balancing
-    n_chunks = Threads.nthreads() * 4
-
-    # Make chunks for separate tasks (based on number of threads)
-    chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-    par_results = map(chunks) do i
-        Threads.@spawn rl_sacf_bp(sp_dgp, lam, cl, w, i, dist_error, dist_ao, rl_max)
+    return _simulate_arl(reps) do i
+        rl_sacf_bp(sp_dgp, lam, cl, w, i, dist_error, dist_ao, rl_max)
     end
-
-    # Collect results from tasks
-    rls = fetch.(par_results)
-    rlvec = Iterators.flatten(rls) |> collect
-    return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 
@@ -84,7 +73,7 @@ function rl_sacf_bp(
         bp_stat = 0.0
         rl = 0
 
-        while bp_stat < cl # BP-statistic can only be positive
+        while _in_control(bp_stat, cl, :upper) # BP-statistic can only be positive
 
             rl += 1
 
@@ -168,7 +157,7 @@ function rl_sacf_bp(
         bp_stat = 0.0
         rl = 0
 
-        while bp_stat < cl # BP-statistic can only be positive
+        while _in_control(bp_stat, cl, :upper) # BP-statistic can only be positive
 
             rl += 1
 
@@ -247,7 +236,7 @@ function rl_sacf_bp(
         bp_stat = 0.0
         rl = 0
 
-        while bp_stat < cl # BP-statistic can only be positive
+        while _in_control(bp_stat, cl, :upper) # BP-statistic can only be positive
 
             rl += 1
 
@@ -323,7 +312,7 @@ function rl_sacf_bp(
         bp_stat = 0.0
         rl = 0
 
-        while bp_stat < cl # BP-statistic can only be positive
+        while _in_control(bp_stat, cl, :upper) # BP-statistic can only be positive
 
             rl += 1
 
@@ -399,7 +388,7 @@ function rl_sacf_bp(
         bp_stat = 0.0
         rl = 0
 
-        while bp_stat < cl # BP-statistic can only be positive
+        while _in_control(bp_stat, cl, :upper) # BP-statistic can only be positive
 
             rl += 1
 

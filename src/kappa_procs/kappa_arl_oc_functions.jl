@@ -21,20 +21,9 @@ function arl_kappa_oc(
   qual_dgp, qual_null_dist, lam, cl, reps; chart_choice, rl_max::Int=typemax(Int)
 )
 
-  # Number of chunks for load balancing
-  n_chunks = Threads.nthreads() * 4
-
-  # Make chunks for separate tasks (based on number of threads)
-  chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-  par_results = map(chunks) do i
-    Threads.@spawn rl_kappa_oc(lam, cl, i, qual_dgp, qual_dgp.dist, qual_null_dist, chart_choice, rl_max)
+  return _simulate_arl(reps) do i
+    rl_kappa_oc(lam, cl, i, qual_dgp, qual_dgp.dist, qual_null_dist, chart_choice, rl_max)
   end
-
-  # Collect results from tasks
-  rls = fetch.(par_results)
-  rlvec = Iterators.flatten(rls) |> collect
-  return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 # ---------------------------------------------------------------------#
 # Comparison of all charts
@@ -79,7 +68,7 @@ function rl_kappa_oc(
     Qₜ = Q₀
     rl, stat = 0, 0.0
 
-    while abs(stat) < cl
+    while _in_control(stat, cl, :two_sided)
       rl += 1
       fill!(Bₜ, 0)
       fill!(Bₜ₋₁, 0)
@@ -121,7 +110,7 @@ function rl_kappa_oc(
     Qₜ = Q₀
     rl, stat = 0, 0.0
 
-    while abs(stat) < cl
+    while _in_control(stat, cl, :two_sided)
       rl += 1
       fill!(Bₜ, 0)
       fill!(Bₜ₋₁, 0)
@@ -163,7 +152,7 @@ function rl_kappa_oc(
     Qₜ = Q₀
     rl, stat = 0, 0.0
 
-    while abs(stat) < cl
+    while _in_control(stat, cl, :two_sided)
       rl += 1
       fill!(Bₜ, 0)
       fill!(Bₜ₋₁, 0)
@@ -205,7 +194,7 @@ function rl_kappa_oc(
     Qₜ = Q₀
     rl, stat = 0, 0.0
 
-    while abs(stat) < cl
+    while _in_control(stat, cl, :two_sided)
       rl += 1
       fill!(Bₜ, 0)
       fill!(Bₜ₋₁, 0)

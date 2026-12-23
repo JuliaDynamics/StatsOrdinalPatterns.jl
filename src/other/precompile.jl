@@ -11,9 +11,7 @@
 PrecompileTools.@setup_workload begin
 
   lam = 0.1
-  # The ARL functions split `reps` into `4 * nthreads()` chunks and require more
-  # repetitions than chunks.
-  reps = 8 * Threads.nthreads()
+  reps = 8
   n_boot = 10
   rl_max = 20
   L0 = 20
@@ -47,7 +45,7 @@ PrecompileTools.@setup_workload begin
       test_op_bp(ts, 3; chart_choice=cc)
       arl_op_ic(ic_cont, lam, 1.5, reps; chart_choice=cc, rl_max=rl_max)
       arl_op_oc(ar1, lam, 1.5, reps; chart_choice=cc, rl_max=rl_max)
-      monitor_op(ts, lam, 1.5; chart_choice=cc)
+      monitor_op(ts, lam, 1.2; chart_choice=cc)
     end
     test_op_bootstrap(ts, n_boot; chart_choice=Shannon())
     test_op_bp_bootstrap(ts, n_boot, 3; chart_choice=Shannon())
@@ -62,6 +60,7 @@ PrecompileTools.@setup_workload begin
     test_acf_bootstrap(ts, n_boot, 1)
     arl_acf_ic(lam, 0.3, ic_cont, reps, 1; rl_max=rl_max)
     arl_acf_oc(lam, 0.3, ar1, Normal(0, 1), reps, 1; rl_max=rl_max)
+    monitor_acf(ts, lam, 0.3, Normal(0, 1))
     cl_acf(ic_cont, lam, L0, 0.253;
       reps_final=reps, reps_bracket=reps, bracket_step=0.15)
 
@@ -72,7 +71,10 @@ PrecompileTools.@setup_workload begin
       arl_gop_ic(ic_disc, lam, 0.1, reps; chart_choice=cc, rl_max=rl_max)
       arl_gop_oc(inar1, Poisson(5), lam, 0.1, reps; chart_choice=cc, rl_max=rl_max)
     end
-    test_gop_bootstrap(count_ts, n_boot, Poisson(5), lam; chart_choice=D_Chart())
+    for cc in (L1Distance(), L2Distance(), HellingerDistance())
+      test_gop_bootstrap(count_ts, n_boot; chart_choice=cc)
+    end
+    monitor_gop(count_ts, lam, 0.1, Poisson(5))
     cl_gop(ic_disc, lam, L0, 0.057; chart_choice=D_Chart(),
       reps_final=reps, reps_bracket=reps, bracket_step=0.03)
 
@@ -84,6 +86,7 @@ PrecompileTools.@setup_workload begin
       stat_sop_bp(imgs, lam, 3; chart_choice=cc)
       test_sop(img, 1, 1; chart_choice=cc)
       monitor_sop(imgs, lam, 0.02, 1, 1; chart_choice=cc)
+      monitor_sop_bp(imgs, lam, 0.001, 3; chart_choice=cc)
       arl_sop_ic(ic_spat, lam, 0.02, 1, 1, reps; chart_choice=cc, rl_max=rl_max)
       arl_sop_oc(sar11, lam, 0.02, 1, 1, reps; chart_choice=cc, rl_max=rl_max)
     end
@@ -123,6 +126,8 @@ PrecompileTools.@setup_workload begin
     arl_sacf_oc(sar11, lam, 0.03, 1, 1, reps; rl_max=rl_max)
     arl_sacf_bp_ic(ic_spat, lam, 0.018, 3, reps; rl_max=rl_max)
     arl_sacf_bp_oc(sar11, lam, 0.018, 3, reps; rl_max=rl_max)
+    monitor_sacf(imgs, lam, 0.03, 1, 1)
+    monitor_sacf_bp(imgs, lam, 0.018, 3)
     cl_sacf(ic_spat, lam, L0, 0.028, 1, 1;
       reps_final=reps, reps_bracket=reps, bracket_step=0.016)
     cl_sacf_bp(ic_spat, lam, L0, 0.0175, 3;
@@ -131,6 +136,7 @@ PrecompileTools.@setup_workload begin
     # --- Kappa charts for qualitative processes ---
     for cc in kappa_charts
       stat_kappa(count_ts, lam, Poisson(5), cc)
+      monitor_kappa(count_ts, lam, 0.1, Poisson(5); chart_choice=cc)
       arl_kappa_ic(ic_disc, lam, 0.1, reps; chart_choice=cc, rl_max=rl_max)
       arl_kappa_oc(inar1, Poisson(5), lam, 0.1, reps; chart_choice=cc, rl_max=rl_max)
     end

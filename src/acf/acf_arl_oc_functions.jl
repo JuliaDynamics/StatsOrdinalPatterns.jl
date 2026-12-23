@@ -16,20 +16,9 @@ Returns the tuple `(ARL, standard error)`.
 """
 function arl_acf_oc(lam, cl, acf_dgp, dist_null, reps, acf_version; rl_max::Int=typemax(Int))
 
-  # Number of chunks for load balancing
-  n_chunks = Threads.nthreads() * 4
-
-  # Make chunks for separate tasks (based on number of threads)
-  chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-  par_results = map(chunks) do i
-    Threads.@spawn rl_acf_oc(lam, cl, i, acf_dgp, acf_dgp.dist, dist_null, acf_version, rl_max)
+  return _simulate_arl(reps) do i
+    rl_acf_oc(lam, cl, i, acf_dgp, acf_dgp.dist, dist_null, acf_version, rl_max)
   end
-
-  # Collect results from tasks
-  rls = fetch.(par_results)
-  rlvec = Iterators.flatten(rls) |> collect
-  return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 
@@ -85,7 +74,7 @@ function rl_acf_oc(lam, cl, p_reps, acf_dgp, acf_dgp_dist, dist_null, acf_versio
     acf_stat = 0.0
 
     # 3. Out-of-Control Run Length Phase
-    while abs(acf_stat) < cl
+    while _in_control(acf_stat, cl, :two_sided)
       rl += 1
 
       if acf_version == 1

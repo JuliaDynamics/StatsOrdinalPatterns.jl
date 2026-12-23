@@ -31,7 +31,7 @@ function Base.show(io::IO, r::OPBPTestResult)
   if isnan(r.asymp_pval)
     println(io, "    p-value:        not available (use test_op_bp_bootstrap)")
   else
-    println(io, "    p-value:        ", round(r.asymp_pval, digits=4))
+    println(io, "    p-value:        ", _fmt_pval(r.asymp_pval))
   end
   print(io,   "    Reject H₀:      ", r.asymp_reject)
 end
@@ -134,7 +134,7 @@ function test_op_bp(data, w::Int; chart_choice, m::Int=3, alpha=0.05, ljung_box:
   test_stat = stat_op_bp(data, w; chart_choice=chart_choice, m=m, ljung_box=ljung_box)
 
   null = _op_bp_null(chart_choice, m, w)
-  p_val = null === nothing ? NaN : 1.0 - cdf(null[1], null[2] * test_stat)
+  p_val = null === nothing ? NaN : _upper_tail(null[1], null[2] * test_stat)
 
   return OPBPTestResult(chart_choice, test_stat, crit_val, p_val, test_stat > crit_val)
 end

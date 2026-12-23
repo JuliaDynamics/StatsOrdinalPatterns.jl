@@ -23,20 +23,9 @@ function arl_sacf_ic(
     # Extract        
     dist_error = sp_dgp.dist
 
-    # Number of chunks for load balancing
-    n_chunks = Threads.nthreads() * 4
-
-    # Make chunks for separate tasks (based on number of threads)
-    chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-    par_results = map(chunks) do i
-        Threads.@spawn rl_sacf_ic(sp_dgp, lam, cl, d1, d2, i, dist_error, rl_max)
+    return _simulate_arl(reps) do i
+        rl_sacf_ic(sp_dgp, lam, cl, d1, d2, i, dist_error, rl_max)
     end
-
-    # Collect results from tasks
-    rls = fetch.(par_results)
-    rlvec = Iterators.flatten(rls) |> collect
-    return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 
@@ -74,7 +63,7 @@ function rl_sacf_ic(
         rho_hat = 0.0
         rl = 0
 
-        while abs(rho_hat) < cl
+        while _in_control(rho_hat, cl, :two_sided)
             rl += 1
 
             # fill matrix with iid values

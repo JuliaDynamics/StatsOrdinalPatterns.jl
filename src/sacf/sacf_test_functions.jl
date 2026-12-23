@@ -46,7 +46,7 @@ function Base.show(io::IO, r::SACFTestResult)
   println(io, "  ─────────────────────────────")
   println(io, "  Asymptotic test")
   println(io, "    Critical value: ", round(r.asymp_crit, digits=4))
-  println(io, "    p-value:        ", round(r.asymp_pval, digits=4))
+  println(io, "    p-value:        ", _fmt_pval(r.asymp_pval))
   print(io,   "    Reject H₀:      ", r.asymp_reject)
 end
 
@@ -75,7 +75,7 @@ function Base.show(io::IO, r::SACFBPTestResult)
   println(io, "  ─────────────────────────────")
   println(io, "  Asymptotic test")
   println(io, "    Critical value: ", round(r.asymp_crit, digits=4))
-  println(io, "    p-value:        ", round(r.asymp_pval, digits=4))
+  println(io, "    p-value:        ", _fmt_pval(r.asymp_pval))
   print(io,   "    Reject H₀:      ", r.asymp_reject)
 end
 
@@ -86,7 +86,7 @@ end
 # variance ≈ 1/T). The two-sided p-value is therefore
 # p = 2 * (1 - Φ(|stat| * sqrt(MN))).
 function _sacf_asymp_pval(test_stat, M, N)
-  return 2.0 * (1.0 - cdf(Normal(), abs(test_stat) * sqrt(M * N)))
+  return 2.0 * ccdf(Normal(), abs(test_stat) * sqrt(M * N))
 end
 
 # bp_stat = 2 * Σ_{k=1}^{K} ρ̂_k² where K = 2w(w+1).
@@ -97,7 +97,7 @@ end
 # Since bp_stat = 2 * Σ_k ρ̂_k², it follows that MN/2 * bp_stat → Chisq(K).
 function _sacf_bp_asymp_pval(test_stat, M, N, w)
   K = 2 * w * (w + 1)
-  return 1.0 - cdf(Chisq(K), M * N * test_stat / 2)
+  return ccdf(Chisq(K), M * N * test_stat / 2)
 end
 
 # --- User-facing test functions ---

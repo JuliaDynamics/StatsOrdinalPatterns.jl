@@ -37,14 +37,8 @@ function arl_sop_bp_oc(
     # Compute lookup array to finde SOPs
     lookup_array_sop = compute_lookup_array_sop()
 
-    # Number of chunks for load balancing
-    n_chunks = Threads.nthreads() * 4
-
-    # Make chunks for separate tasks (based on number of threads)
-    chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-    par_results = map(chunks) do i
-        Threads.@spawn rl_sop_bp_oc(
+    return _simulate_arl(reps) do i
+        rl_sop_bp_oc(
             spatial_dgp,
             lam,
             cl,
@@ -58,10 +52,6 @@ function arl_sop_bp_oc(
             rl_max,
         )
     end
-    # Collect results from tasks
-    rls = fetch.(par_results)
-    rlvec = Iterators.flatten(rls) |> collect
-    return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 
@@ -120,7 +110,7 @@ function rl_sop_bp_oc(
         bp_stat = 0.0
         rl = 0
 
-        while bp_stat < cl # BP-statistic can only be positive
+        while _in_control(bp_stat, cl, :upper) # BP-statistic can only be positive
             rl += 1
 
             # Fill matrix via dgp 
@@ -241,7 +231,7 @@ function rl_sop_bp_oc(
         bp_stat = 0.0
         rl = 0
 
-        while bp_stat < cl # BP-statistic can only be positive
+        while _in_control(bp_stat, cl, :upper) # BP-statistic can only be positive
             rl += 1
 
             # Fill matrix via dgp 
@@ -358,7 +348,7 @@ function rl_sop_bp_oc(
         bp_stat = 0.0
         rl = 0
 
-        while bp_stat < cl # BP-statistic can only be positive
+        while _in_control(bp_stat, cl, :upper) # BP-statistic can only be positive
             rl += 1
 
             # Fill matrix via dgp 
@@ -472,7 +462,7 @@ function rl_sop_bp_oc(
         bp_stat = 0.0
         rl = 0
 
-        while bp_stat < cl # BP-statistic can only be positive
+        while _in_control(bp_stat, cl, :upper) # BP-statistic can only be positive
             rl += 1
 
             # Fill matrix via dgp 
@@ -585,7 +575,7 @@ function rl_sop_bp_oc(
         bp_stat = 0.0
         rl = 0
 
-        while bp_stat < cl # BP-statistic can only be positive
+        while _in_control(bp_stat, cl, :upper) # BP-statistic can only be positive
             rl += 1
 
             # Fill matrix via dgp 

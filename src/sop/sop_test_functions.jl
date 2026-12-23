@@ -157,7 +157,7 @@ function Base.show(io::IO, r::SOPTestResult)
   println(io, "  ─────────────────────────────")
   println(io, "  Asymptotic test")
   println(io, "    Critical value: ", round(r.asymp_crit, digits=4))
-  println(io, "    p-value:        ", round(r.asymp_pval, digits=4))
+  println(io, "    p-value:        ", _fmt_pval(r.asymp_pval))
   print(io,   "    Reject H₀:      ", r.asymp_reject)
 end
 
@@ -170,9 +170,9 @@ end
 function _sop_asymp_pval(chart_choice, test_stat, crit_val, refinement, alpha, m_pat, n_pat)
   if chart_choice isa Union{TauHat, KappaHat, TauTilde, KappaTilde}
     z_alpha = quantile(Normal(0, 1), 1 - alpha / 2)
-    return 2.0 * (1.0 - cdf(Normal(), abs(test_stat) * z_alpha / crit_val))
+    return 2.0 * ccdf(Normal(), abs(test_stat) * z_alpha / crit_val)
   else
-    return 1.0 - cdf(_gc_sop(refinement), m_pat * n_pat * test_stat)
+    return _upper_tail(_gc_sop(refinement), m_pat * n_pat * test_stat)
   end
 end
 

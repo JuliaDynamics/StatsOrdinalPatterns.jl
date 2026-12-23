@@ -191,7 +191,7 @@ function Base.show(io::IO, r::OPTestResult)
   println(io, "  ─────────────────────────────")
   println(io, "  Asymptotic test")
   println(io, "    Critical value: ", round(r.asymp_crit, digits=4))
-  println(io, "    p-value:        ", round(r.asymp_pval, digits=4))
+  println(io, "    p-value:        ", _fmt_pval(r.asymp_pval))
   print(io,   "    Reject H₀:      ", r.asymp_reject)
 end
 
@@ -205,19 +205,19 @@ function _asymp_pval(chart, stat::Float64, n_pat::Int, m::Int)::Float64
     se = chart isa Persistence         ? sqrt(8 / 45 / n_pat) :
          chart isa UpDownBalance       ? sqrt(1 / 3  / n_pat) :
          chart isa RotationalAsymmetry ? sqrt(2 / 5  / n_pat) : sqrt(2 / 3 / n_pat)
-    return 2.0 * (1.0 - cdf(Normal(), abs(stat) / se))
+    return 2.0 * ccdf(Normal(), abs(stat) / se)
   elseif chart isa DistanceToWhiteNoise
     # m = 2: 6·n·Δ ~ Chisq(1), see crit_val_op(::DistanceToWhiteNoise, 2, …).
     T = m == 2 ? 6 * n_pat * stat : n_pat * stat
-    return m == 2 ? 1.0 - cdf(Chisq(1), T) : 1.0 - cdf(_gc_op, T)
+    return _upper_tail(m == 2 ? Chisq(1) : _gc_op, T)
   elseif chart isa Shannon
     # the null distribution is derived for the natural logarithm
     stat_ln = stat * log_base(chart)
     T = m == 2 ? 6 * n_pat * (log(2) - stat_ln) : n_pat * (log(6) - stat_ln) / 3
-    return m == 2 ? 1.0 - cdf(Chisq(1), T) : 1.0 - cdf(_gc_op, T)
+    return _upper_tail(m == 2 ? Chisq(1) : _gc_op, T)
   else  # ShannonExtropy (m=3 only)
     stat_ln = stat * log_base(chart)
-    return 1.0 - cdf(_gc_op, 5 * n_pat * (5 * log(6 / 5) - stat_ln) / 3)
+    return _upper_tail(_gc_op, 5 * n_pat * (5 * log(6 / 5) - stat_ln) / 3)
   end
 end
 

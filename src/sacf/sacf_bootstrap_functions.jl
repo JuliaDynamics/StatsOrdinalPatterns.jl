@@ -121,7 +121,7 @@ function Base.show(io::IO, r::SACFTestResultBoot)
   println(io, "  ─────────────────────────────")
   println(io, "  Bootstrap  (n_boot = ", r.n_boot, ")")
   println(io, "    Critical value: ", round(r.boot_crit, digits=4))
-  println(io, "    p-value:        ", round(r.boot_pval, digits=4))
+  println(io, "    p-value:        ", _fmt_pval(r.boot_pval, r.n_boot))
   print(io,   "    Reject H₀:      ", r.boot_reject)
 end
 
@@ -155,7 +155,7 @@ function Base.show(io::IO, r::SACFBPTestResultBoot)
   println(io, "  ─────────────────────────────")
   println(io, "  Bootstrap  (n_boot = ", r.n_boot, ")")
   println(io, "    Critical value: ", round(r.boot_crit, digits=4))
-  println(io, "    p-value:        ", round(r.boot_pval, digits=4))
+  println(io, "    p-value:        ", _fmt_pval(r.boot_pval, r.n_boot))
   print(io,   "    Reject H₀:      ", r.boot_reject)
 end
 

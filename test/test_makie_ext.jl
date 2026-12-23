@@ -84,6 +84,8 @@ end
     test_acf_bootstrap(x, n_boot, 1),
     test_sacf_bootstrap(img, n_boot, 1, 1),
     test_sacf_bp_bootstrap(img, n_boot, 2),
+    test_gop_bootstrap(rand(Xoshiro(7), Poisson(2), 200), n_boot),
+    test_gop_bootstrap(rand(Xoshiro(7), Poisson(2), 200), n_boot; chart_choice=L1Distance(), grouped=true),
   ]
 
   for r in results
@@ -97,7 +99,8 @@ end
     ax = _only_axis(fig)
     @test ax.xlabel[] == "statistic"
     @test occursin("null", ax.title[])
-    @test occursin("p = ", ax.subtitle[])
+    @test occursin(r"p (= \d|< )", ax.subtitle[])
+    @test !occursin("p = 0.0,", ax.subtitle[])
     @test length(_plots_of(Makie.Hist, ax)) == 1
 
     # regions and critical lines follow the rejection side of the result
@@ -120,4 +123,35 @@ end
   r = results[3]
   @test StatsOrdinalPatterns._op_boot_crit(r.chart, r.boot_dist, 0.05) == r.boot_crit
   @test StatsOrdinalPatterns._op_boot_pval(r.chart, r.stat, r.boot_dist) == r.boot_pval
+end
+
+@testset "Makie extension: control charts of all families" begin
+  x, z = rand(Xoshiro(1), Poisson(2.5), 60), randn(Xoshiro(1), 60)
+  images = randn(Xoshiro(1), 8, 8, 25)
+  phase1 = cumsum(randn(Xoshiro(2), 8, 8, 50), dims=1)
+  results = [
+    (monitor_op(z, 0.1, 0.2; chart_choice=Persistence()), "OP control chart, λ", "observation"),
+    (monitor_gop(x, 0.1, 0.05, Poisson(2.5)), "GOP control chart", "observation"),
+    (monitor_acf(z, 0.1, 0.3, Normal(0, 1)), "ACF control chart, acf_version = 1", "observation"),
+    (monitor_kappa(x, 0.1, 0.2, Poisson(2.5); chart_choice=KappaN1()), "Kappa control chart", "observation"),
+    (monitor_sop(images, 0.1, 0.03, 1, 1), "SOP control chart, λ", "image"),
+    (monitor_sop(images, 0.1, 0.03, 1, 1; phase1), "SOP control chart, λ", "image"),
+    (monitor_sop_bp(images, 0.1, 0.000568, 2), "SOP Box-Pierce control chart, w = 2, λ = 0.1, cl = 0.000568", "image"),
+    (monitor_sacf(images, 0.1, 0.05, 1, 1), "SACF control chart", "image"),
+    (monitor_sacf_bp(images, 0.1, 0.03, 2), "SACF Box-Pierce control chart, w = 2", "image"),
+  ]
+  for (res, title, unit) in results
+    ax = _only_axis(plot(res))
+    @test startswith(ax.title[], title)
+    @test ax.xlabel[] == "$unit t"
+    @test !occursin("nothing", ax.ylabel[])
+    limits = StatsOrdinalPatterns._chart_limits(res)
+    @test only(_plots_of(Makie.HLines, ax))[1][] == limits
+    @test length(limits) == (res.tail === :two_sided ? 2 : 1)
+  end
+  @test results[6][1].center != 0
+
+  # NaN statistics do not break the axis limits
+  res = @test_logs (:warn, r"NaN") monitor_acf(zeros(20), 1.0, 0.1, Normal(0, 1))
+  @test plot(res) isa Makie.Figure
 end

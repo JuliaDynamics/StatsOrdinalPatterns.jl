@@ -22,20 +22,9 @@ function arl_sop_bootstrap(
   p_mat::Array{Float64,2}, lam, cl, reps=10_000; chart_choice=TauTilde(), refinement=OrdinaryType(), rl_max::Int=typemax(Int)
 )
 
-  # Number of chunks for load balancing
-  n_chunks = Threads.nthreads() * 4
-
-  # Make chunks for separate tasks (based on number of threads)
-  chunks = Iterators.partition(1:reps, div(reps, n_chunks))
-
-  par_results = map(chunks) do i
-    Threads.@spawn rl_sop_bootstrap(p_mat, lam, cl, i, chart_choice, refinement, rl_max)
+  return _simulate_arl(reps) do i
+    rl_sop_bootstrap(p_mat, lam, cl, i, chart_choice, refinement, rl_max)
   end
-
-  # Collect results from tasks   
-  rls = fetch.(par_results)
-  rlvec = Iterators.flatten(rls) |> collect
-  return (mean(rlvec), std(rlvec) / sqrt(reps))
 end
 
 
@@ -85,7 +74,7 @@ function rl_sop_bootstrap(p_mat::Array{Float64,2}, lam, cl, reps_range::UnitRang
     stat = stat0
     rl = 0
 
-    while abs(stat - stat0) < cl
+    while _in_control(stat - stat0, cl, :two_sided)
       rl += 1
 
       # sample from p_vec
