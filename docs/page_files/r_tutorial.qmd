@@ -1,0 +1,204 @@
+---
+engine: markdown
+---
+
+<!--
+The code on this page is static, so that building the site does not require R.
+After changing an example, run it in R and paste the new output below it.
+-->
+
+# Using StatsOrdinalPatterns.jl from R
+
+This tutorial shows how to call `StatsOrdinalPatterns.jl` from R with the R package [JuliaConnectoR](https://github.com/stefan-m-lenz/JuliaConnectoR). Your data stay in R, and you do not need to write any Julia code.
+
+## How it works
+
+JuliaConnectoR starts a Julia process in the background and connects R to it. Each call then runs in three steps:
+
+1. R sends the arguments to Julia, where they become Julia values. A numeric vector, for example, arrives as a `Vector{Float64}`.
+2. Julia runs the function.
+3. The result returns to R. Numbers, logicals, strings, and arrays of numbers become ordinary R values. A test result such as an [`OPTestResult`](../reference/OPTestResult.qmd) stays in Julia, and R receives a reference to it. You can print the reference and read its fields with `$`.
+
+The function `juliaImport()` loads a Julia package and returns its functions as an R environment. The Julia call `test_op(x; chart_choice=Persistence())` then looks like this in R:
+
+```{.r .code-sketch}
+SOP$test_op(x, chart_choice = SOP$Persistence())
+```
+
+## Installation
+
+You need two things besides R:
+
+1. **Julia**, version 1.10 or newer. Install it from [julialang.org/downloads](https://julialang.org/downloads/). JuliaConnectoR finds Julia if it was installed with `juliaup` or if it is on the `PATH`. Otherwise, set the environment variable `JULIA_BINDIR` to the directory that contains the Julia executable.
+2. **JuliaConnectoR**, which is on CRAN.
+
+Run the following once in R. The second part installs `StatsOrdinalPatterns.jl` into your Julia environment and can take a few minutes.
+
+```{.r .setup}
+install.packages("JuliaConnectoR")
+
+library(JuliaConnectoR)
+Pkg <- juliaImport("Pkg")
+Pkg$add("StatsOrdinalPatterns")
+```
+
+The output on this page was produced with version 0.3.0 of `StatsOrdinalPatterns.jl`.
+
+## Example: testing for serial dependence
+
+### Load the package
+
+```r
+library(JuliaConnectoR)
+SOP <- juliaImport("StatsOrdinalPatterns")
+```
+
+The first call starts Julia, which takes a few seconds. Later calls use the same process and are fast.
+
+### Simulate data
+
+We simulate two series in R. The first one is i.i.d. noise, so the null hypothesis is true. The second one is an AR(1) process with coefficient 0.5, so the null hypothesis is false.
+
+```r
+set.seed(1)
+x_iid <- rnorm(500)
+x_ar1 <- as.numeric(arima.sim(list(ar = 0.5), n = 500))
+```
+
+### Run `test_op()`
+
+The function [`test_op()`](../reference/test_op.qmd) tests the null hypothesis of an i.i.d. process against serial dependence. The argument `chart_choice` selects the test statistic. Here we use [`Persistence()`](../reference/Persistence.qmd).
+
+```r
+SOP$test_op(x_iid, chart_choice = SOP$Persistence())
+```
+
+```text
+<Julia object of type StatsOrdinalPatterns.OPTestResult{StatsOrdinalPatterns.Persistence}>
+OPTestResult
+  Chart:            Persistence()
+  Statistic:        0.002
+  ─────────────────────────────
+  Asymptotic test
+    Critical value: 0.037
+    p-value:        0.9154
+    Reject H₀:      false
+```
+
+```r
+res <- SOP$test_op(x_ar1, chart_choice = SOP$Persistence())
+res
+```
+
+```text
+<Julia object of type StatsOrdinalPatterns.OPTestResult{StatsOrdinalPatterns.Persistence}>
+OPTestResult
+  Chart:            Persistence()
+  Statistic:        0.0763
+  ─────────────────────────────
+  Asymptotic test
+    Critical value: 0.037
+    p-value:        5.38e-5
+    Reject H₀:      true
+```
+
+The test does not reject the null hypothesis for the i.i.d. series, and it rejects the null hypothesis for the AR(1) series.
+
+### Use the result in R
+
+The fields of the result are ordinary R values.
+
+```r
+res$stat
+res$asymp_crit
+res$asymp_pval
+res$asymp_reject
+```
+
+```text
+[1] 0.07630522
+[1] 0.03703157
+[1] 5.377256e-05
+[1] TRUE
+```
+
+### Compare several statistics
+
+The test statistics can be collected in a list. The following code applies four of them to the AR(1) series and stores the results in a data frame.
+
+```r
+charts <- list(
+  Persistence          = SOP$Persistence(),
+  UpDownBalance        = SOP$UpDownBalance(),
+  DistanceToWhiteNoise = SOP$DistanceToWhiteNoise(),
+  Shannon              = SOP$Shannon(base = exp(1))
+)
+
+rows <- lapply(names(charts), function(name) {
+  r <- SOP$test_op(x_ar1, chart_choice = charts[[name]])
+  data.frame(
+    statistic = name,
+    value     = round(r$stat, 4),
+    critical  = round(r$asymp_crit, 4),
+    p_value   = signif(r$asymp_pval, 3),
+    reject    = r$asymp_reject
+  )
+})
+do.call(rbind, rows)
+```
+
+```text
+             statistic  value critical  p_value reject
+1          Persistence 0.0763   0.0370 5.38e-05   TRUE
+2        UpDownBalance 0.0080   0.0507 7.56e-01  FALSE
+3 DistanceToWhiteNoise 0.0044   0.0030 1.12e-02   TRUE
+4              Shannon 1.7789   1.7828 1.30e-02   TRUE
+```
+
+The [tutorial on ordinal pattern tests](op_tutorial.qmd) explains all statistics and their rejection regions.
+
+### Bootstrap version
+
+The function [`test_op_bootstrap()`](../reference/test_op_bootstrap.qmd) needs the number of bootstrap replications as its second argument. It also works for pattern lengths `m` above 3. There, use [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd), `Shannon()`, or `ShannonExtropy()`, because the other statistics are defined through the six patterns of length 3. The example uses `m = 4`. The resampling happens in Julia, so `set.seed()` in R has no effect on it. Set the seed in Julia instead.
+
+```r
+Random <- juliaImport("Random")
+invisible(Random$`seed!`(42L))
+
+boot <- SOP$test_op_bootstrap(x_ar1, 1000L, chart_choice = SOP$DistanceToWhiteNoise(), m = 4L)
+boot
+```
+
+```text
+<Julia object of type StatsOrdinalPatterns.OPTestResultBoot{StatsOrdinalPatterns.DistanceToWhiteNoise}>
+OPTestResultBoot
+  Chart:            DistanceToWhiteNoise()
+  Statistic:        0.0047
+  ─────────────────────────────
+  Bootstrap  (n_boot = 1000)
+    Critical value: 0.003
+    p-value:        0.002
+    Reject H₀:      true
+```
+
+The resampled statistics are available as a numeric vector, for example for a histogram with `hist(boot$boot_dist)`.
+
+```r
+summary(boot$boot_dist)
+```
+
+```text
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max.
+0.000514 0.001227 0.001603 0.001694 0.002028 0.005113
+```
+
+## Things to know
+
+- **Integers need an `L`.** Julia distinguishes integers from floating point numbers. Write `m = 3L`, `d = 1L`, and `1000L`. With `m = 3`, R sends a floating point number and Julia raises a `TypeError`.
+- **Pass numeric vectors.** Convert `ts` objects and data frame columns with `as.numeric()`. For spatial data, pass a numeric matrix, for example `SOP$test_sop(img, 1L, 1L, chart_choice = SOP$TauTilde())`.
+- **Remove missing values first.** The tests expect a complete series without `NA`.
+- **Function names with `!` need backticks**, as in ``Random$`seed!`(42L)``.
+- **Use several threads for simulations.** The functions that start with `arl_` and `cl_` run in parallel. Call `Sys.setenv(JULIA_NUM_THREADS = "auto")` before the first call to Julia.
+- **Stop Julia** with `stopJulia()`. It also stops when the R session ends.
+
+All functions and their arguments are described in the [API reference](api_reference.qmd). Julia keyword arguments, which follow the semicolon in the reference, are named arguments in R.

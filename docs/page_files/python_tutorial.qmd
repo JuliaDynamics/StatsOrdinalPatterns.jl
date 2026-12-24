@@ -1,0 +1,206 @@
+---
+engine: markdown
+---
+
+<!--
+The code on this page is static, so that building the site does not require Python.
+After changing an example, run it in Python and paste the new output below it.
+-->
+
+# Using StatsOrdinalPatterns.jl from Python
+
+This tutorial shows how to call `StatsOrdinalPatterns.jl` from Python with [PythonCall.jl](https://github.com/JuliaPy/PythonCall.jl). That project has two parts. The Julia package `PythonCall` calls Python from Julia, and the Python package `juliacall` calls Julia from Python. We need the second one.
+
+## How it works
+
+`juliacall` runs Julia inside the Python process. Both languages share the same memory, and each call runs in three steps:
+
+1. The arguments become Julia values. Python numbers are converted. A NumPy array is not copied, and Julia receives a view of its data.
+2. Julia runs the function.
+3. The result returns to Python. Numbers, booleans, and strings become ordinary Python values. Other objects, such as an [`OPTestResult`](../reference/OPTestResult.qmd), are wrapped. You can print the wrapped object and read its fields with a dot.
+
+The object `jl` gives access to Julia. The Julia call `test_op(x; chart_choice=Persistence())` then looks like this in Python:
+
+```{.python .code-sketch}
+jl.test_op(x, chart_choice=jl.Persistence())
+```
+
+## Installation
+
+Install `juliacall` and NumPy in your Python environment:
+
+```bash
+pip install juliacall numpy
+```
+
+You do not have to install Julia yourself. `juliacall` uses a suitable Julia version if it finds one and downloads Julia otherwise. It also creates a separate Julia environment for your Python environment.
+
+Add `StatsOrdinalPatterns.jl` to that Julia environment. Run this once in Python:
+
+```{.python .setup}
+import juliapkg
+
+juliapkg.add("StatsOrdinalPatterns", "8611b07d-f603-454a-913b-9db0632d0769")
+juliapkg.resolve()
+```
+
+The second argument is the unique identifier (UUID) of the package in the Julia registry. The installation can take a few minutes.
+
+The output on this page was produced with version 0.3.0 of `StatsOrdinalPatterns.jl`.
+
+## Example: testing for serial dependence
+
+### Load the package
+
+```python
+import numpy as np
+from juliacall import Main as jl
+
+jl.seval("using StatsOrdinalPatterns")
+```
+
+The import starts Julia, which takes a few seconds. The function `jl.seval()` evaluates a string of Julia code. After `using StatsOrdinalPatterns`, all functions of the package are available through `jl`.
+
+### Simulate data
+
+We simulate two series with NumPy. The first one is i.i.d. noise, so the null hypothesis is true. The second one is an AR(1) process with coefficient 0.5, so the null hypothesis is false.
+
+```python
+rng = np.random.default_rng(42)
+x_iid = rng.standard_normal(500)
+
+x_ar1 = np.zeros(500)
+for t in range(1, 500):
+    x_ar1[t] = 0.5 * x_ar1[t - 1] + rng.standard_normal()
+```
+
+### Run `test_op()`
+
+The function [`test_op()`](../reference/test_op.qmd) tests the null hypothesis of an i.i.d. process against serial dependence. The argument `chart_choice` selects the test statistic. Here we use [`Persistence()`](../reference/Persistence.qmd).
+
+```python
+print(jl.test_op(x_iid, chart_choice=jl.Persistence()))
+```
+
+```text
+OPTestResult
+  Chart:            Persistence()
+  Statistic:        -0.002
+  ─────────────────────────────
+  Asymptotic test
+    Critical value: 0.037
+    p-value:        0.9154
+    Reject H₀:      false
+```
+
+```python
+res = jl.test_op(x_ar1, chart_choice=jl.Persistence())
+print(res)
+```
+
+```text
+OPTestResult
+  Chart:            Persistence()
+  Statistic:        0.0944
+  ─────────────────────────────
+  Asymptotic test
+    Critical value: 0.037
+    p-value:        5.88e-7
+    Reject H₀:      true
+```
+
+The test does not reject the null hypothesis for the i.i.d. series, and it rejects the null hypothesis for the AR(1) series.
+
+### Use the result in Python
+
+The fields of the result are ordinary Python values.
+
+```python
+print(res.stat)
+print(res.asymp_crit)
+print(res.asymp_pval)
+print(res.asymp_reject)
+```
+
+```text
+0.09437751004016065
+0.03703157267298043
+5.880436694121741e-07
+True
+```
+
+### Compare several statistics
+
+The test statistics can be collected in a dictionary. The following code applies four of them to the AR(1) series.
+
+```python
+charts = {
+    "Persistence": jl.Persistence(),
+    "UpDownBalance": jl.UpDownBalance(),
+    "DistanceToWhiteNoise": jl.DistanceToWhiteNoise(),
+    "Shannon": jl.Shannon(base=np.e),
+}
+
+print(f"{'statistic':<22}{'value':>8}{'critical':>10}{'p_value':>11}  reject")
+for name, chart in charts.items():
+    r = jl.test_op(x_ar1, chart_choice=chart)
+    print(f"{name:<22}{r.stat:>8.4f}{r.asymp_crit:>10.4f}{r.asymp_pval:>11.2e}  {r.asymp_reject}")
+```
+
+```text
+statistic                value  critical    p_value  reject
+Persistence             0.0944    0.0370   5.88e-07  True
+UpDownBalance           0.0502    0.0507   5.23e-02  False
+DistanceToWhiteNoise    0.0080    0.0030   3.74e-04  True
+Shannon                 1.7694    1.7828   6.15e-04  True
+```
+
+The [tutorial on ordinal pattern tests](op_tutorial.qmd) explains all statistics and their rejection regions.
+
+### Bootstrap version
+
+The function [`test_op_bootstrap()`](../reference/test_op_bootstrap.qmd) needs the number of bootstrap replications as its second argument. It also works for pattern lengths `m` above 3. There, use [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd), `Shannon()`, or `ShannonExtropy()`, because the other statistics are defined through the six patterns of length 3. The example uses `m = 4`. There are two differences to the calls above:
+
+- The function only accepts a Julia vector. The call `jl.collect()` copies the NumPy array into one.
+- The resampling happens in Julia, so a seed in NumPy has no effect on it. Set the seed in Julia instead.
+
+```python
+jl.seval("using Random; Random.seed!(42)")
+
+x_jl = jl.collect(x_ar1)
+boot = jl.test_op_bootstrap(x_jl, 1000, chart_choice=jl.DistanceToWhiteNoise(), m=4)
+print(boot)
+```
+
+```text
+OPTestResultBoot
+  Chart:            DistanceToWhiteNoise()
+  Statistic:        0.0077
+  ─────────────────────────────
+  Bootstrap  (n_boot = 1000)
+    Critical value: 0.0029
+    p-value:        < 0.001
+    Reject H₀:      true
+```
+
+The resampled statistics can be converted to a NumPy array, for example for a histogram.
+
+```python
+boot_dist = np.asarray(boot.boot_dist)
+print(boot_dist.shape, boot_dist.min().round(4), boot_dist.max().round(4))
+```
+
+```text
+(1000,) 0.0003 0.0051
+```
+
+## Things to know
+
+- **Convert arrays with `jl.collect()` if Julia reports a `MethodError`.** Some functions, such as [`test_op()`](../reference/test_op.qmd), accept a NumPy array directly. Others, such as the bootstrap and the spatial tests, need a Julia array. The conversion always works, so you can apply it to all data.
+- **Use floating point data.** Convert integer arrays first, for example `jl.collect(np.asarray(x, dtype=float))`.
+- **Spatial data are two-dimensional arrays**, for example `jl.test_sop(jl.collect(img), 1, 1, chart_choice=jl.TauTilde())`.
+- **Remove missing values first.** The tests expect a complete series without `nan`.
+- **Function names with `!`** are not valid in Python. Call them through `jl.seval()`, as shown above for `Random.seed!`.
+- **Use several threads for simulations.** The functions that start with `arl_` and `cl_` run in parallel. Set the environment variables `PYTHON_JULIACALL_THREADS=auto` and `PYTHON_JULIACALL_HANDLE_SIGNALS=yes` before you start Python.
+
+All functions and their arguments are described in the [API reference](api_reference.qmd). Julia keyword arguments, which follow the semicolon in the reference, are keyword arguments in Python.
