@@ -181,7 +181,8 @@ absolute value for the four statistics of Bandt (2019).
   use `Shannon(base=exp(1))` for the natural logarithm used in the papers. The control
   limit `cl` must be given in the same base. A limit above the largest possible entropy
   gives a warning, because every statistic would be an alarm.
-- `m::Int=3`: length of the ordinal patterns.
+- `m::Int=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`
+  require `m = 3`, and `Persistence()` requires `m ≥ 3`.
 - `d::Int=1`: delay between observations of a pattern.
 - `add_noise::Bool=false`: add uniform noise to `data` to break ties.
 

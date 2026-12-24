@@ -55,8 +55,9 @@ use the information measures [`Shannon`](https://juliadynamics.github.io/Complex
 | $\hat{\tau}$, $\hat{\kappa}$, $\tilde{\tau}$, $\tilde{\kappa}$ (SOP) | `stat_sop(X, 1, 1; chart_choice=TauTilde())[1]` | `complexity(TauTilde(), X)` |
 
 [`Persistence()`](../reference/Persistence.qmd) in the first two rows stands for any of the four statistics of @bandt2019:
-[`UpDownBalance`](../reference/UpDownBalance.qmd), [`Persistence`](../reference/Persistence.qmd), [`RotationalAsymmetry`](../reference/RotationalAsymmetry.qmd) and [`UpDownScaling`](../reference/UpDownScaling.qmd). They require
-patterns of length 3, and [`UpDownBalance`](../reference/UpDownBalance.qmd) also accepts length 2. [`TauTilde()`](../reference/TauTilde.qmd) stands
+[`UpDownBalance`](../reference/UpDownBalance.qmd), [`Persistence`](../reference/Persistence.qmd), [`RotationalAsymmetry`](../reference/RotationalAsymmetry.qmd) and [`UpDownScaling`](../reference/UpDownScaling.qmd). The table
+uses patterns of length 3. [`Persistence`](../reference/Persistence.qmd) also accepts longer patterns, and
+[`UpDownBalance`](../reference/UpDownBalance.qmd) accepts every length from 2. The other two require length 3. [`TauTilde()`](../reference/TauTilde.qmd) stands
 for any of the SOP statistics [`TauHat`](../reference/TauHat.qmd), [`KappaHat`](../reference/KappaHat.qmd), [`TauTilde`](../reference/TauTilde.qmd) and [`KappaTilde`](../reference/KappaTilde.qmd).
 
 ## The statistics of Bandt (2019)
@@ -68,6 +69,14 @@ through the ordinal pattern probabilities of ComplexityMeasures.jl:
 p = probabilities(OrdinalPatterns{3}(2), x)   # patterns of length 3, delay 2
 (complexity_route=complexity(Persistence(), p),
  stat_op_route=stat_op(x; chart_choice=Persistence(), m=3, d=2)[1])
+```
+
+Longer patterns work the same way for [`Persistence`](../reference/Persistence.qmd) and [`UpDownBalance`](../reference/UpDownBalance.qmd):
+
+```{julia}
+p = probabilities(OrdinalPatterns{4}(1), x)   # patterns of length 4, delay 1
+(complexity_route=complexity(Persistence(), p),
+ stat_op_route=stat_op(x; chart_choice=Persistence(), m=4, d=1)[1])
 ```
 
 ## Entropy statistics

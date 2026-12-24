@@ -105,7 +105,10 @@ end
 
 # 4.) Method for UpDownBalance 
 function crit_val_op(::UpDownBalance, m, n_patterns; alpha=0.05)
-  @assert m in (2, 3) "Wrong m value for UpDownBalance chart."
+  m in (2, 3) || throw(ArgumentError(
+    "the asymptotic test with UpDownBalance() supports m = 2 and m = 3, got m = $m. " *
+    "Use test_op_bootstrap for longer patterns."
+  ))
 
   z2 = quantile(Normal(0, 1), 1 - alpha / 2)
 
@@ -115,7 +118,10 @@ end
 
 # 5.) Method for Persistence
 function crit_val_op(::Persistence, m, n_patterns; alpha=0.05)
-  @assert m == 3 "Persistence chart only supports m = 3."
+  m == 3 || throw(ArgumentError(
+    "the asymptotic test with Persistence() supports m = 3, got m = $m. " *
+    "Use test_op_bootstrap for longer patterns."
+  ))
 
   z2 = quantile(Normal(0, 1), 1 - alpha / 2)
 

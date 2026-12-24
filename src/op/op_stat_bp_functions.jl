@@ -15,7 +15,8 @@ the chart statistics over the delays `d = 1, …, w`.
   `UpDownBalance()`, `Persistence()`, `RotationalAsymmetry()`, `UpDownScaling()`.
   For `Shannon` and `ShannonExtropy`, the logarithm base must be larger than 1. The
   statistic does not depend on it.
-- `m::Int=3`: length of the ordinal patterns.
+- `m::Int=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`
+  require `m = 3`, and `Persistence()` requires `m ≥ 3`.
 - `ljung_box::Bool=false`: if `true`, use Ljung-Box (BL) weights
   (delay-specific numbers of patterns) instead of the constant Box-Pierce weight.
 

@@ -63,7 +63,9 @@ dependence is detected. See @weiss2023.
 ## Alarm rules
 
 The same seven statistics as in the classical tests are available; the alarm rule follows
-the direction of the statistic.
+the direction of the statistic. [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) and
+[`UpDownScaling()`](../reference/UpDownScaling.qmd) require `m = 3`, and [`Persistence()`](../reference/Persistence.qmd) requires
+`m ≥ 3` (see [Pattern length](op_tutorial.qmd#sec-pattern-length)).
 
 ::: {style="font-size: 0.82em;"}
 

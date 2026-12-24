@@ -35,7 +35,7 @@ The key functions in  `StatsOrdinalPatterns.jl` for testing time series regardin
             -  [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd)
             - [`Shannon(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon)
             -  [`ShannonExtropy(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy).
-        - `m`: pattern length (window size) 
+        - `m`: pattern length (window size). Not every statistic supports every length, see [Pattern length](#sec-pattern-length).
         - `d`: delay between observations within a window.
 
 - **Asymptotic inference**
@@ -51,13 +51,13 @@ The key functions in  `StatsOrdinalPatterns.jl` for testing time series regardin
         - Returns a length-`n_boot` vector of resampled statistics under $H_0$.
         - `n_boot`: number of bootstrap replications.
         - `block_size = 1`: standard i.i.d. bootstrap. `block_size > 1`: block bootstrap that preserves local serial structure.
-        - Works for any `m`.
+        - Works for all pattern lengths of the chosen statistic, see [Pattern length](#sec-pattern-length).
 
     - [`test_op_bootstrap(data, n_boot; chart_choice, m=3, d=1, alpha=0.05, block_size=1)`](../reference/test_op_bootstrap.qmd)
         - Returns an [`OPTestResultBoot`](../reference/OPTestResultBoot.qmd) struct with the observed statistic, bootstrap critical value, bootstrap p-value, and reject decision.
         - Handles the correct bootstrap direction (two-sided, upper-tail, lower-tail) automatically.
         - `alpha`: significance level. `block_size`: as in [`bootstrap_op()`](../reference/bootstrap_op.qmd).
-        - Works for any `m` — the only inference option when `m > 3`.
+        - Works for all pattern lengths of the chosen statistic, see [Pattern length](#sec-pattern-length). It is the only inference option when `m > 3`.
 
 ## Available chart statistics
 
@@ -84,6 +84,27 @@ non-negative — **upper-tail**.
 - The entropy statistics decrease under non-uniformity — **lower-tail**.
 - The test direction determines how bootstrap p-values are computed (see below).
 - The asymptotic critical values and their limiting distributions are derived in @weiss2022.
+
+### Pattern length {#sec-pattern-length}
+
+The statistics support different pattern lengths `m`. A length that a statistic or a test does
+not support raises an error.
+
+| Statistic | Definition | Pattern length | Asymptotic test |
+|:----------|:-----------|:--------------:|:---------------:|
+| [`Persistence()`](../reference/Persistence.qmd) | $\hat{p}_1 + \hat{p}_{m!} - 2/m!$ | $m \geq 3$ | $m = 3$ |
+| [`UpDownBalance()`](../reference/UpDownBalance.qmd) | $\hat{p}_1 - \hat{p}_{m!}$ | $m \geq 2$ | $m = 2, 3$ |
+| [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) | $\hat{p}_3 + \hat{p}_5 - \hat{p}_2 - \hat{p}_4$ | $m = 3$ | $m = 3$ |
+| [`UpDownScaling()`](../reference/UpDownScaling.qmd) | $\hat{p}_2 + \hat{p}_3 - \hat{p}_4 - \hat{p}_5$ | $m = 3$ | $m = 3$ |
+| [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd), `Shannon()` | all $m!$ frequencies | any $m$ | $m = 2, 3$ |
+| `ShannonExtropy()` | all $m!$ frequencies | any $m$ | $m = 3$ |
+
+: {tbl-colwidths="[34,32,17,17]"}
+
+The patterns are numbered by their Lehmer index. For every `m`, the increasing pattern has index 1
+and the decreasing pattern has index $m!$. [`Persistence()`](../reference/Persistence.qmd) and [`UpDownBalance()`](../reference/UpDownBalance.qmd) only
+use these two patterns, so their definition carries over to every length. For `m = 3`, all four
+definitions are those of @bandt2019.
 
 ## Logarithm base {#sec-log-base}
 
@@ -169,8 +190,8 @@ series — it depends only on `n_pat`, `m`, and `alpha`, not on the data.
 
 [`test_op_bootstrap()`](../reference/test_op_bootstrap.qmd) generates the empirical null distribution via [`bootstrap_op()`](../reference/bootstrap_op.qmd),
 then computes the bootstrap critical value and p-value in the correct direction for the
-chosen statistic. It works for any `m` — including `m > 3` where [`test_op()`](../reference/test_op.qmd) has no
-asymptotic theory.
+chosen statistic. It also works for `m > 3`, where [`test_op()`](../reference/test_op.qmd) has no
+asymptotic theory (see [Longer patterns](#sec-longer-patterns)).
 
 ```{julia}
 Random.seed!(42)
@@ -188,6 +209,30 @@ shaded, the critical values dashed and the observed statistic as a solid line. S
 ```{julia}
 plot(res_boot)
 ```
+
+### Longer patterns {#sec-longer-patterns}
+
+For patterns of length 4, only the argument `m` changes:
+
+```{julia}
+Random.seed!(42)
+test_op_bootstrap(data_ar1, 2_000; chart_choice=Persistence(), m=4, d=d)
+```
+
+[`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) and [`UpDownScaling()`](../reference/UpDownScaling.qmd) are defined for `m = 3` only.
+Other lengths raise an error:
+
+```{julia}
+try
+    test_op_bootstrap(data_ar1, 2_000; chart_choice=UpDownScaling(), m=4, d=d)
+catch err
+    println(err.msg)
+end
+```
+
+Longer patterns need longer time series. There are $m!$ patterns, and [`Persistence()`](../reference/Persistence.qmd) and
+[`UpDownBalance()`](../reference/UpDownBalance.qmd) only use two of them. Under $H_0$, a window is monotone with
+probability $2/m!$, which is 1/3 for `m = 3`, 1/12 for `m = 4`, and 1/60 for `m = 5`.
 
 ## Full comparison: asymptotic vs. bootstrap
 

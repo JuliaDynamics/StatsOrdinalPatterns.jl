@@ -11,7 +11,13 @@ engine: markdown
 ```julia
 UpDownBalance()
 ```
-Chart choice for the β-chart (up-down balance) by Bandt (2019), Equation (3). For pattern length `m = 3`, the statistic is $\hat{\beta} = \hat{p}_1 - \hat{p}_6$, based on the relative frequencies of the decreasing and increasing patterns.
+Chart choice for the β-chart (up-down balance) by Bandt (2019), Equation (3). The statistic is the relative frequency of the increasing pattern minus the relative frequency of the decreasing pattern. It is available for every pattern length `m ≥ 2`:
+ 
+$\hat{\beta} = \hat{p}_1 - \hat{p}_{m!}$
+ 
+The patterns are ordered by their Lehmer index (see [`perm_to_lehm_idx`](perm_to_lehm_idx.qmd)), so the increasing pattern is always the first and the decreasing pattern always the last of the `m!` patterns. The statistic is 1 for an increasing and -1 for a decreasing time series. For `m = 3`, it is the statistic $\hat{p}_1 - \hat{p}_6$ of Bandt (2019).
+ 
+Asymptotic tests are available for `m = 2` and `m = 3`. Use [`test_op_bootstrap`](test_op_bootstrap.qmd) for longer patterns.
  
 
 

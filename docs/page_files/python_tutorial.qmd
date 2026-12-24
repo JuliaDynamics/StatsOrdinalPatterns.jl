@@ -159,7 +159,7 @@ The [tutorial on ordinal pattern tests](op_tutorial.qmd) explains all statistics
 
 ### Bootstrap version
 
-The function [`test_op_bootstrap()`](../reference/test_op_bootstrap.qmd) needs the number of bootstrap replications as its second argument. It also works for pattern lengths `m` above 3. There, use [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd), `Shannon()`, or `ShannonExtropy()`, because the other statistics are defined through the six patterns of length 3. The example uses `m = 4`. There are two differences to the calls above:
+The function [`test_op_bootstrap()`](../reference/test_op_bootstrap.qmd) needs the number of bootstrap replications as its second argument. It also works for pattern lengths `m` above 3. Only [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) and [`UpDownScaling()`](../reference/UpDownScaling.qmd) require `m = 3` and raise an error for other lengths. The example uses `m = 4`. There are two differences to the calls above:
 
 - The function only accepts a Julia vector. The call `jl.collect()` copies the NumPy array into one.
 - The resampling happens in Julia, so a seed in NumPy has no effect on it. Set the seed in Julia instead.

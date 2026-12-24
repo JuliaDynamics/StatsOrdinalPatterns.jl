@@ -41,7 +41,8 @@ across calls, or fix the seed for reproducibility.
   `Shannon(base=exp(1))` for the natural logarithm used in the papers. The limit can only be
   used with the same base in [`monitor_op`](@ref), `arl_op_ic`, and `arl_op_oc`.
 - `d::Union{Int,Vector{Int}}=1`: Delay value or vector.
-- `m::Int=3`: Pattern length.
+- `m::Int=3`: Pattern length. `RotationalAsymmetry()` and `UpDownScaling()` require `m = 3`,
+  and `Persistence()` requires `m ≥ 3`.
 - `ced::Bool=false`: Use conditional expected delay?
 - `ad::Int=100`: Number of iterations for ced.
 - `cl_tol=1e-4`: Absolute convergence tolerance on `cl` for the ITP phase.

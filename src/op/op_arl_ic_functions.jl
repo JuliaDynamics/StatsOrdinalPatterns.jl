@@ -19,7 +19,8 @@ multithreaded.
   use `Shannon(base=exp(1))` for the natural logarithm used in the papers. The control
   limit `cl` must be given in the same base.
 - `d::Int=1`: delay between observations of a pattern.
-- `m::Int=3`: length of the ordinal patterns.
+- `m::Int=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`
+  require `m = 3`, and `Persistence()` requires `m ≥ 3`.
 - `ced::Bool=false`: use conditional expected delay initialization.
 - `ad::Int=100`: number of in-control iterations for `ced`.
 - `rl_max::Int=typemax(Int)`: maximal run length after which a replication is stopped.
@@ -35,6 +36,8 @@ arl_op_ic(
 function arl_op_ic(
   op_dgp::Union{ContinuousDGPIC,DiscreteDGPIC}, lam, cl, reps=10_000; chart_choice, d::Int=1, m::Int=3, ced=false, ad=100, rl_max::Int=typemax(Int)
 )
+
+  _check_pattern_length(chart_choice, m)
 
   return _simulate_arl(reps) do i
     rl_op_ic(

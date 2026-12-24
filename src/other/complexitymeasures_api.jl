@@ -31,9 +31,9 @@ const OrdinalChart = Union{BandtChart,DistanceToWhiteNoise}
 const SOPChart = Union{TauHat,KappaHat,TauTilde,KappaTilde}
 
 # Convert ordinal pattern probabilities of ComplexityMeasures into the vector of length
-# m! that `chart_stat_op` expects, indexed by the Lehmer code, and return it together
-# with the pattern length m. `probabilities` omits patterns that do not occur, so they
-# are filled with zeros here; the Δ statistic depends on all m! entries.
+# m! that `chart_stat_op` expects, indexed by the Lehmer code. `probabilities` omits
+# patterns that do not occur, so they are filled with zeros here; the statistics depend on
+# the length of the vector.
 function _lehmer_probabilities(p::Probabilities)
   os = outcomes(p)
   is_pattern(o) = o isa AbstractVector{<:Integer} && sort(collect(o)) == 1:length(o)
@@ -46,19 +46,7 @@ function _lehmer_probabilities(p::Probabilities)
   for (o, prob) in zip(os, p)
     q[perm_to_lehm_idx(collect(o))] += prob
   end
-  return q, m
-end
-
-# Δ is defined for every pattern length
-_check_pattern_length(::DistanceToWhiteNoise, m) = nothing
-
-function _check_pattern_length(chart_choice::BandtChart, m)
-  allowed = chart_choice isa UpDownBalance ? (2, 3) : (3,)
-  m in allowed || throw(ArgumentError(
-    "$(chart_choice) is defined for ordinal patterns of length " *
-    join(allowed, " or ") * ", got length $m."
-  ))
-  return nothing
+  return q
 end
 
 """
@@ -73,10 +61,10 @@ white noise [`DistanceToWhiteNoise`](@ref)`()`.
 
 The first method takes ordinal pattern probabilities, for example
 `probabilities(OrdinalPatterns{m}(d), x)` with pattern length `m` and delay `d`.
-Patterns that do not occur count with probability zero. The pattern length must be 3
-for the Bandt statistics, or 2 or 3 for `UpDownBalance()`; `DistanceToWhiteNoise()`
-accepts any length. The second method takes a time series and uses patterns of length
-3 with delay 1.
+Patterns that do not occur count with probability zero. `DistanceToWhiteNoise()` accepts
+any pattern length, `UpDownBalance()` needs at least 2, and `Persistence()` at least 3.
+`RotationalAsymmetry()` and `UpDownScaling()` require length 3. The second method takes a
+time series and uses patterns of length 3 with delay 1.
 
 Returns the same value as `stat_op(x; chart_choice, m, d)[1]`; see [`stat_op`](@ref).
 ComplexityMeasures.jl breaks ties between equal values at random, while
@@ -89,13 +77,12 @@ using ComplexityMeasures
 x = randn(500)
 complexity(Persistence(), x)                                        # delay 1
 complexity(Persistence(), probabilities(OrdinalPatterns{3}(2), x))  # delay 2
+complexity(Persistence(), probabilities(OrdinalPatterns{4}(1), x))  # length 4
 complexity(DistanceToWhiteNoise(), probabilities(OrdinalPatterns{4}(1), x))
 ```
 """
 function ComplexityMeasures.complexity(chart_choice::OrdinalChart, p::Probabilities)
-  q, m = _lehmer_probabilities(p)
-  _check_pattern_length(chart_choice, m)
-  return chart_stat_op(q, chart_choice)
+  return chart_stat_op(_lehmer_probabilities(p), chart_choice)
 end
 
 function ComplexityMeasures.complexity(chart_choice::OrdinalChart, x::AbstractVector{<:Real})
