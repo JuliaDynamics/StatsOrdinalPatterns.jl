@@ -146,6 +146,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../page_files/gop_tutorials.html"> 
 <span class="menu-text">Generalized Ordinal Patterns</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">R and Python</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r-and-python">    
+        <li>
+    <a class="dropdown-item" href="../page_files/r_tutorial.html">
+ <span class="dropdown-text">Using the package from R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/python_tutorial.html">
+ <span class="dropdown-text">Using the package from Python</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../page_files/api_reference.html"> 
 <span class="menu-text">API</span></a>
@@ -196,16 +211,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cl_sop_bp_bootstrap</span>(data<span class="op">::</span><span class="dt">Array{T,3}</span>, lam, L0, cl_init, w, reps;</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cl_sop_bp_bootstrap</span>(data<span class="op">::</span><span class="dt">Array{T,3}</span>, lam, L0, cl_init, w;</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                    reps_final, reps_bracket, bracket_step,</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                    arl_truncation_factor, chart_choice, refinement,</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                    verbose, cl_tol, seed) <span class="kw">where</span> {T<span class="op">&lt;:</span><span class="dt">Real</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute the critical limit <code>cl</code> for a BP-EWMA-SOP control chart using a bootstrap approach, such that the in-control ARL equals <code>L0</code>.</p>
 <p>Relative type frequencies are pre-computed once from <code>data</code> before the search, so all ARL evaluations reuse the same empirical distribution.</p>
+<p>The simulated chart starts at the mean type frequencies of <code>data</code>, and its statistic is centered at the value for these frequencies. A chart with this limit must do the same. Pass the same images as <code>phase1</code> to <a href="../reference/monitor_sop_bp.html"><code>monitor_sop_bp</code></a>, see the example. Without <code>phase1</code>, the chart starts at the values for spatially independent images and usually signals at once. Images with ties need noise. Add it to <code>data</code> before the call and use the same array for <code>phase1</code>.</p>
 <p>The search proceeds in two phases:</p>
 <ol type="1">
 <li><strong>Bracketing</strong>: A coarse Monte Carlo estimate (using <code>reps_bracket</code> replications) steps away from <code>cl_init</code> in increments of <code>bracket_step</code> until an interval <code>[a, b]</code> is found where the ARL crosses <code>L0</code>.</li>
-<li><strong>Refinement</strong>: The ITP root-finding algorithm narrows the bracket to within <code>cl_tol</code> using full Monte Carlo estimates (<code>reps_final</code> replications). Using a fixed <code>seed</code> ensures the ARL function behaves smoothly across evaluations within a single call. With large <code>reps_final</code>, the result is accurate regardless of which seed is used. Pass <code>seed=nothing</code> (default) for independent results across calls, or fix the seed for reproducibility.</li>
+<li><strong>Refinement</strong>: The ITP root-finding algorithm narrows the bracket to within <code>cl_tol</code> using full Monte Carlo estimates (<code>reps_final</code> replications). The bracket is checked with <code>reps_final</code> replications first and widened if needed. Using a fixed <code>seed</code> ensures the ARL function behaves smoothly across evaluations within a single call. With large <code>reps_final</code>, the result is accurate regardless of which seed is used. Pass <code>seed=nothing</code> (default) for independent results across calls, or fix the seed for reproducibility.</li>
 </ol>
 <section id="arguments" class="level3">
 <h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
@@ -227,7 +243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>chart_choice=TauTilde()</code>: Control chart statistic to use.</li>
 <li><code>refinement=OrdinaryType()</code>: SOP classification; a <a href="../reference/RefinedType.html"><code>RefinedType</code></a> applies a refined chart computation.</li>
 <li><code>cl_tol=1e-4</code>: Absolute convergence tolerance on <code>cl</code> for the ITP phase.</li>
-<li><code>seed=nothing</code>: Random seed for reproducibility.</li>
+<li><code>seed=nothing</code>: Random seed. The same integer (e.g.&nbsp;<code>seed=42</code>) gives the same limit for any number of threads. With <code>nothing</code>, the seed is drawn from the global random number generator. Apart from this draw, the state of the generator is not changed.</li>
 <li><code>verbose=false</code>: If <code>true</code>, prints progress information at each evaluation.</li>
 </ul>
 </section>
@@ -239,7 +255,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="example" class="level3">
 <h3 class="anchored" data-anchor-id="example">Example</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cl <span class="op">=</span> <span class="fu">cl_sop_bp_bootstrap</span>(data, <span class="fl">0.1</span>, <span class="fl">370.0</span>, <span class="fl">2.5</span>, <span class="fl">3</span>; reps_final<span class="op">=</span><span class="fl">50_000</span>, seed<span class="op">=</span><span class="fl">42</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The limits of Box-Pierce type charts are small and need a small step and tolerance.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>phase1 <span class="op">=</span> <span class="fu">randn</span>(<span class="fl">20</span>, <span class="fl">20</span>, <span class="fl">500</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>cl <span class="op">=</span> <span class="fu">cl_sop_bp_bootstrap</span>(phase1, <span class="fl">0.1</span>, <span class="fl">370.0</span>, <span class="fl">0.001</span>, <span class="fl">3</span>;</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  bracket_step<span class="op">=</span><span class="fl">0.0001</span>, cl_tol<span class="op">=</span><span class="fl">1e-6</span>, seed<span class="op">=</span><span class="fl">42</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Monitor new images with this limit</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> <span class="fu">randn</span>(<span class="fl">20</span>, <span class="fl">20</span>, <span class="fl">40</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> <span class="fu">monitor_sop_bp</span>(images, <span class="fl">0.1</span>, cl, <span class="fl">3</span>; phase1<span class="op">=</span>phase1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </div>
 </div>

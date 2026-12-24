@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>rl_sop_bp</title>
+<title>monitor_sop_bp</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -71,6 +71,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../reference/monitor_sacf.html" rel="next">
+<link href="../reference/monitor_sop.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -114,7 +116,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -146,8 +148,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../page_files/gop_tutorials.html"> 
 <span class="menu-text">Generalized Ordinal Patterns</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">R and Python</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r-and-python">    
+        <li>
+    <a class="dropdown-item" href="../page_files/r_tutorial.html">
+ <span class="dropdown-text">Using the package from R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/python_tutorial.html">
+ <span class="dropdown-text">Using the package from Python</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="../page_files/api_reference.html"> 
+    <a class="nav-link active" href="../page_files/api_reference.html" aria-current="page"> 
 <span class="menu-text">API</span></a>
   </li>  
   <li class="nav-item">
@@ -162,28 +179,409 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/ControlChartResult.html">Monitoring observed data</a></li><li class="breadcrumb-item"><a href="../reference/monitor_sop_bp.html">monitor_sop_bp</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/api_reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">API</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/complexitymeasures_api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ComplexityMeasures.jl API</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Types for ordinal patterns</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/AAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/AR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/MA1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MA1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/MA2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MA2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/TEAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TEAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/QAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">QAR1</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Types for generalized ordinal patterns</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/D_Chart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D_Chart</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/GOPDistance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GOPDistance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/L1Distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L1Distance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/L2Distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L2Distance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/HellingerDistance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">HellingerDistance</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">SOP classifications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SOPClassification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SOPClassification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OrdinaryType.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OrdinaryType</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/RefinedType.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RefinedType</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/RotationType.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RotationType</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/DirectionType.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DirectionType</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/DiagonalType.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DiagonalType</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Types for spatial ordinal patterns</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SAR11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SAR11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SINAR11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SINAR11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SQINMA11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SQINMA11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SQMA11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SQMA11</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Functions for ordinal patterns</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_op_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_op_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_op_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_op_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/crit_val_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">crit_val_op</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Functions for generalized ordinal patterns</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_gop_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_gop_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_gop_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_gop_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/chart_stat_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chart_stat_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_gop_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_gop_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/bootstrap_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bootstrap_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/GOPTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GOPTestResultBoot</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Functions for spatial ordinal patterns</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sop_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sop_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sop_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sop_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_sop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_sop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sacf_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sacf_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sacf_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sacf_oc</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Monitoring observed data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/ControlChartResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ControlChartResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_acf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_acf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_kappa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_kappa</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_sop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sop_bp.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">monitor_sop_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sacf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_sacf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sacf_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_sacf_bp</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-doc" id="toc-sec-doc" class="nav-link active" data-scroll-target="#sec-doc">rl_sop_bp</a></li>
+  <li><a href="#sec-doc" id="toc-sec-doc" class="nav-link active" data-scroll-target="#sec-doc">monitor_sop_bp</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/ControlChartResult.html">Monitoring observed data</a></li><li class="breadcrumb-item"><a href="../reference/monitor_sop_bp.html">monitor_sop_bp</a></li></ol></nav></header>
 
 
 
 
 <section id="sec-doc" class="level1">
-<h1>rl_sop_bp</h1>
+<h1>monitor_sop_bp</h1>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -196,57 +594,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="2" class="cell" data-execution_count="0">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rl_sop_bp</span>(</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>lam, cl, lookup<em>array</em>sop, spatial<em>dgp::ICSP, reps</em>range, dist, chart<em>choice, d1</em>vec::Vector{Int}, d2_vec::Vector{Int} )</p>
-<p>Computes the run length for a given in-control spatial DGP, using the EWMA-BP-SOP statistic.</p>
-<p>The input parameters are:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">monitor_sop_bp</span>(data, lam, cl, w; chart_choice<span class="op">=</span><span class="fu">TauTilde</span>(), refinement<span class="op">=</span><span class="fu">OrdinaryType</span>(),</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  add_noise<span class="op">=</span><span class="cn">false</span>, noise_dist<span class="op">=</span><span class="fu">Uniform</span>(<span class="fl">0</span>, <span class="fl">1</span>), phase1<span class="op">=</span><span class="cn">nothing</span>, type_freq_init<span class="op">=</span><span class="cn">nothing</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  stat_ic<span class="op">=</span><span class="fl">0.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Monitor the image sequence <code>data</code> (a 3D array, rows × columns × time) with the EWMA control chart based on the Box-Pierce type statistic for spatial ordinal patterns and return a <a href="../reference/ControlChartResult.html"><code>ControlChartResult</code></a> with the chart statistics, the control limit and the first alarm.</p>
+<p>The statistics are those of <a href="../reference/stat_sop_bp.html"><code>stat_sop_bp(data, lam, w; ...)</code></a>. The chart signals when the statistic exceeds <code>cl</code>.</p>
 <ul>
-<li><p><code>lam::Float64</code>: A scalar value for lambda for the EWMA chart.</p></li>
-<li><p><code>cl::Float64</code>: A scalar value for the control limit.</p></li>
-<li><p><code>lookup_array_sop::Array{Int, 4}</code>: A 4D array with the lookup array for the sops, which will be computed computed using <code>lookup_array_sop = compute_lookup_array_sop()</code>.</p></li>
-<li><p><code>spatial_dgp::ICSP</code>: A struct for the in-control spatial DGP.</p></li>
-<li><p><code>reps_range::UnitRange{Int}</code>: A range of integers for the number of repetitions.</p></li>
-<li><p><code>dist::Distribution</code>: A distribution for the error term. Here you can use any univariate distribution from the <code>Distributions.jl</code> package.</p></li>
-<li><p><code>chart_choice::Int</code>: An integer value for the chart choice. The options are 1-4.</p></li>
-<li><p><code>d1_vec::Vector{Int}</code>: A vector with integer values for the first delay (d₁).</p></li>
-<li><p><code>d2_vec::Vector{Int}</code>: A vector with integer values for the second delay (d₂).</p></li>
+<li><code>data::Array{&lt;:Real,3}</code>: the image sequence.</li>
+<li><code>lam::Float64</code>: EWMA smoothing parameter.</li>
+<li><code>cl::Float64</code>: control limit, typically obtained from <a href="../reference/cl_sop_bp.html"><code>cl_sop_bp</code></a> or <a href="../reference/cl_sop_bp_bootstrap.html"><code>cl_sop_bp_bootstrap</code></a>.</li>
+<li><code>w::Int</code>: window size. Delays <code>1:w</code> in both directions are used.</li>
+<li><code>chart_choice</code>, <code>refinement</code>, <code>add_noise</code>, <code>noise_dist</code>: as in <a href="../reference/monitor_sop.html"><code>monitor_sop</code></a>.</li>
+<li><code>phase1::Array{&lt;:Real,3}</code>: the Phase I images that were passed to <a href="../reference/cl_sop_bp_bootstrap.html"><code>cl_sop_bp_bootstrap</code></a>. <strong>Required for a bootstrap limit.</strong> The chart then starts at the mean type frequencies of these images, and the statistic of every delay combination is centered at its Phase I value before it is squared. <code>add_noise</code> is not applied to <code>phase1</code>.</li>
+<li><code>type_freq_init=nothing</code>, <code>stat_ic=0.0</code>: initial type frequencies and in-control values of the statistics, passed to <a href="../reference/stat_sop_bp.html"><code>stat_sop_bp</code></a>, for in-control values that are not computed from <code>phase1</code>. <a href="../reference/TauHat.html"><code>TauHat()</code></a> and <a href="../reference/TauTilde.html"><code>TauTilde()</code></a> do not have the in-control value 0 for a refined classification. They can only be used with a <code>refinement</code> if the in-control values are given by <code>phase1</code> or <code>stat_ic</code>.</li>
 </ul>
-</div>
-</div>
-</div>
-<hr>
-<div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>docblock
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="4" class="cell" data-execution_count="0">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rl_sop_bp</span>(</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>lam, cl, lookup<em>array</em>sop, p<em>reps, spatial</em>dgp::SpatialDGP, dist<em>error::UnivariateDistribution, dist</em>ao::Union{Nothing,UnivariateDistribution}, chart<em>choice, d1</em>vec::Vector{Int}, d2_vec::Vector{Int} )</p>
-<p>Computes the run length for a given out-of-control DGP, using the EWMA-BP-SOP statistic.</p>
-<p>The input parameters are:</p>
-<ul>
-<li><p><code>lam::Float64</code>: A scalar value for lambda for the EWMA chart.</p></li>
-<li><p><code>cl::Float64</code>: A scalar value for the control limit.</p></li>
-<li><p><code>lookup_array_sop::Array{Int, 4}</code>: A 4D array with the lookup array for the sops, which will be computed computed using <code>lookup_array_sop = compute_lookup_array_sop()</code>.</p></li>
-<li><p><code>p_reps::UnitRange{Int}</code>: A range of integers for the number of repetitions.</p></li>
-<li><p><code>spatial_dgp::SpatialDGP</code>: A struct for the out-of-control spatial DGP.</p></li>
-<li><p><code>dist_error::UnivariateDistribution</code>: A distribution for the error term. Here you can use any univariate distribution from the <code>Distributions.jl</code> package.</p></li>
-<li><p><code>dist_ao::Union{Nothing,UnivariateDistribution}</code>: A distribution for the additive outlier.</p></li>
-<li><p><code>chart_choice::Int</code>: An integer value for the chart choice. The options are 1-4.</p></li>
-<li><p><code>d1_vec::Vector{Int}</code>: A vector with integer values for the first delay (d₁).</p></li>
-<li><p><code>d2_vec::Vector{Int}</code>: A vector with integer values for the second delay (d₂).</p></li>
-</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> <span class="fu">randn</span>(<span class="fl">11</span>, <span class="fl">11</span>, <span class="fl">40</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>cl <span class="op">=</span> <span class="fl">0.0037</span>   <span class="co"># in-control ARL of about 200, see the example of cl_sop_bp</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> <span class="fu">monitor_sop_bp</span>(images, <span class="fl">0.1</span>, cl, <span class="fl">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -731,6 +1095,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../reference/monitor_sop.html" class="pagination-link" aria-label="monitor_sop">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">monitor_sop</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../reference/monitor_sacf.html" class="pagination-link" aria-label="monitor_sacf">
+        <span class="nav-page-text">monitor_sacf</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

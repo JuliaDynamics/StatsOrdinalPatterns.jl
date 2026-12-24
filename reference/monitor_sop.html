@@ -71,7 +71,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../reference/monitor_op.html" rel="prev">
+<link href="../reference/monitor_sop_bp.html" rel="next">
+<link href="../reference/monitor_kappa.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -147,6 +148,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../page_files/gop_tutorials.html"> 
 <span class="menu-text">Generalized Ordinal Patterns</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">R and Python</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r-and-python">    
+        <li>
+    <a class="dropdown-item" href="../page_files/r_tutorial.html">
+ <span class="dropdown-text">Using the package from R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/python_tutorial.html">
+ <span class="dropdown-text">Using the package from Python</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link active" href="../page_files/api_reference.html" aria-current="page"> 
 <span class="menu-text">API</span></a>
@@ -246,6 +262,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../reference/D_Chart.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">D_Chart</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/GOPDistance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GOPDistance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/L1Distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L1Distance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/L2Distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L2Distance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/HellingerDistance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">HellingerDistance</span></a>
   </div>
 </li>
       </ul>
@@ -406,6 +446,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">test_gop_bootstrap</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/bootstrap_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bootstrap_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/GOPTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GOPTestResultBoot</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -466,8 +518,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_acf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_acf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_kappa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_kappa</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../reference/monitor_sop.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">monitor_sop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sop_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_sop_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sacf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_sacf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sacf_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_sacf_bp</span></a>
   </div>
 </li>
       </ul>
@@ -507,20 +595,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">monitor_sop</span>(data, lam, cl, d1, d2; chart_choice<span class="op">=</span><span class="fu">TauTilde</span>(), refinement<span class="op">=</span><span class="fu">OrdinaryType</span>(),</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  add_noise<span class="op">=</span><span class="cn">false</span>, noise_dist<span class="op">=</span><span class="fu">Uniform</span>(<span class="fl">0</span>, <span class="fl">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  add_noise<span class="op">=</span><span class="cn">false</span>, noise_dist<span class="op">=</span><span class="fu">Uniform</span>(<span class="fl">0</span>, <span class="fl">1</span>), phase1<span class="op">=</span><span class="cn">nothing</span>, type_freq_init<span class="op">=</span><span class="cn">nothing</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  stat_ic<span class="op">=</span><span class="fl">0.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Monitor the image sequence <code>data</code> (a 3D array, rows × columns × time) with the EWMA control chart based on spatial ordinal patterns and return a <a href="../reference/ControlChartResult.html"><code>ControlChartResult</code></a> with the chart statistics, the control limit and the first alarm.</p>
-<p>The statistics are those of <a href="../reference/stat_sop.html"><code>stat_sop(data, lam, d1, d2; ...)</code></a>. All four monitoring statistics are two sided, so the chart signals when <code>abs(stat) &gt; cl</code>.</p>
+<p>The statistics are those of <a href="../reference/stat_sop.html"><code>stat_sop(data, lam, d1, d2; ...)</code></a>. All four monitoring statistics are two sided, so the chart signals when <code>abs(stat - stat_ic) &gt; cl</code>.</p>
 <ul>
 <li><code>data::Array{&lt;:Real,3}</code>: the image sequence.</li>
 <li><code>lam::Float64</code>: EWMA smoothing parameter.</li>
-<li><code>cl::Float64</code>: control limit, typically obtained from <a href="../reference/cl_sop.html"><code>cl_sop</code></a>.</li>
+<li><code>cl::Float64</code>: control limit, typically obtained from <a href="../reference/cl_sop.html"><code>cl_sop</code></a> or <a href="../reference/cl_sop_bootstrap.html"><code>cl_sop_bootstrap</code></a>.</li>
 <li><code>d1::Int</code>, <code>d2::Int</code>: row and column delays.</li>
 <li><code>chart_choice</code>: one of <a href="../reference/TauHat.html"><code>TauHat</code></a><code>()</code>, <a href="../reference/KappaHat.html"><code>KappaHat</code></a><code>()</code>, <a href="../reference/TauTilde.html"><code>TauTilde</code></a><code>()</code>, <a href="../reference/KappaTilde.html"><code>KappaTilde</code></a><code>()</code>.</li>
-<li><code>refinement</code>: <a href="../reference/OrdinaryType.html"><code>OrdinaryType</code></a><code>()</code> for the classical SOP classification, or one of <a href="../reference/RotationType.html"><code>RotationType</code></a><code>()</code>, <a href="../reference/DirectionType.html"><code>DirectionType</code></a><code>()</code>, <a href="../reference/DiagonalType.html"><code>DiagonalType</code></a><code>()</code>. Must be the same as in the <a href="../reference/cl_sop.html"><code>cl_sop</code></a> call that produced <code>cl</code>.</li>
+<li><code>refinement</code>: <a href="../reference/OrdinaryType.html"><code>OrdinaryType</code></a><code>()</code> for the classical SOP classification, or one of <a href="../reference/RotationType.html"><code>RotationType</code></a><code>()</code>, <a href="../reference/DirectionType.html"><code>DirectionType</code></a><code>()</code>, <a href="../reference/DiagonalType.html"><code>DiagonalType</code></a><code>()</code>. Must be the same as in the call that produced <code>cl</code>.</li>
 <li><code>add_noise::Bool=false</code>, <code>noise_dist</code>: add noise to break ties, as in <a href="../reference/stat_sop.html"><code>stat_sop</code></a>.</li>
+<li><code>phase1::Array{&lt;:Real,3}</code>: the Phase I images that were passed to <a href="../reference/cl_sop_bootstrap.html"><code>cl_sop_bootstrap</code></a>. <strong>Required for a bootstrap limit.</strong> The chart then starts at the mean type frequencies of these images and is centered at their statistic, as in the simulation of the limit. <code>add_noise</code> is not applied to <code>phase1</code>.</li>
+<li><code>type_freq_init=nothing</code>, <code>stat_ic=0.0</code>: the initial type frequencies and the in-control value of the statistic, for in-control values that are not computed from <code>phase1</code>. The defaults belong to limits from <a href="../reference/cl_sop.html"><code>cl_sop</code></a>, where the images are spatially independent.</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> <span class="fu">randn</span>(<span class="fl">11</span>, <span class="fl">11</span>, <span class="fl">40</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> <span class="fu">monitor_sop</span>(images, <span class="fl">0.1</span>, <span class="fl">0.03</span>, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span><span class="fu">TauTilde</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> <span class="fu">monitor_sop</span>(images, <span class="fl">0.1</span>, <span class="fl">0.03</span>, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span><span class="fu">TauTilde</span>())</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Limit from Phase I images</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>phase1 <span class="op">=</span> <span class="fu">randn</span>(<span class="fl">11</span>, <span class="fl">11</span>, <span class="fl">200</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>cl <span class="op">=</span> <span class="fu">cl_sop_bootstrap</span>(phase1, <span class="fl">0.1</span>, <span class="fl">200.0</span>, <span class="fl">0.03</span>, <span class="fl">1</span>, <span class="fl">1</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> <span class="fu">monitor_sop</span>(images, <span class="fl">0.1</span>, cl, <span class="fl">1</span>, <span class="fl">1</span>; phase1<span class="op">=</span>phase1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1007,11 +1103,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../reference/monitor_op.html" class="pagination-link" aria-label="monitor_op">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">monitor_op</span>
+      <a href="../reference/monitor_kappa.html" class="pagination-link" aria-label="monitor_kappa">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">monitor_kappa</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../reference/monitor_sop_bp.html" class="pagination-link" aria-label="monitor_sop_bp">
+        <span class="nav-page-text">monitor_sop_bp</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

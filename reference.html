@@ -140,6 +140,21 @@ window.Quarto = {
     <a class="nav-link" href="./page_files/gop_tutorials.html"> 
 <span class="menu-text">Generalized Ordinal Patterns</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">R and Python</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r-and-python">    
+        <li>
+    <a class="dropdown-item" href="./page_files/r_tutorial.html">
+ <span class="dropdown-text">Using the package from R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./page_files/python_tutorial.html">
+ <span class="dropdown-text">Using the package from Python</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./page_files/api_reference.html"> 
 <span class="menu-text">API</span></a>
@@ -350,7 +365,7 @@ window.Quarto = {
 <hr>
 <p><a href="./reference/stat_sop.html">stat_sop(data, d1, d2; chart_choice, refinement=OrdinaryType(), add_noise=false, noise_dist=Uniform(0, 1))</a></p>
 <blockquote class="blockquote">
-<p>Compute the test statistic based on spatial ordinal patterns (SOPs) for a single picture (matrix). Returns the tuple <code>(stat, p_hat)</code> with the chart statistic and the vector of relative SOP type freque…</p>
+<p>Compute the test statistic based on spatial ordinal patterns (SOPs) for a single picture (matrix). Returns the tuple <code>(stat, p_hat)</code> with the chart statistic and the vector of relative SOP type frequencies.</p>
 </blockquote>
 <hr>
 <p><a href="./reference/stat_sop.html">stat_sop(data, lam, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(), add_noise=false, noise_dist=Uniform(0, 1), type_freq_init=nothing)</a></p>
@@ -698,9 +713,9 @@ window.Quarto = {
 <p>A struct to define a Poisson-Binomial distribution.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/test_gop_bootstrap.html">test_gop_bootstrap( data::Vector{Float64}, n_boot::Int, null_dist::DiscreteUnivariateDistribution, lam::Float64; chart_choice, m::Int=3, d::Int=1, block_size::Int=1, reduce=maximum )</a></p>
+<p><a href="./reference/test_gop_bootstrap.html">test_gop_bootstrap(data, n_boot; chart_choice=L2Distance(), grouped=false, m=3, d=1, alpha=0.05, block_size=1)</a></p>
 <blockquote class="blockquote">
-<p>Generate a bootstrap distribution of the GOP statistic. Each resampled series is monitored with the EWMA chart, and its sequence of chart statistics is summarized by <code>reduce</code>. Returns the vector of th…</p>
+<p>Test the null hypothesis that the count or ordinal time series <code>data</code> is serially independent with the bootstrap test based on generalized ordinal patterns (GOPs) of Weiß and Schnurr (2024, Scheme 3). Returns a <code>GOPTestResultBoot</code>.</p>
 </blockquote>
 <hr>
 <p><a href="./reference/stat_op_bp.html">stat_op_bp(data, w; chart_choice, m=3, ljung_box=false)</a></p>
@@ -778,9 +793,9 @@ window.Quarto = {
 <p>Compute the ordinal-pattern chart statistic for the time series <code>data</code>. The ordinal patterns are indexed via the Lehmer code (see <a href="@ref"><code>perm_to_lehm_idx!</code></a>).</p>
 </blockquote>
 <hr>
-<p><a href="./reference/monitor_sop.html">monitor_sop(data, lam, cl, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(), add_noise=false, noise_dist=Uniform(0, 1))</a></p>
+<p><a href="./reference/monitor_sop.html">monitor_sop(data, lam, cl, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(), add_noise=false, noise_dist=Uniform(0, 1), phase1=nothing, type_freq_init=nothing, stat_ic=0.0)</a></p>
 <blockquote class="blockquote">
-<p>Monitor the image sequence <code>data</code> (a 3D array, rows × columns × time) with the EWMA control chart based on spatial ordinal patterns and return a <a href="@ref"><code>ControlChartResult</code></a> with the chart statistics,…</p>
+<p>Monitor the image sequence <code>data</code> (a 3D array, rows × columns × time) with the EWMA control chart based on spatial ordinal patterns and return a <code>ControlChartResult</code> with the chart statistics, the control limit and the first alarm.</p>
 </blockquote>
 <hr>
 <p><a href="./reference/AAR1.html">AAR1(α::Float64, dist::UnivariateDistribution)</a></p>
@@ -793,7 +808,7 @@ window.Quarto = {
 <p>Compute run lengths for a given control limit using bootstrapping instead of a theoretical in-control distribution, for a chunk of replications. This is the single-threaded worker used by [`arl_sop_bo…</p>
 </blockquote>
 <hr>
-<p><a href="./reference/cl_sop_bp_bootstrap.html">cl_sop_bp_bootstrap(data::Array{T,3}, lam, L0, cl_init, w, reps; reps_final, reps_bracket, bracket_step, arl_truncation_factor, chart_choice, refinement, verbose, cl_tol, seed) where {T&lt;:Real}</a></p>
+<p><a href="./reference/cl_sop_bp_bootstrap.html">cl_sop_bp_bootstrap(data::Array{T,3}, lam, L0, cl_init, w; reps_final, reps_bracket, bracket_step, arl_truncation_factor, chart_choice, refinement, verbose, cl_tol, seed) where {T&lt;:Real}</a></p>
 <blockquote class="blockquote">
 <p>Compute the critical limit <code>cl</code> for a BP-EWMA-SOP control chart using a bootstrap approach, such that the in-control ARL equals <code>L0</code>.</p>
 </blockquote>
@@ -825,7 +840,7 @@ window.Quarto = {
 <hr>
 <p><a href="./reference/ControlChartResult.html">ControlChartResult</a></p>
 <blockquote class="blockquote">
-<p>Result of monitoring an observed series or image sequence with an EWMA control chart; returned by <a href="@ref"><code>monitor_op</code></a> and <a href="@ref"><code>monitor_sop</code></a>.</p>
+<p>Result of monitoring an observed series or image sequence with an EWMA control chart. Returned by all monitoring functions:</p>
 </blockquote>
 <hr>
 <p><a href="./reference/RotationalAsymmetry.html">RotationalAsymmetry()</a></p>
@@ -1046,6 +1061,66 @@ window.Quarto = {
 <p><a href="./reference/rl_sacf_ic.html">rl_sacf_ic(sp_dgp, lam, cl, d1, d2, p_reps, dist_error, rl_max=typemax(Int))</a></p>
 <blockquote class="blockquote">
 <p>Simulate in-control run lengths of the EWMA chart based on the spatial autocorrelation function (SACF) at lag <code>(d1, d2)</code>. Internal helper of <a href="@ref"><code>arl_sacf_ic</code></a>.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/GOPDistance.html">GOPDistance</a></p>
+<blockquote class="blockquote">
+<p>Abstract type for the distances between the observed and the expected distribution of the generalized ordinal patterns (GOPs) used by <code>test_gop_bootstrap</code>: <code>L1Distance</code>, <code>L2Distance</code>, and <code>HellingerDistance</code>.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/GOPTestResultBoot.html">GOPTestResultBoot</a></p>
+<blockquote class="blockquote">
+<p>Result of the bootstrap test based on generalized ordinal patterns <code>test_gop_bootstrap</code>.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/HellingerDistance.html">HellingerDistance()</a></p>
+<blockquote class="blockquote">
+<p>Distance for <code>test_gop_bootstrap</code>: the sum of the squared differences of the square roots, <span class="math inline">\(\sum_i (\sqrt{p_i} - \sqrt{p_{0,i}})^2\)</span>, as in Weiß and Schnurr (2024). Other definitions of the Hellinger distance take the square root of this sum or multiply it by 1/2.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/L1Distance.html">L1Distance()</a></p>
+<blockquote class="blockquote">
+<p>Distance for <code>test_gop_bootstrap</code>: the sum of the absolute differences, <span class="math inline">\(\sum_i |p_i - p_{0,i}|\)</span>.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/L2Distance.html">L2Distance()</a></p>
+<blockquote class="blockquote">
+<p>Distance for <code>test_gop_bootstrap</code>: the Euclidean distance, <span class="math inline">\(\sqrt{\sum_i (p_i - p_{0,i})^2}\)</span>.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/bootstrap_gop.html">bootstrap_gop(data, n_boot; chart_choice=L2Distance(), grouped=false, m=3, d=1, block_size=1)</a></p>
+<blockquote class="blockquote">
+<p>Generate the bootstrap distribution of the distance between the observed and the expected distribution of the generalized ordinal patterns (GOPs) of <code>data</code>, see <code>test_gop_bootstrap</code>. Returns the vector of the <code>n_boot</code> resampled statistics.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/monitor_acf.html">monitor_acf(data, lam, cl, null_dist; acf_version=1)</a></p>
+<blockquote class="blockquote">
+<p>Monitor the time series <code>data</code> with the EWMA control chart based on the lag-1 autocorrelation (ACF) and return a <code>ControlChartResult</code> with the chart statistics, the control limit and the first alarm.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/monitor_gop.html">monitor_gop(data, lam, cl, null_dist; chart_choice=D_Chart(), d=1)</a></p>
+<blockquote class="blockquote">
+<p>Monitor the discrete-valued time series <code>data</code> with the EWMA control chart based on generalized ordinal patterns (GOPs) of length 3 and return a <code>ControlChartResult</code> with the chart statistics, the control limit and the first alarm.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/monitor_kappa.html">monitor_kappa(data, lam, cl, null_dist; chart_choice)</a></p>
+<blockquote class="blockquote">
+<p>Monitor the qualitative or discrete-valued time series <code>data</code> with the EWMA control chart based on a κ statistic and return a <code>ControlChartResult</code> with the chart statistics, the control limit and the first alarm.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/monitor_sacf.html">monitor_sacf(data, lam, cl, d1, d2)</a></p>
+<blockquote class="blockquote">
+<p>Monitor the image sequence <code>data</code> (a 3D array, rows × columns × time) with the EWMA control chart based on the spatial autocorrelation (SACF) and return a <code>ControlChartResult</code> with the chart statistics, the control limit and the first alarm.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/monitor_sacf_bp.html">monitor_sacf_bp(data, lam, cl, w)</a></p>
+<blockquote class="blockquote">
+<p>Monitor the image sequence <code>data</code> (a 3D array, rows × columns × time) with the EWMA control chart based on the Box-Pierce type statistic for the spatial autocorrelation (SACF) and return a <code>ControlChartResult</code> with the chart statistics, the control limit and the first alarm.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/monitor_sop_bp.html">monitor_sop_bp(data, lam, cl, w; chart_choice=TauTilde(), refinement=OrdinaryType(), add_noise=false, noise_dist=Uniform(0, 1), phase1=nothing, type_freq_init=nothing, stat_ic=0.0)</a></p>
+<blockquote class="blockquote">
+<p>Monitor the image sequence <code>data</code> (a 3D array, rows × columns × time) with the EWMA control chart based on the Box-Pierce type statistic for spatial ordinal patterns and return a <code>ControlChartResult</code> with the chart statistics, the control limit and the first alarm.</p>
 </blockquote>
 <hr>
 

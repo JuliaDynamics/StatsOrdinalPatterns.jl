@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -130,6 +165,21 @@ div.csl-indent {
     <a class="nav-link active" href="../page_files/gop_tutorials.html" aria-current="page"> 
 <span class="menu-text">Generalized Ordinal Patterns</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">R and Python</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r-and-python">    
+        <li>
+    <a class="dropdown-item" href="../page_files/r_tutorial.html">
+ <span class="dropdown-text">Using the package from R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/python_tutorial.html">
+ <span class="dropdown-text">Using the package from Python</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../page_files/api_reference.html"> 
 <span class="menu-text">API</span></a>
@@ -156,7 +206,11 @@ div.csl-indent {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#generalized-ordinal-patterns" id="toc-generalized-ordinal-patterns" class="nav-link active" data-scroll-target="#generalized-ordinal-patterns">Generalized Ordinal Patterns</a></li>
+  <li><a href="#generalized-ordinal-patterns" id="toc-generalized-ordinal-patterns" class="nav-link active" data-scroll-target="#generalized-ordinal-patterns">Generalized Ordinal Patterns</a>
+  <ul class="collapse">
+  <li><a href="#testing-for-serial-dependence" id="toc-testing-for-serial-dependence" class="nav-link" data-scroll-target="#testing-for-serial-dependence">Testing for serial dependence</a></li>
+  <li><a href="#monitoring-a-count-process" id="toc-monitoring-a-count-process" class="nav-link" data-scroll-target="#monitoring-a-count-process">Monitoring a count process</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -171,9 +225,75 @@ div.csl-indent {
 <p>Generalized ordinal patterns extend classical ordinal patterns for time-series analysis by allowing ties between observations, which often occur in discrete or rounded data. Instead of simple permutations, they use Cayley permutations to represent the relative ordering of values, including equal ones. This makes it possible to capture the structure of discrete time series without artificially breaking ties.</p>
 <p>The frequencies of these patterns can be used to test for serial dependence: since their theoretical distribution under independence is not uniform, bootstrap methods are used to obtain valid test statistics. The same idea can be applied in statistical process control (SPC) by monitoring changes in the distribution of generalized ordinal patterns over time, which can signal shifts or emerging dependencies in a process.</p>
 <p><code>StatsOrdinalPatterns.jl</code> provides functions for computing generalized ordinal patterns from time series data and for conducting (sequential) tests based on these patterns. It also enables the replication of several studies listed below.</p>
+<section id="testing-for-serial-dependence" class="level2">
+<h2 class="anchored" data-anchor-id="testing-for-serial-dependence">Testing for serial dependence</h2>
+<div id="2" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">Random</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><a href="../reference/test_gop_bootstrap.html"><code>test_gop_bootstrap</code></a> implements the bootstrap test of <span class="citation" data-cites="weiss2024">Weiß and Schnurr (<a href="#ref-weiss2024" role="doc-biblioref">2024</a>)</span>. The statistic is the distance between the observed frequencies of the 13 generalized ordinal patterns and the frequencies expected under serial independence. The latter follow from the relative frequencies of the observed values, so no distribution has to be specified. The distance is <a href="../reference/L1Distance.html"><code>L1Distance</code></a>, <a href="../reference/L2Distance.html"><code>L2Distance</code></a>, or <a href="../reference/HellingerDistance.html"><code>HellingerDistance</code></a>. The counts below follow a Poisson INAR(1) process, so they are serially dependent.</p>
+<div id="4" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> [<span class="fl">2</span>; <span class="fu">zeros</span>(<span class="dt">Int</span>, <span class="fl">199</span>)]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="fl">2</span><span class="op">:</span><span class="fl">200</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    counts[t] <span class="op">=</span> <span class="fu">rand</span>(<span class="fu">Binomial</span>(counts[t<span class="op">-</span><span class="fl">1</span>], <span class="fl">0.5</span>)) <span class="op">+</span> <span class="fu">rand</span>(<span class="fu">Poisson</span>(<span class="fl">1</span>))</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">test_gop_bootstrap</span>(counts, <span class="fl">1000</span>; chart_choice<span class="op">=</span><span class="fu">L2Distance</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>GOPTestResultBoot
+  Chart:            L2Distance()
+  Patterns:         all 13
+  Statistic:        0.1971
+  ─────────────────────────────
+  Bootstrap  (n_boot = 1000)
+    Critical value: 0.0874
+    p-value:        &lt; 0.001
+    Reject H₀:      true</code></pre>
+</div>
+</div>
+<p>With <code>grouped=true</code>, the 13 patterns are combined into monotone upward, monotone downward, and all other patterns:</p>
+<div id="6" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_gop_bootstrap</span>(counts, <span class="fl">1000</span>; chart_choice<span class="op">=</span><span class="fu">L2Distance</span>(), grouped<span class="op">=</span><span class="cn">true</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>GOPTestResultBoot
+  Chart:            L2Distance()
+  Patterns:         3 groups
+  Statistic:        0.1982
+  ─────────────────────────────
+  Bootstrap  (n_boot = 1000)
+    Critical value: 0.0939
+    p-value:        &lt; 0.001
+    Reject H₀:      true</code></pre>
+</div>
+</div>
+</section>
+<section id="monitoring-a-count-process" class="level2">
+<h2 class="anchored" data-anchor-id="monitoring-a-count-process">Monitoring a count process</h2>
+<p>A control chart needs a control limit for the in-control distribution. Here, the distribution is estimated by the relative frequencies of Phase I data. It must not be estimated from the monitored series.</p>
+<div id="8" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>phase1 <span class="op">=</span> <span class="fu">rand</span>(<span class="fu">Poisson</span>(<span class="fl">2</span>), <span class="fl">500</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>values <span class="op">=</span> <span class="fu">sort</span>(<span class="fu">unique</span>(phase1))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>null_dist <span class="op">=</span> <span class="fu">DiscreteNonParametric</span>(values, [<span class="fu">count</span>(<span class="op">==</span>(v), phase1) <span class="op">/</span> <span class="fl">500</span> for v <span class="kw">in</span> values])</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>cl <span class="op">=</span> <span class="fu">cl_gop</span>(<span class="fu">DiscreteDGPIC</span>(null_dist, <span class="cn">false</span>), <span class="fl">0.1</span>, <span class="fl">200.0</span>, <span class="fl">0.09</span>;</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    chart_choice<span class="op">=</span><span class="fu">D_Chart</span>(), reps_final<span class="op">=</span><span class="fl">5_000</span>, seed<span class="op">=</span><span class="fl">42</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">monitor_gop</span>(counts, <span class="fl">0.1</span>, cl, null_dist; chart_choice<span class="op">=</span><span class="fu">D_Chart</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div class="ansi-escaped-output">
+<pre>ControlChartResult
+  Family:           generalized ordinal patterns (GOP)
+  Chart:            <span class="ansi-red-fg ansi-bold">D_Chart</span><span class="ansi-red-fg ansi-bold">(</span><span class="ansi-red-fg ansi-bold">)</span>
+  λ:                0.1
+  Control limit:    0.09264
+  Alarm rule:       stat &gt; cl
+  Statistics:       198 (observations 3 to 200)
+  First alarm:      observation 17 (statistic 0.1002)</pre>
+</div>
+</div>
+</div>
 
 
 
+</section>
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">

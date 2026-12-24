@@ -146,6 +146,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../page_files/gop_tutorials.html"> 
 <span class="menu-text">Generalized Ordinal Patterns</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">R and Python</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r-and-python">    
+        <li>
+    <a class="dropdown-item" href="../page_files/r_tutorial.html">
+ <span class="dropdown-text">Using the package from R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/python_tutorial.html">
+ <span class="dropdown-text">Using the package from Python</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../page_files/api_reference.html"> 
 <span class="menu-text">API</span></a>
@@ -203,7 +218,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The search proceeds in two phases:</p>
 <ol type="1">
 <li><strong>Bracketing</strong>: A coarse Monte Carlo estimate (using <code>reps_bracket</code> replications) steps away from <code>cl_init</code> in increments of <code>bracket_step</code> until an interval <code>[a, b]</code> is found where the ARL crosses <code>L0</code>.</li>
-<li><strong>Refinement</strong>: The ITP root-finding algorithm narrows the bracket to within <code>cl_tol</code> using full Monte Carlo estimates (<code>reps_final</code> replications). Using a fixed <code>seed</code> ensures the ARL function behaves smoothly across evaluations within a single call. With large <code>reps_final</code>, the result is accurate regardless of which seed is used. Pass <code>seed=nothing</code> (default) for independent results across calls, or fix the seed for reproducibility.</li>
+<li><strong>Refinement</strong>: The ITP root-finding algorithm narrows the bracket to within <code>cl_tol</code> using full Monte Carlo estimates (<code>reps_final</code> replications). The bracket is checked with <code>reps_final</code> replications first and widened if needed. Using a fixed <code>seed</code> ensures the ARL function behaves smoothly across evaluations within a single call. With large <code>reps_final</code>, the result is accurate regardless of which seed is used. Pass <code>seed=nothing</code> (default) for independent results across calls, or fix the seed for reproducibility.</li>
 </ol>
 <section id="arguments" class="level3">
 <h3 class="anchored" data-anchor-id="arguments">Arguments</h3>
@@ -223,7 +238,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>bracket_step=0.01</code>: Step size for the bracketing search.</li>
 <li><code>arl_truncation_factor=50</code>: Individual simulation runs are capped at <code>arl_truncation_factor * L0</code> steps during bracketing.</li>
 <li><code>cl_tol=1e-4</code>: Absolute convergence tolerance on <code>cl</code> for the ITP phase.</li>
-<li><code>seed=nothing</code>: Random seed for reproducibility.</li>
+<li><code>seed=nothing</code>: Random seed. The same integer (e.g.&nbsp;<code>seed=42</code>) gives the same limit for any number of threads. With <code>nothing</code>, the seed is drawn from the global random number generator. Apart from this draw, the state of the generator is not changed.</li>
 <li><code>verbose=false</code>: If <code>true</code>, prints progress information at each evaluation.</li>
 </ul>
 </section>
@@ -235,8 +250,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="example" class="level3">
 <h3 class="anchored" data-anchor-id="example">Example</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sp_dgp <span class="op">=</span> <span class="fu">ICSTS</span>(<span class="fl">20</span>, <span class="fl">20</span>, <span class="fu">Normal</span>(<span class="fl">0</span>, <span class="fl">1</span>))</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>cl <span class="op">=</span> <span class="fu">cl_sacf_bp</span>(sp_dgp, <span class="fl">0.1</span>, <span class="fl">370.0</span>, <span class="fl">0.5</span>, <span class="fl">3</span>; reps_final<span class="op">=</span><span class="fl">50_000</span>, seed<span class="op">=</span><span class="fl">42</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The limits of Box-Pierce type charts are small and need a small step and tolerance.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>sp_dgp <span class="op">=</span> <span class="fu">ICSTS</span>(<span class="fl">11</span>, <span class="fl">11</span>, <span class="fu">Normal</span>(<span class="fl">0</span>, <span class="fl">1</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>cl <span class="op">=</span> <span class="fu">cl_sacf_bp</span>(sp_dgp, <span class="fl">0.1</span>, <span class="fl">200.0</span>, <span class="fl">0.027</span>, <span class="fl">3</span>;</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  bracket_step<span class="op">=</span><span class="fl">0.002</span>, cl_tol<span class="op">=</span><span class="fl">1e-5</span>, reps_final<span class="op">=</span><span class="fl">1_000</span>, seed<span class="op">=</span><span class="fl">42</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </div>
 </div>

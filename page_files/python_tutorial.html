@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>icsp</title>
+<title>python_tutorial</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -71,6 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../page_files/r_tutorial.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -114,7 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -146,6 +147,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../page_files/gop_tutorials.html"> 
 <span class="menu-text">Generalized Ordinal Patterns</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">R and Python</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r-and-python">    
+        <li>
+    <a class="dropdown-item" href="../page_files/r_tutorial.html">
+ <span class="dropdown-text">Using the package from R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/python_tutorial.html">
+ <span class="dropdown-text">Using the package from Python</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../page_files/api_reference.html"> 
 <span class="menu-text">API</span></a>
@@ -162,17 +178,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../page_files/python_tutorial.html">From Python</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/r_tutorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">From R</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/python_tutorial.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">From Python</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-doc" id="toc-sec-doc" class="nav-link active" data-scroll-target="#sec-doc">ICSP</a></li>
+  <li><a href="#using-statsordinalpatterns.jl-from-python" id="toc-using-statsordinalpatterns.jl-from-python" class="nav-link active" data-scroll-target="#using-statsordinalpatterns.jl-from-python">Using StatsOrdinalPatterns.jl from Python</a>
+  <ul class="collapse">
+  <li><a href="#how-it-works" id="toc-how-it-works" class="nav-link" data-scroll-target="#how-it-works">How it works</a></li>
+  <li><a href="#installation" id="toc-installation" class="nav-link" data-scroll-target="#installation">Installation</a></li>
+  <li><a href="#example-testing-for-serial-dependence" id="toc-example-testing-for-serial-dependence" class="nav-link" data-scroll-target="#example-testing-for-serial-dependence">Example: testing for serial dependence</a>
+  <ul class="collapse">
+  <li><a href="#load-the-package" id="toc-load-the-package" class="nav-link" data-scroll-target="#load-the-package">Load the package</a></li>
+  <li><a href="#simulate-data" id="toc-simulate-data" class="nav-link" data-scroll-target="#simulate-data">Simulate data</a></li>
+  <li><a href="#run-test_op" id="toc-run-test_op" class="nav-link" data-scroll-target="#run-test_op">Run <code>test_op()</code></a></li>
+  <li><a href="#use-the-result-in-python" id="toc-use-the-result-in-python" class="nav-link" data-scroll-target="#use-the-result-in-python">Use the result in Python</a></li>
+  <li><a href="#compare-several-statistics" id="toc-compare-several-statistics" class="nav-link" data-scroll-target="#compare-several-statistics">Compare several statistics</a></li>
+  <li><a href="#bootstrap-version" id="toc-bootstrap-version" class="nav-link" data-scroll-target="#bootstrap-version">Bootstrap version</a></li>
+  </ul></li>
+  <li><a href="#things-to-know" id="toc-things-to-know" class="nav-link" data-scroll-target="#things-to-know">Things to know</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -182,34 +241,154 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<section id="sec-doc" class="level1">
-<h1>ICSP</h1>
-<div class="callout callout-style-simple callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>docblock
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="2" class="cell" data-execution_count="0">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ICSP</span>(M_rows, N_cols, dist)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>A struct to define an independent and identically distributed (IID) process for in-control</p>
+<!--
+The code on this page is static, so that building the site does not require Python.
+After changing an example, run it in Python and paste the new output below it.
+-->
+<section id="using-statsordinalpatterns.jl-from-python" class="level1">
+<h1>Using StatsOrdinalPatterns.jl from Python</h1>
+<p>This tutorial shows how to call <code>StatsOrdinalPatterns.jl</code> from Python with <a href="https://github.com/JuliaPy/PythonCall.jl">PythonCall.jl</a>. That project has two parts. The Julia package <code>PythonCall</code> calls Python from Julia, and the Python package <code>juliacall</code> calls Julia from Python. We need the second one.</p>
+<section id="how-it-works" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
+<p><code>juliacall</code> runs Julia inside the Python process. Both languages share the same memory, and each call runs in three steps:</p>
+<ol type="1">
+<li>The arguments become Julia values. Python numbers are converted. A NumPy array is not copied, and Julia receives a view of its data.</li>
+<li>Julia runs the function.</li>
+<li>The result returns to Python. Numbers, booleans, and strings become ordinary Python values. Other objects, such as an <a href="../reference/OPTestResult.html"><code>OPTestResult</code></a>, are wrapped. You can print the wrapped object and read its fields with a dot.</li>
+</ol>
+<p>The object <code>jl</code> gives access to Julia. The Julia call <code>test_op(x; chart_choice=Persistence())</code> then looks like this in Python:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-sketch code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>jl.test_op(x, chart_choice<span class="op">=</span>jl.Persistence())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="installation" class="level2">
+<h2 class="anchored" data-anchor-id="installation">Installation</h2>
+<p>Install <code>juliacall</code> and NumPy in your Python environment:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install juliacall numpy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You do not have to install Julia yourself. <code>juliacall</code> uses a suitable Julia version if it finds one and downloads Julia otherwise. It also creates a separate Julia environment for your Python environment.</p>
+<p>Add <code>StatsOrdinalPatterns.jl</code> to that Julia environment. Run this once in Python:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python setup code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> juliapkg</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>juliapkg.add(<span class="st">"StatsOrdinalPatterns"</span>, <span class="st">"8611b07d-f603-454a-913b-9db0632d0769"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>juliapkg.resolve()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The second argument is the unique identifier (UUID) of the package in the Julia registry. The installation can take a few minutes.</p>
+<p>The output on this page was produced with version 0.3.0 of <code>StatsOrdinalPatterns.jl</code>.</p>
+</section>
+<section id="example-testing-for-serial-dependence" class="level2">
+<h2 class="anchored" data-anchor-id="example-testing-for-serial-dependence">Example: testing for serial dependence</h2>
+<section id="load-the-package" class="level3">
+<h3 class="anchored" data-anchor-id="load-the-package">Load the package</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> juliacall <span class="im">import</span> Main <span class="im">as</span> jl</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>jl.seval(<span class="st">"using StatsOrdinalPatterns"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The import starts Julia, which takes a few seconds. The function <code>jl.seval()</code> evaluates a string of Julia code. After <code>using StatsOrdinalPatterns</code>, all functions of the package are available through <code>jl</code>.</p>
+</section>
+<section id="simulate-data" class="level3">
+<h3 class="anchored" data-anchor-id="simulate-data">Simulate data</h3>
+<p>We simulate two series with NumPy. The first one is i.i.d. noise, so the null hypothesis is true. The second one is an AR(1) process with coefficient 0.5, so the null hypothesis is false.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>x_iid <span class="op">=</span> rng.standard_normal(<span class="dv">500</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>x_ar1 <span class="op">=</span> np.zeros(<span class="dv">500</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">500</span>):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    x_ar1[t] <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> x_ar1[t <span class="op">-</span> <span class="dv">1</span>] <span class="op">+</span> rng.standard_normal()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="run-test_op" class="level3">
+<h3 class="anchored" data-anchor-id="run-test_op">Run <code>test_op()</code></h3>
+<p>The function <a href="../reference/test_op.html"><code>test_op()</code></a> tests the null hypothesis of an i.i.d. process against serial dependence. The argument <code>chart_choice</code> selects the test statistic. Here we use <a href="../reference/Persistence.html"><code>Persistence()</code></a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(jl.test_op(x_iid, chart_choice<span class="op">=</span>jl.Persistence()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>OPTestResult
+  Chart:            Persistence()
+  Statistic:        -0.002
+  ─────────────────────────────
+  Asymptotic test
+    Critical value: 0.037
+    p-value:        0.9154
+    Reject H₀:      false</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> jl.test_op(x_ar1, chart_choice<span class="op">=</span>jl.Persistence())</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>OPTestResult
+  Chart:            Persistence()
+  Statistic:        0.0944
+  ─────────────────────────────
+  Asymptotic test
+    Critical value: 0.037
+    p-value:        5.88e-7
+    Reject H₀:      true</code></pre>
+<p>The test does not reject the null hypothesis for the i.i.d. series, and it rejects the null hypothesis for the AR(1) series.</p>
+</section>
+<section id="use-the-result-in-python" class="level3">
+<h3 class="anchored" data-anchor-id="use-the-result-in-python">Use the result in Python</h3>
+<p>The fields of the result are ordinary Python values.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(res.stat)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(res.asymp_crit)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(res.asymp_pval)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(res.asymp_reject)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>0.09437751004016065
+0.03703157267298043
+5.880436694121741e-07
+True</code></pre>
+</section>
+<section id="compare-several-statistics" class="level3">
+<h3 class="anchored" data-anchor-id="compare-several-statistics">Compare several statistics</h3>
+<p>The test statistics can be collected in a dictionary. The following code applies four of them to the AR(1) series.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>charts <span class="op">=</span> {</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Persistence"</span>: jl.Persistence(),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"UpDownBalance"</span>: jl.UpDownBalance(),</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"DistanceToWhiteNoise"</span>: jl.DistanceToWhiteNoise(),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Shannon"</span>: jl.Shannon(base<span class="op">=</span>np.e),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'statistic'</span><span class="sc">:&lt;22}{</span><span class="st">'value'</span><span class="sc">:&gt;8}{</span><span class="st">'critical'</span><span class="sc">:&gt;10}{</span><span class="st">'p_value'</span><span class="sc">:&gt;11}</span><span class="ss">  reject"</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, chart <span class="kw">in</span> charts.items():</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> jl.test_op(x_ar1, chart_choice<span class="op">=</span>chart)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&lt;22}{</span>r<span class="sc">.</span>stat<span class="sc">:&gt;8.4f}{</span>r<span class="sc">.</span>asymp_crit<span class="sc">:&gt;10.4f}{</span>r<span class="sc">.</span>asymp_pval<span class="sc">:&gt;11.2e}</span><span class="ss">  </span><span class="sc">{</span>r<span class="sc">.</span>asymp_reject<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>statistic                value  critical    p_value  reject
+Persistence             0.0944    0.0370   5.88e-07  True
+UpDownBalance           0.0502    0.0507   5.23e-02  False
+DistanceToWhiteNoise    0.0080    0.0030   3.74e-04  True
+Shannon                 1.7694    1.7828   6.15e-04  True</code></pre>
+<p>The <a href="../page_files/op_tutorial.html">tutorial on ordinal pattern tests</a> explains all statistics and their rejection regions.</p>
+</section>
+<section id="bootstrap-version" class="level3">
+<h3 class="anchored" data-anchor-id="bootstrap-version">Bootstrap version</h3>
+<p>The function <a href="../reference/test_op_bootstrap.html"><code>test_op_bootstrap()</code></a> needs the number of bootstrap replications as its second argument. It also works for pattern lengths <code>m</code> above 3. There, use <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a>, <code>Shannon()</code>, or <code>ShannonExtropy()</code>, because the other statistics are defined through the six patterns of length 3. The example uses <code>m = 4</code>. There are two differences to the calls above:</p>
 <ul>
-<li><code>M_rows::Int</code>: The number of rows for the image.</li>
-<li><code>N_cols::Int</code>: The number of columns for image.</li>
-<li><code>dist::UnivariateDistribution</code>: A distribution from the Distributions.jl package.</li>
+<li>The function only accepts a Julia vector. The call <code>jl.collect()</code> copies the NumPy array into one.</li>
+<li>The resampling happens in Julia, so a seed in NumPy has no effect on it. Set the seed in Julia instead.</li>
 </ul>
-</div>
-</div>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>jl.seval(<span class="st">"using Random; Random.seed!(42)"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>x_jl <span class="op">=</span> jl.collect(x_ar1)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>boot <span class="op">=</span> jl.test_op_bootstrap(x_jl, <span class="dv">1000</span>, chart_choice<span class="op">=</span>jl.DistanceToWhiteNoise(), m<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(boot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>OPTestResultBoot
+  Chart:            DistanceToWhiteNoise()
+  Statistic:        0.0077
+  ─────────────────────────────
+  Bootstrap  (n_boot = 1000)
+    Critical value: 0.0029
+    p-value:        &lt; 0.001
+    Reject H₀:      true</code></pre>
+<p>The resampled statistics can be converted to a NumPy array, for example for a histogram.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>boot_dist <span class="op">=</span> np.asarray(boot.boot_dist)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(boot_dist.shape, boot_dist.<span class="bu">min</span>().<span class="bu">round</span>(<span class="dv">4</span>), boot_dist.<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>(1000,) 0.0003 0.0051</code></pre>
+</section>
+</section>
+<section id="things-to-know" class="level2">
+<h2 class="anchored" data-anchor-id="things-to-know">Things to know</h2>
+<ul>
+<li><strong>Convert arrays with <code>jl.collect()</code> if Julia reports a <code>MethodError</code>.</strong> Some functions, such as <a href="../reference/test_op.html"><code>test_op()</code></a>, accept a NumPy array directly. Others, such as the bootstrap and the spatial tests, need a Julia array. The conversion always works, so you can apply it to all data.</li>
+<li><strong>Use floating point data.</strong> Convert integer arrays first, for example <code>jl.collect(np.asarray(x, dtype=float))</code>.</li>
+<li><strong>Spatial data are two-dimensional arrays</strong>, for example <code>jl.test_sop(jl.collect(img), 1, 1, chart_choice=jl.TauTilde())</code>.</li>
+<li><strong>Remove missing values first.</strong> The tests expect a complete series without <code>nan</code>.</li>
+<li><strong>Function names with <code>!</code></strong> are not valid in Python. Call them through <code>jl.seval()</code>, as shown above for <code>Random.seed!</code>.</li>
+<li><strong>Use several threads for simulations.</strong> The functions that start with <code>arl_</code> and <code>cl_</code> run in parallel. Set the environment variables <code>PYTHON_JULIACALL_THREADS=auto</code> and <code>PYTHON_JULIACALL_HANDLE_SIGNALS=yes</code> before you start Python.</li>
+</ul>
+<p>All functions and their arguments are described in the <a href="../page_files/api_reference.html">API reference</a>. Julia keyword arguments, which follow the semicolon in the reference, are keyword arguments in Python.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -689,6 +868,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../page_files/r_tutorial.html" class="pagination-link" aria-label="From R">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">From R</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
