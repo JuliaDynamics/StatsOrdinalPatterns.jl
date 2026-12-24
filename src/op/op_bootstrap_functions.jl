@@ -60,7 +60,8 @@ series `data` and return a vector of `n_boot` bootstrap statistics.
   For `Shannon` and `ShannonExtropy`, the statistic is in the logarithm base of the
   chart, which must be larger than 1. Both default to base 2 in ComplexityMeasures.jl;
   use `Shannon(base=exp(1))` for the natural logarithm used in the papers.
-- `m=3`: length of the ordinal patterns.
+- `m=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`
+  require `m = 3`, and `Persistence()` requires `m ≥ 3`.
 - `d=1`: delay between observations of a pattern.
 - `block_size::Int=1`: block length for the resampling. `1` corresponds to an i.i.d.
   bootstrap; values `> 1` yield a moving-block bootstrap that preserves serial dependence.
@@ -176,7 +177,9 @@ Compute a bootstrap hypothesis test for ordinal patterns and return an `OPTestRe
 with the bootstrap critical value, p-value, and reject decision.
 
 Unlike `test_op()`, this function does not rely on asymptotic distributions and therefore
-works for any pattern length `m`, including `m > 3` where no asymptotic theory is available.
+also works for pattern lengths `m > 3`, where no asymptotic theory is available. The only
+exceptions are `RotationalAsymmetry()` and `UpDownScaling()`, which are defined for `m = 3`
+only and raise an `ArgumentError` for other lengths.
 
 - `data`: the time series.
 - `n_boot`: number of bootstrap replications.
@@ -187,8 +190,16 @@ works for any pattern length `m`, including `m > 3` where no asymptotic theory i
   use `Shannon(base=exp(1))` for the natural logarithm used in the papers. Statistic
   and critical value are both in that base, so the test decision and the p-value do
   not depend on it.
+- `m::Int=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`
+  require `m = 3`, and `Persistence()` requires `m ≥ 3`.
+- `d::Int=1`: delay between observations of a pattern.
 - `alpha`: significance level (default `0.05`).
 - `block_size`: set `> 1` for a block bootstrap that preserves serial dependencies.
+
+```julia
+x = randn(500)
+test_op_bootstrap(x, 1_000; chart_choice=Persistence(), m=4)
+```
 """
 function test_op_bootstrap(
   data::Vector{Float64},

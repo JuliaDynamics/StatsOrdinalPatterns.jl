@@ -128,7 +128,7 @@ stat_sop_bp(data, lam, w; chart_choice=TauTilde(), refinement=OrdinaryType(), ad
 
 [UpDownBalance()](reference/UpDownBalance.qmd)
 
-> Chart choice for the β-chart (up-down balance) by Bandt (2019), Equation (3). For pattern length `m = 3`, the statistic is $\hat{\beta} = \hat{p}_1 - \hat{p}_6$, based on the relative frequencies of t...
+> Chart choice for the β-chart (up-down balance) by Bandt (2019), Equation (3). The statistic is the relative frequency of the increasing pattern minus the relative frequency of the decreasing pattern. ...
 
 ---
 
@@ -445,7 +445,7 @@ arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typema
 
 [Persistence()](reference/Persistence.qmd)
 
-> Chart choice for the τ-chart (persistence) by Bandt (2019), Equation (4). For pattern length `m = 3`, the statistic is $\hat{\tau} = \hat{p}_1 + \hat{p}_6 - 1/3$, based on the relative frequencies of ...
+> Chart choice for the τ-chart (persistence) by Bandt (2019), Equation (4). The statistic is the relative frequency of the two monotone patterns minus its expected value `2 / m!` for i.i.d. data. It is ...
 
 ---
 
@@ -978,7 +978,7 @@ stat_op(data, lam; chart_choice, m=3, d=1, add_noise=false)](reference/stat_op.q
 
 [RotationalAsymmetry()](reference/RotationalAsymmetry.qmd)
 
-> Chart choice for the γ-chart (rotational asymmetry) by Bandt (2019), Equation (5). For pattern length `m = 3`, the statistic is $\hat{\gamma} = \hat{p}_3 + \hat{p}_5 - \hat{p}_2 - \hat{p}_4$.
+> Chart choice for the γ-chart (rotational asymmetry) by Bandt (2019), Equation (5). The statistic is defined for pattern length `m = 3` only:
 
 ---
 
@@ -1085,7 +1085,7 @@ stat_op(data, lam; chart_choice, m=3, d=1, add_noise=false)](reference/stat_op.q
 
 [UpDownScaling()](reference/UpDownScaling.qmd)
 
-> Chart choice for the δ-chart (up-down scaling) by Bandt (2019), Equation (6). For pattern length `m = 3`, the statistic is $\hat{\delta} = \hat{p}_2 + \hat{p}_3 - \hat{p}_4 - \hat{p}_5$.
+> Chart choice for the δ-chart (up-down scaling) by Bandt (2019), Equation (6). The statistic is defined for pattern length `m = 3` only:
 
 ---
 

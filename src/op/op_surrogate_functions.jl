@@ -61,7 +61,8 @@ transform of one — making this a nonlinearity test rather than a generic depen
   use `Shannon(base=exp(1))` for the natural logarithm used in the papers. Statistic
   and critical value are both in that base, so the test decision and the p-value do
   not depend on it.
-- `m=3`: length of the ordinal patterns.
+- `m=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`
+  require `m = 3`, and `Persistence()` requires `m ≥ 3`.
 - `d=1`: delay between observations of a pattern.
 - `alpha`: significance level (default `0.05`).
 - `rng`: random number generator used for the surrogate generation.

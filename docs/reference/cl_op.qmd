@@ -38,7 +38,7 @@ Using a fixed `seed` ensures the ARL function behaves smoothly across evaluation
   * `arl_truncation_factor=50`: Individual simulation runs are capped at `arl_truncation_factor * L0` steps during bracketing.
   * `chart_choice`: Control chart statistic to use. Required. For [`Shannon`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) and [`ShannonExtropy`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy), the statistic and the returned limit are in the logarithm base of the chart, which must be larger than 1. Both default to base 2 in ComplexityMeasures.jl. Use [`Shannon(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) for the natural logarithm used in the papers. The limit can only be used with the same base in [`monitor_op`](monitor_op.qmd), [`arl_op_ic`](arl_op_ic.qmd), and [`arl_op_oc`](arl_op_oc.qmd).
   * `d::Union{Int,Vector{Int}}=1`: Delay value or vector.
-  * `m::Int=3`: Pattern length.
+  * `m::Int=3`: Pattern length. [`RotationalAsymmetry()`](RotationalAsymmetry.qmd) and [`UpDownScaling()`](UpDownScaling.qmd) require `m = 3`, and [`Persistence()`](Persistence.qmd) requires `m ≥ 3`.
   * `ced::Bool=false`: Use conditional expected delay?
   * `ad::Int=100`: Number of iterations for ced.
   * `cl_tol=1e-4`: Absolute convergence tolerance on `cl` for the ITP phase.

@@ -14,7 +14,8 @@ the time series `data` and return a vector of `n_boot` bootstrap statistics.
   `UpDownBalance()`, `Persistence()`, `RotationalAsymmetry()`, `UpDownScaling()`.
   For `Shannon` and `ShannonExtropy`, the logarithm base must be larger than 1. The
   statistic does not depend on it.
-- `m::Int=3`: length of the ordinal patterns.
+- `m::Int=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`
+  require `m = 3`, and `Persistence()` requires `m ≥ 3`.
 - `ljung_box::Bool=false`: if `true`, use Ljung-Box (BL) weights instead of the constant
   Box-Pierce weight.
 - `block_size::Int=1`: block length for the resampling. `1` corresponds to an i.i.d.
@@ -120,8 +121,9 @@ Compute a bootstrap Box-Pierce type hypothesis test for ordinal patterns and ret
 `OPBPTestResultBoot` with the bootstrap critical value, p-value, and reject decision.
 
 Unlike [`test_op_bp`](@ref), this does not rely on tabulated critical values and
-therefore works for any chart, any pattern length `m`, any maximal delay `w` and any
-significance level `alpha`.
+therefore works for any chart, any maximal delay `w`, any significance level `alpha`, and
+also for pattern lengths `m > 3`. The only exceptions are `RotationalAsymmetry()` and
+`UpDownScaling()`, which are defined for `m = 3` only.
 
 - `data`: the time series.
 - `n_boot`: number of bootstrap replications.
@@ -130,7 +132,8 @@ significance level `alpha`.
   `UpDownBalance()`, `Persistence()`, `RotationalAsymmetry()`, `UpDownScaling()`.
   For `Shannon` and `ShannonExtropy`, the logarithm base must be larger than 1. The
   statistic does not depend on it.
-- `m::Int=3`: length of the ordinal patterns.
+- `m::Int=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`
+  require `m = 3`, and `Persistence()` requires `m ≥ 3`.
 - `alpha`: significance level (default `0.05`).
 - `ljung_box::Bool=false`: if `true`, use Ljung-Box (BL) weights.
 - `block_size`: set `> 1` for a block bootstrap that preserves serial dependencies.

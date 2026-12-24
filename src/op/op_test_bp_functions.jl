@@ -113,6 +113,8 @@ p-value for any chart, `w` and `alpha`.
 """
 function test_op_bp(data, w::Int; chart_choice, m::Int=3, alpha=0.05, ljung_box::Bool=false)
 
+  _check_pattern_length(chart_choice, m)
+
   if !_op_bp_alpha_supported(chart_choice, m) && alpha != 0.05
     throw(ArgumentError(
       "test_op_bp: only alpha = 0.05 is available for $(chart_choice) with m = $m, " *

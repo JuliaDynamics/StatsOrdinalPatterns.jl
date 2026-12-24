@@ -59,6 +59,11 @@ end
   for x in _cm_series(Xoshiro(3)), c in _BANDT
     @test complexity(c, x) ≈ stat_op(x; chart_choice=c, m=3, d=1)[1]
   end
+  # UpDownBalance and Persistence are also defined for longer patterns
+  for x in _cm_series(Xoshiro(10)), c in (UpDownBalance(), Persistence()), m in 4:5, d in 1:2
+    p = probabilities(OrdinalPatterns{m}(d), x)
+    @test complexity(c, p) ≈ stat_op(x; chart_choice=c, m=m, d=d)[1]
+  end
   # UpDownBalance is also defined for patterns of length 2
   for x in _cm_series(Xoshiro(4)), d in 1:3
     p = probabilities(OrdinalPatterns{2}(d), x)
@@ -103,8 +108,10 @@ end
 
 @testset "ComplexityMeasures: invalid input raises an error" begin
   x = randn(Xoshiro(8), 100)
-  @test_throws ArgumentError complexity(Persistence(), probabilities(OrdinalPatterns{4}(1), x))
-  @test_throws ArgumentError complexity(UpDownScaling(), probabilities(OrdinalPatterns{2}(1), x))
+  @test_throws ArgumentError complexity(Persistence(), probabilities(OrdinalPatterns{2}(1), x))
+  for c in (RotationalAsymmetry(), UpDownScaling()), m in (2, 4)
+    @test_throws ArgumentError complexity(c, probabilities(OrdinalPatterns{m}(1), x))
+  end
   @test_throws ArgumentError complexity(Persistence(), Probabilities([0.5, 0.5]))
   @test_throws ArgumentError complexity(DistanceToWhiteNoise(), Probabilities([0.5, 0.5]))
 end
