@@ -8,6 +8,9 @@ cd(dirname(@__DIR__))
 # Regenerate the reference pages from the docstrings only. `quarto_build_site`
 # would additionally rewrite `docs/_quarto.yml` with `force=true` and thereby
 # discard the hand-curated navbar and sidebar.
+#
+# QuartoDocBuilder is pinned to 0.4.0 in `docs/Project.toml`. From version 0.5.0 on,
+# `quarto_rebuild_reference` also rewrites `docs/_quarto.yml`.
 quarto_rebuild_reference(StatsOrdinalPatterns)
 
 # The docstrings use Documenter's cross reference syntax [`name`](@ref). Quarto does not

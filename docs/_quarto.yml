@@ -38,6 +38,12 @@ website:
         href: page_files/sop.qmd
       - text: "Generalized Ordinal Patterns"
         href: page_files/gop_tutorials.qmd
+      - text: "R and Python"
+        menu:
+          - text: "Using the package from R"
+            href: page_files/r_tutorial.qmd
+          - text: "Using the package from Python"
+            href: page_files/python_tutorial.qmd
       - text: "API"
         href: page_files/api_reference.qmd
       - text: "ComplexityMeasures.jl API"
@@ -157,6 +163,14 @@ website:
         #- page_files/op_dependence.qmd
         #- page_files/op_changepoint.qmd
         #- page_files/op_replication.qmd
+    - title: "R and Python"
+      style: "docked"
+      background: light
+      contents:
+        - text: "From R"
+          href: page_files/r_tutorial.qmd
+        - text: "From Python"
+          href: page_files/python_tutorial.qmd
 
   page-footer: "Website generated with [Quarto](https://quarto.org/) and [QuartoDocBuilder.jl](https://github.com/vituri/QuartoDocBuilder.jl)"
 

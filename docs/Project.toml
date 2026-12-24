@@ -25,5 +25,8 @@ StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
 StatsOrdinalPatterns = "8611b07d-f603-454a-913b-9db0632d0769"
 
 [sources]
-QuartoDocBuilder = {rev = "main", url = "https://github.com/vituri/QuartoDocBuilder.jl"}
+QuartoDocBuilder = {rev = "v0.4.0", url = "https://github.com/vituri/QuartoDocBuilder.jl"}
 StatsOrdinalPatterns = {path = "/home/adaemmerp/Dropbox/Greifswald/Forschung/Mit_PWitten_CWeiss/StatsOrdinalPatterns/"}
+
+[compat]
+QuartoDocBuilder = "=0.4.0"
