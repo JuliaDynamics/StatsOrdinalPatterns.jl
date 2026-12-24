@@ -700,7 +700,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><a href="../reference/Persistence.html"><code>Persistence()</code></a> in the first two rows stands for any of the four statistics of <span class="citation" data-cites="bandt2019">Bandt (<a href="#ref-bandt2019" role="doc-biblioref">2019</a>)</span>: <a href="../reference/UpDownBalance.html"><code>UpDownBalance</code></a>, <a href="../reference/Persistence.html"><code>Persistence</code></a>, <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry</code></a> and <a href="../reference/UpDownScaling.html"><code>UpDownScaling</code></a>. They require patterns of length 3, and <a href="../reference/UpDownBalance.html"><code>UpDownBalance</code></a> also accepts length 2. <a href="../reference/TauTilde.html"><code>TauTilde()</code></a> stands for any of the SOP statistics <a href="../reference/TauHat.html"><code>TauHat</code></a>, <a href="../reference/KappaHat.html"><code>KappaHat</code></a>, <a href="../reference/TauTilde.html"><code>TauTilde</code></a> and <a href="../reference/KappaTilde.html"><code>KappaTilde</code></a>.</p>
+<p><a href="../reference/Persistence.html"><code>Persistence()</code></a> in the first two rows stands for any of the four statistics of <span class="citation" data-cites="bandt2019">Bandt (<a href="#ref-bandt2019" role="doc-biblioref">2019</a>)</span>: <a href="../reference/UpDownBalance.html"><code>UpDownBalance</code></a>, <a href="../reference/Persistence.html"><code>Persistence</code></a>, <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry</code></a> and <a href="../reference/UpDownScaling.html"><code>UpDownScaling</code></a>. The table uses patterns of length 3. <a href="../reference/Persistence.html"><code>Persistence</code></a> also accepts longer patterns, and <a href="../reference/UpDownBalance.html"><code>UpDownBalance</code></a> accepts every length from 2. The other two require length 3. <a href="../reference/TauTilde.html"><code>TauTilde()</code></a> stands for any of the SOP statistics <a href="../reference/TauHat.html"><code>TauHat</code></a>, <a href="../reference/KappaHat.html"><code>KappaHat</code></a>, <a href="../reference/TauTilde.html"><code>TauTilde</code></a> and <a href="../reference/KappaTilde.html"><code>KappaTilde</code></a>.</p>
 </section>
 <section id="the-statistics-of-bandt-2019" class="level2">
 <h2 class="anchored" data-anchor-id="the-statistics-of-bandt-2019">The statistics of Bandt (2019)</h2>
@@ -713,16 +713,25 @@ window.Quarto = {
 <pre><code>(complexity_route = -0.018817204301075252, stat_op_route = -0.018817204301075252)</code></pre>
 </div>
 </div>
+<p>Longer patterns work the same way for <a href="../reference/Persistence.html"><code>Persistence</code></a> and <a href="../reference/UpDownBalance.html"><code>UpDownBalance</code></a>:</p>
+<div id="6" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="fu">probabilities</span>(<span class="fu">OrdinalPatterns</span><span class="dt">{4}</span>(<span class="fl">1</span>), x)   <span class="co"># patterns of length 4, delay 1</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>(complexity_route<span class="op">=</span><span class="fu">complexity</span>(<span class="fu">Persistence</span>(), p),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a> stat_op_route<span class="op">=</span><span class="fu">stat_op</span>(x; chart_choice<span class="op">=</span><span class="fu">Persistence</span>(), m<span class="op">=</span><span class="fl">4</span>, d<span class="op">=</span><span class="fl">1</span>)[<span class="fl">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>(complexity_route = 0.03135479543930249, stat_op_route = 0.03135479543930249)</code></pre>
+</div>
+</div>
 </section>
 <section id="entropy-statistics" class="level2">
 <h2 class="anchored" data-anchor-id="entropy-statistics">Entropy statistics</h2>
 <p><a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon</code></a> and <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy"><code>ShannonExtropy</code></a> are information measures of ComplexityMeasures.jl, so <code>information</code> computes them directly:</p>
-<div id="6" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>o <span class="op">=</span> <span class="fu">OrdinalPatterns</span><span class="dt">{3}</span>(<span class="fl">1</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>[(statistic<span class="op">=</span>name,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  information_route<span class="op">=</span><span class="fu">information</span>(<span class="cn">e</span>, o, x),</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  stat_op_route<span class="op">=</span><span class="fu">stat_op</span>(x; chart_choice<span class="op">=</span><span class="cn">e</span>, m<span class="op">=</span><span class="fl">3</span>, d<span class="op">=</span><span class="fl">1</span>)[<span class="fl">1</span>])</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a> for (name, <span class="cn">e</span>) <span class="kw">in</span> ((<span class="st">"H"</span>, <span class="fu">Shannon</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>))), (<span class="st">"H_ex"</span>, <span class="fu">ShannonExtropy</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>))))]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="8" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>o <span class="op">=</span> <span class="fu">OrdinalPatterns</span><span class="dt">{3}</span>(<span class="fl">1</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>[(statistic<span class="op">=</span>name,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  information_route<span class="op">=</span><span class="fu">information</span>(<span class="cn">e</span>, o, x),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  stat_op_route<span class="op">=</span><span class="fu">stat_op</span>(x; chart_choice<span class="op">=</span><span class="cn">e</span>, m<span class="op">=</span><span class="fl">3</span>, d<span class="op">=</span><span class="fl">1</span>)[<span class="fl">1</span>])</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a> for (name, <span class="cn">e</span>) <span class="kw">in</span> ((<span class="st">"H"</span>, <span class="fu">Shannon</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>))), (<span class="st">"H_ex"</span>, <span class="fu">ShannonExtropy</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>))))]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>2-element Vector{@NamedTuple{statistic::String, information_route::Float64, stat_op_route::Float64}}:
  (statistic = "H", information_route = 1.785891169486249, stat_op_route = 1.785891169486249)
@@ -734,10 +743,10 @@ window.Quarto = {
 <section id="the-distance-to-white-noise" class="level2">
 <h2 class="anchored" data-anchor-id="the-distance-to-white-noise">The distance to white noise</h2>
 <p><a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise</code></a> is a complexity measure and accepts any pattern length:</p>
-<div id="8" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="fu">probabilities</span>(<span class="fu">OrdinalPatterns</span><span class="dt">{4}</span>(<span class="fl">1</span>), x)   <span class="co"># patterns of length 4, delay 1</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>(complexity_route<span class="op">=</span><span class="fu">complexity</span>(<span class="fu">DistanceToWhiteNoise</span>(), p),</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a> stat_op_route<span class="op">=</span><span class="fu">stat_op</span>(x; chart_choice<span class="op">=</span><span class="fu">DistanceToWhiteNoise</span>(), m<span class="op">=</span><span class="fl">4</span>, d<span class="op">=</span><span class="fl">1</span>)[<span class="fl">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="10" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="fu">probabilities</span>(<span class="fu">OrdinalPatterns</span><span class="dt">{4}</span>(<span class="fl">1</span>), x)   <span class="co"># patterns of length 4, delay 1</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>(complexity_route<span class="op">=</span><span class="fu">complexity</span>(<span class="fu">DistanceToWhiteNoise</span>(), p),</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a> stat_op_route<span class="op">=</span><span class="fu">stat_op</span>(x; chart_choice<span class="op">=</span><span class="fu">DistanceToWhiteNoise</span>(), m<span class="op">=</span><span class="fl">4</span>, d<span class="op">=</span><span class="fl">1</span>)[<span class="fl">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>(complexity_route = 0.001833772588583142, stat_op_route = 0.001833772588583142)</code></pre>
 </div>
@@ -746,10 +755,10 @@ window.Quarto = {
 <section id="spatial-ordinal-patterns" class="level2">
 <h2 class="anchored" data-anchor-id="spatial-ordinal-patterns">Spatial ordinal patterns</h2>
 <p>For a matrix, <code>complexity</code> computes the SOP statistics of <span class="citation" data-cites="weiss2024b">Weiß and Kim (<a href="#ref-weiss2024b" role="doc-biblioref">2024</a>)</span> with the classical SOP classification at delays <span class="math inline">\((1, 1)\)</span>:</p>
-<div id="10" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">rand</span>(<span class="fl">20</span>, <span class="fl">20</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>(complexity_route<span class="op">=</span><span class="fu">complexity</span>(<span class="fu">TauTilde</span>(), X),</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a> stat_sop_route<span class="op">=</span><span class="fu">stat_sop</span>(X, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span><span class="fu">TauTilde</span>())[<span class="fl">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="12" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">rand</span>(<span class="fl">20</span>, <span class="fl">20</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>(complexity_route<span class="op">=</span><span class="fu">complexity</span>(<span class="fu">TauTilde</span>(), X),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a> stat_sop_route<span class="op">=</span><span class="fu">stat_sop</span>(X, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span><span class="fu">TauTilde</span>())[<span class="fl">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>(complexity_route = 0.0018467220683287544, stat_sop_route = 0.0018467220683287544)</code></pre>
 </div>

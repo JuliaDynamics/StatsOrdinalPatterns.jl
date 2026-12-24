@@ -241,7 +241,9 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">RotationalAsymmetry</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chart choice for the γ-chart (rotational asymmetry) by Bandt (2019), Equation (5). For pattern length <code>m = 3</code>, the statistic is <span class="math inline">\(\hat{\gamma} = \hat{p}_3 + \hat{p}_5 - \hat{p}_2 - \hat{p}_4\)</span>.</p>
+<p>Chart choice for the γ-chart (rotational asymmetry) by Bandt (2019), Equation (5). The statistic is defined for pattern length <code>m = 3</code> only:</p>
+<p><span class="math inline">\(\hat{\gamma} = \hat{p}_3 + \hat{p}_5 - \hat{p}_2 - \hat{p}_4\)</span></p>
+<p>Any other pattern length raises an <code>ArgumentError</code>.</p>
 </div>
 </div>
 </div>

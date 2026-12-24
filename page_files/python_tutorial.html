@@ -351,7 +351,7 @@ Shannon                 1.7694    1.7828   6.15e-04  True</code></pre>
 </section>
 <section id="bootstrap-version" class="level3">
 <h3 class="anchored" data-anchor-id="bootstrap-version">Bootstrap version</h3>
-<p>The function <a href="../reference/test_op_bootstrap.html"><code>test_op_bootstrap()</code></a> needs the number of bootstrap replications as its second argument. It also works for pattern lengths <code>m</code> above 3. There, use <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a>, <code>Shannon()</code>, or <code>ShannonExtropy()</code>, because the other statistics are defined through the six patterns of length 3. The example uses <code>m = 4</code>. There are two differences to the calls above:</p>
+<p>The function <a href="../reference/test_op_bootstrap.html"><code>test_op_bootstrap()</code></a> needs the number of bootstrap replications as its second argument. It also works for pattern lengths <code>m</code> above 3. Only <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry()</code></a> and <a href="../reference/UpDownScaling.html"><code>UpDownScaling()</code></a> require <code>m = 3</code> and raise an error for other lengths. The example uses <code>m = 4</code>. There are two differences to the calls above:</p>
 <ul>
 <li>The function only accepts a Julia vector. The call <code>jl.collect()</code> copies the NumPy array into one.</li>
 <li>The resampling happens in Julia, so a seed in NumPy has no effect on it. Set the seed in Julia instead.</li>

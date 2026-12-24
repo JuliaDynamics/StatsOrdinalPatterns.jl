@@ -241,7 +241,11 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Persistence</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chart choice for the τ-chart (persistence) by Bandt (2019), Equation (4). For pattern length <code>m = 3</code>, the statistic is <span class="math inline">\(\hat{\tau} = \hat{p}_1 + \hat{p}_6 - 1/3\)</span>, based on the relative frequencies of the two monotone patterns.</p>
+<p>Chart choice for the τ-chart (persistence) by Bandt (2019), Equation (4). The statistic is the relative frequency of the two monotone patterns minus its expected value <code>2 / m!</code> for i.i.d. data. It is available for every pattern length <code>m ≥ 3</code>:</p>
+<p><span class="math inline">\(\hat{\tau} = \hat{p}_1 + \hat{p}_{m!} - 2/m!\)</span></p>
+<p>The patterns are ordered by their Lehmer index (see <a href="../reference/perm_to_lehm_idx.html"><code>perm_to_lehm_idx</code></a>), so the increasing pattern is always the first and the decreasing pattern always the last of the <code>m!</code> patterns. For <code>m = 3</code>, this is the statistic <span class="math inline">\(\hat{p}_1 + \hat{p}_6 - 1/3\)</span> of Bandt (2019). For <code>m = 2</code>, both patterns are monotone and the statistic would always be 0, so this length raises an <code>ArgumentError</code>.</p>
+<p>The asymptotic test is available for <code>m = 3</code>. Use <a href="../reference/test_op_bootstrap.html"><code>test_op_bootstrap</code></a> for longer patterns. Monotone patterns become rare for large <code>m</code>, so long patterns need long time series.</p>
+<p>The charts for generalized ordinal patterns use another statistic with this chart choice, see <a href="../reference/chart_stat_gop.html"><code>chart_stat_gop</code></a>.</p>
 </div>
 </div>
 </div>

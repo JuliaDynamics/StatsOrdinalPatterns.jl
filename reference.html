@@ -275,7 +275,7 @@ window.Quarto = {
 <hr>
 <p><a href="./reference/UpDownBalance.html">UpDownBalance()</a></p>
 <blockquote class="blockquote">
-<p>Chart choice for the β-chart (up-down balance) by Bandt (2019), Equation (3). For pattern length <code>m = 3</code>, the statistic is <span class="math inline">\(\hat{\beta} = \hat{p}_1 - \hat{p}_6\)</span>, based on the relative frequencies of t…</p>
+<p>Chart choice for the β-chart (up-down balance) by Bandt (2019), Equation (3). The statistic is the relative frequency of the increasing pattern minus the relative frequency of the decreasing pattern. …</p>
 </blockquote>
 <hr>
 <p><a href="./reference/crit_val_op.html">crit_val_op(chart_choice, m, n_patterns; alpha=0.05)</a></p>
@@ -485,7 +485,7 @@ window.Quarto = {
 <hr>
 <p><a href="./reference/Persistence.html">Persistence()</a></p>
 <blockquote class="blockquote">
-<p>Chart choice for the τ-chart (persistence) by Bandt (2019), Equation (4). For pattern length <code>m = 3</code>, the statistic is <span class="math inline">\(\hat{\tau} = \hat{p}_1 + \hat{p}_6 - 1/3\)</span>, based on the relative frequencies of …</p>
+<p>Chart choice for the τ-chart (persistence) by Bandt (2019), Equation (4). The statistic is the relative frequency of the two monotone patterns minus its expected value <code>2 / m!</code> for i.i.d. data. It is …</p>
 </blockquote>
 <hr>
 <p><a href="./reference/arl_kappa_ic.html">arl_kappa_ic(qual_dgp, lam, cl, reps; chart_choice, rl_max=typemax(Int))</a></p>
@@ -845,7 +845,7 @@ window.Quarto = {
 <hr>
 <p><a href="./reference/RotationalAsymmetry.html">RotationalAsymmetry()</a></p>
 <blockquote class="blockquote">
-<p>Chart choice for the γ-chart (rotational asymmetry) by Bandt (2019), Equation (5). For pattern length <code>m = 3</code>, the statistic is <span class="math inline">\(\hat{\gamma} = \hat{p}_3 + \hat{p}_5 - \hat{p}_2 - \hat{p}_4\)</span>.</p>
+<p>Chart choice for the γ-chart (rotational asymmetry) by Bandt (2019), Equation (5). The statistic is defined for pattern length <code>m = 3</code> only:</p>
 </blockquote>
 <hr>
 <p><a href="./reference/rl_kappa_oc.html">rl_kappa_oc(lam, cl, p_reps, qual_dgp, qual_dgp_dist, qual_null_dist, chart_choice, rl_max=typemax(Int))</a></p>
@@ -915,7 +915,7 @@ window.Quarto = {
 <hr>
 <p><a href="./reference/UpDownScaling.html">UpDownScaling()</a></p>
 <blockquote class="blockquote">
-<p>Chart choice for the δ-chart (up-down scaling) by Bandt (2019), Equation (6). For pattern length <code>m = 3</code>, the statistic is <span class="math inline">\(\hat{\delta} = \hat{p}_2 + \hat{p}_3 - \hat{p}_4 - \hat{p}_5\)</span>.</p>
+<p>Chart choice for the δ-chart (up-down scaling) by Bandt (2019), Equation (6). The statistic is defined for pattern length <code>m = 3</code> only:</p>
 </blockquote>
 <hr>
 <p><a href="./reference/arl_op_ic.html">arl_op_ic(op_dgp, lam, cl, reps=10_000; chart_choice, d=1, m=3, ced=false, ad=100, rl_max=typemax(Int))</a></p>

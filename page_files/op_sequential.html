@@ -376,7 +376,7 @@ window.Quarto = {
 </section>
 <section id="alarm-rules" class="level2">
 <h2 class="anchored" data-anchor-id="alarm-rules">Alarm rules</h2>
-<p>The same seven statistics as in the classical tests are available; the alarm rule follows the direction of the statistic.</p>
+<p>The same seven statistics as in the classical tests are available; the alarm rule follows the direction of the statistic. <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry()</code></a> and <a href="../reference/UpDownScaling.html"><code>UpDownScaling()</code></a> require <code>m = 3</code>, and <a href="../reference/Persistence.html"><code>Persistence()</code></a> requires <code>m ≥ 3</code> (see <a href="../page_files/op_tutorial.html#sec-pattern-length">Pattern length</a>).</p>
 <div style="font-size: 0.82em;">
 <table class="caption-top table">
 <colgroup>
@@ -530,7 +530,7 @@ Trace:
 <div id="8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">arl_op_ic</span>(ic, lam, cl, <span class="fl">10_000</span>; chart_choice<span class="op">=</span><span class="fu">Persistence</span>(), m<span class="op">=</span>m, d<span class="op">=</span>d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>(371.6989, 3.5936007124452556)</code></pre>
+<pre><code>(375.9788, 3.695736966049968)</code></pre>
 </div>
 </div>
 <p>The returned tuple is <code>(ARL, standard error)</code>; the ARL is within a few standard errors of <code>L0</code>.</p>
@@ -579,38 +579,38 @@ Trace:
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: left;">AR(1), α = 0.1</td>
-<td style="text-align: right;">270.57</td>
-<td style="text-align: right;">2.602</td>
+<td style="text-align: right;">273.52</td>
+<td style="text-align: right;">2.682</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
 <td style="text-align: left;">AR(1), α = 0.25</td>
-<td style="text-align: right;">162.73</td>
-<td style="text-align: right;">1.532</td>
+<td style="text-align: right;">162.28</td>
+<td style="text-align: right;">1.547</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
 <td style="text-align: left;">AR(1), α = 0.5</td>
-<td style="text-align: right;">77.26</td>
-<td style="text-align: right;">0.693</td>
+<td style="text-align: right;">76.93</td>
+<td style="text-align: right;">0.696</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
 <td style="text-align: left;">MA(1), α = 0.5</td>
-<td style="text-align: right;">261.87</td>
-<td style="text-align: right;">2.575</td>
+<td style="text-align: right;">264.9</td>
+<td style="text-align: right;">2.565</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
 <td style="text-align: left;">TEAR(1), α = 0.5</td>
-<td style="text-align: right;">74.05</td>
-<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">72.65</td>
+<td style="text-align: right;">0.64</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
 <td style="text-align: left;">INAR(1), α = 0.5</td>
-<td style="text-align: right;">77.85</td>
-<td style="text-align: right;">0.705</td>
+<td style="text-align: right;">77.11</td>
+<td style="text-align: right;">0.68</td>
 </tr>
 </tbody>
 </table>
@@ -677,36 +677,36 @@ Trace:
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: left;">Persistence (τ)</td>
 <td style="text-align: right;">0.2533</td>
-<td style="text-align: right;">374.9</td>
-<td style="text-align: right;">163.9</td>
+<td style="text-align: right;">375.3</td>
+<td style="text-align: right;">161.5</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
 <td style="text-align: left;">UpDownBalance (β)</td>
 <td style="text-align: right;">0.3636</td>
-<td style="text-align: right;">369.5</td>
-<td style="text-align: right;">259.1</td>
+<td style="text-align: right;">375.2</td>
+<td style="text-align: right;">258.8</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
 <td style="text-align: left;">RotationalAsymmetry (γ)</td>
 <td style="text-align: right;">0.4059</td>
-<td style="text-align: right;">371.5</td>
-<td style="text-align: right;">426.8</td>
+<td style="text-align: right;">368.8</td>
+<td style="text-align: right;">419.6</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
 <td style="text-align: left;">DistanceToWhiteNoise (Δ)</td>
 <td style="text-align: right;">0.1114</td>
-<td style="text-align: right;">371.6</td>
-<td style="text-align: right;">211.2</td>
+<td style="text-align: right;">369.4</td>
+<td style="text-align: right;">215.7</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
 <td style="text-align: left;">Shannon entropy (H)</td>
 <td style="text-align: right;">1.46</td>
 <td style="text-align: right;">367.4</td>
-<td style="text-align: right;">280.1</td>
+<td style="text-align: right;">277.5</td>
 </tr>
 </tbody>
 </table>

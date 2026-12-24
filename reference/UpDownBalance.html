@@ -241,7 +241,10 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">UpDownBalance</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Chart choice for the β-chart (up-down balance) by Bandt (2019), Equation (3). For pattern length <code>m = 3</code>, the statistic is <span class="math inline">\(\hat{\beta} = \hat{p}_1 - \hat{p}_6\)</span>, based on the relative frequencies of the decreasing and increasing patterns.</p>
+<p>Chart choice for the β-chart (up-down balance) by Bandt (2019), Equation (3). The statistic is the relative frequency of the increasing pattern minus the relative frequency of the decreasing pattern. It is available for every pattern length <code>m ≥ 2</code>:</p>
+<p><span class="math inline">\(\hat{\beta} = \hat{p}_1 - \hat{p}_{m!}\)</span></p>
+<p>The patterns are ordered by their Lehmer index (see <a href="../reference/perm_to_lehm_idx.html"><code>perm_to_lehm_idx</code></a>), so the increasing pattern is always the first and the decreasing pattern always the last of the <code>m!</code> patterns. The statistic is 1 for an increasing and -1 for a decreasing time series. For <code>m = 3</code>, it is the statistic <span class="math inline">\(\hat{p}_1 - \hat{p}_6\)</span> of Bandt (2019).</p>
+<p>Asymptotic tests are available for <code>m = 2</code> and <code>m = 3</code>. Use <a href="../reference/test_op_bootstrap.html"><code>test_op_bootstrap</code></a> for longer patterns.</p>
 </div>
 </div>
 </div>
