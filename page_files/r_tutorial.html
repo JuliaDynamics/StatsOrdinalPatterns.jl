@@ -135,18 +135,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/op.html"> 
-<span class="menu-text">Ordinal Patterns</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-methods" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Methods</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-methods">    
+        <li>
+    <a class="dropdown-item" href="../page_files/op.html">
+ <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/sop.html"> 
-<span class="menu-text">Spatial Ordinal Patterns</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/gop_tutorials.html">
+ <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/gop_tutorials.html"> 
-<span class="menu-text">Generalized Ordinal Patterns</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/sop.html">
+ <span class="dropdown-text">Spatial ordinal patterns (images and grids)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../page_files/plotting.html">
+ <span class="dropdown-text">Plotting results</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-replications" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Replications</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
+        <li class="dropdown-header">Ordinal patterns</li>
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
+ <span class="dropdown-text">Weiß (2022)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
+ <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
+ <span class="dropdown-text">Adämmer and Weiß (2027)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Spatial ordinal patterns</li>
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_kim_2024.html">
+ <span class="dropdown-text">Weiß and Kim (2024)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_kim_2025.html">
+ <span class="dropdown-text">Weiß and Kim (2025)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_adammer_2026.html">
+ <span class="dropdown-text">Weiß and Adämmer (2026)</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">R and Python</span>
@@ -162,14 +208,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/api_reference.html"> 
-<span class="menu-text">API</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-api" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">API</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-api">    
+        <li>
+    <a class="dropdown-item" href="../page_files/api_reference.html">
+ <span class="dropdown-text">Overview</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/complexitymeasures_api.html"> 
-<span class="menu-text">ComplexityMeasures.jl API</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/complexitymeasures_api.html">
+ <span class="dropdown-text">ComplexityMeasures.jl</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/code_structure.html">
+ <span class="dropdown-text">Code structure</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -257,7 +314,7 @@ After changing an example, run it in R and paste the new output below it.
 <li>The result returns to R. Numbers, logicals, strings, and arrays of numbers become ordinary R values. A test result such as an <a href="../reference/OPTestResult.html"><code>OPTestResult</code></a> stays in Julia, and R receives a reference to it. You can print the reference and read its fields with <code>$</code>.</li>
 </ol>
 <p>The function <code>juliaImport()</code> loads a Julia package and returns its functions as an R environment. The Julia call <code>test_op(x; chart_choice=Persistence())</code> then looks like this in R:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-sketch code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>SOP<span class="sc">$</span><span class="fu">test_op</span>(x, <span class="at">chart_choice =</span> SOP<span class="sc">$</span><span class="fu">Persistence</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-sketch code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>StatsOP<span class="sc">$</span><span class="fu">test_op</span>(x, <span class="at">chart_choice =</span> StatsOP<span class="sc">$</span><span class="fu">Persistence</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="installation" class="level2">
 <h2 class="anchored" data-anchor-id="installation">Installation</h2>
@@ -279,7 +336,7 @@ After changing an example, run it in R and paste the new output below it.
 <section id="load-the-package" class="level3">
 <h3 class="anchored" data-anchor-id="load-the-package">Load the package</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JuliaConnectoR)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>SOP <span class="ot">&lt;-</span> <span class="fu">juliaImport</span>(<span class="st">"StatsOrdinalPatterns"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>StatsOP <span class="ot">&lt;-</span> <span class="fu">juliaImport</span>(<span class="st">"StatsOrdinalPatterns"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The first call starts Julia, which takes a few seconds. Later calls use the same process and are fast.</p>
 </section>
 <section id="simulate-data" class="level3">
@@ -292,7 +349,7 @@ After changing an example, run it in R and paste the new output below it.
 <section id="run-test_op" class="level3">
 <h3 class="anchored" data-anchor-id="run-test_op">Run <code>test_op()</code></h3>
 <p>The function <a href="../reference/test_op.html"><code>test_op()</code></a> tests the null hypothesis of an i.i.d. process against serial dependence. The argument <code>chart_choice</code> selects the test statistic. Here we use <a href="../reference/Persistence.html"><code>Persistence()</code></a>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>SOP<span class="sc">$</span><span class="fu">test_op</span>(x_iid, <span class="at">chart_choice =</span> SOP<span class="sc">$</span><span class="fu">Persistence</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>StatsOP<span class="sc">$</span><span class="fu">test_op</span>(x_iid, <span class="at">chart_choice =</span> StatsOP<span class="sc">$</span><span class="fu">Persistence</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>&lt;Julia object of type StatsOrdinalPatterns.OPTestResult{StatsOrdinalPatterns.Persistence}&gt;
 OPTestResult
   Chart:            Persistence()
@@ -302,7 +359,7 @@ OPTestResult
     Critical value: 0.037
     p-value:        0.9154
     Reject H₀:      false</code></pre>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> SOP<span class="sc">$</span><span class="fu">test_op</span>(x_ar1, <span class="at">chart_choice =</span> SOP<span class="sc">$</span><span class="fu">Persistence</span>())</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> StatsOP<span class="sc">$</span><span class="fu">test_op</span>(x_ar1, <span class="at">chart_choice =</span> StatsOP<span class="sc">$</span><span class="fu">Persistence</span>())</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>res</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>&lt;Julia object of type StatsOrdinalPatterns.OPTestResult{StatsOrdinalPatterns.Persistence}&gt;
 OPTestResult
@@ -331,14 +388,14 @@ OPTestResult
 <h3 class="anchored" data-anchor-id="compare-several-statistics">Compare several statistics</h3>
 <p>The test statistics can be collected in a list. The following code applies four of them to the AR(1) series and stores the results in a data frame.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>charts <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Persistence          =</span> SOP<span class="sc">$</span><span class="fu">Persistence</span>(),</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">UpDownBalance        =</span> SOP<span class="sc">$</span><span class="fu">UpDownBalance</span>(),</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">DistanceToWhiteNoise =</span> SOP<span class="sc">$</span><span class="fu">DistanceToWhiteNoise</span>(),</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Shannon              =</span> SOP<span class="sc">$</span><span class="fu">Shannon</span>(<span class="at">base =</span> <span class="fu">exp</span>(<span class="dv">1</span>))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Persistence          =</span> StatsOP<span class="sc">$</span><span class="fu">Persistence</span>(),</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">UpDownBalance        =</span> StatsOP<span class="sc">$</span><span class="fu">UpDownBalance</span>(),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">DistanceToWhiteNoise =</span> StatsOP<span class="sc">$</span><span class="fu">DistanceToWhiteNoise</span>(),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Shannon              =</span> StatsOP<span class="sc">$</span><span class="fu">Shannon</span>(<span class="at">base =</span> <span class="fu">exp</span>(<span class="dv">1</span>))</span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>rows <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">names</span>(charts), <span class="cf">function</span>(name) {</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> SOP<span class="sc">$</span><span class="fu">test_op</span>(x_ar1, <span class="at">chart_choice =</span> charts[[name]])</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> StatsOP<span class="sc">$</span><span class="fu">test_op</span>(x_ar1, <span class="at">chart_choice =</span> charts[[name]])</span>
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
 <span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">statistic =</span> name,</span>
 <span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">value     =</span> <span class="fu">round</span>(r<span class="sc">$</span>stat, <span class="dv">4</span>),</span>
@@ -361,7 +418,7 @@ OPTestResult
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>Random <span class="ot">&lt;-</span> <span class="fu">juliaImport</span>(<span class="st">"Random"</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(Random<span class="sc">$</span><span class="st">`</span><span class="at">seed!</span><span class="st">`</span>(<span class="dv">42</span>L))</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>boot <span class="ot">&lt;-</span> SOP<span class="sc">$</span><span class="fu">test_op_bootstrap</span>(x_ar1, <span class="dv">1000</span>L, <span class="at">chart_choice =</span> SOP<span class="sc">$</span><span class="fu">DistanceToWhiteNoise</span>(), <span class="at">m =</span> <span class="dv">4</span>L)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>boot <span class="ot">&lt;-</span> StatsOP<span class="sc">$</span><span class="fu">test_op_bootstrap</span>(x_ar1, <span class="dv">1000</span>L, <span class="at">chart_choice =</span> StatsOP<span class="sc">$</span><span class="fu">DistanceToWhiteNoise</span>(), <span class="at">m =</span> <span class="dv">4</span>L)</span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>boot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre class="text"><code>&lt;Julia object of type StatsOrdinalPatterns.OPTestResultBoot{StatsOrdinalPatterns.DistanceToWhiteNoise}&gt;
 OPTestResultBoot
@@ -382,7 +439,7 @@ OPTestResultBoot
 <h2 class="anchored" data-anchor-id="things-to-know">Things to know</h2>
 <ul>
 <li><strong>Integers need an <code>L</code>.</strong> Julia distinguishes integers from floating point numbers. Write <code>m = 3L</code>, <code>d = 1L</code>, and <code>1000L</code>. With <code>m = 3</code>, R sends a floating point number and Julia raises a <code>TypeError</code>.</li>
-<li><strong>Pass numeric vectors.</strong> Convert <code>ts</code> objects and data frame columns with <code>as.numeric()</code>. For spatial data, pass a numeric matrix, for example <code>SOP$test_sop(img, 1L, 1L, chart_choice = SOP$TauTilde())</code>.</li>
+<li><strong>Pass numeric vectors.</strong> Convert <code>ts</code> objects and data frame columns with <code>as.numeric()</code>. For spatial data, pass a numeric matrix, for example <code>StatsOP$test_StatsOP(img, 1L, 1L, chart_choice = StatsOP$TauTilde())</code>.</li>
 <li><strong>Remove missing values first.</strong> The tests expect a complete series without <code>NA</code>.</li>
 <li><strong>Function names with <code>!</code> need backticks</strong>, as in <code>Random$`seed!`(42L)</code>.</li>
 <li><strong>Use several threads for simulations.</strong> The functions that start with <code>arl_</code> and <code>cl_</code> run in parallel. Call <code>Sys.setenv(JULIA_NUM_THREADS = "auto")</code> before the first call to Julia.</li>

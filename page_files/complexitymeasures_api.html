@@ -90,7 +90,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../reference/AAR1.html" rel="next">
+<link href="../page_files/code_structure.html" rel="next">
 <link href="../page_files/api_reference.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -184,18 +184,64 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/op.html"> 
-<span class="menu-text">Ordinal Patterns</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-methods" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Methods</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-methods">    
+        <li>
+    <a class="dropdown-item" href="../page_files/op.html">
+ <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/sop.html"> 
-<span class="menu-text">Spatial Ordinal Patterns</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/gop_tutorials.html">
+ <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/gop_tutorials.html"> 
-<span class="menu-text">Generalized Ordinal Patterns</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/sop.html">
+ <span class="dropdown-text">Spatial ordinal patterns (images and grids)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../page_files/plotting.html">
+ <span class="dropdown-text">Plotting results</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-replications" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Replications</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
+        <li class="dropdown-header">Ordinal patterns</li>
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
+ <span class="dropdown-text">Weiß (2022)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
+ <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
+ <span class="dropdown-text">Adämmer and Weiß (2027)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Spatial ordinal patterns</li>
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_kim_2024.html">
+ <span class="dropdown-text">Weiß and Kim (2024)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_kim_2025.html">
+ <span class="dropdown-text">Weiß and Kim (2025)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_adammer_2026.html">
+ <span class="dropdown-text">Weiß and Adämmer (2026)</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">R and Python</span>
@@ -211,14 +257,25 @@ window.Quarto = {
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link active" href="../page_files/api_reference.html" aria-current="page"> 
-<span class="menu-text">API</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-api" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">API</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-api">    
+        <li>
+    <a class="dropdown-item" href="../page_files/api_reference.html">
+ <span class="dropdown-text">Overview</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/complexitymeasures_api.html"> 
-<span class="menu-text">ComplexityMeasures.jl API</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/complexitymeasures_api.html">
+ <span class="dropdown-text">ComplexityMeasures.jl</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/code_structure.html">
+ <span class="dropdown-text">Code structure</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -254,6 +311,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../page_files/complexitymeasures_api.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">ComplexityMeasures.jl API</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/code_structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Code structure</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -1276,8 +1339,8 @@ Weiß, Christian H, and Hee-Young Kim. 2024. <span>“Using Spatial Ordinal Patt
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../reference/AAR1.html" class="pagination-link" aria-label="AAR1">
-        <span class="nav-page-text">AAR1</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../page_files/code_structure.html" class="pagination-link" aria-label="Code structure">
+        <span class="nav-page-text">Code structure</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

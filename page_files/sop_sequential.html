@@ -187,18 +187,64 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/op.html"> 
-<span class="menu-text">Ordinal Patterns</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-methods" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Methods</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-methods">    
+        <li>
+    <a class="dropdown-item" href="../page_files/op.html">
+ <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../page_files/sop.html" aria-current="page"> 
-<span class="menu-text">Spatial Ordinal Patterns</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/gop_tutorials.html">
+ <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/gop_tutorials.html"> 
-<span class="menu-text">Generalized Ordinal Patterns</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/sop.html">
+ <span class="dropdown-text">Spatial ordinal patterns (images and grids)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../page_files/plotting.html">
+ <span class="dropdown-text">Plotting results</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-replications" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Replications</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
+        <li class="dropdown-header">Ordinal patterns</li>
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
+ <span class="dropdown-text">Weiß (2022)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
+ <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
+ <span class="dropdown-text">Adämmer and Weiß (2027)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Spatial ordinal patterns</li>
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_kim_2024.html">
+ <span class="dropdown-text">Weiß and Kim (2024)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_kim_2025.html">
+ <span class="dropdown-text">Weiß and Kim (2025)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_adammer_2026.html">
+ <span class="dropdown-text">Weiß and Adämmer (2026)</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">R and Python</span>
@@ -214,14 +260,25 @@ window.Quarto = {
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/api_reference.html"> 
-<span class="menu-text">API</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-api" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">API</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-api">    
+        <li>
+    <a class="dropdown-item" href="../page_files/api_reference.html">
+ <span class="dropdown-text">Overview</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/complexitymeasures_api.html"> 
-<span class="menu-text">ComplexityMeasures.jl API</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/complexitymeasures_api.html">
+ <span class="dropdown-text">ComplexityMeasures.jl</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/code_structure.html">
+ <span class="dropdown-text">Code structure</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -501,7 +558,7 @@ Trace:
 <div id="8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">arl_sop_ic</span>(ic, lam, cl, d1, d2, <span class="fl">5_000</span>; chart_choice<span class="op">=</span><span class="fu">TauTilde</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>(366.4884, 5.077100598095791)</code></pre>
+<pre><code>(365.3372, 5.065530003669469)</code></pre>
 </div>
 </div>
 <p>The returned tuple is <code>(ARL, standard error)</code>; the ARL is within a few standard errors of <code>L0</code>.</p>
@@ -548,25 +605,25 @@ Trace:
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: left;">SAR(1,1), α = (0.1, 0.1, 0.0)</td>
-<td style="text-align: right;">17.62</td>
-<td style="text-align: right;">0.142</td>
+<td style="text-align: right;">17.55</td>
+<td style="text-align: right;">0.144</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
 <td style="text-align: left;">SAR(1,1), α = (0.2, 0.2, 0.0)</td>
-<td style="text-align: right;">6.93</td>
+<td style="text-align: right;">7.01</td>
 <td style="text-align: right;">0.035</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
 <td style="text-align: left;">SAR(1,1), α = (0.3, 0.3, 0.1)</td>
-<td style="text-align: right;">5.34</td>
+<td style="text-align: right;">5.35</td>
 <td style="text-align: right;">0.023</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
 <td style="text-align: left;">SQMA(1,1), β = (0.5, 0.3, 0.2)</td>
-<td style="text-align: right;">3.81</td>
+<td style="text-align: right;">3.78</td>
 <td style="text-align: right;">0.012</td>
 </tr>
 </tbody>
@@ -606,7 +663,7 @@ Trace:
 <p>Each image contributes one statistic, so <code>res.alarm</code> is the index of the first image at which the chart signals:</p>
 <div id="16" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>(first_alarm<span class="op">=</span>res.alarm, delay<span class="op">=</span>res.alarm <span class="op">-</span> T_change,</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a> stat_at_alarm<span class="op">=</span><span class="fu">round</span>(res.stats[res.alarm], digits<span class="op">=</span><span class="fl">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    stat_at_alarm<span class="op">=</span><span class="fu">round</span>(res.stats[res.alarm], digits<span class="op">=</span><span class="fl">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>(first_alarm = 23, delay = 3, stat_at_alarm = -0.0392)</code></pre>
 </div>
@@ -624,8 +681,8 @@ Trace:
 <p>If the images are spatially dependent also when the process is in control, <a href="../reference/cl_sop_bootstrap.html"><code>cl_sop_bootstrap</code></a> computes the limit from in-control Phase I images. The simulated chart then starts at the mean type frequencies of these images and is centered at their statistic. The monitoring function has to do the same and needs the Phase I images as <code>phase1</code>:</p>
 <div id="20" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">1</span>)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">smooth</span>(T) <span class="op">=</span> (z <span class="op">=</span> <span class="fu">randn</span>(M <span class="op">+</span> <span class="fl">1</span>, N <span class="op">+</span> <span class="fl">1</span>, T);</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    z[<span class="fl">1</span><span class="op">:</span>M, <span class="fl">1</span><span class="op">:</span>N, <span class="op">:</span>] <span class="op">.+</span> z[<span class="fl">2</span><span class="op">:</span>M<span class="op">+</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">:</span>N, <span class="op">:</span>] <span class="op">.+</span> z[<span class="fl">1</span><span class="op">:</span>M, <span class="fl">2</span><span class="op">:</span>N<span class="op">+</span><span class="fl">1</span>, <span class="op">:</span>] <span class="op">.+</span> z[<span class="fl">2</span><span class="op">:</span>M<span class="op">+</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">:</span>N<span class="op">+</span><span class="fl">1</span>, <span class="op">:</span>])</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">smooth</span>(T) <span class="op">=</span> (z<span class="op">=</span><span class="fu">randn</span>(M <span class="op">+</span> <span class="fl">1</span>, N <span class="op">+</span> <span class="fl">1</span>, T);</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    z[<span class="fl">1</span><span class="op">:</span>M, <span class="fl">1</span><span class="op">:</span>N, <span class="op">:</span>] <span class="op">.+</span> z[<span class="fl">2</span><span class="op">:</span>(M<span class="op">+</span><span class="fl">1</span>), <span class="fl">1</span><span class="op">:</span>N, <span class="op">:</span>] <span class="op">.+</span> z[<span class="fl">1</span><span class="op">:</span>M, <span class="fl">2</span><span class="op">:</span>(N<span class="op">+</span><span class="fl">1</span>), <span class="op">:</span>] <span class="op">.+</span> z[<span class="fl">2</span><span class="op">:</span>(M<span class="op">+</span><span class="fl">1</span>), <span class="fl">2</span><span class="op">:</span>(N<span class="op">+</span><span class="fl">1</span>), <span class="op">:</span>])</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>images_phase1 <span class="op">=</span> <span class="fu">smooth</span>(<span class="fl">500</span>)</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>cl_boot <span class="op">=</span> <span class="fu">cl_sop_bootstrap</span>(images_phase1, lam, <span class="fl">100.0</span>, <span class="fl">0.015</span>, d1, d2; seed<span class="op">=</span><span class="fl">42</span>)</span>

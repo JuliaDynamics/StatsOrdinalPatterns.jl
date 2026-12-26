@@ -186,18 +186,64 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../page_files/op.html" aria-current="page"> 
-<span class="menu-text">Ordinal Patterns</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-methods" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Methods</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-methods">    
+        <li>
+    <a class="dropdown-item" href="../page_files/op.html">
+ <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/sop.html"> 
-<span class="menu-text">Spatial Ordinal Patterns</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/gop_tutorials.html">
+ <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/gop_tutorials.html"> 
-<span class="menu-text">Generalized Ordinal Patterns</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/sop.html">
+ <span class="dropdown-text">Spatial ordinal patterns (images and grids)</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../page_files/plotting.html">
+ <span class="dropdown-text">Plotting results</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-replications" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Replications</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
+        <li class="dropdown-header">Ordinal patterns</li>
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
+ <span class="dropdown-text">Weiß (2022)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
+ <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
+ <span class="dropdown-text">Adämmer and Weiß (2027)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Spatial ordinal patterns</li>
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_kim_2024.html">
+ <span class="dropdown-text">Weiß and Kim (2024)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_kim_2025.html">
+ <span class="dropdown-text">Weiß and Kim (2025)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/sop_replication_weiss_adammer_2026.html">
+ <span class="dropdown-text">Weiß and Adämmer (2026)</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-and-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">R and Python</span>
@@ -213,14 +259,25 @@ window.Quarto = {
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/api_reference.html"> 
-<span class="menu-text">API</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-api" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">API</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-api">    
+        <li>
+    <a class="dropdown-item" href="../page_files/api_reference.html">
+ <span class="dropdown-text">Overview</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../page_files/complexitymeasures_api.html"> 
-<span class="menu-text">ComplexityMeasures.jl API</span></a>
+        <li>
+    <a class="dropdown-item" href="../page_files/complexitymeasures_api.html">
+ <span class="dropdown-text">ComplexityMeasures.jl</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/code_structure.html">
+ <span class="dropdown-text">Code structure</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -234,7 +291,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../page_files/op_replication_weiss_2022.html">Replications</a></li><li class="breadcrumb-item"><a href="../page_files/op_replication_adammer_weiss_2026.html">Adämmer and Weiß (2026)</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../page_files/op_replication_weiss_2022.html">Replications</a></li><li class="breadcrumb-item"><a href="../page_files/op_replication_adammer_weiss_2026.html">Adämmer and Weiß (2027)</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -291,7 +348,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_replication_adammer_weiss_2026.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Adämmer and Weiß (2026)</span></a>
+ <span class="menu-text">Adämmer and Weiß (2027)</span></a>
   </div>
 </li>
       </ul>
@@ -306,7 +363,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#replication-adämmer-and-weiß-2026" id="toc-replication-adämmer-and-weiß-2026" class="nav-link active" data-scroll-target="#replication-adämmer-and-weiß-2026">Replication: Adämmer and Weiß (2026)</a>
+  <li><a href="#replication-adämmer-and-weiß-2027" id="toc-replication-adämmer-and-weiß-2027" class="nav-link active" data-scroll-target="#replication-adämmer-and-weiß-2027">Replication: Adämmer and Weiß (2027)</a>
   <ul class="collapse">
   <li><a href="#libraries" id="toc-libraries" class="nav-link" data-scroll-target="#libraries">Libraries</a></li>
   <li><a href="#statistics-of-the-paper-and-their-types-in-the-package" id="toc-statistics-of-the-paper-and-their-types-in-the-package" class="nav-link" data-scroll-target="#statistics-of-the-paper-and-their-types-in-the-package">Statistics of the paper and their types in the package</a></li>
@@ -323,14 +380,14 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../page_files/op_replication_weiss_2022.html">Replications</a></li><li class="breadcrumb-item"><a href="../page_files/op_replication_adammer_weiss_2026.html">Adämmer and Weiß (2026)</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../page_files/op_replication_weiss_2022.html">Replications</a></li><li class="breadcrumb-item"><a href="../page_files/op_replication_adammer_weiss_2026.html">Adämmer and Weiß (2027)</a></li></ol></nav></header>
 
 
 
 
-<section id="replication-adämmer-and-weiß-2026" class="level1">
-<h1>Replication: Adämmer and Weiß (2026)</h1>
-<p>This page reproduces <strong>Table B.20</strong> in the appendix of <span class="citation" data-cites="adammer2026b">Adämmer and Weiß (<a href="#ref-adammer2026b" role="doc-biblioref">2026</a>)</span>: rejection rates of the seven Box-Ljung type ordinal pattern (BL-OP) tests with <span class="math inline">\(m = 3\)</span> and of the Box-Ljung test on the sample autocorrelations (BL-ACF) at level <span class="math inline">\(\alpha = 0.05\)</span>, for maximal delays <span class="math inline">\(w = 1, \ldots, 5\)</span> and sample sizes <span class="math inline">\(T\)</span>.</p>
+<section id="replication-adämmer-and-weiß-2027" class="level1">
+<h1>Replication: Adämmer and Weiß (2027)</h1>
+<p>This page reproduces <strong>Table B.20</strong> in the appendix of <span class="citation" data-cites="adammer2026b">Adämmer and Weiß (<a href="#ref-adammer2026b" role="doc-biblioref">2027</a>)</span>: rejection rates of the seven Box-Ljung type ordinal pattern (BL-OP) tests with <span class="math inline">\(m = 3\)</span> and of the Box-Ljung test on the sample autocorrelations (BL-ACF) at level <span class="math inline">\(\alpha = 0.05\)</span>, for maximal delays <span class="math inline">\(w = 1, \ldots, 5\)</span> and sample sizes <span class="math inline">\(T\)</span>.</p>
 <section id="libraries" class="level2">
 <h2 class="anchored" data-anchor-id="libraries">Libraries</h2>
 <div id="2" class="cell" data-message="false" data-execution_count="1">
@@ -547,39 +604,39 @@ window.Quarto = {
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">0.214</td>
-<td style="text-align: right;">0.179</td>
-<td style="text-align: right;">0.178</td>
-<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.219</td>
+<td style="text-align: right;">0.186</td>
+<td style="text-align: right;">0.185</td>
+<td style="text-align: right;">0.022</td>
 <td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.054</td>
 <td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.048</td>
 <td style="text-align: right;">0.059</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">250</td>
-<td style="text-align: right;">0.523</td>
-<td style="text-align: right;">0.496</td>
-<td style="text-align: right;">0.498</td>
-<td style="text-align: right;">0.027</td>
-<td style="text-align: right;">0.777</td>
-<td style="text-align: right;">0.058</td>
+<td style="text-align: right;">0.518</td>
+<td style="text-align: right;">0.487</td>
+<td style="text-align: right;">0.491</td>
+<td style="text-align: right;">0.028</td>
+<td style="text-align: right;">0.774</td>
+<td style="text-align: right;">0.059</td>
 <td style="text-align: right;">0.04</td>
-<td style="text-align: right;">0.066</td>
+<td style="text-align: right;">0.062</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">500</td>
-<td style="text-align: right;">0.849</td>
-<td style="text-align: right;">0.837</td>
-<td style="text-align: right;">0.839</td>
-<td style="text-align: right;">0.028</td>
-<td style="text-align: right;">0.964</td>
-<td style="text-align: right;">0.062</td>
-<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">0.845</td>
+<td style="text-align: right;">0.831</td>
+<td style="text-align: right;">0.833</td>
+<td style="text-align: right;">0.024</td>
+<td style="text-align: right;">0.968</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.046</td>
 <td style="text-align: right;">0.069</td>
 </tr>
 <tr class="dataRow even">
@@ -589,139 +646,139 @@ window.Quarto = {
 <td style="text-align: right;">0.993</td>
 <td style="text-align: right;">0.992</td>
 <td style="text-align: right;">0.992</td>
-<td style="text-align: right;">0.027</td>
-<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.026</td>
+<td style="text-align: right;">0.999</td>
 <td style="text-align: right;">0.057</td>
-<td style="text-align: right;">0.046</td>
-<td style="text-align: right;">0.063</td>
+<td style="text-align: right;">0.044</td>
+<td style="text-align: right;">0.065</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">0.224</td>
-<td style="text-align: right;">0.209</td>
-<td style="text-align: right;">0.208</td>
-<td style="text-align: right;">0.046</td>
-<td style="text-align: right;">0.517</td>
+<td style="text-align: right;">0.234</td>
+<td style="text-align: right;">0.217</td>
+<td style="text-align: right;">0.216</td>
 <td style="text-align: right;">0.049</td>
-<td style="text-align: right;">0.036</td>
-<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.515</td>
+<td style="text-align: right;">0.055</td>
+<td style="text-align: right;">0.041</td>
+<td style="text-align: right;">0.094</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">250</td>
-<td style="text-align: right;">0.59</td>
-<td style="text-align: right;">0.579</td>
-<td style="text-align: right;">0.579</td>
-<td style="text-align: right;">0.043</td>
-<td style="text-align: right;">0.881</td>
-<td style="text-align: right;">0.052</td>
-<td style="text-align: right;">0.044</td>
-<td style="text-align: right;">0.146</td>
+<td style="text-align: right;">0.582</td>
+<td style="text-align: right;">0.566</td>
+<td style="text-align: right;">0.567</td>
+<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">0.879</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">0.148</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">500</td>
-<td style="text-align: right;">0.913</td>
-<td style="text-align: right;">0.91</td>
-<td style="text-align: right;">0.91</td>
-<td style="text-align: right;">0.043</td>
-<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.914</td>
+<td style="text-align: right;">0.912</td>
+<td style="text-align: right;">0.911</td>
+<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">0.992</td>
 <td style="text-align: right;">0.056</td>
-<td style="text-align: right;">0.04</td>
-<td style="text-align: right;">0.237</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.238</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">1000</td>
-<td style="text-align: right;">0.999</td>
-<td style="text-align: right;">0.999</td>
-<td style="text-align: right;">0.999</td>
-<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">0.044</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">0.055</td>
 <td style="text-align: right;">0.042</td>
-<td style="text-align: right;">0.429</td>
+<td style="text-align: right;">0.42</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">9</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">0.215</td>
-<td style="text-align: right;">0.198</td>
-<td style="text-align: right;">0.198</td>
-<td style="text-align: right;">0.049</td>
-<td style="text-align: right;">0.477</td>
-<td style="text-align: right;">0.054</td>
-<td style="text-align: right;">0.043</td>
-<td style="text-align: right;">0.085</td>
+<td style="text-align: right;">0.218</td>
+<td style="text-align: right;">0.203</td>
+<td style="text-align: right;">0.202</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.481</td>
+<td style="text-align: right;">0.059</td>
+<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">0.09</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">250</td>
-<td style="text-align: right;">0.54</td>
-<td style="text-align: right;">0.526</td>
-<td style="text-align: right;">0.526</td>
-<td style="text-align: right;">0.049</td>
-<td style="text-align: right;">0.851</td>
-<td style="text-align: right;">0.054</td>
-<td style="text-align: right;">0.048</td>
-<td style="text-align: right;">0.134</td>
+<td style="text-align: right;">0.529</td>
+<td style="text-align: right;">0.517</td>
+<td style="text-align: right;">0.517</td>
+<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">0.848</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">0.133</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">500</td>
-<td style="text-align: right;">0.882</td>
+<td style="text-align: right;">0.881</td>
+<td style="text-align: right;">0.876</td>
 <td style="text-align: right;">0.877</td>
-<td style="text-align: right;">0.878</td>
-<td style="text-align: right;">0.044</td>
+<td style="text-align: right;">0.045</td>
 <td style="text-align: right;">0.988</td>
-<td style="text-align: right;">0.056</td>
-<td style="text-align: right;">0.041</td>
-<td style="text-align: right;">0.204</td>
+<td style="text-align: right;">0.058</td>
+<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">0.207</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1000</td>
-<td style="text-align: right;">0.998</td>
-<td style="text-align: right;">0.998</td>
-<td style="text-align: right;">0.998</td>
-<td style="text-align: right;">0.049</td>
+<td style="text-align: right;">0.997</td>
+<td style="text-align: right;">0.997</td>
+<td style="text-align: right;">0.997</td>
+<td style="text-align: right;">0.046</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.054</td>
-<td style="text-align: right;">0.048</td>
-<td style="text-align: right;">0.375</td>
+<td style="text-align: right;">0.053</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">0.368</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">13</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">0.201</td>
-<td style="text-align: right;">0.186</td>
-<td style="text-align: right;">0.184</td>
+<td style="text-align: right;">0.211</td>
+<td style="text-align: right;">0.195</td>
+<td style="text-align: right;">0.194</td>
 <td style="text-align: right;">0.058</td>
-<td style="text-align: right;">0.469</td>
-<td style="text-align: right;">0.056</td>
-<td style="text-align: right;">0.042</td>
-<td style="text-align: right;">0.084</td>
+<td style="text-align: right;">0.476</td>
+<td style="text-align: right;">0.058</td>
+<td style="text-align: right;">0.043</td>
+<td style="text-align: right;">0.083</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">14</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">250</td>
-<td style="text-align: right;">0.517</td>
-<td style="text-align: right;">0.507</td>
-<td style="text-align: right;">0.506</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">0.858</td>
+<td style="text-align: right;">0.499</td>
+<td style="text-align: right;">0.488</td>
+<td style="text-align: right;">0.487</td>
 <td style="text-align: right;">0.053</td>
+<td style="text-align: right;">0.852</td>
+<td style="text-align: right;">0.058</td>
 <td style="text-align: right;">0.044</td>
 <td style="text-align: right;">0.136</td>
 </tr>
@@ -729,53 +786,53 @@ window.Quarto = {
 <td class="rowLabel" style="text-align: right; font-weight: bold;">15</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">500</td>
+<td style="text-align: right;">0.871</td>
+<td style="text-align: right;">0.867</td>
 <td style="text-align: right;">0.868</td>
-<td style="text-align: right;">0.863</td>
-<td style="text-align: right;">0.864</td>
-<td style="text-align: right;">0.048</td>
-<td style="text-align: right;">0.99</td>
-<td style="text-align: right;">0.054</td>
-<td style="text-align: right;">0.041</td>
-<td style="text-align: right;">0.224</td>
+<td style="text-align: right;">0.053</td>
+<td style="text-align: right;">0.991</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">0.223</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">16</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">1000</td>
-<td style="text-align: right;">0.999</td>
-<td style="text-align: right;">0.999</td>
-<td style="text-align: right;">0.999</td>
-<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">0.997</td>
+<td style="text-align: right;">0.997</td>
+<td style="text-align: right;">0.997</td>
+<td style="text-align: right;">0.053</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.054</td>
-<td style="text-align: right;">0.044</td>
-<td style="text-align: right;">0.406</td>
+<td style="text-align: right;">0.049</td>
+<td style="text-align: right;">0.045</td>
+<td style="text-align: right;">0.395</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">17</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">0.206</td>
-<td style="text-align: right;">0.19</td>
-<td style="text-align: right;">0.188</td>
-<td style="text-align: right;">0.065</td>
-<td style="text-align: right;">0.443</td>
-<td style="text-align: right;">0.058</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.081</td>
+<td style="text-align: right;">0.212</td>
+<td style="text-align: right;">0.198</td>
+<td style="text-align: right;">0.196</td>
+<td style="text-align: right;">0.066</td>
+<td style="text-align: right;">0.451</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.085</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">18</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">250</td>
-<td style="text-align: right;">0.488</td>
-<td style="text-align: right;">0.477</td>
-<td style="text-align: right;">0.476</td>
-<td style="text-align: right;">0.058</td>
-<td style="text-align: right;">0.834</td>
+<td style="text-align: right;">0.471</td>
+<td style="text-align: right;">0.461</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">0.059</td>
+<td style="text-align: right;">0.83</td>
 <td style="text-align: right;">0.056</td>
 <td style="text-align: right;">0.049</td>
-<td style="text-align: right;">0.129</td>
+<td style="text-align: right;">0.13</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">19</td>
@@ -783,25 +840,25 @@ window.Quarto = {
 <td style="text-align: right;">500</td>
 <td style="text-align: right;">0.845</td>
 <td style="text-align: right;">0.84</td>
-<td style="text-align: right;">0.84</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.987</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">0.046</td>
-<td style="text-align: right;">0.208</td>
+<td style="text-align: right;">0.841</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">0.988</td>
+<td style="text-align: right;">0.059</td>
+<td style="text-align: right;">0.049</td>
+<td style="text-align: right;">0.2</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">20</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">1000</td>
-<td style="text-align: right;">0.997</td>
-<td style="text-align: right;">0.997</td>
-<td style="text-align: right;">0.997</td>
-<td style="text-align: right;">0.055</td>
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">0.057</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.055</td>
 <td style="text-align: right;">0.048</td>
-<td style="text-align: right;">0.378</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">0.373</td>
 </tr>
 </tbody>
 </table>
@@ -875,8 +932,8 @@ window.Quarto = {
 <td style="text-align: right;">100</td>
 <td style="text-align: left;">H</td>
 <td style="text-align: right;">0.222</td>
-<td style="text-align: right;">0.214</td>
-<td style="text-align: right;">-0.008</td>
+<td style="text-align: right;">0.219</td>
+<td style="text-align: right;">-0.003</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
@@ -884,8 +941,8 @@ window.Quarto = {
 <td style="text-align: right;">100</td>
 <td style="text-align: left;">Hex</td>
 <td style="text-align: right;">0.19</td>
-<td style="text-align: right;">0.179</td>
-<td style="text-align: right;">-0.011</td>
+<td style="text-align: right;">0.186</td>
+<td style="text-align: right;">-0.004</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
@@ -893,8 +950,8 @@ window.Quarto = {
 <td style="text-align: right;">100</td>
 <td style="text-align: left;">Δ²</td>
 <td style="text-align: right;">0.189</td>
-<td style="text-align: right;">0.178</td>
-<td style="text-align: right;">-0.011</td>
+<td style="text-align: right;">0.185</td>
+<td style="text-align: right;">-0.004</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
@@ -902,8 +959,8 @@ window.Quarto = {
 <td style="text-align: right;">100</td>
 <td style="text-align: left;">β</td>
 <td style="text-align: right;">0.024</td>
-<td style="text-align: right;">0.02</td>
-<td style="text-align: right;">-0.004</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">-0.002</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
@@ -920,8 +977,8 @@ window.Quarto = {
 <td style="text-align: right;">100</td>
 <td style="text-align: left;">γ</td>
 <td style="text-align: right;">0.052</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">0.002</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
@@ -929,8 +986,8 @@ window.Quarto = {
 <td style="text-align: right;">100</td>
 <td style="text-align: left;">δ</td>
 <td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.048</td>
-<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
@@ -947,8 +1004,8 @@ window.Quarto = {
 <td style="text-align: right;">250</td>
 <td style="text-align: left;">H</td>
 <td style="text-align: right;">0.515</td>
-<td style="text-align: right;">0.523</td>
-<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.518</td>
+<td style="text-align: right;">0.003</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
@@ -956,8 +1013,8 @@ window.Quarto = {
 <td style="text-align: right;">250</td>
 <td style="text-align: left;">Hex</td>
 <td style="text-align: right;">0.484</td>
-<td style="text-align: right;">0.496</td>
-<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">0.487</td>
+<td style="text-align: right;">0.003</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
@@ -965,8 +1022,8 @@ window.Quarto = {
 <td style="text-align: right;">250</td>
 <td style="text-align: left;">Δ²</td>
 <td style="text-align: right;">0.487</td>
-<td style="text-align: right;">0.498</td>
-<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.491</td>
+<td style="text-align: right;">0.004</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
@@ -974,8 +1031,8 @@ window.Quarto = {
 <td style="text-align: right;">250</td>
 <td style="text-align: left;">β</td>
 <td style="text-align: right;">0.029</td>
-<td style="text-align: right;">0.027</td>
-<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.028</td>
+<td style="text-align: right;">-0.001</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">13</td>
@@ -983,8 +1040,8 @@ window.Quarto = {
 <td style="text-align: right;">250</td>
 <td style="text-align: left;">τ</td>
 <td style="text-align: right;">0.774</td>
-<td style="text-align: right;">0.777</td>
-<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.774</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">⋮</td>
@@ -1001,8 +1058,8 @@ window.Quarto = {
 <td style="text-align: right;">500</td>
 <td style="text-align: left;">τ</td>
 <td style="text-align: right;">0.988</td>
-<td style="text-align: right;">0.987</td>
-<td style="text-align: right;">-0.001</td>
+<td style="text-align: right;">0.988</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">150</td>
@@ -1010,8 +1067,8 @@ window.Quarto = {
 <td style="text-align: right;">500</td>
 <td style="text-align: left;">γ</td>
 <td style="text-align: right;">0.054</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.059</td>
+<td style="text-align: right;">0.005</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">151</td>
@@ -1019,8 +1076,8 @@ window.Quarto = {
 <td style="text-align: right;">500</td>
 <td style="text-align: left;">δ</td>
 <td style="text-align: right;">0.046</td>
-<td style="text-align: right;">0.046</td>
-<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.049</td>
+<td style="text-align: right;">0.003</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">152</td>
@@ -1028,8 +1085,8 @@ window.Quarto = {
 <td style="text-align: right;">500</td>
 <td style="text-align: left;">ACF</td>
 <td style="text-align: right;">0.204</td>
-<td style="text-align: right;">0.208</td>
-<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">-0.004</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">153</td>
@@ -1037,8 +1094,8 @@ window.Quarto = {
 <td style="text-align: right;">1000</td>
 <td style="text-align: left;">H</td>
 <td style="text-align: right;">0.996</td>
-<td style="text-align: right;">0.997</td>
-<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">154</td>
@@ -1046,8 +1103,8 @@ window.Quarto = {
 <td style="text-align: right;">1000</td>
 <td style="text-align: left;">Hex</td>
 <td style="text-align: right;">0.996</td>
-<td style="text-align: right;">0.997</td>
-<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">155</td>
@@ -1055,8 +1112,8 @@ window.Quarto = {
 <td style="text-align: right;">1000</td>
 <td style="text-align: left;">Δ²</td>
 <td style="text-align: right;">0.996</td>
-<td style="text-align: right;">0.997</td>
-<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">156</td>
@@ -1064,8 +1121,8 @@ window.Quarto = {
 <td style="text-align: right;">1000</td>
 <td style="text-align: left;">β</td>
 <td style="text-align: right;">0.054</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.003</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">157</td>
@@ -1082,8 +1139,8 @@ window.Quarto = {
 <td style="text-align: right;">1000</td>
 <td style="text-align: left;">γ</td>
 <td style="text-align: right;">0.052</td>
-<td style="text-align: right;">0.055</td>
-<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">-0.004</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">159</td>
@@ -1091,8 +1148,8 @@ window.Quarto = {
 <td style="text-align: right;">1000</td>
 <td style="text-align: left;">δ</td>
 <td style="text-align: right;">0.046</td>
-<td style="text-align: right;">0.048</td>
-<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.047</td>
+<td style="text-align: right;">0.001</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">160</td>
@@ -1100,8 +1157,8 @@ window.Quarto = {
 <td style="text-align: right;">1000</td>
 <td style="text-align: left;">ACF</td>
 <td style="text-align: right;">0.372</td>
-<td style="text-align: right;">0.378</td>
-<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.373</td>
+<td style="text-align: right;">0.001</td>
 </tr>
 </tbody>
 </table>
@@ -1110,8 +1167,8 @@ window.Quarto = {
 </div>
 <div id="18" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>largest absolute deviation: 0.014
-mean absolute deviation:    0.003
+<pre><code>largest absolute deviation: 0.008
+mean absolute deviation:    0.002
 Monte Carlo standard error: at most 0.005</code></pre>
 </div>
 </div>
@@ -1121,7 +1178,7 @@ Monte Carlo standard error: at most 0.005</code></pre>
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-adammer2026b" class="csl-entry" role="listitem">
-Adämmer, Philipp, and Christian H Weiß. 2026. <span>“Nonparametric Portmanteau Tests for Serial and Spatial Dependence.”</span> <em>Computational Statistics &amp; Data Analysis</em>. <a href="https://authors.elsevier.com/sd/article/S0167-9473(26)00136-2">https://authors.elsevier.com/sd/article/S0167-9473(26)00136-2</a>.
+Adämmer, Philipp, and Christian H Weiß. 2027. <span>“Nonparametric Portmanteau Tests for Serial and Spatial Dependence.”</span> <em>Computational Statistics &amp; Data Analysis</em> 226: 108467. <a href="https://doi.org/10.1016/j.csda.2026.108467">https://doi.org/10.1016/j.csda.2026.108467</a>.
 </div>
 <div id="ref-weiss2022" class="csl-entry" role="listitem">
 Weiß, Christian H. 2022. <span>“Non-Parametric Tests for Serial Dependence in Time Series Based on Asymptotic Implementations of Ordinal-Pattern Statistics.”</span> <em>Chaos: An Interdisciplinary Journal of Nonlinear Science</em> 32 (9). <a href="https://pubs.aip.org/aip/cha/article-abstract/32/9/093107/2835852/Non-parametric-tests-for-serial-dependence-in-time?redirectedFrom=fulltext">https://pubs.aip.org/aip/cha/article-abstract/32/9/093107/2835852/Non-parametric-tests-for-serial-dependence-in-time?redirectedFrom=fulltext</a>.

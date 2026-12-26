@@ -381,83 +381,19 @@
     <lastmod>2026-12-23T11:51:33.273Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_replication_weiss_kim_2025.html</loc>
-    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_changepoint.html</loc>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_dependence.html</loc>
     <lastmod>2025-10-19T15:08:29.000Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_breakpoint.html</loc>
-    <lastmod>2025-10-19T13:14:02.000Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/gop_tutorials.html</loc>
+    <lastmod>2026-12-23T11:51:33.274Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication.html</loc>
-    <lastmod>2025-10-19T13:14:02.000Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_sequential.html</loc>
+    <lastmod>2026-12-26T06:14:35.394Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op.html</loc>
-    <lastmod>2026-08-31T11:44:05.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_sequential.html</loc>
-    <lastmod>2026-12-24T14:52:53.730Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop.html</loc>
-    <lastmod>2026-08-31T11:44:05.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_tutorial.html</loc>
-    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/python_tutorial.html</loc>
-    <lastmod>2026-12-24T14:52:53.731Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication_weiss_testik_2023.html</loc>
-    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/installation_op.html</loc>
-    <lastmod>2025-10-19T13:14:02.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication_weiss_2022.html</loc>
-    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_replication_weiss_adammer_2026.html</loc>
-    <lastmod>2026-09-26T11:37:14.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/complexitymeasures_api.html</loc>
-    <lastmod>2026-12-24T14:52:53.730Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_replication_weiss_kim_2024.html</loc>
-    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/plotting.html</loc>
-    <lastmod>2026-12-23T11:51:33.273Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication_adammer_weiss_2026.html</loc>
-    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_tutorial.html</loc>
-    <lastmod>2026-12-24T14:59:30.859Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/r_tutorial.html</loc>
-    <lastmod>2026-12-24T14:52:53.730Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/installation.html</loc>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/api_reference.html</loc>
     <lastmod>2026-12-23T11:51:33.273Z</lastmod>
   </url>
   <url>
@@ -465,20 +401,88 @@
     <lastmod>2025-10-19T13:14:02.000Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/api_reference.html</loc>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/installation.html</loc>
     <lastmod>2026-12-23T11:51:33.273Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_sequential.html</loc>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/r_tutorial.html</loc>
+    <lastmod>2026-12-26T06:10:43.448Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_tutorial.html</loc>
+    <lastmod>2026-12-24T14:59:30.859Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication_adammer_weiss_2026.html</loc>
+    <lastmod>2026-12-26T06:43:24.488Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/plotting.html</loc>
     <lastmod>2026-12-23T11:51:33.273Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/gop_tutorials.html</loc>
-    <lastmod>2026-12-23T11:51:33.274Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_replication_weiss_kim_2024.html</loc>
+    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_dependence.html</loc>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/complexitymeasures_api.html</loc>
+    <lastmod>2026-12-24T14:52:53.730Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_replication_weiss_adammer_2026.html</loc>
+    <lastmod>2026-09-26T11:37:14.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication_weiss_2022.html</loc>
+    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/installation_op.html</loc>
+    <lastmod>2025-10-19T13:14:02.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication_weiss_testik_2023.html</loc>
+    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/python_tutorial.html</loc>
+    <lastmod>2026-12-24T14:52:53.731Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_tutorial.html</loc>
+    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop.html</loc>
+    <lastmod>2026-08-31T11:44:05.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_sequential.html</loc>
+    <lastmod>2026-12-24T14:52:53.730Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op.html</loc>
+    <lastmod>2026-08-31T11:44:05.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication.html</loc>
+    <lastmod>2025-10-19T13:14:02.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_breakpoint.html</loc>
+    <lastmod>2025-10-19T13:14:02.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_changepoint.html</loc>
     <lastmod>2025-10-19T15:08:29.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_replication_weiss_kim_2025.html</loc>
+    <lastmod>2026-09-26T10:55:22.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/code_structure.html</loc>
+    <lastmod>2026-12-26T06:30:47.110Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/L1Distance.html</loc>
