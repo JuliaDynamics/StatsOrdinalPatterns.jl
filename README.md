@@ -34,6 +34,10 @@ using Pkg
 Pkg.add(url="https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl")
 ```
 
+## Contributing
+
+The page [Code structure](https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/code_structure.html) explains how the source code is organized and how to add a chart type or a data process.
+
 ## Citation
 
 If you use this package, please cite this repository. The BibTeX entry is in [`CITATION.bib`](CITATION.bib).

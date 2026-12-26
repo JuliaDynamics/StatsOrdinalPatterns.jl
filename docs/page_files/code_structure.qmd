@@ -1,0 +1,229 @@
+---
+engine: markdown
+---
+
+<!--
+`test/test_code_structure.jl` checks that the files and the exported names on this page
+exist. The figures are plain SVG files in `images/` and can be edited by hand.
+-->
+
+# Code structure
+
+This page is for readers who want to understand or extend the source code. You do not need it to use the package.
+
+The package covers six families of statistics. All of them follow the same naming scheme, so a function or file name tells you what it does and where it belongs:
+
+| Family | Data | Folder |
+|:---|:---|:---|
+| `op`: ordinal patterns | time series | `src/op/` |
+| `gop`: generalized ordinal patterns | time series with ties | `src/gop/` |
+| `acf`: autocorrelation | time series | `src/acf/` |
+| `kappa`: kappa statistics | qualitative time series | `src/kappa_procs/` |
+| `sop`: spatial ordinal patterns | images and grids | `src/sop/` |
+| `sacf`: spatial autocorrelation | images and grids | `src/sacf/` |
+
+For example, [`cl_op`](../reference/cl_op.qmd) computes a control limit for ordinal patterns and is defined in `src/op/op_cl_functions.jl`. The prefixes `stat_`, `test_`, `cl_`, and so on are explained on the [API page](api_reference.qmd#naming).
+
+The file `src/StatsOrdinalPatterns.jl` is the best place to start reading. It lists every exported name under the file that defines it and then includes all files.
+
+## What happens in a call
+
+In the figures, `*` stands for a family. Purple boxes are functions of one family, green boxes are internal helpers, orange boxes are vendored code or package extensions, and gray boxes are steps or returned results.
+
+### Testing a data set
+
+The asymptotic test (left) compares the statistic with a critical value from theory. The bootstrap test (right) compares it with the statistics of resampled data.
+
+![Steps of an asymptotic test and of a bootstrap test](images/code_structure_test.svg){fig-align="left" fig-alt="Flow chart. Both tests compute the statistic with stat and chart_stat functions. The asymptotic test then uses crit_val and _upper_tail, the bootstrap test uses the bootstrap function. Both return a result object."}
+
+For ordinal patterns, [`test_op_surrogate`](../reference/test_op_surrogate.qmd) compares the data with surrogate series instead. It works after loading TimeseriesSurrogates.jl, and the surrogate method determines the null hypothesis.
+
+![Steps of a surrogate test](images/code_structure_surrogate.svg){fig-align="left" fig-alt="Flow chart. test_op_surrogate computes the statistic of the observed data, then the statistics of the surrogate series, and returns an OPTestResultSurrogate."}
+
+### Calibrating a control chart
+
+The `cl_` functions search for the control limit that gives a target average run length (ARL). Every step of the search simulates the ARL with the `arl_*_ic` function of the family.
+
+![Steps of the calibration of a control chart](images/code_structure_calibrate.svg){fig-align="left" fig-alt="Flow chart. cl functions call _search_cl, which calls the in-control ARL function. All ARL functions call _simulate_arl, which repeats new data, EWMA statistic, and alarm rule until the chart signals."}
+
+### Monitoring observed data
+
+The `monitor_` functions apply a chart to observed data. You pass the control limit from the matching `cl_` function.
+
+![Steps of the monitoring of observed data](images/code_structure_monitor.svg){fig-align="left" fig-alt="Flow chart. A monitor function calls the stat function with the smoothing parameter and returns a ControlChartResult."}
+
+## Where to find a function
+
+In the file names below, replace `*` with the family, for example `op_test_functions.jl` for `op`.
+
+### Time series
+
+| Task and file | OP | GOP | ACF | Kappa |
+|:---|:---|:---|:---|:---|
+| **Statistic**<br>`*_stat_functions.jl` | [`stat_op`](../reference/stat_op.qmd) | [`stat_gop`](../reference/stat_gop.qmd) | [`stat_acf`](../reference/stat_acf.qmd) | [`stat_kappa`](../reference/stat_kappa.qmd) |
+| **Asymptotic test**<br>`*_test_functions.jl` | [`test_op`](../reference/test_op.qmd)<br>[`crit_val_op`](../reference/crit_val_op.qmd) | | [`test_acf`](../reference/test_acf.qmd)<br>[`crit_val_acf`](../reference/crit_val_acf.qmd) | |
+| **Bootstrap test**<br>`*_bootstrap_functions.jl` | [`test_op_bootstrap`](../reference/test_op_bootstrap.qmd)<br>[`bootstrap_op`](../reference/bootstrap_op.qmd) | [`test_gop_bootstrap`](../reference/test_gop_bootstrap.qmd)<br>[`bootstrap_gop`](../reference/bootstrap_gop.qmd) | [`test_acf_bootstrap`](../reference/test_acf_bootstrap.qmd)<br>[`bootstrap_acf`](../reference/bootstrap_acf.qmd) | |
+| **Control limit**<br>`*_cl_functions.jl` | [`cl_op`](../reference/cl_op.qmd) | [`cl_gop`](../reference/cl_gop.qmd) | [`cl_acf`](../reference/cl_acf.qmd) | [`cl_kappa`](../reference/cl_kappa.qmd) |
+| **In-control ARL**<br>`*_arl_ic_functions.jl` | [`arl_op_ic`](../reference/arl_op_ic.qmd) | [`arl_gop_ic`](../reference/arl_gop_ic.qmd) | [`arl_acf_ic`](../reference/arl_acf_ic.qmd) | [`arl_kappa_ic`](../reference/arl_kappa_ic.qmd) |
+| **Out-of-control ARL**<br>`*_arl_oc_functions.jl` | [`arl_op_oc`](../reference/arl_op_oc.qmd) | [`arl_gop_oc`](../reference/arl_gop_oc.qmd) | [`arl_acf_oc`](../reference/arl_acf_oc.qmd) | [`arl_kappa_oc`](../reference/arl_kappa_oc.qmd) |
+| **Monitoring**<br>`src/other/control_chart.jl` | [`monitor_op`](../reference/monitor_op.qmd) | [`monitor_gop`](../reference/monitor_gop.qmd) | [`monitor_acf`](../reference/monitor_acf.qmd) | [`monitor_kappa`](../reference/monitor_kappa.qmd) |
+
+Three groups of functions exist for ordinal patterns only:
+
+- `src/op/op_surrogate_functions.jl`: [`test_op_surrogate`](../reference/test_op_surrogate.qmd). The method itself is in the package extension.
+- `src/op/op_dependence.jl`: [`dependence_op`](../reference/dependence_op.qmd), [`changepoint_op`](../reference/changepoint_op.qmd), [`count_uv_op`](../reference/count_uv_op.qmd), and [`count_mv_op`](../reference/count_mv_op.qmd).
+- `src/op/op_help_functions.jl`: window length, alarm side, and noise for ties.
+
+### Images and grids
+
+| Task and file | SOP | SACF |
+|:---|:---|:---|
+| **Statistic**<br>`*_stat_functions.jl` | [`stat_sop`](../reference/stat_sop.qmd) | [`stat_sacf`](../reference/stat_sacf.qmd)<br>[`sacf`](../reference/sacf.qmd) |
+| **Asymptotic test**<br>`*_test_functions.jl` | [`test_sop`](../reference/test_sop.qmd)<br>[`crit_val_sop`](../reference/crit_val_sop.qmd) | [`test_sacf`](../reference/test_sacf.qmd)<br>[`crit_val_sacf`](../reference/crit_val_sacf.qmd) (in `src/sacf/sacf_stat_functions.jl`) |
+| **Bootstrap test**<br>`*_bootstrap_functions.jl` | [`test_sop_bootstrap`](../reference/test_sop_bootstrap.qmd)<br>[`bootstrap_sop`](../reference/bootstrap_sop.qmd) | [`test_sacf_bootstrap`](../reference/test_sacf_bootstrap.qmd)<br>[`bootstrap_sacf`](../reference/bootstrap_sacf.qmd) |
+| **Control limit**<br>`*_cl_functions.jl` | [`cl_sop`](../reference/cl_sop.qmd) | [`cl_sacf`](../reference/cl_sacf.qmd) |
+| **In-control ARL**<br>`*_arl_ic_functions.jl` | [`arl_sop_ic`](../reference/arl_sop_ic.qmd) | [`arl_sacf_ic`](../reference/arl_sacf_ic.qmd) |
+| **Out-of-control ARL**<br>`*_arl_oc_functions.jl` | [`arl_sop_oc`](../reference/arl_sop_oc.qmd) | [`arl_sacf_oc`](../reference/arl_sacf_oc.qmd) |
+| **Monitoring**<br>`src/other/control_chart.jl` | [`monitor_sop`](../reference/monitor_sop.qmd) | [`monitor_sacf`](../reference/monitor_sacf.qmd) |
+
+Spatial charts can also be calibrated by resampling observed in-control images. [`cl_sop_bootstrap`](../reference/cl_sop_bootstrap.qmd) is in `src/sop/sop_cl_bootstrap_functions.jl` and [`arl_sop_bootstrap`](../reference/arl_sop_bootstrap.qmd) is in `src/sop/sop_arl_bootstrap_functions.jl`.
+
+### Box-Pierce versions
+
+These functions combine several delays in one statistic. Their file names do not follow a single pattern, so every file is listed.
+
+::: {style="font-size: 0.9em"}
+| Task | OP | SOP | SACF |
+|:---|:---|:---|:---|
+| **Statistic** | [`stat_op_bp`](../reference/stat_op_bp.qmd), [`crit_val_op_bp`](../reference/crit_val_op_bp.qmd)<br>`op_stat_bp_functions.jl` | [`stat_sop_bp`](../reference/stat_sop_bp.qmd)<br>`sop_stat_bp_functions.jl` | [`stat_sacf_bp`](../reference/stat_sacf_bp.qmd)<br>`sacf_stat_bp_functions.jl` |
+| **Asymptotic test** | [`test_op_bp`](../reference/test_op_bp.qmd)<br>`op_test_bp_functions.jl` | | [`test_sacf_bp`](../reference/test_sacf_bp.qmd), [`crit_val_sacf_bp`](../reference/crit_val_sacf_bp.qmd)<br>`sacf_test_functions.jl` |
+| **Bootstrap test** | [`test_op_bp_bootstrap`](../reference/test_op_bp_bootstrap.qmd), [`bootstrap_op_bp`](../reference/bootstrap_op_bp.qmd)<br>`op_bp_bootstrap_functions.jl` | [`test_sop_bp_bootstrap`](../reference/test_sop_bp_bootstrap.qmd), [`bootstrap_sop_bp`](../reference/bootstrap_sop_bp.qmd)<br>`sop_bp_bootstrap_functions.jl` | [`test_sacf_bp_bootstrap`](../reference/test_sacf_bp_bootstrap.qmd), [`bootstrap_sacf_bp`](../reference/bootstrap_sacf_bp.qmd)<br>`sacf_bootstrap_functions.jl` |
+| **Control limit** | | [`cl_sop_bp`](../reference/cl_sop_bp.qmd)<br>`sop_bp_cl_functions.jl` | [`cl_sacf_bp`](../reference/cl_sacf_bp.qmd)<br>`sacf_cl_bp_functions.jl` |
+| **In-control ARL** | | [`arl_sop_bp_ic`](../reference/arl_sop_bp_ic.qmd)<br>`sop_bp_arl_ic_functions.jl` | [`arl_sacf_bp_ic`](../reference/arl_sacf_bp_ic.qmd)<br>`sacf_bp_arl_ic_functions.jl` |
+| **Out-of-control ARL** | | [`arl_sop_bp_oc`](../reference/arl_sop_bp_oc.qmd)<br>`sop_bp_arl_oc_functions.jl` | [`arl_sacf_bp_oc`](../reference/arl_sacf_bp_oc.qmd)<br>`sacf_bp_arl_oc_functions.jl` |
+| **Calibration by resampling** | | [`cl_sop_bp_bootstrap`](../reference/cl_sop_bp_bootstrap.qmd)<br>`sop_bp_cl_bootstrap_functions.jl`<br>[`arl_sop_bp_bootstrap`](../reference/arl_sop_bp_bootstrap.qmd)<br>`sop_bp_arl_bootstrap_functions.jl` | |
+| **Monitoring** | | [`monitor_sop_bp`](../reference/monitor_sop_bp.qmd)<br>`src/other/control_chart.jl` | [`monitor_sacf_bp`](../reference/monitor_sacf_bp.qmd)<br>`src/other/control_chart.jl` |
+:::
+
+### Chart types
+
+A chart type is an empty struct that selects the statistic. You pass it as `chart_choice`, and one function per family evaluates it. The structs and this function are in `*_information_measures.jl`. ACF and SACF have no chart types.
+
+| Family | Evaluated by | Chart types |
+|:---|:---|:---|
+| OP | [`chart_stat_op`](../reference/chart_stat_op.qmd) | `Shannon`, `ShannonExtropy`, [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd), [`UpDownBalance`](../reference/UpDownBalance.qmd), [`Persistence`](../reference/Persistence.qmd), [`RotationalAsymmetry`](../reference/RotationalAsymmetry.qmd), [`UpDownScaling`](../reference/UpDownScaling.qmd) |
+| GOP | [`chart_stat_gop`](../reference/chart_stat_gop.qmd) | [`D_Chart`](../reference/D_Chart.qmd), [`Persistence`](../reference/Persistence.qmd) |
+| Kappa | [`chart_stat_qual`](../reference/chart_stat_qual.qmd) | [`KappaN1`](../reference/KappaN1.qmd), [`KappaN2`](../reference/KappaN2.qmd), [`KappaO1`](../reference/KappaO1.qmd), [`KappaO2`](../reference/KappaO2.qmd) |
+| SOP | [`chart_stat_sop`](../reference/chart_stat_sop.qmd) | [`TauHat`](../reference/TauHat.qmd), [`KappaHat`](../reference/KappaHat.qmd), [`TauTilde`](../reference/TauTilde.qmd), [`KappaTilde`](../reference/KappaTilde.qmd), `Shannon`, `ShannonExtropy`, [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd) |
+
+: {tbl-colwidths="[10,20,70]"}
+
+`Shannon` and `ShannonExtropy` come from ComplexityMeasures.jl. The GOP bootstrap test uses the distances [`L1Distance`](../reference/L1Distance.qmd), [`L2Distance`](../reference/L2Distance.qmd), and [`HellingerDistance`](../reference/HellingerDistance.qmd), which are defined in `src/gop/gop_bootstrap_functions.jl`. The refined classifications of spatial patterns, such as [`RotationType`](../reference/RotationType.qmd), are in `src/sop/sop_information_measures.jl`.
+
+### Data processes
+
+A data process (data-generating process, DGP) is a struct with the parameters of a model. The structs and the functions that simulate them are in separate files.
+
+| | Time series | Images and grids |
+|:---|:---|:---|
+| **Structs** | `src/op/op_dgp_structs.jl` | `src/sop/sop_dgp_structs.jl` |
+| **Simulation** | `src/op/op_dgp_functions.jl` | `src/sop/sop_dgp_functions.jl` |
+| **In control** | [`ContinuousDGPIC`](../reference/ContinuousDGPIC.qmd), [`DiscreteDGPIC`](../reference/DiscreteDGPIC.qmd) | [`ICSTS`](../reference/ICSTS.qmd) |
+| **Out of control, continuous** | [`AR1`](../reference/AR1.qmd), [`MA1`](../reference/MA1.qmd), [`MA2`](../reference/MA2.qmd), [`TEAR1`](../reference/TEAR1.qmd), [`AAR1`](../reference/AAR1.qmd), [`QAR1`](../reference/QAR1.qmd) | [`SAR1`](../reference/SAR1.qmd), [`SAR11`](../reference/SAR11.qmd), [`SAR22`](../reference/SAR22.qmd), [`SQMA11`](../reference/SQMA11.qmd), [`SQMA22`](../reference/SQMA22.qmd), [`BSQMA11`](../reference/BSQMA11.qmd) |
+| **Out of control, discrete** | [`INAR1`](../reference/INAR1.qmd), [`SINAR1`](../reference/SINAR1.qmd), [`TINAR1`](../reference/TINAR1.qmd), [`DAR1`](../reference/DAR1.qmd), [`WDAR1`](../reference/WDAR1.qmd), [`BAR1`](../reference/BAR1.qmd) | [`SINAR11`](../reference/SINAR11.qmd), [`SQINMA11`](../reference/SQINMA11.qmd) |
+
+GOP, ACF, and Kappa use the time series processes, and SACF uses the spatial ones. Additional distributions for spatial data, such as [`ZIP`](../reference/ZIP.qmd), are in `src/sop/sop_distributions.jl`.
+
+## Shared code
+
+| File or folder | Content |
+|:---|:---|
+| `src/algorithms_and_types/lehmer_function.jl` | converts a pattern into its index (Lehmer code) |
+| `src/other/cl_search.jl` | search for the control limit |
+| `src/other/parallel.jl` | simulation of run lengths with several threads |
+| `src/other/alarm_rule.jl` | rule that decides when a chart signals |
+| `src/other/control_chart.jl` | all `monitor_` functions and [`ControlChartResult`](../reference/ControlChartResult.qmd) |
+| `src/other/gchisq_tail.jl` | accurate small p-values |
+| `src/other/formatting.jl` | numbers in printed results |
+| `src/other/plot_support.jl` | information about the results that the plots need |
+| `src/other/complexitymeasures_api.jl` | connection to ComplexityMeasures.jl |
+| `src/other/precompile.jl` | calls that are compiled during installation |
+| `src/gop/gop_help_functions.jl` | ranks with ties and null probabilities |
+| `src/sop/sop_help_functions.jl` | counts of spatial patterns |
+| `src/vendor/` | copy of GeneralizedChisqDistribution.jl, please do not edit |
+| `ext/StatsOrdinalPatternsMakieExt.jl` | plots, loaded together with Makie |
+| `ext/StatsOrdinalPatternsTimeseriesSurrogatesExt.jl` | surrogate test, loaded together with TimeseriesSurrogates.jl |
+| `test/runtests.jl` | runs all test files, helpers are in `test/test_helpers.jl` |
+| `docs/page_files/` | tutorials and replications |
+| `docs/reference/` | generated from the docstrings by `docs/make.jl`, please do not edit |
+
+## How to add a chart type
+
+The steps below add a new statistic for ordinal patterns. Every step makes further functions available, so you can stop early if you only need some of them.
+
+| Step | File | What to add | Makes available |
+|:---|:---|:---|:---|
+| 1 | `src/op/op_information_measures.jl` | a struct `<: ComplexityEstimator` with a docstring, and a method of `chart_stat_op` | [`stat_op`](../reference/stat_op.qmd), [`bootstrap_op`](../reference/bootstrap_op.qmd) |
+| 2 | `src/op/op_help_functions.jl` | a method of `_tail_op` that returns `:lower`, `:upper`, or `:two_sided` | [`arl_op_ic`](../reference/arl_op_ic.qmd), [`arl_op_oc`](../reference/arl_op_oc.qmd), [`cl_op`](../reference/cl_op.qmd), [`monitor_op`](../reference/monitor_op.qmd), [`test_op_bootstrap`](../reference/test_op_bootstrap.qmd), [`test_op_surrogate`](../reference/test_op_surrogate.qmd) |
+| 3 | `src/op/op_test_functions.jl` | a method of `crit_val_op`, and the new type in `_asymp_pval` | [`crit_val_op`](../reference/crit_val_op.qmd), [`test_op`](../reference/test_op.qmd) |
+| 4 | `src/op/op_stat_bp_functions.jl`<br>`src/op/op_test_bp_functions.jl` | the new type in `stat_op_bp`, `crit_val_op_bp`, and the p-value | [`stat_op_bp`](../reference/stat_op_bp.qmd), [`test_op_bp`](../reference/test_op_bp.qmd), [`test_op_bp_bootstrap`](../reference/test_op_bp_bootstrap.qmd) |
+| 5 | `src/other/complexitymeasures_api.jl` | the new type in `OrdinalChart` | `complexity` |
+
+Finally, export the struct in `src/StatsOrdinalPatterns.jl`.
+
+The method of `_tail_op` tells the package on which side the chart signals and the tests reject. No other function needs this information. If you skip a step, the functions of that step raise an error. The only exception is the p-value of `test_op_bp`, which is `NaN` if its null distribution is unknown.
+
+If the statistic is not defined for every pattern length, also add methods of `_supports_pattern_length` and `_pattern_length_text`, which are next to the structs.
+
+Good places for the tests are `test/test_pattern_length.jl` for the values of the statistic, `test/test_op_test_functions.jl` for the tests, and `test/test_arl_functions.jl` for the run lengths. A useful check for steps 2 and 3 is that the tests reject in about 5% of i.i.d. series.
+
+## How to add a data process
+
+### Time series
+
+1. Add a struct to `src/op/op_dgp_structs.jl`. It must be a subtype of `ContinuousDGP` or `DiscreteDGP` and needs a field `dist` with the distribution of the errors.
+2. Add two methods to `src/op/op_dgp_functions.jl`. `init_dgp_op!` fills the first window of the series, and `update_dgp_op!` moves the window one step ahead.
+3. Export the struct in `src/StatsOrdinalPatterns.jl`.
+4. Add a call to `test/test_arl_functions.jl`.
+
+This is a complete example for a continuous process:
+
+```julia
+struct MyAR1 <: ContinuousDGP
+  α::Float64
+  dist::UnivariateDistribution
+end
+
+function init_dgp_op!(dgp::MyAR1, x_long, dist_error, d::Int)
+  x_long[1] = rand(dist_error)
+  for i in 2:lastindex(x_long)
+    x_long[i] = dgp.α * x_long[i-1] + rand(dist_error)
+  end
+  return @views x_long[1:d:end]
+end
+
+function update_dgp_op!(dgp::MyAR1, x_long, dist_error, d::Int)
+  for i in 1:(lastindex(x_long)-1)
+    x_long[i] = x_long[i+1]
+  end
+  x_long[end] = dgp.α * x_long[end-1] + rand(dist_error)
+  return @views x_long[1:d:end]
+end
+```
+
+The process then works with [`arl_op_oc`](../reference/arl_op_oc.qmd), [`arl_gop_oc`](../reference/arl_gop_oc.qmd), [`arl_acf_oc`](../reference/arl_acf_oc.qmd), and [`arl_kappa_oc`](../reference/arl_kappa_oc.qmd). GOP and Kappa are meant for discrete data. The example starts the series with a single error term. A real process should start in its stationary distribution, as the method for [`AR1`](../reference/AR1.qmd) does.
+
+Processes that need past errors or a burn-in period, such as [`MA1`](../reference/MA1.qmd) and [`AAR1`](../reference/AAR1.qmd), use longer versions of both functions with the additional argument `eps_long`. They also have to be added to the second method of `rl_op_oc` in `src/op/op_arl_oc_functions.jl`.
+
+### Images and grids
+
+1. Add a struct `<: SpatialDGP` to `src/sop/sop_dgp_structs.jl`.
+2. Add a method of `fill_mat_dgp_sop!` to `src/sop/sop_dgp_functions.jl`. It simulates one image. Processes that need starting values also get a method of `init_mat!`.
+3. Make the process known to the run length functions. If it uses the same work matrices as an existing process, add it to the `Union` in the signature of that method. Otherwise write a new method. Four files are affected: `src/sop/sop_arl_oc_functions.jl`, `src/sop/sop_bp_arl_oc_functions.jl`, `src/sacf/sacf_arl_oc_functions.jl`, and `src/sacf/sacf_bp_arl_oc_functions.jl`.
+4. Export the struct in `src/StatsOrdinalPatterns.jl` and add calls to `test/test_arl_functions.jl`.
+
+## Before you open a pull request
+
+- Run the tests with `Pkg.test("StatsOrdinalPatterns")`. New test files must be added to the list in `test/runtests.jl`.
+- Run `docs/make.jl` if you changed a docstring or exported a new name. New reference pages can be linked in the sidebar in `docs/_quarto.yml`.
+- Update this page if you added, renamed, or removed a file.

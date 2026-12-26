@@ -32,12 +32,35 @@ website:
     title: "StatsOrdinalPatterns.jl"
 
     left:
-      - text: "Ordinal Patterns"
-        href: page_files/op.qmd
-      - text: "Spatial Ordinal Patterns"
-        href: page_files/sop.qmd
-      - text: "Generalized Ordinal Patterns"
-        href: page_files/gop_tutorials.qmd
+      # Four menus keep the header short. Entries without `href` are headings in a menu.
+      - text: "Methods"
+        menu:
+          - text: "Ordinal patterns (time series)"
+            href: page_files/op.qmd
+          - text: "Generalized ordinal patterns (time series with ties)"
+            href: page_files/gop_tutorials.qmd
+          - text: "Spatial ordinal patterns (images and grids)"
+            href: page_files/sop.qmd
+          - text: "---"
+          - text: "Plotting results"
+            href: page_files/plotting.qmd
+      - text: "Replications"
+        menu:
+          - text: "Ordinal patterns"
+          - text: "Weiß (2022)"
+            href: page_files/op_replication_weiss_2022.qmd
+          - text: "Weiß and Testik (2023)"
+            href: page_files/op_replication_weiss_testik_2023.qmd
+          - text: "Adämmer and Weiß (2027)"
+            href: page_files/op_replication_adammer_weiss_2026.qmd
+          - text: "---"
+          - text: "Spatial ordinal patterns"
+          - text: "Weiß and Kim (2024)"
+            href: page_files/sop_replication_weiss_kim_2024.qmd
+          - text: "Weiß and Kim (2025)"
+            href: page_files/sop_replication_weiss_kim_2025.qmd
+          - text: "Weiß and Adämmer (2026)"
+            href: page_files/sop_replication_weiss_adammer_2026.qmd
       - text: "R and Python"
         menu:
           - text: "Using the package from R"
@@ -45,9 +68,13 @@ website:
           - text: "Using the package from Python"
             href: page_files/python_tutorial.qmd
       - text: "API"
-        href: page_files/api_reference.qmd
-      - text: "ComplexityMeasures.jl API"
-        href: page_files/complexitymeasures_api.qmd
+        menu:
+          - text: "Overview"
+            href: page_files/api_reference.qmd
+          - text: "ComplexityMeasures.jl"
+            href: page_files/complexitymeasures_api.qmd
+          - text: "Code structure"
+            href: page_files/code_structure.qmd
 
     tools:
     - icon: github
@@ -62,6 +89,7 @@ website:
       contents:
         - page_files/api_reference.qmd
         - page_files/complexitymeasures_api.qmd
+        - page_files/code_structure.qmd
         - section: "Types for ordinal patterns"
           contents:
             - reference/AAR1.qmd
@@ -158,7 +186,7 @@ website:
               href: page_files/op_replication_weiss_2022.qmd
             - text: "Weiß and Testik (2023)"
               href: page_files/op_replication_weiss_testik_2023.qmd
-            - text: "Adämmer and Weiß (2026)"
+            - text: "Adämmer and Weiß (2027)"
               href: page_files/op_replication_adammer_weiss_2026.qmd
         #- page_files/op_dependence.qmd
         #- page_files/op_changepoint.qmd

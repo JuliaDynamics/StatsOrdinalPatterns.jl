@@ -16,6 +16,7 @@ my_tests = ["test_frequencies.jl",
   "test_op_test_functions.jl",
   "test_pattern_length.jl",
   "test_op_surrogate.jl",
+  "test_new_chart_type.jl",
   "test_cl_functions.jl",
   "test_arl_functions.jl",
   "test_op_dependence.jl",
@@ -28,7 +29,8 @@ my_tests = ["test_frequencies.jl",
   "test_sop_bp_bootstrap_functions.jl",
   "test_monitor_functions.jl",
   "test_gop_bootstrap.jl",
-  "test_makie_ext.jl"]
+  "test_makie_ext.jl",
+  "test_code_structure.jl"]
 
 println("Running tests:")
 

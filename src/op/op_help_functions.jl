@@ -9,8 +9,9 @@ _op_window_length(m::Int, d::Int) = 1 + (m - 1) * d
 
 # Side of the rejection region of an OP chart, as a symbol: `:lower` (signal when the
 # statistic falls below the limit), `:upper` (above) or `:two_sided` (absolute value
-# above). This is the same rule as `abort_criterium_op` and `reject`, in a form the
-# plotting code can read off without evaluating it.
+# above). This is the only place that defines the side. The control charts
+# (`abort_criterium_op`, `cl_op`), the tests (`reject`, `_op_boot_crit`, `_op_boot_pval`),
+# and the plots all use it. A chart type without a method raises a `MethodError`.
 _tail_op(::Union{Shannon,ShannonExtropy}) = :lower
 _tail_op(::DistanceToWhiteNoise) = :upper
 _tail_op(::Union{UpDownBalance,Persistence,RotationalAsymmetry,UpDownScaling}) = :two_sided

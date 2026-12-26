@@ -75,8 +75,8 @@ function cl_op(
     cl_tol=1e-4,
     seed=nothing
 )
-    # Shannon and ShannonExtropy signal below the limit, so the ARL decreases in cl.
-    lower_sided = chart_choice isa Union{Shannon,ShannonExtropy}
+    # For a chart that signals below the limit, the ARL decreases in cl.
+    lower_sided = _tail_op(chart_choice) === :lower
 
     return _search_cl(
         L0, cl_init;

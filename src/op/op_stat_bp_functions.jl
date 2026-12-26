@@ -114,6 +114,8 @@ function stat_op_bp(data, w::Int; chart_choice, m::Int=3, ljung_box::Bool=false)
         end
         return bp_val
 
+    else
+        throw(ArgumentError("stat_op_bp: no Box-Pierce statistic is defined for $(chart_choice)."))
     end # end of if statement
     # ---------------------------------------------------------------------------#
 
