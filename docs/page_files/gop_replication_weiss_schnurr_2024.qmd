@@ -1,0 +1,208 @@
+---
+engine: julia
+julia:
+  exeflags: ["--project=../.", "--threads=auto"]
+nocite: |
+  @weiss2024
+  @weiss2022
+---
+
+# Replication: Weiß and Schnurr (2024)
+
+This page reproduces the $\mu = 2$ block of **Table A8** in @weiss2024. The table reports
+simulated rejection rates of the bootstrap tests based on generalized ordinal patterns (GOPs)
+at the 5 % level for a count process with many ties. Three competitors serve as
+benchmarks: the ACF test and two tests based on ordinary ordinal patterns, for which random
+noise breaks the ties.
+
+## Libraries
+
+```{julia}
+#| output: false
+#| message: false
+using StatsOrdinalPatterns, Random, Statistics, Printf, DataFrames
+import StatsOrdinalPatterns: init_dgp_op!
+```
+
+## Statistics of the paper and their functions in the package
+
+The GOP statistics are distances between the observed pattern frequencies $\hat{\mathbf{p}}$
+and the frequencies $\mathbf{p}_0$ expected under independence.
+
+| Table A8 column | Function | Choice of statistic |
+|:----------------|:---------|:--------------------|
+| $d_1$ | [`test_gop_bootstrap`](../reference/test_gop_bootstrap.qmd) | [`L1Distance()`](../reference/L1Distance.qmd) |
+| $d_2$ | [`test_gop_bootstrap`](../reference/test_gop_bootstrap.qmd) | [`L2Distance()`](../reference/L2Distance.qmd) |
+| $d_K$ | [`test_gop_bootstrap`](../reference/test_gop_bootstrap.qmd) | [`HellingerDistance()`](../reference/HellingerDistance.qmd) |
+| acf | [`test_acf`](../reference/test_acf.qmd) | lag 1 |
+| $H_{\text{ex}}$ | [`test_op`](../reference/test_op.qmd) | [`ShannonExtropy(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy) |
+| $\tau$ | [`test_op`](../reference/test_op.qmd) | [`Persistence()`](../reference/Persistence.qmd) |
+
+The paper applies the three distances to all 13 GOPs and to three groups of GOPs. The groups
+correspond to the keyword `grouped=true`. The paper calls $d_K$ the Kolmogorov distance and
+notes that it is also known as the squared Hellinger distance.
+
+## Setup
+
+The data come from the Poisson DAR(1) process, Equation (A2) of the paper,
+
+$$
+X_t = D_t X_{t-1} + (1 - D_t)\, \epsilon_t, \qquad
+D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
+$$
+
+With probability $\alpha$, the process repeats its last value. It therefore produces long runs
+of equal counts. The package provides it as [`DAR1`](../reference/DAR1.qmd).
+
+```{julia}
+#| output: false
+μ = 2                               # mean of the counts
+αs = (0.25, 0.5, 0.75)              # dependence parameters of Table A8
+Ts = (100, 250, 500, 1000)          # sample sizes of Table A8
+level = 0.05                        # nominal significance level
+reps = 10_000                       # Monte Carlo replications, as in the paper
+
+function sim_dar1!(x, α)
+    dgp = DAR1(α, Poisson(μ), false)
+    init_dgp_op!(dgp, x, dgp.dist, 1)
+    return x
+end
+
+distances = (L1Distance(), L2Distance(), HellingerDistance())
+gop_tests = [(dist, grouped) for grouped in (false, true) for dist in distances]
+op_tests = (ShannonExtropy(base=exp(1)), Persistence())
+```
+
+## A single test
+
+```{julia}
+Random.seed!(1)
+x = sim_dar1!(zeros(250), 0.5)
+test_gop_bootstrap(x, 1000; chart_choice=L2Distance())
+```
+
+```{julia}
+test_gop_bootstrap(x, 1000; chart_choice=L2Distance(), grouped=true)
+```
+
+## Running the power study
+
+A bootstrap test with 1,000 resampled series in each of the 10,000 replications would be slow.
+The paper uses the warp-speed method instead, and so does this page. Every replication draws
+only **one** resampled series. The resampled statistics of all replications together form the
+null distribution, and its 95 % quantile is the critical value for every replication. A call of
+[`test_gop_bootstrap`](../reference/test_gop_bootstrap.qmd) with `n_boot = 1` returns both numbers that are needed: the observed
+statistic `stat` and one resampled statistic in `boot_dist`.
+
+```{julia}
+#| output: false
+# simulate n replications: observed and resampled GOP statistics, rejections of the other tests
+function simulate(T, α, n)
+    crit_acf = crit_val_acf(T; alpha=level)
+    crit_op = [crit_val_op(cc, 3, T - 2; alpha=level) for cc in op_tests]
+    stats, boot = zeros(n, 6), zeros(n, 6)
+    hits = zeros(Int, 3)
+    x = zeros(T)
+    for i in 1:n
+        sim_dar1!(x, α)
+        for (j, (dist, grouped)) in enumerate(gop_tests)
+            res = test_gop_bootstrap(x, 1; chart_choice=dist, grouped=grouped)
+            stats[i, j] = res.stat
+            boot[i, j] = res.boot_dist[1]
+        end
+        hits[1] += abs(stat_acf(x, 1)) > crit_acf
+        # uniform noise breaks the ties for the ordinary patterns
+        p̂ = stat_op(x .+ rand(T); chart_choice=op_tests[1])[2]
+        hits[2] += chart_stat_op(p̂, op_tests[1]) < crit_op[1]
+        hits[3] += abs(chart_stat_op(p̂, op_tests[2])) > crit_op[2]
+    end
+    return (; stats, boot, hits)
+end
+
+function power(T, α, reps)
+    # 100 replications per task, so the result does not depend on the number of threads
+    tasks = [Threads.@spawn simulate(T, α, 100) for _ in 1:(reps ÷ 100)]
+    parts = fetch.(tasks)
+    stats = reduce(vcat, [part.stats for part in parts])
+    boot = reduce(vcat, [part.boot for part in parts])
+    gop = [mean(stats[:, j] .> quantile(boot[:, j], 1 - level)) for j in 1:6]
+    return [gop; sum(part.hits for part in parts) ./ reps]
+end
+
+Random.seed!(2024)
+res = Dict((α, T) => power(T, α, reps) for α in αs for T in Ts)
+```
+
+## Table A8: Poisson DAR(1) counts, $\mu = 2$
+
+The columns `d1`, `d2`, and `dK` use all 13 GOPs. The columns with the suffix `_grouped` use the
+three groups.
+
+```{julia}
+#| echo: false
+names = ["d1", "d2", "dK", "d1_grouped", "d2_grouped", "dK_grouped", "acf", "Hex", "τ"]
+tab = DataFrame(α=[α for α in αs for _ in Ts], T=[T for _ in αs for T in Ts])
+for (j, name) in enumerate(names)
+    tab[!, name] = [round(res[(α, T)][j], digits=3) for α in αs for T in Ts]
+end
+tab
+```
+
+### Comparison with the published rates
+
+The table shows the replicated rate minus the published rate.
+
+```{julia}
+#| code-fold: true
+#| code-summary: "Published rates and computation of the differences"
+# published values in the order of the columns above
+published = Dict(
+    (0.25, 100) => (0.923, 0.932, 0.901, 0.415, 0.412, 0.370, 0.621, 0.125, 0.256),
+    (0.25, 250) => (1.000, 1.000, 1.000, 0.777, 0.781, 0.745, 0.945, 0.235, 0.470),
+    (0.25, 500) => (1.000, 1.000, 1.000, 0.977, 0.975, 0.970, 0.999, 0.443, 0.731),
+    (0.25, 1000) => (1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 0.786, 0.957),
+    (0.5, 100) => (1.000, 1.000, 1.000, 0.148, 0.148, 0.125, 0.988, 0.191, 0.384),
+    (0.5, 250) => (1.000, 1.000, 1.000, 0.255, 0.253, 0.220, 1.000, 0.410, 0.685),
+    (0.5, 500) => (1.000, 1.000, 1.000, 0.414, 0.408, 0.381, 1.000, 0.736, 0.929),
+    (0.5, 1000) => (1.000, 1.000, 1.000, 0.664, 0.658, 0.631, 1.000, 0.970, 0.997),
+    (0.75, 100) => (1.000, 1.000, 1.000, 0.812, 0.808, 0.800, 1.000, 0.126, 0.254),
+    (0.75, 250) => (1.000, 1.000, 1.000, 0.985, 0.983, 0.982, 1.000, 0.235, 0.464),
+    (0.75, 500) => (1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 0.453, 0.724),
+    (0.75, 1000) => (1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 0.789, 0.952),
+)
+
+deviation = Dict(key => res[key] .- published[key] for key in keys(published))
+cmp = DataFrame(α=tab.α, T=tab.T)
+for (j, name) in enumerate(names)
+    # adding 0.0 turns -0.0 into 0.0
+    cmp[!, name] = [round(deviation[(α, T)][j], digits=3) + 0.0 for α in αs for T in Ts]
+end
+cmp
+```
+
+```{julia}
+#| echo: false
+all_deviations = reduce(vcat, values(deviation))
+@printf("largest absolute deviation: %.3f\n", maximum(abs, all_deviations))
+@printf("mean absolute deviation:    %.3f\n", mean(abs, all_deviations))
+```
+
+The replicated rates agree with all 108 published values up to simulation error. A rejection
+rate from 10,000 replications has a standard error of at most 0.005. The grouped GOP tests vary
+more, with a standard deviation of up to 0.008 in 20 repeated runs, because their critical value
+is simulated as well. The published values contain errors of the same size.
+
+## Reading the table
+
+* The tests with all 13 GOPs are the most powerful ones. For $\alpha = 0.25$ and $T = 100$, they
+  reject in more than 89 % of the replications, compared with about 62 % for the ACF test.
+  They detect the constant pattern $(1, 1, 1)$, which is frequent in runs of equal counts.
+* The grouped GOPs combine the constant pattern with other patterns and lose this information.
+  Their power is lowest for the medium value $\alpha = 0.5$.
+* The tests based on ordinary patterns are much weaker than the tests with all 13 GOPs. The
+  random noise that breaks the ties also hides the runs of equal counts.
+
+## References
+
+::: {#refs}
+:::

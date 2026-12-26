@@ -63,7 +63,7 @@ Dependence on gridded data, read off the rank order inside small neighbourhoods 
 ::: {.sop-card .sop-card-rep}
 [Reproducible papers](page_files/op_replication_weiss_2022.qmd){.sop-card-title}
 
-A growing set of published studies, replicated from source and re-executed every time the site is built. Weiß (2022) and Weiß and Testik (2023) are available now.
+A growing set of published studies, replicated from source and re-executed every time the site is built. Seven papers on ordinal, generalized, and spatial ordinal patterns are available now.
 :::
 
 :::

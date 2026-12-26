@@ -54,6 +54,10 @@ website:
           - text: "Adämmer and Weiß (2027)"
             href: page_files/op_replication_adammer_weiss_2026.qmd
           - text: "---"
+          - text: "Generalized ordinal patterns"
+          - text: "Weiß and Schnurr (2024)"
+            href: page_files/gop_replication_weiss_schnurr_2024.qmd
+          - text: "---"
           - text: "Spatial ordinal patterns"
           - text: "Weiß and Kim (2024)"
             href: page_files/sop_replication_weiss_kim_2024.qmd
@@ -191,6 +195,16 @@ website:
         #- page_files/op_dependence.qmd
         #- page_files/op_changepoint.qmd
         #- page_files/op_replication.qmd
+    - title: "GOPs"
+      style: "docked"
+      background: light
+      contents:
+        - page_files/gop_tutorials.qmd
+        - page_files/plotting.qmd
+        - section: "Replications"
+          contents:
+            - text: "Weiß and Schnurr (2024)"
+              href: page_files/gop_replication_weiss_schnurr_2024.qmd
     - title: "R and Python"
       style: "docked"
       background: light
