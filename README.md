@@ -2,8 +2,8 @@
 
 #  StatsOrdinalPatterns.jl 
 
-[![CI](https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl/actions/workflows/CI.yml)
 [![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://juliadynamics.github.io/StatsOrdinalPatterns.jl/)
+[![CI](https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl/actions/workflows/CI.yml)
 [![Coverage](https://codecov.io/gh/JuliaDynamics/StatsOrdinalPatterns.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/JuliaDynamics/StatsOrdinalPatterns.jl)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
