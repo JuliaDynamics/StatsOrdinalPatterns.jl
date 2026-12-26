@@ -178,7 +178,7 @@ which the chart signals:
 
 ```{julia}
 (first_alarm=res.alarm, delay=res.alarm - T_change,
- stat_at_alarm=round(res.stats[res.alarm], digits=4))
+    stat_at_alarm=round(res.stats[res.alarm], digits=4))
 ```
 
 The chart passes through the white-noise part without a false alarm and signals shortly
@@ -199,8 +199,8 @@ monitoring function has to do the same and needs the Phase I images as `phase1`:
 
 ```{julia}
 Random.seed!(1)
-smooth(T) = (z = randn(M + 1, N + 1, T);
-    z[1:M, 1:N, :] .+ z[2:M+1, 1:N, :] .+ z[1:M, 2:N+1, :] .+ z[2:M+1, 2:N+1, :])
+smooth(T) = (z=randn(M + 1, N + 1, T);
+    z[1:M, 1:N, :] .+ z[2:(M+1), 1:N, :] .+ z[1:M, 2:(N+1), :] .+ z[2:(M+1), 2:(N+1), :])
 
 images_phase1 = smooth(500)
 cl_boot = cl_sop_bootstrap(images_phase1, lam, 100.0, 0.015, d1, d2; seed=42)

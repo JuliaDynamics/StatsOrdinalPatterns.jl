@@ -144,28 +144,26 @@ function Base.show(io::IO, r::OPTestResultBoot)
   print(io,   "    Reject H₀:      ", r.boot_reject)
 end
 
-# Direction-aware bootstrap critical value
+# Bootstrap critical value for the side of the rejection region given by `_tail_op`
 function _op_boot_crit(chart, boot::Vector{Float64}, alpha::Float64)::Float64
-  if chart isa Union{UpDownBalance, Persistence, RotationalAsymmetry, UpDownScaling}
-    return quantile(abs.(boot), 1.0 - alpha)
-  elseif chart isa DistanceToWhiteNoise
-    return quantile(boot, 1.0 - alpha)
-  else  # Shannon, ShannonExtropy
-    return quantile(boot, alpha)
-  end
+  tail = _tail_op(chart)
+  tail === :lower && return quantile(boot, alpha)
+  tail === :upper && return quantile(boot, 1.0 - alpha)
+  return quantile(abs.(boot), 1.0 - alpha)
 end
 
-# Direction-aware bootstrap p-value (allocation-free loop)
+# Bootstrap p-value for the same side (allocation-free loop)
 function _op_boot_pval(chart, stat::Float64, boot::Vector{Float64})::Float64
   n = length(boot)
   count = 0
-  if chart isa Union{UpDownBalance, Persistence, RotationalAsymmetry, UpDownScaling}
-    abs_stat = abs(stat)
-    @inbounds for b in boot; count += (abs(b) >= abs_stat); end
-  elseif chart isa DistanceToWhiteNoise
+  tail = _tail_op(chart)
+  if tail === :lower
+    @inbounds for b in boot; count += (b <= stat); end
+  elseif tail === :upper
     @inbounds for b in boot; count += (b >= stat); end
   else
-    @inbounds for b in boot; count += (b <= stat); end
+    abs_stat = abs(stat)
+    @inbounds for b in boot; count += (abs(b) >= abs_stat); end
   end
   return count / n
 end

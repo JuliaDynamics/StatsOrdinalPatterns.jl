@@ -221,18 +221,19 @@ function _asymp_pval(chart, stat::Float64, n_pat::Int, m::Int)::Float64
     stat_ln = stat * log_base(chart)
     T = m == 2 ? 6 * n_pat * (log(2) - stat_ln) : n_pat * (log(6) - stat_ln) / 3
     return _upper_tail(m == 2 ? Chisq(1) : _gc_op, T)
-  else  # ShannonExtropy (m=3 only)
+  elseif chart isa ShannonExtropy  # m = 3 only
     stat_ln = stat * log_base(chart)
     return _upper_tail(_gc_op, 5 * n_pat * (5 * log(6 / 5) - stat_ln) / 3)
+  else
+    throw(ArgumentError("test_op: no asymptotic p-value is available for $(chart)."))
   end
 end
 
 # --- 5. Implementation of test_op() ---
 
-# Dispatch on chart type to determine rejection direction
-reject(::Union{Shannon,ShannonExtropy}, test_stat, crit_val) = test_stat < crit_val
-reject(::DistanceToWhiteNoise, test_stat, crit_val) = test_stat > crit_val
-reject(::Union{UpDownBalance,Persistence,RotationalAsymmetry,UpDownScaling}, test_stat, crit_val) = abs(test_stat) > crit_val
+# Reject decision of the asymptotic, the bootstrap, and the surrogate test. The side of the
+# rejection region is the one of the control charts, see `_tail_op`.
+reject(chart_choice, test_stat, crit_val) = _signals(test_stat, crit_val, _tail_op(chart_choice))
 
 """
     test_op(ts; chart_choice, m=3, d=1, alpha=0.05)

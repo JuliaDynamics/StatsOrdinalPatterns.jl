@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 340" width="548" height="340" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Steps of a surrogate test</title>
+<desc id="desc">test_op_surrogate() computes the statistic of the observed data with stat_op!(), then the statistics of the surrogate series with _surrogate_ensemble(), and returns an OPTestResultSurrogate.</desc>
+<defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#6E6E6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="548" height="340" fill="#FFFFFF"/>
+<rect x="8" y="8" width="532" height="60" rx="10" fill="#EEEDFE" stroke="#5B50C4" stroke-width="1.3"/>
+<text x="274" y="35" font-size="18" fill="#352C86" text-anchor="middle" font-weight="bold">test_op_surrogate()</text>
+<text x="274" y="57" font-size="15" fill="#4A3FB0" text-anchor="middle">stub: op/op_surrogate_functions.jl, method: package extension</text>
+<polyline points="274,68 274,93" fill="none" stroke="#6E6E6E" stroke-width="2" marker-end="url(#head)"/>
+<rect x="8" y="96" width="532" height="60" rx="10" fill="#E1F5EE" stroke="#178A66" stroke-width="1.3"/>
+<text x="274" y="123" font-size="18" fill="#084F3B" text-anchor="middle" font-weight="bold">stat_op!()</text>
+<text x="274" y="145" font-size="15" fill="#0B6B4F" text-anchor="middle">statistic of the observed data, op/op_bootstrap_functions.jl</text>
+<polyline points="274,156 274,181" fill="none" stroke="#6E6E6E" stroke-width="2" marker-end="url(#head)"/>
+<rect x="8" y="184" width="532" height="60" rx="10" fill="#FBECE6" stroke="#B8502F" stroke-width="1.3"/>
+<text x="274" y="211" font-size="18" fill="#712410" text-anchor="middle" font-weight="bold">_surrogate_ensemble()</text>
+<text x="274" y="233" font-size="15" fill="#943A1B" text-anchor="middle">draws the surrogate series, applies stat_op!() to each, package extension</text>
+<polyline points="274,244 274,269" fill="none" stroke="#6E6E6E" stroke-width="2" marker-end="url(#head)"/>
+<rect x="8" y="272" width="532" height="60" rx="10" fill="#F0F0F0" stroke="#6E6E6E" stroke-width="1.3"/>
+<text x="274" y="299" font-size="18" fill="#1F1F1F" text-anchor="middle" font-weight="bold">OPTestResultSurrogate</text>
+<text x="274" y="321" font-size="15" fill="#4F4F4F" text-anchor="middle">critical value, p-value, and decision, can be plotted</text>
+</svg>

@@ -7,7 +7,7 @@ nocite: |
   @weiss2022
 ---
 
-# Replication: Adämmer and Weiß (2026)
+# Replication: Adämmer and Weiß (2027)
 
 This page reproduces **Table B.20** in the appendix of @adammer2026b: rejection rates of
 the seven Box-Ljung type ordinal pattern (BL-OP) tests with $m = 3$ and of the Box-Ljung

@@ -881,3 +881,12 @@
   }
 }
 
+
+/* --- Long inline code ---------------------------------------------------- */
+
+/* Quarto wraps inline code in paragraphs and table cells but not in tight list
+   items, so long function signatures would run past the text column. */
+li code:not(.sourceCode) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

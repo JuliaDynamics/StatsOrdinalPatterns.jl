@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="654 868 582 96" width="582" height="96" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Steps of monitoring</title>
+<desc id="desc">monitor_*() calls stat_*(data, lam) and returns a ControlChartResult with the limit, the path, and the first alarm.</desc>
+<defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#6E6E6E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="654" y="868" width="582" height="96" fill="#FFFFFF"/>
+<rect x="662" y="876" width="176" height="80" rx="10" fill="#EEEDFE" stroke="#5B50C4" stroke-width="1.3"/>
+<text x="750.0" y="903" font-size="17" fill="#352C86" text-anchor="middle" font-weight="bold">monitor_*()</text>
+<text x="750.0" y="925" font-size="15" fill="#4A3FB0" text-anchor="middle">other/</text>
+<text x="750.0" y="945" font-size="15" fill="#4A3FB0" text-anchor="middle">control_chart.jl</text>
+<rect x="857" y="876" width="176" height="80" rx="10" fill="#EEEDFE" stroke="#5B50C4" stroke-width="1.3"/>
+<text x="945.0" y="903" font-size="17" fill="#352C86" text-anchor="middle" font-weight="bold">stat_*(data, lam)</text>
+<text x="945.0" y="925" font-size="15" fill="#4A3FB0" text-anchor="middle">EWMA path of</text>
+<text x="945.0" y="945" font-size="15" fill="#4A3FB0" text-anchor="middle">the statistic</text>
+<rect x="1052" y="876" width="176" height="80" rx="10" fill="#F0F0F0" stroke="#6E6E6E" stroke-width="1.3"/>
+<text x="1140.0" y="903" font-size="17" fill="#1F1F1F" text-anchor="middle" font-weight="bold">ControlChartResult</text>
+<text x="1140.0" y="925" font-size="15" fill="#4F4F4F" text-anchor="middle">limit, path, and</text>
+<text x="1140.0" y="945" font-size="15" fill="#4F4F4F" text-anchor="middle">first alarm</text>
+<polyline points="838,916 854,916" fill="none" stroke="#6E6E6E" stroke-width="2" marker-end="url(#head)"/>
+<polyline points="1033,916 1049,916" fill="none" stroke="#6E6E6E" stroke-width="2" marker-end="url(#head)"/>
+</svg>

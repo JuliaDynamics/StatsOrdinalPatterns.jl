@@ -22,7 +22,7 @@ JuliaConnectoR starts a Julia process in the background and connects R to it. Ea
 The function `juliaImport()` loads a Julia package and returns its functions as an R environment. The Julia call `test_op(x; chart_choice=Persistence())` then looks like this in R:
 
 ```{.r .code-sketch}
-SOP$test_op(x, chart_choice = SOP$Persistence())
+StatsOP$test_op(x, chart_choice = StatsOP$Persistence())
 ```
 
 ## Installation
@@ -50,7 +50,7 @@ The output on this page was produced with version 0.3.0 of `StatsOrdinalPatterns
 
 ```r
 library(JuliaConnectoR)
-SOP <- juliaImport("StatsOrdinalPatterns")
+StatsOP <- juliaImport("StatsOrdinalPatterns")
 ```
 
 The first call starts Julia, which takes a few seconds. Later calls use the same process and are fast.
@@ -70,7 +70,7 @@ x_ar1 <- as.numeric(arima.sim(list(ar = 0.5), n = 500))
 The function [`test_op()`](../reference/test_op.qmd) tests the null hypothesis of an i.i.d. process against serial dependence. The argument `chart_choice` selects the test statistic. Here we use [`Persistence()`](../reference/Persistence.qmd).
 
 ```r
-SOP$test_op(x_iid, chart_choice = SOP$Persistence())
+StatsOP$test_op(x_iid, chart_choice = StatsOP$Persistence())
 ```
 
 ```text
@@ -86,7 +86,7 @@ OPTestResult
 ```
 
 ```r
-res <- SOP$test_op(x_ar1, chart_choice = SOP$Persistence())
+res <- StatsOP$test_op(x_ar1, chart_choice = StatsOP$Persistence())
 res
 ```
 
@@ -128,14 +128,14 @@ The test statistics can be collected in a list. The following code applies four 
 
 ```r
 charts <- list(
-  Persistence          = SOP$Persistence(),
-  UpDownBalance        = SOP$UpDownBalance(),
-  DistanceToWhiteNoise = SOP$DistanceToWhiteNoise(),
-  Shannon              = SOP$Shannon(base = exp(1))
+  Persistence          = StatsOP$Persistence(),
+  UpDownBalance        = StatsOP$UpDownBalance(),
+  DistanceToWhiteNoise = StatsOP$DistanceToWhiteNoise(),
+  Shannon              = StatsOP$Shannon(base = exp(1))
 )
 
 rows <- lapply(names(charts), function(name) {
-  r <- SOP$test_op(x_ar1, chart_choice = charts[[name]])
+  r <- StatsOP$test_op(x_ar1, chart_choice = charts[[name]])
   data.frame(
     statistic = name,
     value     = round(r$stat, 4),
@@ -165,7 +165,7 @@ The function [`test_op_bootstrap()`](../reference/test_op_bootstrap.qmd) needs t
 Random <- juliaImport("Random")
 invisible(Random$`seed!`(42L))
 
-boot <- SOP$test_op_bootstrap(x_ar1, 1000L, chart_choice = SOP$DistanceToWhiteNoise(), m = 4L)
+boot <- StatsOP$test_op_bootstrap(x_ar1, 1000L, chart_choice = StatsOP$DistanceToWhiteNoise(), m = 4L)
 boot
 ```
 
@@ -195,7 +195,7 @@ summary(boot$boot_dist)
 ## Things to know
 
 - **Integers need an `L`.** Julia distinguishes integers from floating point numbers. Write `m = 3L`, `d = 1L`, and `1000L`. With `m = 3`, R sends a floating point number and Julia raises a `TypeError`.
-- **Pass numeric vectors.** Convert `ts` objects and data frame columns with `as.numeric()`. For spatial data, pass a numeric matrix, for example `SOP$test_sop(img, 1L, 1L, chart_choice = SOP$TauTilde())`.
+- **Pass numeric vectors.** Convert `ts` objects and data frame columns with `as.numeric()`. For spatial data, pass a numeric matrix, for example `StatsOP$test_StatsOP(img, 1L, 1L, chart_choice = StatsOP$TauTilde())`.
 - **Remove missing values first.** The tests expect a complete series without `NA`.
 - **Function names with `!` need backticks**, as in ``Random$`seed!`(42L)``.
 - **Use several threads for simulations.** The functions that start with `arl_` and `cl_` run in parallel. Call `Sys.setenv(JULIA_NUM_THREADS = "auto")` before the first call to Julia.
