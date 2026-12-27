@@ -2,7 +2,9 @@ module StatsOrdinalPatternsTimeseriesSurrogatesExt
 
 using StatsOrdinalPatterns
 using StatsOrdinalPatterns: OPBuffer, stat_op!, _op_boot_crit, _op_boot_pval, reject
-using TimeseriesSurrogates: Surrogate, surrogenerator
+using PrecompileTools: @compile_workload, @setup_workload
+using TimeseriesSurrogates: AAFT, IAAFT, BlockShuffle, RandomFourier, RandomShuffle, Surrogate,
+  surrogenerator
 using Random: AbstractRNG, default_rng
 
 # ------------------------------------------------------------------------------
@@ -46,6 +48,20 @@ function StatsOrdinalPatterns.test_op_surrogate(
   s_pval    = _op_boot_pval(chart_choice, stat, surr_dist)
   s_reject  = reject(chart_choice, stat, s_crit)
   return OPTestResultSurrogate(chart_choice, method, stat, s_crit, s_pval, s_reject, n_surrogates, surr_dist)
+end
+
+# ------------------------------------------------------------------------------
+# 3. PRECOMPILATION (see src/other/precompile.jl)
+# ------------------------------------------------------------------------------
+@setup_workload begin
+  surr_data = randn(120)
+  @compile_workload begin
+    for surr_method in (RandomFourier(), AAFT(), IAAFT(), RandomShuffle(), BlockShuffle())
+      for cc in (Persistence(), Shannon(base=exp(1)))
+        test_op_surrogate(surr_data, surr_method, 5; chart_choice=cc)
+      end
+    end
+  end
 end
 
 end
