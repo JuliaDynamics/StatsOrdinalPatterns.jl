@@ -20,6 +20,7 @@ using StatsOrdinalPatterns: ControlChartResult, rejection_tail, null_sample, nul
   null_pval, null_reject, null_label, _BootResult, _fmt_pval, _fmt_sig,
   _chart_limits, _CHART_FAMILIES
 using Makie
+using PrecompileTools: @compile_workload, @setup_workload
 
 const _NullResult = Union{_BootResult,OPTestResultSurrogate}
 
@@ -220,6 +221,61 @@ function Makie.plot(gp::Makie.GridPosition, r::_Plottable; axis=(;), legend=:out
     Makie.plot!(ax, r; legend=legend, kwargs...)
   end
   return ax
+end
+
+# ------------------------------------------------------------------------------
+# 5. PRECOMPILATION (see src/other/precompile.jl)
+# ------------------------------------------------------------------------------
+# No backend such as CairoMakie is loaded here, so the figures are built but not rendered.
+# The first `save` or `display` still has to compile the methods of the backend. The results
+# are made up, because only their types matter.
+@setup_workload begin
+  fake_stats = collect(range(-0.3, 0.3, length=20))
+  fake_test = (0.1, 0.2, 0.3, false, 20, fake_stats)
+
+  fake_charts = [
+    ControlChartResult(family, chart, 0.1, 0.2, fake_stats, 1:20, 17, tail, 0.0, params)
+    for (family, chart, tail, params) in (
+      (:op, Persistence(), :two_sided, (;)),
+      (:op, Shannon(), :lower, (;)),
+      (:op, Shannon(base=exp(1)), :lower, (;)),
+      (:op, DistanceToWhiteNoise(), :upper, (;)),
+      (:gop, D_Chart(), :upper, (;)),
+      (:acf, nothing, :two_sided, (; acf_version=1)),
+      (:kappa, KappaN2(), :two_sided, (;)),
+      (:sop, TauTilde(), :two_sided, (;)),
+      (:sop_bp, TauTilde(), :upper, (; w=3)),
+      (:sacf, nothing, :two_sided, (;)),
+      (:sacf_bp, nothing, :upper, (; w=3)),
+    )
+  ]
+  # The surrogate test is missing, because the type of its result contains a type of
+  # TimeseriesSurrogates. Its plot reuses the code that is compiled for the other tests.
+  fake_tests = [
+    OPTestResultBoot(Persistence(), fake_test...),
+    OPTestResultBoot(Shannon(base=exp(1)), fake_test...),
+    OPTestResultBoot(DistanceToWhiteNoise(), fake_test...),
+    OPBPTestResultBoot(Persistence(), fake_test...),
+    SOPTestResultBoot(TauTilde(), fake_test...),
+    SOPBPTestResultBoot(TauTilde(), fake_test...),
+    ACFTestResultBoot(fake_test...),
+    SACFTestResultBoot(fake_test...),
+    SACFBPTestResultBoot(fake_test...),
+    GOPTestResultBoot(L2Distance(), fake_test..., false),
+  ]
+
+  @compile_workload begin
+    for result in [fake_charts; fake_tests]
+      # Makie calls this function before a figure is shown or saved
+      Makie.update_state_before_display!(Makie.plot(result))
+    end
+    # Several plots in one figure, and a plot with the legend inside the axis
+    for result in (first(fake_charts), first(fake_tests))
+      fig = Makie.Figure()
+      Makie.plot(fig[1, 1], result; axis=(title="",))
+      Makie.plot!(Makie.Axis(fig[2, 1]), result)
+    end
+  end
 end
 
 end
