@@ -33,6 +33,10 @@ function stat_op_bp(
         data = data .+ rand(length(data))
     end
 
+    # The closure for the BL-weights must not capture `data`. The variable is reassigned above,
+    # so that Julia would box it and every access in the loop would allocate.
+    n = length(data)
+
     # Compute lookup array and number of ops
     m_fact = factorial(m)
 
@@ -45,7 +49,7 @@ function stat_op_bp(
 
     for (i, d) in enumerate(1:w)
 
-        for range_start = 1:(length(data)-(m-1)*d) # iterate through time series
+        for range_start = 1:(n-(m-1)*d) # iterate through time series
 
             # create unit range for indexing data
             unit_range = range(range_start; step=d, length=m)
@@ -85,10 +89,10 @@ function stat_op_bp(
     # Weighting based on Ljung-Box?
     if ljung_box
         # Iterator object for BL-weights
-        stat_weights = Iterators.map(d -> length(data) - (m - 1) * d, 1:w)
+        stat_weights = Iterators.map(d -> n - (m - 1) * d, 1:w)
     else
         # Iterator object for BP-weights
-        stat_weights = Iterators.repeated(length(data) - m + 1, w)
+        stat_weights = Iterators.repeated(n - m + 1, w)
     end
 
     # (1) H-chart 

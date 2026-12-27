@@ -189,3 +189,13 @@ end
   @test isfinite(res.boot_crit)
   @test res.boot_crit > 0
 end
+
+@testset "stat_op_bp — allocations do not grow with the length of the series" begin
+  # Regression: a closure captured the reassigned variable `data`, so every pattern allocated.
+  allocated(x, ljung_box) = @allocated stat_op_bp(x, 3; chart_choice=Persistence(), ljung_box)
+  short, long = randn(Xoshiro(1), 100), randn(Xoshiro(2), 10_000)
+  for ljung_box in (false, true)
+    allocated(short, ljung_box)  # compilation
+    @test allocated(long, ljung_box) == allocated(short, ljung_box)
+  end
+end
