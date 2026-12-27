@@ -120,7 +120,8 @@ function _sop_bp_boot_pval(stat::Float64, boot::Vector{Float64})::Float64
 end
 
 """
-    test_sop_bp_bootstrap(data, n_boot, w; chart_choice, refinement, alpha, block_size)
+    test_sop_bp_bootstrap(data, n_boot, w; chart_choice=TauTilde(),
+      refinement=OrdinaryType(), alpha=0.05, block_size=1, add_noise=false)
 
 Compute a bootstrap Box-Pierce type hypothesis test for spatial ordinal patterns (SOPs),
 aggregating the squared chart statistics over all delay combinations
@@ -138,6 +139,9 @@ No asymptotic theory is available for the BP-SOP statistic, so — unlike the si
 - `refinement`: [`OrdinaryType`](@ref)`()` for the classical SOP classification, or a `RefinedType` instance.
 - `alpha`: significance level (default `0.05`).
 - `block_size`: set `> 1` for a 2D block bootstrap that preserves spatial dependencies.
+- `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for
+  discrete-valued data). The noise is added once, before the statistic is computed
+  and the data are resampled.
 """
 function test_sop_bp_bootstrap(
   data::Matrix{<:Real},
@@ -146,8 +150,10 @@ function test_sop_bp_bootstrap(
   chart_choice = TauTilde(),
   refinement = OrdinaryType(),
   alpha::Float64 = 0.05,
-  block_size::Int = 1
+  block_size::Int = 1,
+  add_noise::Bool = false
 )
+  data      = add_noise ? data .+ rand(size(data)...) : data
   buffer    = SOPBuffer(size(data, 1), size(data, 2); refinement=refinement)
   stat      = stat_sop_bp!(buffer, data, w; chart_choice=chart_choice, refinement=refinement)
   boot_dist = bootstrap_sop_bp(

@@ -2,6 +2,7 @@
 # integer data, and the test is then applied to Y.
 
 # All fields of two results are equal, `NaN` included
+_same_result(a::Real, b::Real) = isequal(a, b)
 _same_result(a, b) = all(isequal(getfield(a, f), getfield(b, f)) for f in fieldnames(typeof(a)))
 
 const _NOISE_CHARTS = (Shannon(), ShannonExtropy(), DistanceToWhiteNoise(), UpDownBalance(),
@@ -22,8 +23,10 @@ const _NOISE_CHARTS = (Shannon(), ShannonExtropy(), DistanceToWhiteNoise(), UpDo
 
   for cc in _NOISE_CHARTS
     @test agrees((x; kw...) -> test_op(x; chart_choice=cc, d=2, kw...), counts)
+    @test agrees((x; kw...) -> stat_op_bp(x, 3; chart_choice=cc, kw...), counts)
     @test agrees((x; kw...) -> test_op_bp(x, 3; chart_choice=cc, ljung_box=true, kw...), counts)
     for block_size in (1, 4)
+      @test agrees((x; kw...) -> test_op_bp_bootstrap(x, 50, 2; chart_choice=cc, block_size, kw...), counts)
       @test agrees((x; kw...) -> test_op_bootstrap(x, 50; chart_choice=cc, block_size, kw...), counts)
     end
   end
@@ -31,6 +34,9 @@ const _NOISE_CHARTS = (Shannon(), ShannonExtropy(), DistanceToWhiteNoise(), UpDo
     (Shannon(), DirectionType())), block_size in (1, 3)
     @test agrees((x; kw...) -> test_sop_bootstrap(x, 50, 1, 2; chart_choice=cc, refinement,
         block_size, kw...), image)
+  end
+  for cc in (TauTilde(), KappaHat()), block_size in (1, 3)
+    @test agrees((x; kw...) -> test_sop_bp_bootstrap(x, 50, 2; chart_choice=cc, block_size, kw...), image)
   end
 end
 
@@ -41,8 +47,11 @@ end
 
   for f in (kw -> test_op(counts; chart_choice=Persistence(), kw...),
     kw -> test_op_bp(counts, 3; chart_choice=UpDownBalance(), kw...),
+    kw -> stat_op_bp(counts, 3; chart_choice=Shannon(), kw...),
     kw -> test_op_bootstrap(counts, 50; chart_choice=Persistence(), kw...),
-    kw -> test_sop_bootstrap(image, 50, 1, 1; kw...))
+    kw -> test_op_bp_bootstrap(counts, 50, 2; chart_choice=Persistence(), kw...),
+    kw -> test_sop_bootstrap(image, 50, 1, 1; kw...),
+    kw -> test_sop_bp_bootstrap(image, 50, 2; kw...))
     Random.seed!(5)
     default = f((;))
     Random.seed!(5)
@@ -53,14 +62,17 @@ end
   @test image == image_before
 end
 
-@testset "test_op_bootstrap — accepts integer data and views" begin
+@testset "bootstrap tests — accept integer data and views" begin
   counts = rand(MersenneTwister(6), 0:9, 100)
-  results = map((counts, Float64.(counts), view(counts, :))) do x
-    Random.seed!(7)
-    test_op_bootstrap(x, 50; chart_choice=Shannon())
+  for f in (x -> test_op_bootstrap(x, 50; chart_choice=Shannon()),
+    x -> test_op_bp_bootstrap(x, 50, 2; chart_choice=Shannon()))
+    results = map((counts, Float64.(counts), view(counts, :))) do x
+      Random.seed!(7)
+      f(x)
+    end
+    @test _same_result(results[1], results[2])
+    @test _same_result(results[1], results[3])
   end
-  @test _same_result(results[1], results[2])
-  @test _same_result(results[1], results[3])
 end
 
 @testset "add_noise — keeps the level for i.i.d. counts" begin

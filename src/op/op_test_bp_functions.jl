@@ -142,12 +142,9 @@ function test_op_bp(
     ))
   end
 
-  # The same noise is used for all delays
-  if add_noise
-    data = data .+ rand(length(data))
-  end
-
-  test_stat = stat_op_bp(data, w; chart_choice=chart_choice, m=m, ljung_box=ljung_box)
+  test_stat = stat_op_bp(
+    data, w; chart_choice=chart_choice, m=m, ljung_box=ljung_box, add_noise=add_noise
+  )
 
   null = _op_bp_null(chart_choice, m, w)
   p_val = null === nothing ? NaN : _upper_tail(null[1], null[2] * test_stat)

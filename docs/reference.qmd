@@ -155,7 +155,7 @@ stat_sop_bp(data, lam, w; chart_choice=TauTilde(), refinement=OrdinaryType(), ad
 
 
 [test_op_bp_bootstrap(data, n_boot, w; chart_choice, m=3, alpha=0.05,
-  ljung_box=false, block_size=1)](reference/test_op_bp_bootstrap.qmd)
+  ljung_box=false, block_size=1, add_noise=false)](reference/test_op_bp_bootstrap.qmd)
 
 > Compute a bootstrap Box-Pierce type hypothesis test for ordinal patterns and return an `OPBPTestResultBoot` with the bootstrap critical value, p-value, and reject decision.
 
@@ -415,7 +415,8 @@ arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typema
 ---
 
 
-[test_sop_bp_bootstrap(data, n_boot, w; chart_choice, refinement, alpha, block_size)](reference/test_sop_bp_bootstrap.qmd)
+[test_sop_bp_bootstrap(data, n_boot, w; chart_choice=TauTilde(),
+  refinement=OrdinaryType(), alpha=0.05, block_size=1, add_noise=false)](reference/test_sop_bp_bootstrap.qmd)
 
 > Compute a bootstrap Box-Pierce type hypothesis test for spatial ordinal patterns (SOPs), aggregating the squared chart statistics over all delay combinations `(d1, d2) ∈ {1,…,w}²`, and return a `SOPBP...
 
@@ -793,7 +794,7 @@ chart_stat_gop(p_p0, G1G, ::G_Chart)](reference/chart_stat_gop.qmd)
 ---
 
 
-[stat_op_bp(data, w; chart_choice, m=3, ljung_box=false)](reference/stat_op_bp.qmd)
+[stat_op_bp(data, w; chart_choice, m=3, ljung_box=false, add_noise=false)](reference/stat_op_bp.qmd)
 
 > Compute the Box-Pierce (BP) type test statistic for ordinal patterns, which aggregates the chart statistics over the delays `d = 1, …, w`.
 

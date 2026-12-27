@@ -115,7 +115,7 @@ end
 
 """
     test_op_bp_bootstrap(data, n_boot, w; chart_choice, m=3, alpha=0.05,
-      ljung_box=false, block_size=1)
+      ljung_box=false, block_size=1, add_noise=false)
 
 Compute a bootstrap Box-Pierce type hypothesis test for ordinal patterns and return an
 `OPBPTestResultBoot` with the bootstrap critical value, p-value, and reject decision.
@@ -137,17 +137,24 @@ also for pattern lengths `m > 3`. The only exceptions are `RotationalAsymmetry()
 - `alpha`: significance level (default `0.05`).
 - `ljung_box::Bool=false`: if `true`, use Ljung-Box (BL) weights.
 - `block_size`: set `> 1` for a block bootstrap that preserves serial dependencies.
+- `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for
+  discrete-valued series). The noise is added once, before the statistic is computed
+  and the data are resampled.
 """
 function test_op_bp_bootstrap(
-  data::Vector{Float64},
+  data::AbstractVector{<:Real},
   n_boot::Int,
   w::Int;
   chart_choice,
   m::Int = 3,
   alpha::Float64 = 0.05,
   ljung_box::Bool = false,
-  block_size::Int = 1
+  block_size::Int = 1,
+  add_noise::Bool = false
 )
+  # `bootstrap_op_bp` needs a `Vector{Float64}`, so that integer counts are converted
+  data      = add_noise ? data .+ rand(length(data)) : data
+  data      = convert(Vector{Float64}, data)
   stat      = stat_op_bp(data, w; chart_choice=chart_choice, m=m, ljung_box=ljung_box)
   boot_dist = bootstrap_op_bp(
     data, n_boot, w; chart_choice=chart_choice, m=m, ljung_box=ljung_box,

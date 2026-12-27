@@ -9,7 +9,8 @@ engine: markdown
 
 
 ```julia
-test_sop_bp_bootstrap(data, n_boot, w; chart_choice, refinement, alpha, block_size)
+test_sop_bp_bootstrap(data, n_boot, w; chart_choice=TauTilde(),
+  refinement=OrdinaryType(), alpha=0.05, block_size=1, add_noise=false)
 ```
 Compute a bootstrap Box-Pierce type hypothesis test for spatial ordinal patterns (SOPs), aggregating the squared chart statistics over all delay combinations `(d1, d2) ∈ {1,…,w}²`, and return a [`SOPBPTestResultBoot`](SOPBPTestResultBoot.qmd) with the bootstrap critical value, p-value, and reject decision.
  
@@ -22,6 +23,7 @@ No asymptotic theory is available for the BP-SOP statistic, so — unlike the si
   * `refinement`: [`OrdinaryType`](OrdinaryType.qmd)`()` for the classical SOP classification, or a [`RefinedType`](RefinedType.qmd) instance.
   * `alpha`: significance level (default `0.05`).
   * `block_size`: set `> 1` for a 2D block bootstrap that preserves spatial dependencies.
+  * `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for discrete-valued data). The noise is added once, before the statistic is computed and the data are resampled.
 
 
 :::

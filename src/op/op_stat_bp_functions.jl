@@ -4,7 +4,7 @@
 ################################################################################
 
 """
-    stat_op_bp(data, w; chart_choice, m=3, ljung_box=false)
+    stat_op_bp(data, w; chart_choice, m=3, ljung_box=false, add_noise=false)
 
 Compute the Box-Pierce (BP) type test statistic for ordinal patterns, which aggregates
 the chart statistics over the delays `d = 1, …, w`.
@@ -19,11 +19,19 @@ the chart statistics over the delays `d = 1, …, w`.
   require `m = 3`, and `Persistence()` requires `m ≥ 3`.
 - `ljung_box::Bool=false`: if `true`, use Ljung-Box (BL) weights
   (delay-specific numbers of patterns) instead of the constant Box-Pierce weight.
+- `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for
+  discrete-valued series). The same noise is used for all delays.
 
 Returns the aggregated test statistic. Critical values are provided by
 [`crit_val_op_bp`](@ref).
 """
-function stat_op_bp(data, w::Int; chart_choice, m::Int=3, ljung_box::Bool=false)
+function stat_op_bp(
+    data, w::Int; chart_choice, m::Int=3, ljung_box::Bool=false, add_noise::Bool=false
+)
+
+    if add_noise
+        data = data .+ rand(length(data))
+    end
 
     # Compute lookup array and number of ops
     m_fact = factorial(m)
