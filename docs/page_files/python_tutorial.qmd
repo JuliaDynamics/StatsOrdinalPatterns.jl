@@ -178,7 +178,7 @@ OPTestResultBoot
   Statistic:        0.0077
   ─────────────────────────────
   Bootstrap  (n_boot = 1000)
-    Critical value: 0.0029
+    Critical value: 0.0028
     p-value:        < 0.001
     Reject H₀:      true
 ```
@@ -191,7 +191,7 @@ print(boot_dist.shape, boot_dist.min().round(4), boot_dist.max().round(4))
 ```
 
 ```text
-(1000,) 0.0003 0.0051
+(1000,) 0.0004 0.0041
 ```
 
 ## Things to know
@@ -201,6 +201,6 @@ print(boot_dist.shape, boot_dist.min().round(4), boot_dist.max().round(4))
 - **Spatial data are two-dimensional arrays**, for example `jl.test_sop(jl.collect(img), 1, 1, chart_choice=jl.TauTilde())`.
 - **Remove missing values first.** The tests expect a complete series without `nan`.
 - **Function names with `!`** are not valid in Python. Call them through `jl.seval()`, as shown above for `Random.seed!`.
-- **Use several threads for simulations.** The functions that start with `arl_` and `cl_` run in parallel. Set the environment variables `PYTHON_JULIACALL_THREADS=auto` and `PYTHON_JULIACALL_HANDLE_SIGNALS=yes` before you start Python.
+- **Use several threads for simulations.** The functions that start with `arl_`, `cl_`, and `bootstrap_` and the bootstrap tests run in parallel. Set the environment variables `PYTHON_JULIACALL_THREADS=auto` and `PYTHON_JULIACALL_HANDLE_SIGNALS=yes` before you start Python.
 
 All functions and their arguments are described in the [API reference](api_reference.qmd). Julia keyword arguments, which follow the semicolon in the reference, are keyword arguments in Python.

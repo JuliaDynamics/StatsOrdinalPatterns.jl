@@ -198,7 +198,7 @@ summary(boot$boot_dist)
 - **Pass numeric vectors.** Convert `ts` objects and data frame columns with `as.numeric()`. For spatial data, pass a numeric matrix, for example `StatsOP$test_StatsOP(img, 1L, 1L, chart_choice = StatsOP$TauTilde())`.
 - **Remove missing values first.** The tests expect a complete series without `NA`.
 - **Function names with `!` need backticks**, as in ``Random$`seed!`(42L)``.
-- **Use several threads for simulations.** The functions that start with `arl_` and `cl_` run in parallel. Call `Sys.setenv(JULIA_NUM_THREADS = "auto")` before the first call to Julia.
+- **Use several threads for simulations.** The functions that start with `arl_`, `cl_`, and `bootstrap_` and the bootstrap tests run in parallel. Call `Sys.setenv(JULIA_NUM_THREADS = "auto")` before the first call to Julia.
 - **Stop Julia** with `stopJulia()`. It also stops when the R session ends.
 
 All functions and their arguments are described in the [API reference](api_reference.qmd). Julia keyword arguments, which follow the semicolon in the reference, are named arguments in R.

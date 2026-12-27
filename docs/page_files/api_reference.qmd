@@ -106,12 +106,12 @@ monitoring function, because the simulated chart starts at the values of these i
 
 ## Random numbers
 
-The simulations of the `arl_` and `cl_` functions run in parallel. The replications are split
-into 112 chunks with their own random numbers, whatever the number of threads. After the same
-`Random.seed!`, or with the same `seed` of a `cl_` function, the results are therefore the same
-on every machine with the same version of Julia and its packages. The `cl_` functions do not
-change the state of the global random number generator, except for drawing one seed if none is
-given.
+The simulations of the `arl_` and `cl_` functions and the resampling of the `bootstrap_`
+functions and the bootstrap tests run in parallel. The replications are split into 112 chunks
+with their own random numbers, whatever the number of threads. After the same `Random.seed!`,
+or with the same `seed` of a `cl_` function, the results are therefore the same on every
+machine with the same version of Julia and its packages. The `cl_` functions do not change the
+state of the global random number generator, except for drawing one seed if none is given.
 
 ## Plotting
 
