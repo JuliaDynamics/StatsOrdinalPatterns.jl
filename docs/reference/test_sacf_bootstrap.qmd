@@ -15,6 +15,8 @@ Compute a bootstrap hypothesis test for the SACF at lag (d1, d2) and return a [`
  
 Unlike [`test_sacf()`](test_sacf.qmd), this does not rely on the asymptotic N(0, 1/MN) distribution and is therefore more reliable for small images.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data`: the 2D image (M × N matrix).
   * `n_boot`: number of bootstrap replications.
   * `d1`, `d2`: row and column delays.

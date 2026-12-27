@@ -73,19 +73,7 @@ function _gop_test_stat!(p, win, ix, data, p0, chart_choice, grouped, d)
          _gop_distance(p, p0, chart_choice)
 end
 
-# Fill `resampled` with blocks drawn with replacement. `block_size=1` draws single values.
-function _resample_1d!(resampled, data, block_size)
-  n = length(data)
-  curr_idx = 1
-  while curr_idx <= n
-    start_pos = rand(1:(n-block_size+1))
-    for j in 0:min(block_size - 1, n - curr_idx)
-      resampled[curr_idx+j] = data[start_pos+j]
-    end
-    curr_idx += block_size
-  end
-  return resampled
-end
+# _resample_1d! is defined in op/op_bootstrap_functions.jl (included earlier)
 
 # Check the arguments. Returns the observed statistic and the resampled statistics.
 function _bootstrap_gop(fname, data, n_boot; chart_choice, grouped, m, d, block_size)
@@ -111,12 +99,14 @@ function _bootstrap_gop(fname, data, n_boot; chart_choice, grouped, m, d, block_
   p0 = zeros(13)
   fill_p0!(p0, DiscreteNonParametric(eachindex(values), frequencies))
 
-  p, win, ix = zeros(13), zeros(Int, 3), zeros(Int, 3)
-  stat = _gop_test_stat!(p, win, ix, codes, p0, chart_choice, grouped, d)
-  resampled = similar(codes)
-  boot_dist = map(1:n_boot) do _
-    _resample_1d!(resampled, codes, block_size)
-    _gop_test_stat!(p, win, ix, resampled, p0, chart_choice, grouped, d)
+  stat = _gop_test_stat!(zeros(13), zeros(Int, 3), zeros(Int, 3), codes, p0, chart_choice, grouped, d)
+  boot_dist = _simulate_boot(n_boot) do range
+    p, win, ix = zeros(13), zeros(Int, 3), zeros(Int, 3)
+    resampled = similar(codes)
+    map(range) do _
+      _resample_1d!(resampled, codes, block_size)
+      _gop_test_stat!(p, win, ix, resampled, p0, chart_choice, grouped, d)
+    end
   end
   return stat, boot_dist
 end
@@ -131,6 +121,9 @@ end
 Generate the bootstrap distribution of the distance between the observed and the expected
 distribution of the generalized ordinal patterns (GOPs) of `data`, see
 [`test_gop_bootstrap`](@ref). Returns the vector of the `n_boot` resampled statistics.
+
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
 
 - `data`: count or ordinal time series with integer values.
 - `n_boot::Int`: number of bootstrap replications.
@@ -211,6 +204,9 @@ relative frequencies of the values in `data` (see [`fill_p0!`](@ref)), so no nul
 has to be specified. The same expected distribution is used for the series resampled from
 `data`. The test rejects for large values of the statistic. The p-value is the share of
 resampled statistics that are at least as large as the observed one.
+
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
 
 - `data`: count or ordinal time series with integer values (integers or floats such as `3.0`).
 - `n_boot::Int`: number of bootstrap replications.

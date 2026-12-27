@@ -37,6 +37,9 @@ end
 Generate a bootstrap distribution of the BP-SOP statistic for a single spatial image.
 Returns the vector of the `n_boot` resampled statistics.
 
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
+
 - `data`: The 2D image (M × N matrix).
 - `n_boot`: Number of bootstrap replications.
 - `w::Int`: Window size; all (d1, d2) ∈ {1,…,w}² are included in the BP sum.
@@ -54,16 +57,16 @@ function bootstrap_sop_bp(
 )
 
   M, N = size(data)
-  results = zeros(Float64, n_boot)
-  buffer = SOPBuffer(M, N; refinement=refinement)
+  lookup_array_sop = compute_lookup_array_sop()
 
-  for b in 1:n_boot
-    resample_2d!(buffer.resampled_data, data, block_size)
-    results[b] = stat_sop_bp!(buffer, buffer.resampled_data, w;
-      chart_choice=chart_choice, refinement=refinement)
+  return _simulate_boot(n_boot) do range
+    buffer = SOPBuffer(M, N; refinement=refinement, lookup_array_sop=lookup_array_sop)
+    map(range) do _
+      resample_2d!(buffer.resampled_data, data, block_size)
+      stat_sop_bp!(buffer, buffer.resampled_data, w;
+        chart_choice=chart_choice, refinement=refinement)
+    end
   end
-
-  return results
 end
 
 # ------------------------------------------------------------------------------
@@ -130,6 +133,9 @@ value, p-value, and reject decision.
 
 No asymptotic theory is available for the BP-SOP statistic, so — unlike the single-delay
 [`test_sop`](@ref) — this bootstrap test is the only classical test provided for it.
+
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
 
 - `data`: the 2D image (M × N matrix).
 - `n_boot`: number of bootstrap replications.

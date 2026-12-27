@@ -3,6 +3,7 @@
 # The `arl_*` functions used to split the replications into `4 * Threads.nthreads()` chunks.
 # Every chunk has its own random number stream, so the same seed gave different run lengths
 # and control limits on different machines.
+# The `bootstrap_*` functions use the same chunks.
 
 @testset "seeded results are the same for 1, 4 and 28 threads" begin
   script = joinpath(@__DIR__, "seeded_results.jl")
@@ -14,7 +15,7 @@
     @test lines[1] == "threads $n_threads"
     lines[2:end]
   end
-  @test length(outputs[1]) == 19
+  @test length(outputs[1]) == 32
   for (one, four, many) in zip(outputs...)
     @test one == four == many
   end

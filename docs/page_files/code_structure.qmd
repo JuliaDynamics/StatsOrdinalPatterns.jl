@@ -140,7 +140,7 @@ GOP, ACF, and Kappa use the time series processes, and SACF uses the spatial one
 |:---|:---|
 | `src/algorithms_and_types/lehmer_function.jl` | converts a pattern into its index (Lehmer code) |
 | `src/other/cl_search.jl` | search for the control limit |
-| `src/other/parallel.jl` | simulation of run lengths with several threads |
+| `src/other/parallel.jl` | simulation of run lengths and bootstrap resampling with several threads |
 | `src/other/alarm_rule.jl` | rule that decides when a chart signals |
 | `src/other/control_chart.jl` | all `monitor_` functions and [`ControlChartResult`](../reference/ControlChartResult.qmd) |
 | `src/other/gchisq_tail.jl` | accurate small p-values |

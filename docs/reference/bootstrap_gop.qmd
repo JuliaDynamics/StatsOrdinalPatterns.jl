@@ -14,6 +14,8 @@ bootstrap_gop(data, n_boot; chart_choice=L2Distance(), grouped=false, m=3, d=1,
 ```
 Generate the bootstrap distribution of the distance between the observed and the expected distribution of the generalized ordinal patterns (GOPs) of `data`, see [`test_gop_bootstrap`](test_gop_bootstrap.qmd). Returns the vector of the `n_boot` resampled statistics.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data`: count or ordinal time series with integer values.
   * `n_boot::Int`: number of bootstrap replications.
   * `chart_choice`: [`L1Distance`](L1Distance.qmd)`()`, [`L2Distance`](L2Distance.qmd)`()`, or [`HellingerDistance`](HellingerDistance.qmd)`()`.

@@ -16,6 +16,8 @@ Compute a bootstrap Box-Pierce type hypothesis test for spatial ordinal patterns
  
 No asymptotic theory is available for the BP-SOP statistic, so — unlike the single-delay [`test_sop`](test_sop.qmd) — this bootstrap test is the only classical test provided for it.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data`: the 2D image (M × N matrix).
   * `n_boot`: number of bootstrap replications.
   * `w`: window size; all `(d1, d2) ∈ {1,…,w}²` are included in the BP sum.

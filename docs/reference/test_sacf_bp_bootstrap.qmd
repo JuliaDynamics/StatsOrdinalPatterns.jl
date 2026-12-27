@@ -15,6 +15,8 @@ Compute a bootstrap hypothesis test for the BP-SACF statistic with window `w` an
  
 Unlike [`test_sacf_bp()`](test_sacf_bp.qmd), this does not rely on the asymptotic χ²(2w(w+1)) distribution and is therefore more reliable for small images or large `w`.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data`: the 2D image (M × N matrix).
   * `n_boot`: number of bootstrap replications.
   * `w`: lag window size (lags up to w in L∞ norm).

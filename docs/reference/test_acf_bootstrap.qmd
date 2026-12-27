@@ -15,6 +15,8 @@ Compute a bootstrap hypothesis test for the classical autocorrelation at lag `h`
  
 Unlike [`test_acf()`](test_acf.qmd), this does not rely on the asymptotic N(0, 1/n) distribution and is therefore more reliable for short time series or non-Gaussian data.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data`: the time series.
   * `n_boot`: number of bootstrap replications.
   * `h`: lag.

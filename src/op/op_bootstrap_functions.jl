@@ -45,13 +45,41 @@ function stat_op!(buffer::OPBuffer, data; chart_choice, m::Int=3, d::Int=1)
 end
 
 # ------------------------------------------------------------------------------
-# 3. BOOTSTRAP WRAPPER
+# 3. RESAMPLING (shared with the other bootstrap functions for time series)
+# ------------------------------------------------------------------------------
+# Fill `resampled` with blocks drawn with replacement. `block_size=1` draws single values.
+function _resample_1d!(resampled, data, block_size)
+  block_size >= 1 || throw(ArgumentError("block_size must be at least 1, got $block_size."))
+  n = length(data)
+  if block_size == 1
+    # Same draws as the loop below, but about twice as fast
+    for i in 1:n
+      resampled[i] = data[rand(1:n)]
+    end
+  else
+    curr_idx = 1
+    while curr_idx <= n
+      start_pos = rand(1:(n-block_size+1))
+      for j in 0:min(block_size - 1, n - curr_idx)
+        resampled[curr_idx+j] = data[start_pos+j]
+      end
+      curr_idx += block_size
+    end
+  end
+  return resampled
+end
+
+# ------------------------------------------------------------------------------
+# 4. BOOTSTRAP WRAPPER
 # ------------------------------------------------------------------------------
 """
     bootstrap_op(data, n_boot; chart_choice, m=3, d=1, block_size=1)
 
 Compute the bootstrap distribution of the ordinal-pattern chart statistic for the time
 series `data` and return a vector of `n_boot` bootstrap statistics.
+
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
 
 - `data::Vector{Float64}`: the time series.
 - `n_boot::Int`: number of bootstrap replications.
@@ -74,36 +102,18 @@ function bootstrap_op(
   d=1,
   block_size::Int=1
 )
-  n = length(data)
-  results = zeros(Float64, n_boot)
-  buffer = OPBuffer(m)
-  resampled_data = similar(data)
-
-  for b in 1:n_boot
-    if block_size == 1
-      for i in 1:n
-        resampled_data[i] = data[rand(1:n)]
-      end
-    else
-      curr_idx = 1
-      while curr_idx <= n
-        start_pos = rand(1:(n-block_size+1))
-        for j in 0:(block_size-1)
-          if curr_idx <= n
-            resampled_data[curr_idx] = data[start_pos+j]
-            curr_idx += 1
-          end
-        end
-      end
+  return _simulate_boot(n_boot) do range
+    buffer = OPBuffer(m)
+    resampled_data = similar(data)
+    map(range) do _
+      _resample_1d!(resampled_data, data, block_size)
+      stat_op!(buffer, resampled_data; chart_choice=chart_choice, m=m, d=d)
     end
-    results[b] = stat_op!(buffer, resampled_data; chart_choice=chart_choice, m=m, d=d)
   end
-
-  return results
 end
 
 # ------------------------------------------------------------------------------
-# 4. BOOTSTRAP TEST
+# 5. BOOTSTRAP TEST
 # ------------------------------------------------------------------------------
 """
     OPTestResultBoot
@@ -179,6 +189,9 @@ Unlike `test_op()`, this function does not rely on asymptotic distributions and 
 also works for pattern lengths `m > 3`, where no asymptotic theory is available. The only
 exceptions are `RotationalAsymmetry()` and `UpDownScaling()`, which are defined for `m = 3`
 only and raise an `ArgumentError` for other lengths.
+
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
 
 - `data`: the time series.
 - `n_boot`: number of bootstrap replications.

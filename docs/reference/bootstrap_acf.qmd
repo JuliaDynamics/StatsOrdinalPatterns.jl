@@ -13,6 +13,8 @@ bootstrap_acf(data, n_boot, h; block_size=1)
 ```
 Compute the bootstrap distribution of the classical autocorrelation statistic at lag `h` for the time series `data` and return a vector of `n_boot` bootstrap statistics.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data::Vector{Float64}`: the time series.
   * `n_boot::Int`: number of bootstrap replications.
   * `h::Int`: lag.
