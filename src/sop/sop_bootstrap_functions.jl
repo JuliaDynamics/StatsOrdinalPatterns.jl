@@ -201,7 +201,7 @@ end
 
 """
     test_sop_bootstrap(data, n_boot, d1, d2; chart_choice=TauTilde(),
-      refinement=OrdinaryType(), alpha=0.05, block_size=1)
+      refinement=OrdinaryType(), alpha=0.05, block_size=1, add_noise=false)
 
 Compute a bootstrap hypothesis test for spatial ordinal patterns and return an
 [`SOPTestResultBoot`](@ref) with the bootstrap critical value, p-value, and reject
@@ -224,6 +224,9 @@ the asymptotic critical value and the two can be compared directly.
   [`DiagonalType`](@ref)`()`.
 - `alpha=0.05`: significance level.
 - `block_size=1`: set `> 1` for a 2D block bootstrap that preserves spatial dependencies.
+- `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for
+  discrete-valued data). The noise is added once, before the statistic is computed
+  and the data are resampled.
 """
 function test_sop_bootstrap(
   data::Matrix{<:Real},
@@ -233,8 +236,13 @@ function test_sop_bootstrap(
   chart_choice = TauTilde(),
   refinement = OrdinaryType(),
   alpha::Float64 = 0.05,
-  block_size::Int = 1
+  block_size::Int = 1,
+  add_noise::Bool = false
 )
+  if add_noise
+    data = data .+ rand(size(data)...)
+  end
+
   M, N    = size(data)
   buffer  = SOPBuffer(M, N; refinement=refinement)
   q       = length(buffer.p_hat)   # 3 (classical) or 6 (refined)

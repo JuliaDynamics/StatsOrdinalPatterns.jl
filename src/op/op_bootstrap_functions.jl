@@ -169,7 +169,8 @@ function _op_boot_pval(chart, stat::Float64, boot::Vector{Float64})::Float64
 end
 
 """
-    test_op_bootstrap(data, n_boot; chart_choice, m=3, d=1, alpha=0.05, block_size=1)
+    test_op_bootstrap(data, n_boot; chart_choice, m=3, d=1, alpha=0.05, block_size=1,
+      add_noise=false)
 
 Compute a bootstrap hypothesis test for ordinal patterns and return an `OPTestResultBoot`
 with the bootstrap critical value, p-value, and reject decision.
@@ -193,6 +194,9 @@ only and raise an `ArgumentError` for other lengths.
 - `d::Int=1`: delay between observations of a pattern.
 - `alpha`: significance level (default `0.05`).
 - `block_size`: set `> 1` for a block bootstrap that preserves serial dependencies.
+- `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for
+  discrete-valued series). The noise is added once, before the statistic is computed
+  and the data are resampled.
 
 ```julia
 x = randn(500)
@@ -200,14 +204,18 @@ test_op_bootstrap(x, 1_000; chart_choice=Persistence(), m=4)
 ```
 """
 function test_op_bootstrap(
-  data::Vector{Float64},
+  data::AbstractVector{<:Real},
   n_boot::Int;
   chart_choice,
   m::Int = 3,
   d::Int = 1,
   alpha::Float64 = 0.05,
-  block_size::Int = 1
+  block_size::Int = 1,
+  add_noise::Bool = false
 )
+  # `bootstrap_op` needs a `Vector{Float64}`, so that integer counts are converted
+  data      = add_noise ? data .+ rand(length(data)) : data
+  data      = convert(Vector{Float64}, data)
   buffer    = OPBuffer(m)
   stat      = stat_op!(buffer, data; chart_choice=chart_choice, m=m, d=d)
   boot_dist = bootstrap_op(data, n_boot; chart_choice=chart_choice, m=m, d=d, block_size=block_size)

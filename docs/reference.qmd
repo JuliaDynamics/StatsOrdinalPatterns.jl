@@ -284,7 +284,8 @@ arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typema
 ---
 
 
-[test_op_bootstrap(data, n_boot; chart_choice, m=3, d=1, alpha=0.05, block_size=1)](reference/test_op_bootstrap.qmd)
+[test_op_bootstrap(data, n_boot; chart_choice, m=3, d=1, alpha=0.05, block_size=1,
+  add_noise=false)](reference/test_op_bootstrap.qmd)
 
 > Compute a bootstrap hypothesis test for ordinal patterns and return an `OPTestResultBoot` with the bootstrap critical value, p-value, and reject decision.
 
@@ -368,7 +369,7 @@ arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typema
 ---
 
 
-[test_op_bp(data, w; chart_choice, m=3, alpha=0.05, ljung_box=false)](reference/test_op_bp.qmd)
+[test_op_bp(data, w; chart_choice, m=3, alpha=0.05, ljung_box=false, add_noise=false)](reference/test_op_bp.qmd)
 
 > Perform the asymptotic Box-Pierce type test for serial dependence based on ordinal patterns, aggregating the chart statistics over the delays `d = 1, …, w`, and return an [`OPBPTestResult`](@ref) with...
 
@@ -742,7 +743,7 @@ chart_stat_gop(p_p0, G1G, ::G_Chart)](reference/chart_stat_gop.qmd)
 ---
 
 
-[test_op(ts; chart_choice, m=3, d=1, alpha=0.05)](reference/test_op.qmd)
+[test_op(ts; chart_choice, m=3, d=1, alpha=0.05, add_noise=false)](reference/test_op.qmd)
 
 > Perform the asymptotic hypothesis test for serial dependence based on ordinal patterns and return an [`OPTestResult`](@ref) containing the test statistic, the asymptotic critical value, the p-value, a...
 
@@ -821,7 +822,7 @@ chart_stat_gop(p_p0, G1G, ::G_Chart)](reference/chart_stat_gop.qmd)
 
 
 [test_sop_bootstrap(data, n_boot, d1, d2; chart_choice=TauTilde(),
-  refinement=OrdinaryType(), alpha=0.05, block_size=1)](reference/test_sop_bootstrap.qmd)
+  refinement=OrdinaryType(), alpha=0.05, block_size=1, add_noise=false)](reference/test_sop_bootstrap.qmd)
 
 > Compute a bootstrap hypothesis test for spatial ordinal patterns and return an [`SOPTestResultBoot`](@ref) with the bootstrap critical value, p-value, and reject decision.
 

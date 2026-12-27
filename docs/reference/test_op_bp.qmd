@@ -9,7 +9,7 @@ engine: markdown
 
 
 ```julia
-test_op_bp(data, w; chart_choice, m=3, alpha=0.05, ljung_box=false)
+test_op_bp(data, w; chart_choice, m=3, alpha=0.05, ljung_box=false, add_noise=false)
 ```
 Perform the asymptotic Box-Pierce type test for serial dependence based on ordinal patterns, aggregating the chart statistics over the delays `d = 1, …, w`, and return an [`OPBPTestResult`](OPBPTestResult.qmd) with the test statistic, the asymptotic critical value, the p-value, and the reject decision. The test is upper-tailed for every chart.
  
@@ -19,6 +19,7 @@ Perform the asymptotic Box-Pierce type test for serial dependence based on ordin
   * `m::Int=3`: length of the ordinal patterns.
   * `alpha=0.05`: significance level.
   * `ljung_box::Bool=false`: if `true`, use Ljung-Box (BL) weights instead of the constant Box-Pierce weight. The asymptotic null distribution is unchanged.
+  * `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for discrete-valued series).
 
 ### Availability of critical values and p-values
 

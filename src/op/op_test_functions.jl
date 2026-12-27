@@ -236,7 +236,7 @@ end
 reject(chart_choice, test_stat, crit_val) = _signals(test_stat, crit_val, _tail_op(chart_choice))
 
 """
-    test_op(ts; chart_choice, m=3, d=1, alpha=0.05)
+    test_op(ts; chart_choice, m=3, d=1, alpha=0.05, add_noise=false)
 
 Perform the asymptotic hypothesis test for serial dependence based on ordinal patterns
 and return an [`OPTestResult`](@ref) containing the test statistic, the asymptotic
@@ -255,10 +255,15 @@ critical value, the p-value, and the reject decision.
 - `m::Int=3`: length of the ordinal patterns.
 - `d::Int=1`: delay between observations of a pattern.
 - `alpha=0.05`: significance level.
+- `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for
+  discrete-valued series).
 
 For pattern lengths without asymptotic theory, use [`test_op_bootstrap`](@ref).
 """
-function test_op(ts; chart_choice, m::Int=3, d::Int=1, alpha=0.05)
+function test_op(ts; chart_choice, m::Int=3, d::Int=1, alpha=0.05, add_noise::Bool=false)
+  if add_noise
+    ts = ts .+ rand(length(ts))
+  end
   n_pat = length(ts) - (m - 1) * d
   test_stat, crit_val = _common_chart_calculations(ts, chart_choice; m=m, d=d, alpha=alpha)
   p_val = _asymp_pval(chart_choice, test_stat, n_pat, m)

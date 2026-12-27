@@ -83,7 +83,7 @@ end
 # --- User-facing test function ---
 
 """
-    test_op_bp(data, w; chart_choice, m=3, alpha=0.05, ljung_box=false)
+    test_op_bp(data, w; chart_choice, m=3, alpha=0.05, ljung_box=false, add_noise=false)
 
 Perform the asymptotic Box-Pierce type test for serial dependence based on ordinal
 patterns, aggregating the chart statistics over the delays `d = 1, …, w`, and return an
@@ -100,6 +100,8 @@ p-value, and the reject decision. The test is upper-tailed for every chart.
 - `alpha=0.05`: significance level.
 - `ljung_box::Bool=false`: if `true`, use Ljung-Box (BL) weights instead of the constant
   Box-Pierce weight. The asymptotic null distribution is unchanged.
+- `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for
+  discrete-valued series).
 
 # Availability of critical values and p-values
 
@@ -111,7 +113,14 @@ correlated across the delays `1:w`, so [`crit_val_op_bp`](@ref) uses values tabu
 and `asymp_pval` is `NaN` unless `w == 1`. Use [`test_op_bp_bootstrap`](@ref) to obtain a
 p-value for any chart, `w` and `alpha`.
 """
-function test_op_bp(data, w::Int; chart_choice, m::Int=3, alpha=0.05, ljung_box::Bool=false)
+function test_op_bp(
+  data, w::Int;
+  chart_choice,
+  m::Int=3,
+  alpha=0.05,
+  ljung_box::Bool=false,
+  add_noise::Bool=false
+)
 
   _check_pattern_length(chart_choice, m)
 
@@ -131,6 +140,11 @@ function test_op_bp(data, w::Int; chart_choice, m::Int=3, alpha=0.05, ljung_box:
       "w = $w. Tabulated values cover w ∈ 1:5 for m = 3. " *
       "Use test_op_bp_bootstrap instead."
     ))
+  end
+
+  # The same noise is used for all delays
+  if add_noise
+    data = data .+ rand(length(data))
   end
 
   test_stat = stat_op_bp(data, w; chart_choice=chart_choice, m=m, ljung_box=ljung_box)
