@@ -16,6 +16,8 @@ Compute a bootstrap hypothesis test for spatial ordinal patterns and return an [
  
 For Tau/Kappa charts the raw statistic is used. For entropy charts ([`Shannon`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon), [`ShannonExtropy`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy), [`DistanceToWhiteNoise`](DistanceToWhiteNoise.qmd)) the same `rescale_sop` transformation used by [`test_sop`](test_sop.qmd) is applied so that the bootstrap critical value is on the same scale as the asymptotic critical value and the two can be compared directly.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data`: the 2D image (M × N matrix).
   * `n_boot`: number of bootstrap replications.
   * `d1`, `d2`: row and column delays.

@@ -7,6 +7,9 @@
 Compute the bootstrap distribution of the classical autocorrelation statistic at lag
 `h` for the time series `data` and return a vector of `n_boot` bootstrap statistics.
 
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
+
 - `data::Vector{Float64}`: the time series.
 - `n_boot::Int`: number of bootstrap replications.
 - `h::Int`: lag.
@@ -19,31 +22,13 @@ function bootstrap_acf(
   h::Int;
   block_size::Int = 1
 )
-  n = length(data)
-  results = zeros(Float64, n_boot)
-  resampled_data = similar(data)
-
-  for b in 1:n_boot
-    if block_size == 1
-      for i in 1:n
-        resampled_data[i] = data[rand(1:n)]
-      end
-    else
-      curr_idx = 1
-      while curr_idx <= n
-        start_pos = rand(1:(n-block_size+1))
-        for j in 0:(block_size-1)
-          if curr_idx <= n
-            resampled_data[curr_idx] = data[start_pos+j]
-            curr_idx += 1
-          end
-        end
-      end
+  return _simulate_boot(n_boot) do range
+    resampled_data = similar(data)
+    map(range) do _
+      _resample_1d!(resampled_data, data, block_size)
+      stat_acf(resampled_data, h)
     end
-    results[b] = stat_acf(resampled_data, h)
   end
-
-  return results
 end
 
 # ------------------------------------------------------------------------------
@@ -105,6 +90,9 @@ decision.
 
 Unlike `test_acf()`, this does not rely on the asymptotic N(0, 1/n) distribution and is
 therefore more reliable for short time series or non-Gaussian data.
+
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
 
 - `data`: the time series.
 - `n_boot`: number of bootstrap replications.

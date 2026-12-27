@@ -16,6 +16,8 @@ bootstrap_sop(
 ```
 Generate a bootstrap distribution of the SOP statistic for a single spatial image. Returns the vector of the `n_boot` resampled statistics.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data`: The 2D image (M × N matrix).
   * `n_boot`: Number of bootstrap replications.
   * `d1::Int`: Row delay.

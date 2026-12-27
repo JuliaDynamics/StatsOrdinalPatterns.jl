@@ -27,6 +27,9 @@ end
 Generate a bootstrap distribution of the SACF statistic for a single spatial image.
 Returns the vector of the `n_boot` resampled statistics.
 
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
+
 - `data`: The 2D image (M × N matrix).
 - `n_boot`: Number of bootstrap replications.
 - `d1::Int`: Row delay for the SACF.
@@ -42,16 +45,15 @@ function bootstrap_sacf(
 )
 
   M, N = size(data)
-  results = zeros(Float64, n_boot)
-  buffer = SACFBuffer(M, N)
 
-  for b in 1:n_boot
-    resample_2d!(buffer.resampled_data, data, block_size)
-    buffer.X_centered .= buffer.resampled_data .- mean(buffer.resampled_data)
-    results[b] = sacf(buffer.X_centered, d1, d2)
+  return _simulate_boot(n_boot) do range
+    buffer = SACFBuffer(M, N)
+    map(range) do _
+      resample_2d!(buffer.resampled_data, data, block_size)
+      buffer.X_centered .= buffer.resampled_data .- mean(buffer.resampled_data)
+      sacf(buffer.X_centered, d1, d2)
+    end
   end
-
-  return results
 end
 
 
@@ -63,6 +65,9 @@ end
 
 Generate a bootstrap distribution of the BP-SACF statistic for a single spatial image.
 Returns the vector of the `n_boot` resampled statistics.
+
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
 
 - `data`: The 2D image (M × N matrix).
 - `n_boot`: Number of bootstrap replications.
@@ -77,15 +82,14 @@ function bootstrap_sacf_bp(
 )
 
   M, N = size(data)
-  results = zeros(Float64, n_boot)
-  buffer = SACFBuffer(M, N)
 
-  for b in 1:n_boot
-    resample_2d!(buffer.resampled_data, data, block_size)
-    results[b] = stat_sacf_bp(buffer.resampled_data, w)
+  return _simulate_boot(n_boot) do range
+    resampled_data = zeros(M, N)
+    map(range) do _
+      resample_2d!(resampled_data, data, block_size)
+      stat_sacf_bp(resampled_data, w)
+    end
   end
-
-  return results
 end
 
 # ------------------------------------------------------------------------------
@@ -193,6 +197,9 @@ Compute a bootstrap hypothesis test for the SACF at lag (d1, d2) and return a
 Unlike `test_sacf()`, this does not rely on the asymptotic N(0, 1/MN) distribution
 and is therefore more reliable for small images.
 
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
+
 - `data`: the 2D image (M × N matrix).
 - `n_boot`: number of bootstrap replications.
 - `d1`, `d2`: row and column delays.
@@ -223,6 +230,9 @@ reject decision.
 
 Unlike `test_sacf_bp()`, this does not rely on the asymptotic χ²(2w(w+1)) distribution
 and is therefore more reliable for small images or large `w`.
+
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
 
 - `data`: the 2D image (M × N matrix).
 - `n_boot`: number of bootstrap replications.

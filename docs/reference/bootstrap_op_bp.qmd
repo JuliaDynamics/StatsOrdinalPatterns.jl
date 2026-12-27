@@ -13,6 +13,8 @@ bootstrap_op_bp(data, n_boot, w; chart_choice, m=3, ljung_box=false, block_size=
 ```
 Compute the bootstrap distribution of the Box-Pierce type ordinal-pattern statistic for the time series `data` and return a vector of `n_boot` bootstrap statistics.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data::Vector{Float64}`: the time series.
   * `n_boot::Int`: number of bootstrap replications.
   * `w::Int`: maximal delay; the individual statistics for delays `1:w` are aggregated.

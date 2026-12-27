@@ -16,6 +16,8 @@ Test the null hypothesis that the count or ordinal time series `data` is seriall
  
 The statistic is the distance between the relative frequencies of the 13 GOPs in `data` and the pattern distribution that is expected under independence. The latter is computed from the relative frequencies of the values in `data` (see [`fill_p0!`](fill_p0!.qmd)), so no null distribution has to be specified. The same expected distribution is used for the series resampled from `data`. The test rejects for large values of the statistic. The p-value is the share of resampled statistics that are at least as large as the observed one.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data`: count or ordinal time series with integer values (integers or floats such as `3.0`).
   * `n_boot::Int`: number of bootstrap replications.
   * `chart_choice`: [`L1Distance`](L1Distance.qmd)`()`, [`L2Distance`](L2Distance.qmd)`()`, or [`HellingerDistance`](HellingerDistance.qmd)`()`.

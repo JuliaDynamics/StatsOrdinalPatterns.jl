@@ -2,6 +2,7 @@
 # 1. 2D RESAMPLING (shared with sop_bp_bootstrap_functions.jl and sacf_bootstrap_functions.jl)
 # ------------------------------------------------------------------------------
 function resample_2d!(resampled::Matrix, data::Matrix, block_size::Int)
+  block_size >= 1 || throw(ArgumentError("block_size must be at least 1, got $block_size."))
   M, N = size(data)
   if block_size == 1
     # IID bootstrap: sample each pixel independently from the full image.
@@ -48,10 +49,13 @@ struct SOPBuffer
   resampled_data::Matrix{Float64}  # Pre-allocated resampled image
 end
 
-function SOPBuffer(M::Int, N::Int; refinement=OrdinaryType())
+# The lookup array is only read, so that several buffers can share it.
+function SOPBuffer(
+  M::Int, N::Int; refinement=OrdinaryType(), lookup_array_sop=compute_lookup_array_sop()
+)
   n_size = _n_sop_types(refinement)
   return SOPBuffer(
-    compute_lookup_array_sop(),
+    lookup_array_sop,
     zeros(4),
     zeros(Int, 4),
     zeros(Int, 24),
@@ -91,6 +95,9 @@ end
 Generate a bootstrap distribution of the SOP statistic for a single spatial image.
 Returns the vector of the `n_boot` resampled statistics.
 
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
+
 - `data`: The 2D image (M × N matrix).
 - `n_boot`: Number of bootstrap replications.
 - `d1::Int`: Row delay.
@@ -110,16 +117,16 @@ function bootstrap_sop(
 )
 
   M, N = size(data)
-  results = zeros(Float64, n_boot)
-  buffer = SOPBuffer(M, N; refinement=refinement)
+  lookup_array_sop = compute_lookup_array_sop()
 
-  for b in 1:n_boot
-    resample_2d!(buffer.resampled_data, data, block_size)
-    results[b] = stat_sop!(buffer, buffer.resampled_data, d1, d2;
-      chart_choice=chart_choice, refinement=refinement)
+  return _simulate_boot(n_boot) do range
+    buffer = SOPBuffer(M, N; refinement=refinement, lookup_array_sop=lookup_array_sop)
+    map(range) do _
+      resample_2d!(buffer.resampled_data, data, block_size)
+      stat_sop!(buffer, buffer.resampled_data, d1, d2;
+        chart_choice=chart_choice, refinement=refinement)
+    end
   end
-
-  return results
 end
 
 # ------------------------------------------------------------------------------
@@ -211,6 +218,9 @@ For Tau/Kappa charts the raw statistic is used. For entropy charts (`Shannon`,
 `ShannonExtropy`, `DistanceToWhiteNoise`) the same `rescale_sop` transformation used
 by `test_sop` is applied so that the bootstrap critical value is on the same scale as
 the asymptotic critical value and the two can be compared directly.
+
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible
+for any number of threads.
 
 - `data`: the 2D image (M × N matrix).
 - `n_boot`: number of bootstrap replications.

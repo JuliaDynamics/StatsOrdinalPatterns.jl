@@ -16,6 +16,8 @@ Compute a bootstrap Box-Pierce type hypothesis test for ordinal patterns and ret
  
 Unlike [`test_op_bp`](test_op_bp.qmd), this does not rely on tabulated critical values and therefore works for any chart, any maximal delay `w`, any significance level `alpha`, and also for pattern lengths `m > 3`. The only exceptions are [`RotationalAsymmetry()`](RotationalAsymmetry.qmd) and [`UpDownScaling()`](UpDownScaling.qmd), which are defined for `m = 3` only.
  
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
   * `data`: the time series.
   * `n_boot`: number of bootstrap replications.
   * `w`: maximal delay; the individual statistics for delays `1:w` are aggregated.
