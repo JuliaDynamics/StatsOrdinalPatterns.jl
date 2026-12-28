@@ -23,7 +23,7 @@ function qup3_op_value(alpha)
 end
 
 """
-    crit_val_op(chart_choice, m, n_patterns; alpha=0.05)
+    crit_val_op(n_patterns; chart_choice, m=3, alpha=0.05)
 
 Compute the asymptotic critical value of the ordinal-pattern test [`test_op`](@ref).
 
@@ -34,6 +34,7 @@ which is much faster than calling [`test_op`](@ref) in the loop: `test_op` addit
 evaluates the p-value, and for `Shannon()`, `ShannonExtropy()` and `DistanceToWhiteNoise()`
 that means a numerical evaluation of a generalized chi-squared distribution per call.
 
+- `n_patterns::Int`: number of ordinal patterns, `length(ts) - (m - 1) * d`.
 - `chart_choice`: one of `Shannon()`, `ShannonExtropy()`, `DistanceToWhiteNoise()`,
   `UpDownBalance()`, `Persistence()`, `RotationalAsymmetry()`, `UpDownScaling()`.
   For `Shannon` and `ShannonExtropy`, the statistic is in the logarithm base of the
@@ -41,9 +42,8 @@ that means a numerical evaluation of a generalized chi-squared distribution per 
   use `Shannon(base=exp(1))` for the natural logarithm used in the papers. Statistic
   and critical value are both in that base, so the test decision and the p-value do
   not depend on it.
-- `m::Int`: length of the ordinal patterns. Asymptotic theory is available for `m = 3`
+- `m::Int=3`: length of the ordinal patterns. Asymptotic theory is available for `m = 3`
   (and `m = 2` for `Shannon()`, `DistanceToWhiteNoise()` and `UpDownBalance()`).
-- `n_patterns::Int`: number of ordinal patterns, `length(ts) - (m - 1) * d`.
 - `alpha=0.05`: significance level.
 
 The null hypothesis is rejected when the statistic falls below the critical value for
@@ -53,11 +53,17 @@ it in absolute value for the four statistics of Bandt (2019).
 ```julia
 x = randn(500)
 n = length(x) - 2
-crit = crit_val_op(Persistence(), 3, n)
+crit = crit_val_op(n; chart_choice=Persistence())
 abs(chart_stat_op(stat_op(x; chart_choice=Persistence())[2], Persistence())) > crit
 ```
 """
-function crit_val_op(chart_choice::Shannon, m, n_patterns; alpha=0.05)
+function crit_val_op(n_patterns::Integer; chart_choice, m::Int=3, alpha=0.05)
+  return _crit_val_op(chart_choice, m, n_patterns; alpha=alpha)
+end
+
+# The formulas for the critical values, with one method per chart type.
+# 1.) Method for Shannon
+function _crit_val_op(chart_choice::Shannon, m, n_patterns; alpha=0.05)
   # The critical values of the entropy charts are derived for the natural logarithm and
   # divided by `log_base` so that they are on the same scale as the statistic.
   if m == 2
@@ -75,7 +81,7 @@ function crit_val_op(chart_choice::Shannon, m, n_patterns; alpha=0.05)
 end
 
 # 2.) Method for ShannonExtropy
-function crit_val_op(chart_choice::ShannonExtropy, m, n_patterns; alpha=0.05)
+function _crit_val_op(chart_choice::ShannonExtropy, m, n_patterns; alpha=0.05)
   @assert m == 3 "ShannonExtropy test only supports m = 3."
 
   # Hex-chart (m=3)
@@ -84,7 +90,7 @@ function crit_val_op(chart_choice::ShannonExtropy, m, n_patterns; alpha=0.05)
 end
 
 # 3.) Method for DistanceToWhiteNoise 
-function crit_val_op(::DistanceToWhiteNoise, m, n_patterns; alpha=0.05)
+function _crit_val_op(::DistanceToWhiteNoise, m, n_patterns; alpha=0.05)
   @assert m in (2, 3) "Wrong m value for DistanceToWhiteNoise chart."
 
   if m == 2
@@ -92,7 +98,7 @@ function crit_val_op(::DistanceToWhiteNoise, m, n_patterns; alpha=0.05)
     # For m = 2 the only estimated quantity is the relative frequency p̂ of up-steps, and
     # Δ = 2(p̂ - 1/2)². Consecutive comparisons overlap in one observation, so under H₀
     # Var(p̂) = 1/(12·n) (not 1/(4·n)), which gives 6·n·Δ ~ Chisq(1) and hence the factor
-    # 6 below. The same factor appears in crit_val_op(::Shannon, 2, …) and in
+    # 6 below. The same factor appears in _crit_val_op(::Shannon, 2, …) and in
     # crit_val_op_bp for m = 2.
     qup2 = quantile(Chisq(1), 1 - alpha)
     return qup2 / (6 * n_patterns)
@@ -104,7 +110,7 @@ function crit_val_op(::DistanceToWhiteNoise, m, n_patterns; alpha=0.05)
 end
 
 # 4.) Method for UpDownBalance 
-function crit_val_op(::UpDownBalance, m, n_patterns; alpha=0.05)
+function _crit_val_op(::UpDownBalance, m, n_patterns; alpha=0.05)
   m in (2, 3) || throw(ArgumentError(
     "the asymptotic test with UpDownBalance() supports m = 2 and m = 3, got m = $m. " *
     "Use test_op_bootstrap for longer patterns."
@@ -117,7 +123,7 @@ function crit_val_op(::UpDownBalance, m, n_patterns; alpha=0.05)
 end
 
 # 5.) Method for Persistence
-function crit_val_op(::Persistence, m, n_patterns; alpha=0.05)
+function _crit_val_op(::Persistence, m, n_patterns; alpha=0.05)
   m == 3 || throw(ArgumentError(
     "the asymptotic test with Persistence() supports m = 3, got m = $m. " *
     "Use test_op_bootstrap for longer patterns."
@@ -130,7 +136,7 @@ function crit_val_op(::Persistence, m, n_patterns; alpha=0.05)
 end
 
 # 6.) Method for RotationalAsymmetry
-function crit_val_op(::RotationalAsymmetry, m, n_patterns; alpha=0.05)
+function _crit_val_op(::RotationalAsymmetry, m, n_patterns; alpha=0.05)
   @assert m == 3 "RotationalAsymmetry chart only supports m = 3."
 
   z2 = quantile(Normal(0, 1), 1 - alpha / 2)
@@ -140,7 +146,7 @@ function crit_val_op(::RotationalAsymmetry, m, n_patterns; alpha=0.05)
 end
 
 # 7.) Method for UpDownScaling
-function crit_val_op(::UpDownScaling, m, n_patterns; alpha=0.05)
+function _crit_val_op(::UpDownScaling, m, n_patterns; alpha=0.05)
   @assert m == 3 "UpDownScaling chart only supports m = 3."
 
   z2 = quantile(Normal(0, 1), 1 - alpha / 2)
@@ -160,9 +166,9 @@ function _common_chart_calculations(ts, chart_type; m::Int=3, d::Int=1, alpha=0.
   p_vec = stat_op(ts; chart_choice=chart_type, m=m, d=d)[2]
 
   # Compute test statistic and critical value. 
-  # Assume chart_stat_op and crit_val_op are also dispatched on the type.
+  # Assume chart_stat_op and _crit_val_op are also dispatched on the type.
   test_stat = chart_stat_op(p_vec, chart_type)
-  crit_val = crit_val_op(chart_type, m, n_patterns; alpha=alpha)
+  crit_val = _crit_val_op(chart_type, m, n_patterns; alpha=alpha)
 
   return (test_stat, crit_val)
 end
@@ -213,7 +219,7 @@ function _asymp_pval(chart, stat::Float64, n_pat::Int, m::Int)::Float64
          chart isa RotationalAsymmetry ? sqrt(2 / 5  / n_pat) : sqrt(2 / 3 / n_pat)
     return 2.0 * ccdf(Normal(), abs(stat) / se)
   elseif chart isa DistanceToWhiteNoise
-    # m = 2: 6·n·Δ ~ Chisq(1), see crit_val_op(::DistanceToWhiteNoise, 2, …).
+    # m = 2: 6·n·Δ ~ Chisq(1), see _crit_val_op(::DistanceToWhiteNoise, 2, …).
     T = m == 2 ? 6 * n_pat * stat : n_pat * stat
     return _upper_tail(m == 2 ? Chisq(1) : _gc_op, T)
   elseif chart isa Shannon

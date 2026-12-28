@@ -303,7 +303,7 @@ function power(n, q, reps; level=0.05)
     dims = n .+ 1
     idxs = [indices(dims) for (_, indices) in curves]
     T = prod(dims)
-    crits = [crit_val_op(cc, 3, T - 2d; alpha=level) for d in delays, (_, cc) in charts]
+    crits = [crit_val_op(T - 2d; chart_choice=cc, m=3, alpha=level) for d in delays, (_, cc) in charts]
     crit_rho = quantile(Normal(), 1 - level / 2) / sqrt(T)
 
     tasks = map(Iterators.partition(1:reps, cld(reps, Threads.nthreads()))) do chunk
@@ -345,7 +345,7 @@ let dims = (10, 15, 7) .+ 1
         begin
             r = test_op(x; chart_choice=cc, m=3, d=d, alpha=level)
             s = chart_stat_op(stat_op(x; chart_choice=cc, m=3, d=d)[2], cc)
-            crit = crit_val_op(cc, 3, T - 2d; alpha=level)
+            crit = crit_val_op(T - 2d; chart_choice=cc, m=3, alpha=level)
             rejects = cc isa Persistence ? abs(s) > crit : s < crit
             s ≈ r.stat && crit ≈ r.asymp_crit && rejects == r.asymp_reject
         end for d in delays, (_, cc) in charts

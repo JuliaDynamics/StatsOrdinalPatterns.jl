@@ -39,7 +39,7 @@ statistic, the asymptotic critical value, the $p$ value and the reject decision.
 | ACF at lag $d$ | [`test_acf`](../reference/test_acf.qmd) | $\lvert\hat{\rho}(d)\rvert > c$ | normal, $\sigma^2 = \tfrac{1}{T}$ |
 
 Here $n = T - (m-1)d$ is the number of patterns in a series of length $T$. The critical
-value $c$ of each row is available on its own through [`crit_val_op(chart_choice, m, n)`](../reference/crit_val_op.qmd)
+value $c$ of each row is available on its own through [`crit_val_op(n; chart_choice, m)`](../reference/crit_val_op.qmd)
 and [`crit_val_acf(T)`](../reference/crit_val_acf.qmd). Two conventions matter for the match:
 
 * The package indexes patterns by their Lehmer code (see
@@ -115,7 +115,7 @@ rejects(_, stat, crit) = abs(stat) > crit
 
 function power(T, α, reps; m=3, d=1, level=0.05)
     n = T - (m - 1) * d
-    crits = [crit_val_op(cc, m, n; alpha=level) for (_, cc) in charts]
+    crits = [crit_val_op(n; chart_choice=cc, m, alpha=level) for (_, cc) in charts]
     crit_acf = crit_val_acf(T; alpha=level)
 
     tasks = map(Iterators.partition(1:reps, cld(reps, Threads.nthreads()))) do idx
@@ -147,7 +147,7 @@ let x = sim_ar1!(zeros(400), α), n = 400 - (m - 1) * d
         begin
             r = test_op(x; chart_choice=cc, m=m, d=d, alpha=level)
             s = chart_stat_op(p̂, cc)
-            s ≈ r.stat && crit_val_op(cc, m, n; alpha=level) ≈ r.asymp_crit &&
+            s ≈ r.stat && crit_val_op(n; chart_choice=cc, m, alpha=level) ≈ r.asymp_crit &&
                 rejects(cc, s, r.asymp_crit) == r.asymp_reject
         end for (_, cc) in charts
     )

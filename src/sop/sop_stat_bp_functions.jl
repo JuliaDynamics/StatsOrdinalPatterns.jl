@@ -131,7 +131,7 @@ function stat_sop_bp(
   # rows     -> images 
   # columns  -> type-frequencies 
   # 3rd dims -> d1-d2 combinations
-  p_array = compute_p_array_bp(data, w; chart_choice=chart_choice, refinement=refinement)
+  p_array = compute_p_array_sop_bp(data, w; chart_choice=chart_choice, refinement=refinement)
 
   # Pre-allocate vector for each d1-d2 statistic
   stat = similar(stat_ic_vec)

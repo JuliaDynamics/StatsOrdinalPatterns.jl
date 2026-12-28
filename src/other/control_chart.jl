@@ -213,7 +213,7 @@ Monitor the discrete-valued time series `data` with the EWMA control chart based
 generalized ordinal patterns (GOPs) of length 3 and return a [`ControlChartResult`](@ref)
 with the chart statistics, the control limit and the first alarm.
 
-The statistics are those of `stat_gop(data, null_dist, lam, chart_choice, 3, d)`. The chart
+The statistics are those of `stat_gop(data, null_dist, lam; chart_choice, d)`. The chart
 signals when the statistic exceeds `cl`.
 
 - `data`: the discrete-valued time series.
@@ -240,7 +240,7 @@ function monitor_gop(
 )
   _check_chart("monitor_gop", chart_choice, D_Chart, Persistence)
   _check_discrete_null("monitor_gop", null_dist)
-  stats = stat_gop(data, null_dist, lam, chart_choice, 3, d)
+  stats = stat_gop(data, null_dist, lam; chart_choice, d)
   return _control_chart(:gop, chart_choice, lam, cl, stats, _op_window_length(3, d), :upper)
 end
 
@@ -251,7 +251,7 @@ Monitor the time series `data` with the EWMA control chart based on the lag-1
 autocorrelation (ACF) and return a [`ControlChartResult`](@ref) with the chart statistics,
 the control limit and the first alarm.
 
-The statistics are those of `stat_acf(data, lam, null_dist, acf_version)`. The chart signals
+The statistics are those of `stat_acf(data, lam, null_dist; acf_version)`. The chart signals
 when `abs(stat) > cl`.
 
 - `data`: the time series.
@@ -275,7 +275,7 @@ function monitor_acf(data::AbstractVector{<:Real}, lam, cl, null_dist; acf_versi
   acf_version in 1:3 ||
     throw(ArgumentError("monitor_acf: acf_version must be 1, 2, or 3, got $acf_version."))
   _check_moments_null("monitor_acf", null_dist)
-  stats = stat_acf(data, lam, null_dist, acf_version)
+  stats = stat_acf(data, lam, null_dist; acf_version)
   return _control_chart(:acf, nothing, lam, cl, stats, 2, :two_sided; params=(; acf_version))
 end
 
@@ -286,7 +286,7 @@ Monitor the qualitative or discrete-valued time series `data` with the EWMA cont
 based on a κ statistic and return a [`ControlChartResult`](@ref) with the chart statistics,
 the control limit and the first alarm.
 
-The statistics are those of `stat_kappa(data, lam, null_dist, chart_choice)`. The chart
+The statistics are those of `stat_kappa(data, lam, null_dist; chart_choice)`. The chart
 signals when `abs(stat) > cl`.
 
 - `data`: the time series. Categories must be coded as integers.
@@ -321,7 +321,7 @@ function monitor_kappa(data::AbstractVector{<:Real}, lam, cl, null_dist; chart_c
   n_outside > 0 && @warn "monitor_kappa: $n_outside of $(length(data)) values are outside " *
                          "the support $lower:$upper of null_dist and have no category of " *
                          "their own."
-  stats = stat_kappa(Vector(data), lam, null_dist, chart_choice)
+  stats = stat_kappa(Vector(data), lam, null_dist; chart_choice)
   return _control_chart(:kappa, chart_choice, lam, cl, stats, 2, :two_sided)
 end
 
@@ -381,7 +381,7 @@ function monitor_sop(
   _check_sop_chart("monitor_sop", chart_choice)
   _check_phase1("monitor_sop", phase1, type_freq_init, stat_ic)
   if !isnothing(phase1)
-    p_array = compute_p_array(phase1, d1, d2; chart_choice=chart_choice, refinement=refinement)
+    p_array = compute_p_array_sop(phase1, d1, d2; chart_choice=chart_choice, refinement=refinement)
     type_freq_init = vec(mean(p_array, dims=1))
     stat_ic = chart_stat_sop(type_freq_init, chart_choice)
   end
@@ -445,7 +445,7 @@ function monitor_sop_bp(
                         "in-control values with phase1 or stat_ic."))
   end
   if !isnothing(phase1)
-    p_array = compute_p_array_bp(phase1, w; chart_choice=chart_choice, refinement=refinement)
+    p_array = compute_p_array_sop_bp(phase1, w; chart_choice=chart_choice, refinement=refinement)
     p_mean = mean(p_array, dims=1)
     type_freq_init = permutedims(p_mean, (2, 1, 3))
     stat_ic = [chart_stat_sop(view(p_mean, 1, :, j), chart_choice) for j in axes(p_mean, 3)]

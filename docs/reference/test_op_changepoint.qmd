@@ -1,0 +1,36 @@
+---
+engine: markdown
+---
+
+# test_op_changepoint {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+test_op_changepoint(tsx, tsy; alpha=0.05, weight=true, bn=log(length(tsx)), m=3, d=1)
+```
+Test for a changepoint in the ordinal pattern dependence of two time series, based on Schnurr and Dehling (2017) <doi:10.1080/01621459.2016.1164706>, and return an [`OPChangepointTestResult`](OPChangepointTestResult.qmd) with the test statistic, the estimated changepoint, the asymptotic critical value, the p-value, and the reject decision.
+ 
+The null hypothesis is that the dependence between the two series does not change over time. It does not say that the series are independent. The dependence itself is measured by [`stat_op_dependence`](stat_op_dependence.qmd).
+ 
+  * `tsx`: first time series.
+  * `tsy`: second time series, of the same length as `tsx`.
+  * `alpha=0.05`: significance level.
+  * `weight::Bool=true`: whether to weight the patterns by their distance. With `false`, only windows with equal patterns count.
+  * `bn=log(length(tsx))`: bandwidth of the estimator of the long-run variance.
+  * `m::Int=3`: length of the ordinal patterns (2, 3 or 4).
+  * `d::Int=1`: time delay.
+
+```julia
+tsx = rand(100)
+tsy = rand(100)
+res = test_op_changepoint(tsx, tsy)
+res.changepoint
+```
+
+
+:::
+
+

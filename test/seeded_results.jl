@@ -13,8 +13,8 @@ let
   icsts = ICSTS(8, 8, Normal(0, 1))
   sar11 = SAR11((0.4, 0.3, 0.2), 8, 8, Normal(0, 1), nothing, 5)
   images = randn(Xoshiro(1), 8, 8, 20)
-  p_mat = compute_p_array(images, 1, 1)
-  p_array = compute_p_array_bp(images, 2; chart_choice=TauTilde(), refinement=OrdinaryType())
+  p_mat = compute_p_array_sop(images, 1, 1)
+  p_array = compute_p_array_sop_bp(images, 2; chart_choice=TauTilde(), refinement=OrdinaryType())
   x = randn(Xoshiro(2), 100)
   x_long = randn(Xoshiro(3), 20_000)
   counts = rand(Xoshiro(4), Poisson(2), 100)
@@ -25,8 +25,8 @@ let
     "arl_op_oc" => () -> arl_op_oc(ar1, 0.1, 0.25, reps; chart_choice=Persistence(), rl_max),
     "arl_gop_ic" => () -> arl_gop_ic(disc, 0.1, 0.06, reps; chart_choice=D_Chart(), rl_max),
     "arl_gop_oc" => () -> arl_gop_oc(inar1, Poisson(4), 0.1, 0.06, reps; chart_choice=D_Chart(), rl_max),
-    "arl_acf_ic" => () -> arl_acf_ic(0.1, 0.3, cont, reps, 1; rl_max),
-    "arl_acf_oc" => () -> arl_acf_oc(0.1, 0.3, ar1, Normal(0, 1), reps, 1; rl_max),
+    "arl_acf_ic" => () -> arl_acf_ic(cont, 0.1, 0.3, reps; rl_max),
+    "arl_acf_oc" => () -> arl_acf_oc(ar1, Normal(0, 1), 0.1, 0.3, reps; rl_max),
     "arl_kappa_ic" => () -> arl_kappa_ic(disc, 0.1, 0.2, reps; chart_choice=KappaN1(), rl_max),
     "arl_kappa_oc" => () -> arl_kappa_oc(inar1, Poisson(4), 0.1, 0.2, reps; chart_choice=KappaN1(), rl_max),
     "arl_sop_ic" => () -> arl_sop_ic(icsts, 0.1, 0.03, 1, 1, reps; rl_max),

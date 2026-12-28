@@ -6,7 +6,8 @@ using Random
 # Shared DGPs and helpers for randomised (statistical) assertions.
 include("test_helpers.jl")
 
-my_tests = ["test_frequencies.jl",
+my_tests = ["test_api_names.jl",
+  "test_frequencies.jl",
   "test_p_values.jl",
   "test_formatting.jl",
   "test_seeds.jl",

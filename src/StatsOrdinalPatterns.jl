@@ -65,16 +65,17 @@ export bootstrap_op_bp, test_op_bp_bootstrap, OPBPTestResultBoot
 # op_dependence.jl, op_stat_functions.jl, op_test_functions.jl
 export arl_op_ic,
   arl_op_oc,
-  changepoint_op,
   cl_op,
-  count_mv_op,
-  count_uv_op,
+  count_op,
+  count_op_dependence,
   crit_val_op,
-  dependence_op,
   rl_op_ic,
   rl_op_oc,
   stat_op,
+  stat_op_dependence,
   test_op,
+  test_op_changepoint,
+  OPChangepointTestResult,
   OPTestResult
 
 # op/op_bootstrap_functions.jl
@@ -180,8 +181,8 @@ export BinNorm,
 # sop/sop_help_functions.jl
 # Required to build the `p_mat` / `p_array` arguments of the exported
 # `arl_sop_bootstrap` / `arl_sop_bp_bootstrap`.
-export compute_p_array,
-  compute_p_array_bp
+export compute_p_array_sop,
+  compute_p_array_sop_bp
 
 # sop/sop_arl_ic_functions.jl
 export arl_sop_ic
@@ -277,7 +278,7 @@ export crit_val_sacf_bp,
 # ---------------------------------------------#
 
 # kappa_procs/kappa_information_measures.jl
-export chart_stat_qual,
+export chart_stat_kappa,
   KappaN,
   KappaN1,
   KappaN2,

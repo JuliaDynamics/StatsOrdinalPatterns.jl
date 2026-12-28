@@ -77,7 +77,7 @@ function rl_kappa_ic(
       # EWMA update for both components
       @. qₜ = lam * Bₜ + (1.0 - lam) * qₜ
       Qₜ = lam * dot(Bₜ, Bₜ₋₁) + (1.0 - lam) * Qₜ
-      stat = chart_stat_qual(qₜ, Qₜ, chart_choice)
+      stat = chart_stat_kappa(qₜ, Qₜ, chart_choice)
 
       # Update sequence for next iteration
       seq = update_dgp_op!(qual_dgp, x_vec, qual_dgp_dist, 1)
@@ -117,7 +117,7 @@ function rl_kappa_ic(
 
       # EWMA update only for joint probability component
       Qₜ = lam * dot(Bₜ, Bₜ₋₁) + (1.0 - lam) * Qₜ
-      stat = chart_stat_qual(p₀, Qₜ, chart_choice)
+      stat = chart_stat_kappa(p₀, Qₜ, chart_choice)
 
       seq = update_dgp_op!(qual_dgp, x_vec, qual_dgp_dist, 1)
 
@@ -158,7 +158,7 @@ function rl_kappa_ic(
 
       @. qₜ = lam * Bₜ + (1.0 - lam) * qₜ
       Qₜ = lam * dot(Bₜ, Bₜ₋₁) + (1.0 - lam) * Qₜ
-      stat = chart_stat_qual(qₜ, Qₜ, chart_choice)
+      stat = chart_stat_kappa(qₜ, Qₜ, chart_choice)
 
       seq = update_dgp_op!(qual_dgp, x_vec, qual_dgp_dist, 1)
 
@@ -196,7 +196,7 @@ function rl_kappa_ic(
       @. Bₜ₋₁ = (sup >= seq[1])
 
       Qₜ = lam * dot(Bₜ, Bₜ₋₁) + (1.0 - lam) * Qₜ
-      stat = chart_stat_qual(f₀, Qₜ, chart_choice)
+      stat = chart_stat_kappa(f₀, Qₜ, chart_choice)
 
       seq = update_dgp_op!(qual_dgp, x_vec, qual_dgp_dist, 1)
 

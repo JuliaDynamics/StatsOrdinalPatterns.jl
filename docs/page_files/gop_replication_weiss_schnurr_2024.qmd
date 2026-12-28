@@ -99,7 +99,7 @@ statistic `stat` and one resampled statistic in `boot_dist`.
 # simulate n replications: observed and resampled GOP statistics, rejections of the other tests
 function simulate(T, α, n)
     crit_acf = crit_val_acf(T; alpha=level)
-    crit_op = [crit_val_op(cc, 3, T - 2; alpha=level) for cc in op_tests]
+    crit_op = [crit_val_op(T - 2; chart_choice=cc, m=3, alpha=level) for cc in op_tests]
     stats, boot = zeros(n, 6), zeros(n, 6)
     hits = zeros(Int, 3)
     x = zeros(T)

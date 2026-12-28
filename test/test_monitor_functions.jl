@@ -101,7 +101,7 @@ const _IC_IMAGE = ICSTS(8, 8, Normal(0, 1))
   for acf_version in 1:3
     @test _same_arl(
       _mean_first_alarm(x -> monitor_acf(x, lam, 0.25, Normal(0, 1); acf_version), normal, reps),
-      arl_acf_ic(lam, 0.25, _IC_NORMAL, arl_reps, acf_version; rl_max=100))
+      arl_acf_ic(_IC_NORMAL, lam, 0.25, arl_reps; acf_version, rl_max=100))
   end
   for chart in (KappaN1(), KappaN2(), KappaO1(), KappaO2())
     @test _same_arl(
@@ -135,18 +135,18 @@ end
     (TauTilde(), RotationType(), 0.01, 0.0005), (KappaTilde(), DirectionType(), 0.03, 0.003))
     kwargs = (chart_choice=chart, refinement=rf)
 
-    p_mat = compute_p_array(phase1, 1, 1; kwargs...)
+    p_mat = compute_p_array_sop(phase1, 1, 1; kwargs...)
     first_alarm = _mean_first_alarm(x -> monitor_sop(x, lam, cl, 1, 1; phase1, kwargs...), () -> smooth(50), reps)
     @test _same_arl(first_alarm, arl_sop_bootstrap(p_mat, lam, cl, arl_reps; kwargs..., rl_max=50))
 
-    p_array = compute_p_array_bp(phase1, 2; kwargs...)
+    p_array = compute_p_array_sop_bp(phase1, 2; kwargs...)
     first_alarm = _mean_first_alarm(x -> monitor_sop_bp(x, lam, cl_bp, 2; phase1, kwargs...), () -> smooth(50), reps)
     @test _same_arl(first_alarm, arl_sop_bp_bootstrap(p_array, lam, cl_bp, 2, arl_reps; chart_choice=chart, rl_max=50))
   end
 
   # `phase1` is a shortcut for the two other keywords
   data = smooth(30)
-  p_mean = vec(mean(compute_p_array(phase1, 1, 1), dims=1))
+  p_mean = vec(mean(compute_p_array_sop(phase1, 1, 1), dims=1))
   center = chart_stat_sop(p_mean, TauTilde())
   res = monitor_sop(data, lam, 0.03, 1, 1; phase1)
   res2 = monitor_sop(data, lam, 0.03, 1, 1; type_freq_init=p_mean, stat_ic=center)
@@ -158,7 +158,7 @@ end
   text = sprint(show, res)
   @test occursin("Center:", text) && occursin("|stat - center| > cl", text)
 
-  p_bp = permutedims(mean(compute_p_array_bp(phase1, 2; chart_choice=TauTilde(), refinement=OrdinaryType()), dims=1), (2, 1, 3))
+  p_bp = permutedims(mean(compute_p_array_sop_bp(phase1, 2; chart_choice=TauTilde(), refinement=OrdinaryType()), dims=1), (2, 1, 3))
   centers = [chart_stat_sop(p_bp[:, 1, j], TauTilde()) for j in 1:4]
   @test monitor_sop_bp(data, lam, 0.004, 2; phase1).stats ==
         monitor_sop_bp(data, lam, 0.004, 2; type_freq_init=p_bp, stat_ic=centers).stats
@@ -181,12 +181,12 @@ end
   dist = Poisson(2.5)
   cases = [
     # result, statistics, family, first time, tail, settings
-    (monitor_gop(x, lam, 0.05, dist), stat_gop(x, dist, lam, D_Chart()), :gop, 3, :upper, (;)),
+    (monitor_gop(x, lam, 0.05, dist), stat_gop(x, dist, lam; chart_choice=D_Chart()), :gop, 3, :upper, (;)),
     (monitor_gop(x, lam, 0.05, dist; chart_choice=Persistence(), d=2),
-      stat_gop(x, dist, lam, Persistence(), 3, 2), :gop, 5, :upper, (;)),
-    (monitor_acf(z, lam, 0.3, Normal(0, 1)), stat_acf(z, lam, Normal(0, 1), 1), :acf, 2, :two_sided, (; acf_version=1)),
-    (monitor_acf(x, lam, 0.3, dist; acf_version=2), stat_acf(x, lam, dist, 2), :acf, 2, :two_sided, (; acf_version=2)),
-    (monitor_kappa(x, lam, 0.2, dist; chart_choice=KappaO1()), stat_kappa(x, lam, dist, KappaO1()), :kappa, 2, :two_sided, (;)),
+      stat_gop(x, dist, lam; chart_choice=Persistence(), d=2), :gop, 5, :upper, (;)),
+    (monitor_acf(z, lam, 0.3, Normal(0, 1)), stat_acf(z, lam, Normal(0, 1)), :acf, 2, :two_sided, (; acf_version=1)),
+    (monitor_acf(x, lam, 0.3, dist; acf_version=2), stat_acf(x, lam, dist; acf_version=2), :acf, 2, :two_sided, (; acf_version=2)),
+    (monitor_kappa(x, lam, 0.2, dist; chart_choice=KappaO1()), stat_kappa(x, lam, dist; chart_choice=KappaO1()), :kappa, 2, :two_sided, (;)),
     (monitor_sop_bp(images, lam, 0.003, 2), stat_sop_bp(images, lam, 2), :sop_bp, 1, :upper, (; w=2)),
     (monitor_sacf(images, lam, 0.04, 1, 1), stat_sacf(images, lam, 1, 1), :sacf, 1, :two_sided, (;)),
     (monitor_sacf_bp(images, lam, 0.03, 2), stat_sacf_bp(images, lam, 2), :sacf_bp, 1, :upper, (; w=2)),
@@ -250,7 +250,7 @@ end
   # Relative frequencies of Phase I data
   dist = DiscreteNonParametric([0, 1, 3], [0.5, 0.3, 0.2])
   y = rand(Xoshiro(1), dist, 60)
-  @test monitor_gop(y, 0.1, 0.1, dist).stats == stat_gop(y, dist, 0.1, D_Chart())
+  @test monitor_gop(y, 0.1, 0.1, dist).stats == stat_gop(y, dist, 0.1; chart_choice=D_Chart())
   @test_logs monitor_kappa(y, 0.1, 0.1, dist; chart_choice=KappaN1())
   # Values without a category
   @test_logs (:warn, r"1 of 61 values are outside the support 0:3") monitor_kappa([y; 7], 0.1, 0.1, dist; chart_choice=KappaN1())
@@ -281,7 +281,7 @@ end
   # The simulations used to stop at `stat >= cl`. ACF version 2 often gives exactly 0.2 for
   # counts, so the simulated ARL was 2.66 and the average first alarm 2.88.
   Random.seed!(4)
-  arl = arl_acf_ic(0.1, 0.2, _IC_POISSON, 40_000, 2)
+  arl = arl_acf_ic(_IC_POISSON, 0.1, 0.2, 40_000; acf_version=2)
   alarm = _mean_first_alarm(x -> monitor_acf(x, 0.1, 0.2, Poisson(2.5); acf_version=2),
     () -> rand(Poisson(2.5), 200), 40_000)
   @test _same_arl(arl, alarm)

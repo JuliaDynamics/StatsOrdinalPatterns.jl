@@ -74,9 +74,9 @@ PrecompileTools.@setup_workload begin
     end
     cl_op(ic_disc, lam, L0, 0.1; chart_choice=Persistence(),
       reps_final=reps, reps_bracket=reps, bracket_step=0.1)
-    dependence_op(ts, ts2)
-    changepoint_op(ts, ts2)
-    count_uv_op(ts)
+    stat_op_dependence(ts, ts2)
+    test_op_changepoint(ts, ts2)
+    count_op(ts)
     # Integer data
     for cc in (shannon_e, Persistence())
       test_op(int_ts; chart_choice=cc, add_noise=true)
@@ -90,8 +90,8 @@ PrecompileTools.@setup_workload begin
     stat_acf(ts, 1)
     test_acf(ts, 1)
     test_acf_bootstrap(ts, n_boot, 1)
-    arl_acf_ic(lam, 0.3, ic_cont, reps, 1; rl_max=rl_max)
-    arl_acf_oc(lam, 0.3, ar1, Normal(0, 1), reps, 1; rl_max=rl_max)
+    arl_acf_ic(ic_cont, lam, 0.3, reps; rl_max=rl_max)
+    arl_acf_oc(ar1, Normal(0, 1), lam, 0.3, reps; rl_max=rl_max)
     monitor_acf(ts, lam, 0.3, Normal(0, 1))
     monitor_acf(int_ts, lam, 0.3, Poisson(5))
     cl_acf(ic_cont, lam, L0, 0.253;
@@ -99,8 +99,8 @@ PrecompileTools.@setup_workload begin
 
     # --- Generalized ordinal patterns (GOP) ---
     for cc in (D_Chart(), Persistence())
-      stat_gop(count_ts, Poisson(5), cc)
-      stat_gop(count_ts, Poisson(5), lam, cc)
+      stat_gop(count_ts, Poisson(5); chart_choice=cc)
+      stat_gop(count_ts, Poisson(5), lam; chart_choice=cc)
       arl_gop_ic(ic_disc, lam, 0.1, reps; chart_choice=cc, rl_max=rl_max)
       arl_gop_oc(inar1, Poisson(5), lam, 0.1, reps; chart_choice=cc, rl_max=rl_max)
     end
@@ -161,9 +161,9 @@ PrecompileTools.@setup_workload begin
     cl_sop_bp(ic_spat, lam, L0, 0.0007, 3;
       reps_final=reps, reps_bracket=reps, bracket_step=0.0004)
     # Bootstrap ARL path (p_mat / p_array are the user-supplied inputs)
-    p_mat = compute_p_array(imgs, 1, 1)
+    p_mat = compute_p_array_sop(imgs, 1, 1)
     arl_sop_bootstrap(p_mat, lam, 0.02, reps; rl_max=rl_max)
-    p_array = compute_p_array_bp(imgs, 3; chart_choice=TauTilde(), refinement=OrdinaryType())
+    p_array = compute_p_array_sop_bp(imgs, 3; chart_choice=TauTilde(), refinement=OrdinaryType())
     arl_sop_bp_bootstrap(p_array, lam, 0.001, 3, reps; rl_max=rl_max)
     monitor_sop(imgs, lam, 0.02, 1, 1; phase1=imgs)
 
@@ -191,7 +191,7 @@ PrecompileTools.@setup_workload begin
 
     # --- Kappa charts for qualitative processes ---
     for cc in kappa_charts
-      stat_kappa(count_ts, lam, Poisson(5), cc)
+      stat_kappa(count_ts, lam, Poisson(5); chart_choice=cc)
       monitor_kappa(count_ts, lam, 0.1, Poisson(5); chart_choice=cc)
       monitor_kappa(int_ts, lam, 0.1, Poisson(5); chart_choice=cc)
       arl_kappa_ic(ic_disc, lam, 0.1, reps; chart_choice=cc, rl_max=rl_max)

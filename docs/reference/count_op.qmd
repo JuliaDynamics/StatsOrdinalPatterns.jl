@@ -2,14 +2,14 @@
 engine: markdown
 ---
 
-# count_uv_op {#sec-doc}
+# count_op {#sec-doc}
 
 
 ::: {.callout-note appearance="simple" title="docblock" collapse=false}
 
 
 ```julia
-count_uv_op(ts; m::Int=3, d=1)
+count_op(ts; m::Int=3, d=1)
 ```
 Count the ordinal patterns of a single time series `ts`, indexed by their Lehmer code.
  
@@ -22,7 +22,7 @@ Returns the tuple `([p_rel], p_count)`, where `p_count` is the vector of the `m!
 ```julia
 
 ts = rand(100)
-count_uv_op(ts; m=3, d=1)
+count_op(ts; m=3, d=1)
 ```
 
 

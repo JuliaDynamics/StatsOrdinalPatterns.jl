@@ -18,16 +18,16 @@ end
   n = 1000
   q = quantile(Chisq(1), 0.95)
 
-  @test StatsOrdinalPatterns.crit_val_op(DistanceToWhiteNoise(), 2, n; alpha=0.05) ≈ q / (6 * n)
+  @test crit_val_op(n; chart_choice=DistanceToWhiteNoise(), m=2, alpha=0.05) ≈ q / (6 * n)
 
   # Deterministic cross-check tying the two m = 2 charts together: a Taylor expansion
   # gives log(2) − H ≈ Δ for m = 2, so the Shannon chart's distance from its maximum must
   # equal the Δ-chart's critical value. This only holds when both carry the factor 6.
-  @test log(2) - StatsOrdinalPatterns.crit_val_op(Shannon(base=exp(1)), 2, n; alpha=0.05) ≈
-        StatsOrdinalPatterns.crit_val_op(DistanceToWhiteNoise(), 2, n; alpha=0.05)
+  @test log(2) - crit_val_op(n; chart_choice=Shannon(base=exp(1)), m=2, alpha=0.05) ≈
+        crit_val_op(n; chart_choice=DistanceToWhiteNoise(), m=2, alpha=0.05)
 
   # The m = 3 case is unaffected by the fix.
-  @test StatsOrdinalPatterns.crit_val_op(DistanceToWhiteNoise(), 3, n; alpha=0.05) ≈
+  @test crit_val_op(n; chart_choice=DistanceToWhiteNoise(), m=3, alpha=0.05) ≈
         StatsOrdinalPatterns.qup3_op_value(0.05) / n
 end
 
@@ -35,7 +35,7 @@ end
   # Pins the scaling used in _asymp_pval to the one used in crit_val_op. Deterministic.
   n = 1000
   for alpha in (0.01, 0.05, 0.10)
-    cv = StatsOrdinalPatterns.crit_val_op(DistanceToWhiteNoise(), 2, n; alpha=alpha)
+    cv = crit_val_op(n; chart_choice=DistanceToWhiteNoise(), m=2, alpha=alpha)
     @test StatsOrdinalPatterns._asymp_pval(DistanceToWhiteNoise(), cv, n, 2) ≈ alpha atol = 1e-8
   end
 
@@ -43,7 +43,7 @@ end
   # a similar scaling slip elsewhere.
   for (chart, m) in ((Shannon(), 2), (Shannon(), 3), (DistanceToWhiteNoise(), 3),
                      (UpDownBalance(), 3), (Persistence(), 3), (UpDownScaling(), 3))
-    cv = StatsOrdinalPatterns.crit_val_op(chart, m, n; alpha=0.05)
+    cv = crit_val_op(n; chart_choice=chart, m=m, alpha=0.05)
     @test StatsOrdinalPatterns._asymp_pval(chart, cv, n, m) ≈ 0.05 atol = 1e-4
   end
 end

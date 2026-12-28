@@ -13,7 +13,7 @@ monitor_kappa(data, lam, cl, null_dist; chart_choice)
 ```
 Monitor the qualitative or discrete-valued time series `data` with the EWMA control chart based on a κ statistic and return a [`ControlChartResult`](ControlChartResult.qmd) with the chart statistics, the control limit and the first alarm.
  
-The statistics are those of [`stat_kappa(data, lam, null_dist, chart_choice)`](stat_kappa.qmd). The chart signals when `abs(stat) > cl`.
+The statistics are those of [`stat_kappa(data, lam, null_dist; chart_choice)`](stat_kappa.qmd). The chart signals when `abs(stat) > cl`.
  
   * `data`: the time series. Categories must be coded as integers.
   * `lam::Float64`: EWMA smoothing parameter.

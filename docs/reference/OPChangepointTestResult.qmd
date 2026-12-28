@@ -1,0 +1,27 @@
+---
+engine: markdown
+---
+
+# OPChangepointTestResult {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+OPChangepointTestResult
+```
+Result of the test for a changepoint in the ordinal pattern dependence of two time series [`test_op_changepoint`](test_op_changepoint.qmd).
+ 
+Fields:
+ 
+  * `stat::Float64`: value of the test statistic, the maximum of the CUSUM statistic.
+  * `changepoint::Int`: time index at which the maximum is attained. It is the estimated changepoint if the null hypothesis is rejected.
+  * `asymp_crit::Float64`: asymptotic critical value.
+  * `asymp_pval::Float64`: asymptotic p-value.
+  * `asymp_reject::Bool`: whether the null hypothesis is rejected at the chosen level.
+
+
+:::
+
+

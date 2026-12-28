@@ -80,7 +80,7 @@ function cl_sop_bootstrap(
 ) where {T<:Real}
 
     # Pre-compute relative type frequencies once from data.
-    p_array = compute_p_array(data, d1, d2; chart_choice=chart_choice, refinement=refinement)
+    p_array = compute_p_array_sop(data, d1, d2; chart_choice=chart_choice, refinement=refinement)
 
     return _search_cl(
         L0, cl_init;
