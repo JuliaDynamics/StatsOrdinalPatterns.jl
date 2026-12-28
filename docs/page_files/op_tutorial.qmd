@@ -58,7 +58,9 @@ The key functions in  `StatsOrdinalPatterns.jl` for testing time series regardin
         - Returns an [`OPTestResultBoot`](../reference/OPTestResultBoot.qmd) struct with the observed statistic, bootstrap critical value, bootstrap p-value, and reject decision.
         - Handles the correct bootstrap direction (two-sided, upper-tail, lower-tail) automatically.
         - `alpha`: significance level. `block_size`: as in [`bootstrap_op()`](../reference/bootstrap_op.qmd).
-        - Works for all pattern lengths of the chosen statistic, see [Pattern length](#sec-pattern-length). It is the only inference option when `m > 3`.
+        - Works for all pattern lengths of the chosen statistic, see [Pattern length](#sec-pattern-length). It is the only test of a single series when `m > 3`.
+
+This page is about a single series. The page [Comparing two time series](op_twosample.qmd) covers the comparison of two series and confidence intervals.
 
 ## Available chart statistics
 
@@ -119,7 +121,7 @@ $$
 
 The order controls the weight of rare patterns. With $q < 1$, rare patterns count more than in the Shannon entropy. With $q > 1$, they count less. For $q = 1$, both are the Shannon entropy. Both types come from ComplexityMeasures.jl.
 
-Like the other entropies, they are largest if all patterns are equally likely, so the tests are **lower-tail**. No asymptotic test is available. Use the bootstrap test instead:
+Like the other entropies, they are largest if all patterns are equally likely, so the tests are **lower-tail**. No asymptotic test of a single series is available. Use the bootstrap test instead:
 
 ```{julia}
 let x = cumsum(randn(Xoshiro(1), 300))

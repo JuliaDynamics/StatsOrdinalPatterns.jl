@@ -1,0 +1,33 @@
+---
+engine: markdown
+---
+
+# OPTwoSampleTestResultBoot {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+OPTwoSampleTestResultBoot
+```
+Result of the bootstrap test for two independent time series [`test_op_twosample_bootstrap`](test_op_twosample_bootstrap.qmd).
+ 
+Fields:
+ 
+  * `chart`: the chart choice the test was computed for.
+  * `stat::Float64`: value of the test statistic, the difference `est_x - est_y`.
+  * `boot_crit::Float64`: bootstrap critical value for the absolute difference.
+  * `boot_pval::Float64`: bootstrap two-sided p-value.
+  * `boot_reject::Bool`: whether the null hypothesis is rejected at the chosen level.
+  * `n_boot::Int`: number of bootstrap replications.
+  * `boot_dist::Vector{Float64}`: the `n_boot` resampled differences minus the observed difference, i.e. the bootstrap null distribution.
+  * `est_x::Float64`, `est_y::Float64`: estimates of the two series, as returned by [`stat_op`](stat_op.qmd).
+  * `near_uniform::Bool`: whether both series are close to equally likely patterns, see [`OPTwoSampleTestResult`](OPTwoSampleTestResult.qmd).
+With Makie loaded, `plot(res)` draws a histogram of `boot_dist` with the rejection region, the critical value and the observed difference.
+ 
+
+
+:::
+
+

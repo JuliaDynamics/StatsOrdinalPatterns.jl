@@ -37,6 +37,8 @@ website:
         menu:
           - text: "Ordinal patterns (time series)"
             href: page_files/op.qmd
+          - text: "Comparing two time series"
+            href: page_files/op_twosample.qmd
           - text: "Generalized ordinal patterns (time series with ties)"
             href: page_files/gop_tutorials.qmd
           - text: "Spatial ordinal patterns (images and grids)"
@@ -136,6 +138,11 @@ website:
             - reference/arl_op_oc.qmd
             - reference/cl_op.qmd
             - reference/crit_val_op.qmd
+            - reference/stat_op_dependence.qmd
+            - reference/test_op_changepoint.qmd
+            - reference/test_op_twosample.qmd
+            - reference/test_op_twosample_bootstrap.qmd
+            - reference/confint_op.qmd
         - section: "Functions for generalized ordinal patterns"
           contents:
             - reference/arl_gop_ic.qmd
@@ -188,6 +195,7 @@ website:
       contents:
         - page_files/op.qmd
         - page_files/op_tutorial.qmd
+        - page_files/op_twosample.qmd
         - page_files/op_sequential.qmd
         - page_files/plotting.qmd
         - section: "Replications"

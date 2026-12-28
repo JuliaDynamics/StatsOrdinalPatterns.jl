@@ -45,7 +45,7 @@ julia:
 ::: {.sop-card .sop-card-op}
 [Ordinal Patterns](page_files/op.qmd){.sop-card-title}
 
-Serial dependence in continuous time series. Seven chart statistics, asymptotic and bootstrap inference, and EWMA control charts.
+Serial dependence in continuous time series. Nine chart statistics, asymptotic and bootstrap inference, the comparison of two series, and EWMA control charts.
 :::
 
 ::: {.sop-card .sop-card-gop}
@@ -63,7 +63,7 @@ Dependence on gridded data, read off the rank order inside small neighbourhoods 
 ::: {.sop-card .sop-card-rep}
 [Reproducible papers](page_files/op_replication_weiss_2022.qmd){.sop-card-title}
 
-A growing set of published studies, replicated from source and re-executed every time the site is built. Seven papers on ordinal, generalized, and spatial ordinal patterns are available now.
+A growing set of published studies, replicated from source and re-executed every time the site is built. Ten papers on ordinal, generalized, and spatial ordinal patterns are available now.
 :::
 
 :::

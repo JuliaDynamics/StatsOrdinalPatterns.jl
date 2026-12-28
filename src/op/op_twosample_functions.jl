@@ -311,7 +311,7 @@ of the two entropies.
 - `alpha=0.05`: significance level.
 - `max_lag::Int=(m - 1) * d`: largest lag at which patterns are treated as dependent. The
   default is the largest lag at which two patterns share observations, as in the paper. A larger
-  value can be necessary for processes with a long memory.
+  value can be necessary for processes with strong dependence.
 - `add_noise::Bool=false`: add uniform noise to both series to break ties. It is only suitable
   for integer data.
 
@@ -327,6 +327,8 @@ Please note the following points:
   problem. Use [`test_op`](@ref) to test a single series for serial dependence.
 - The test needs long series. As a rough guide, each series should have at least `40 * m!`
   patterns.
+- The test is not suitable for processes with a long memory. For fractional Brownian motion with
+  Hurst exponent 0.7, it rejected a true null hypothesis in about 8% to 14% of the cases instead of 5%.
 - `W` and the p-value are `NaN` if an estimated variance is negative or if both are zero. The
   null hypothesis is then not rejected.
 

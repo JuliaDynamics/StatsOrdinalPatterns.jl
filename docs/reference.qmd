@@ -368,6 +368,50 @@ stat_sop_bp(data, lam, w; chart_choice=TauTilde(), refinement=OrdinaryType(), ad
 ---
 
 
+[OPTwoSampleTestResult](reference/OPTwoSampleTestResult.qmd)
+
+> Result of the asymptotic test for two independent time series `test_op_twosample`.
+
+---
+
+
+[test_op_twosample(ts_x, ts_y; chart_choice, m=3, d=1, alpha=0.05,
+                  max_lag=(m - 1) * d, add_noise=false)](reference/test_op_twosample.qmd)
+
+> Test whether a statistic based on ordinal patterns has the same value for the processes behind two independent time series, and return an `OPTwoSampleTestResult`. The test is two-sided.
+
+---
+
+
+[OPTwoSampleTestResultBoot](reference/OPTwoSampleTestResultBoot.qmd)
+
+> Result of the bootstrap test for two independent time series `test_op_twosample_bootstrap`.
+
+---
+
+
+[test_op_twosample_bootstrap(ts_x, ts_y, n_boot; chart_choice, block_size, m=3, d=1,
+                            alpha=0.05, add_noise=false)](reference/test_op_twosample_bootstrap.qmd)
+
+> Test with a block bootstrap whether a statistic based on ordinal patterns has the same value for the processes behind two independent time series, and return an `OPTwoSampleTestResultBoot`. Th...
+
+---
+
+
+[OPConfintResult](reference/OPConfintResult.qmd)
+
+> Asymptotic confidence interval for a statistic based on ordinal patterns, see `confint_op`.
+
+---
+
+
+[confint_op(ts; chart_choice, m=3, d=1, alpha=0.05, max_lag=(m - 1) * d, add_noise=false)](reference/confint_op.qmd)
+
+> Compute an asymptotic confidence interval with level `1 - alpha` for a statistic based on ordinal patterns, and return an `OPConfintResult`. It shows how precisely the statistic is estimated f...
+
+---
+
+
 [OPChangepointTestResult](reference/OPChangepointTestResult.qmd)
 
 > Result of the test for a changepoint in the ordinal pattern dependence of two time series `test_op_changepoint`.

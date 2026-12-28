@@ -9,7 +9,7 @@
 
 StatsOrdinalPatterns.jl provides (sequential) tests and control charts for time series and spatial data based on ordinal patterns, building on the seminal work of Bandt and Pompe (2002). It covers:
 
-- **Ordinal patterns (OP)** — tests, control charts, and dependence/changepoint detection for univariate time series.
+- **Ordinal patterns (OP)** — tests, control charts, and confidence intervals for univariate time series, and the comparison of two series (dependence, changepoints, and equality of entropies and other statistics).
 - **Generalized ordinal patterns (GOP)** — extends OP to account for ties, for discrete-valued (count) series.
 - **Spatial ordinal patterns (SOP)** — the 2D analogue of OP, for image-like / spatial lattice data.
 - **Autocorrelation (ACF), spatial autocorrelation (SACF), and kappa statistics** — complementary tools for time series, spatial data, and qualitative processes.

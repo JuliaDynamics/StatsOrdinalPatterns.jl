@@ -160,6 +160,8 @@ are the sequences of pattern indices of both series.
 - `tsy`: second time series, of the same length as `tsx`.
 - `m::Int=3`: length of the ordinal patterns (2, 3 or 4).
 - `d::Int=1`: time delay.
+
+Equal values in a window are ordered by position, so an earlier value counts as the smaller one.
 """
 function stat_op_dependence(tsx, tsy; m::Int=3, d=1)
 
@@ -264,6 +266,11 @@ time. It does not say that the series are independent. The dependence itself is 
   autocovariance at lag `l` has the weight `1 - l / bn` for `l < bn` and 0 otherwise.
 - `m::Int=3`: length of the ordinal patterns (2, 3 or 4).
 - `d::Int=1`: time delay.
+
+Equal values in a window get the same rank. A tie in only one of the two series therefore never
+counts as an equal pattern. [`stat_op_dependence`](@ref) breaks ties by position instead, so that
+an earlier value counts as the smaller one. The difference only matters for data with ties, for
+example rounded prices.
 
 ```julia
 tsx = rand(100)
