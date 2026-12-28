@@ -47,10 +47,16 @@ website:
       - text: "Replications"
         menu:
           - text: "Ordinal patterns"
+          - text: "Schnurr (2014)"
+            href: page_files/op_replication_schnurr_2014.qmd
+          - text: "Schnurr and Dehling (2017)"
+            href: page_files/op_replication_schnurr_dehling_2017.qmd
           - text: "Weiß (2022)"
             href: page_files/op_replication_weiss_2022.qmd
           - text: "Weiß and Testik (2023)"
             href: page_files/op_replication_weiss_testik_2023.qmd
+          - text: "Rey et al. (2024)"
+            href: page_files/op_replication_rey_2024.qmd
           - text: "Adämmer and Weiß (2027)"
             href: page_files/op_replication_adammer_weiss_2026.qmd
           - text: "---"
@@ -186,10 +192,16 @@ website:
         - page_files/plotting.qmd
         - section: "Replications"
           contents:
+            - text: "Schnurr (2014)"
+              href: page_files/op_replication_schnurr_2014.qmd
+            - text: "Schnurr and Dehling (2017)"
+              href: page_files/op_replication_schnurr_dehling_2017.qmd
             - text: "Weiß (2022)"
               href: page_files/op_replication_weiss_2022.qmd
             - text: "Weiß and Testik (2023)"
               href: page_files/op_replication_weiss_testik_2023.qmd
+            - text: "Rey et al. (2024)"
+              href: page_files/op_replication_rey_2024.qmd
             - text: "Adämmer and Weiß (2027)"
               href: page_files/op_replication_adammer_weiss_2026.qmd
         #- page_files/op_dependence.qmd

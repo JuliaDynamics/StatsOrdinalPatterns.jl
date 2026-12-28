@@ -1,0 +1,166 @@
+---
+engine: julia
+julia:
+  exeflags: ["--project=../.", "--threads=auto"]
+nocite: |
+  @schnurr2014
+---
+
+# Replication: Schnurr (2014)
+
+@schnurr2014 introduced ordinal pattern dependence. This page reproduces the main numbers of
+Section 3.3, which compares the S&P 500 (SPX) with the volatility index VIX. When one index
+rises, the other one usually falls. The paper therefore counts **reflected patterns**, which
+are time points at which one series shows the upside down pattern of the other.
+
+## Libraries
+
+```{julia}
+#| output: false
+#| message: false
+using StatsOrdinalPatterns, DataFrames, Dates, Downloads
+```
+
+## Notation of the paper and of the package
+
+| Paper | Package |
+|:------|:--------|
+| Order $h$ | `m = h + 1`, the number of observations in a pattern |
+| Coincident patterns | 4th output of [`count_op_dependence`](../reference/count_op_dependence.qmd) |
+| Reflected patterns | 5th output of [`count_op_dependence`](../reference/count_op_dependence.qmd) |
+| $\hat\alpha$ and $\hat\beta$ in one standardized number | [`stat_op_dependence`](../reference/stat_op_dependence.qmd) |
+
+**Ties.** Closing prices have two decimals, so equal values on neighboring days occur. In the
+paper, a tie counts as a decrease. In the package, a tie counts as an increase, which is the
+rule of the later paper @schnurr2017. Changing the sign of both series turns one rule into
+the other and leaves the numbers of coincident and reflected patterns otherwise unchanged. All
+counts below use this step.
+
+## Data
+
+The daily prices come from Yahoo Finance and are joined by day. The code downloads them once and
+stores them in a local file. The prices are licensed, so they are not part of the package.
+
+```{julia}
+#| output: false
+# download the prices once and read the local copy afterwards
+function yahoo(index; field="close")
+    file = joinpath(mkpath(joinpath("..", "data")), "$index.json")
+    if !isfile(file)
+        url = "https://query1.finance.yahoo.com/v8/finance/chart/%5E$index?period1=631152000&period2=1356998400&interval=1d"
+        Downloads.download(url, file; headers=["User-Agent" => "Mozilla/5.0"])
+    end
+    json = read(file, String)
+    entries(name) = split(match(Regex("\"$name\":\\[(.*?)\\]"), json)[1], ',')
+    days = Date.(unix2datetime.(parse.(Int, entries("timestamp"))))
+    return Dict(day => round(parse(Float64, v); digits=2)
+                for (day, v) in zip(days, entries(field)) if v != "null")
+end
+```
+
+```{julia}
+#| output: false
+spx, vix = yahoo("GSPC"), yahoo("VIX")
+days = sort!(collect(intersect(keys(spx), keys(vix))))
+x = [-spx[day] for day in days]      # the sign gives the tie rule of the paper
+y = [-vix[day] for day in days]
+
+function counts(x, y, h)
+    result = count_op_dependence(x, y; m=h + 1)
+    return (coincident=sum(result[4]), reflected=sum(result[5]))
+end
+```
+
+## Dependence over time
+
+The second table of the paper shows the number of reflected patterns in eleven periods, with
+500 patterns each. For $h = 2$, we leave out the first day of a period, so that there are again
+500 patterns.
+
+```{julia}
+#| code-fold: true
+#| code-summary: "Published counts"
+# first day, last day, reflected patterns for h = 3 and h = 2
+published = [
+    (Date(2010, 5, 12), Date(2012, 5, 8), 176, 279),
+    (Date(2008, 5, 13), Date(2010, 5, 11), 196, 306),
+    (Date(2006, 5, 12), Date(2008, 5, 12), 197, 297),
+    (Date(2004, 5, 13), Date(2006, 5, 11), 163, 268),
+    (Date(2002, 5, 15), Date(2004, 5, 12), 139, 253),
+    (Date(2000, 5, 10), Date(2002, 5, 14), 179, 281),
+    (Date(1998, 5, 13), Date(2000, 5, 9), 212, 318),
+    (Date(1996, 5, 13), Date(1998, 5, 12), 150, 258),
+    (Date(1994, 5, 17), Date(1996, 5, 10), 97, 184),
+    (Date(1992, 5, 20), Date(1994, 5, 16), 107, 202),
+    (Date(1990, 5, 23), Date(1992, 5, 19), 110, 210),
+];
+```
+
+```{julia}
+table = DataFrame()
+for (from, to, h3, h2) in published
+    i = findall(day -> from <= day <= to, days)
+    push!(table, (; from, to,
+        h3_paper=h3, h3_package=counts(x[i], y[i], 3).reflected,
+        h2_paper=h2, h2_package=counts(x[i[2:end]], y[i[2:end]], 2).reflected))
+end
+table
+```
+
+The four most recent periods agree exactly, for both values of $h$. In the older periods, the
+counts differ by at most a few patterns out of 500. The code is the same for all periods. The most likely reason
+is therefore that the older prices of today are not the prices of 2012, but we cannot check
+this. The conclusion of the paper is the same with both sets of counts. The dependence is much weaker
+in the period from 1994 to 1996 than in the period from 1998 to 2000.
+
+## Shifting one series by a day
+
+The paper shifts the S&P 500 by one day against the VIX, for the period from May 12, 2010 to
+May 8, 2012. Almost all of the dependence disappears.
+
+```{julia}
+i = findall(day -> Date(2010, 5, 12) <= day <= Date(2012, 5, 8), days)
+DataFrame(
+    shift=["S&P 500 one day earlier", "S&P 500 one day later"],
+    h2_paper=[106, 116],
+    h2_package=[counts(x[i.+s], y[i], 2).reflected for s in (-1, 1)],
+    h3_paper=[40, 47],
+    h3_package=[counts(x[i.+s], y[i], 3).reflected for s in (-1, 1)])
+```
+
+All four counts agree exactly.
+
+## The complete period
+
+The last table of the paper uses all 5,791 days from January 2, 1990 to December 20, 2012. The
+package supports patterns up to $h = 3$ for the dependence of two series.
+
+```{julia}
+i = findall(<=(Date(2012, 12, 20)), days)
+all_days = [counts(x[i], y[i], h) for h in 1:3]
+@assert length(i) == 5791
+DataFrame(h=1:3,
+    coincident_paper=[1303, 216, 37], coincident_package=getfield.(all_days, :coincident),
+    reflected_paper=[4487, 2992, 1788], reflected_package=getfield.(all_days, :reflected))
+```
+
+The counts differ by fewer than ten out of more than 5,700 patterns.
+
+## What we cannot reproduce
+
+The first example of the paper covers January 27, 2010 to January 24, 2012. It reports 241
+reflected patterns for $h = 2$ and 144 for $h = 3$. We obtain
+
+```{julia}
+i = findall(day -> Date(2010, 1, 27) <= day <= Date(2012, 1, 24), days)
+(h2=counts(x[i], y[i], 2).reflected, h3=counts(x[i], y[i], 3).reflected)
+```
+
+These values are close to the 279 and 176 patterns that the paper itself reports for the period
+from May 2010 to May 2012, which contains most of the same days. We do not know the reason for
+the difference in the first example.
+
+## References
+
+::: {#refs}
+:::

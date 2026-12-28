@@ -1,0 +1,210 @@
+---
+engine: julia
+julia:
+  exeflags: ["--project=../.", "--threads=auto"]
+nocite: |
+  @schnurr2017
+---
+
+# Replication: Schnurr and Dehling (2017)
+
+@schnurr2017 developed a test for a **structural break** in the dependence of two time series.
+This page reproduces **Table 1**, which shows how often the test detects a break in simulated
+data, and **Example 3**, which applies it to the S&P 500 and the VIX.
+
+## Libraries
+
+```{julia}
+#| output: false
+#| message: false
+using StatsOrdinalPatterns, CairoMakie, DataFrames, Dates, Downloads, Printf, Random, Statistics
+using StatsBase: competerank
+```
+
+## The test in the package
+
+[`test_op_changepoint`](../reference/test_op_changepoint.qmd) computes the test. Its default
+arguments use the weighted version of Section 3 of the paper, in which similar patterns also count.
+Table 1 and Example 3 use the simple version, in which only equal patterns count. This is
+`weight=false`.
+
+| Paper | Package |
+|:------|:--------|
+| Order $h = 2$ | `m = 3` |
+| $T_n / \hat\sigma_n$, Corollary 2 | field `stat` |
+| $\hat k$, the estimated time of the break | field `changepoint` |
+| 0.95 quantile of the Kolmogorov distribution, 1.36 | field `asymp_crit` |
+| Kernel $k(x) = \max(0, 1 - \lvert x \rvert)$, bandwidth $b_n = \log n$ | built in, keyword `bn` |
+
+The function `patternchange` of the R package ordinalpattern (version 0.2.9) computes the
+kernel weights but does not use them. Its results therefore differ slightly from ours.
+
+## Table 1: detecting a break in simulated data
+
+Both series are AR(1) processes with the parameter 0.2. The noise terms of the two
+series are correlated. After the break, the correlation is lower, and the probability of equal
+patterns falls from 0.635 to 0.43. The noise is normal, Student-t with 2 degrees of freedom, or Cauchy. For
+the last two, the dispersion matrix replaces the correlation.
+
+```{julia}
+#| output: false
+# two AR(1) series of length n. The correlation of the noise changes after time k
+function ar1_pair(rng, n, k, before, after, df; φ=0.2, burnin=50)
+    x, y = zeros(n), zeros(n)
+    a = b = 0.0
+    for t in 1-burnin:n
+        ρ = t <= k ? before : after
+        scale = isinf(df) ? 1.0 : sqrt(df / sum(abs2, randn(rng, Int(df))))
+        u = randn(rng)
+        v = ρ * u + sqrt(1 - ρ^2) * randn(rng)
+        a = φ * a + scale * u
+        b = φ * b + scale * v
+        t >= 1 && ((x[t], y[t]) = (a, b))
+    end
+    return x, y
+end
+
+# noise distribution, degrees of freedom, dependence before and after the break
+settings = (("Normal", Inf, 0.90, 0.70), ("Student-t", 2, 0.89, 0.65), ("Cauchy", 1, 0.87, 0.60))
+```
+
+First, we check that these settings give the probabilities of the paper.
+
+```{julia}
+function p_equal(ρ, df; n=1_000_000)
+    x, y = ar1_pair(Xoshiro(1), n, n, ρ, ρ, df)
+    return round(sum(count_op_dependence(x, y)[4]) / (n - 2); digits=3)
+end
+DataFrame([(; noise, before=p_equal(before, df), after=p_equal(after, df))
+           for (noise, df, before, after) in settings])
+```
+
+```{julia}
+#| code-fold: true
+#| code-summary: "Published rates"
+# n, time of the break, rates for normal, Student-t, and Cauchy noise
+published = [
+    (500, 125, 0.628, 0.611, 0.559), (500, 167, 0.776, 0.769, 0.710), (500, 250, 0.877, 0.851, 0.810),
+    (1000, 250, 0.938, 0.891, 0.861), (1000, 333, 0.979, 0.973, 0.958), (1000, 500, 0.997, 0.992, 0.984),
+    (2000, 500, 0.998, 0.998, 0.996), (2000, 667, 1.000, 0.999, 1.000), (2000, 1000, 1.000, 1.000, 1.000),
+];
+```
+
+```{julia}
+function detection_rate(n, k, before, after, df; reps=5_000)
+    detected = zeros(Bool, reps)
+    Threads.@threads for r in 1:reps
+        x, y = ar1_pair(Xoshiro(r), n, k, before, after, df)
+        detected[r] = test_op_changepoint(x, y; weight=false).asymp_reject
+    end
+    return round(mean(detected); digits=3)
+end
+
+table = DataFrame()
+for (n, k, rates...) in published
+    normal, student, cauchy = (detection_rate(n, k, before, after, df) for (_, df, before, after) in settings)
+    push!(table, (; n, break_at=k, normal_paper=rates[1], normal, student_paper=rates[2], student,
+        cauchy_paper=rates[3], cauchy))
+end
+table
+```
+
+```{julia}
+#| echo: false
+deviations = abs.(vcat(table.normal - table.normal_paper, table.student - table.student_paper, table.cauchy - table.cauchy_paper))
+@printf("mean absolute deviation: %.3f\n", mean(deviations))
+@printf("largest absolute deviation: %.3f\n", maximum(deviations))
+@printf("standard error of the published rates (1,000 repetitions): at most %.3f\n", sqrt(0.25 / 1000))
+```
+
+The replicated rates follow the published ones closely. Only one difference is clearly larger than the
+simulation error. For Student-t noise, 1,000 observations, and a break at 250, the paper reports 0.891,
+and we obtain a higher rate.
+
+Without a break, the test should reject in about 5 % of the cases.
+
+```{julia}
+DataFrame(n=[500, 1000, 2000], rejected=[detection_rate(n, n, 0.9, 0.9, Inf) for n in (500, 1000, 2000)])
+```
+
+## Example 3: S&P 500 and VIX
+
+The paper uses closing prices from Yahoo Finance and two periods of 2,000 days each. We use the same
+source. The code downloads the prices once and stores them in a local file. They are licensed, so they are not part
+of the package.
+
+```{julia}
+#| output: false
+# download the prices once and read the local copy afterwards
+function yahoo(index; field="close")
+    file = joinpath(mkpath(joinpath("..", "data")), "$index.json")
+    if !isfile(file)
+        url = "https://query1.finance.yahoo.com/v8/finance/chart/%5E$index?period1=631152000&period2=1356998400&interval=1d"
+        Downloads.download(url, file; headers=["User-Agent" => "Mozilla/5.0"])
+    end
+    json = read(file, String)
+    entries(name) = split(match(Regex("\"$name\":\\[(.*?)\\]"), json)[1], ',')
+    days = Date.(unix2datetime.(parse.(Int, entries("timestamp"))))
+    return Dict(day => round(parse(Float64, v); digits=2)
+                for (day, v) in zip(days, entries(field)) if v != "null")
+end
+```
+
+The two indices usually move in opposite directions, so the paper compares the S&P 500 with the
+negative VIX.
+
+```{julia}
+spx, vix = yahoo("GSPC"), yahoo("VIX")
+days = sort!(collect(intersect(keys(spx), keys(vix))))
+
+periods = (("1990 to 1997", Date(1990, 1, 2), Date(1997, 11, 25)), ("1997 to 2005", Date(1997, 11, 26), Date(2005, 11, 8)))
+example = DataFrame()
+for (h, paper) in ((2, (0.843, 1.5174)), (3, (missing, 1.4898))), ((name, from, to), stat_paper) in zip(periods, paper)
+    window = filter(day -> from <= day <= to, days)
+    @assert length(window) == 2000
+    res = test_op_changepoint([spx[day] for day in window], [-vix[day] for day in window]; m=h + 1, weight=false)
+    push!(example, (; period=name, h, stat_paper, stat=round(res.stat; digits=3), critical_value=round(res.asymp_crit; digits=3),
+        break_detected=res.asymp_reject, estimated_break=window[res.changepoint]); promote=true)
+end
+example
+```
+
+The conclusions are the same as in the paper. The test finds no break in the first period and a break
+in the second one. For $h = 2$, the estimated break is in May 2000, shortly after the peak of the
+dot-com bubble, which the paper names as the likely background.
+
+The statistics are close to the published ones but not equal. There are two possible
+reasons. The prices of the 1990s that Yahoo provides today can differ from those the authors
+used, see the [replication of Schnurr (2014)](op_replication_schnurr_2014.qmd). Ties also matter,
+because prices have two decimals. For this test, the package gives tied values the same rank, so a tie in
+only one of the two series never counts as an equal pattern.
+
+```{julia}
+#| code-fold: true
+#| code-summary: "Code of the figure"
+function cusum(x, y; m=3)
+    window_ranks(z, t) = competerank(view(z, t:t+m-1))
+    equal = [window_ranks(x, t) == window_ranks(y, t) for t in 1:length(x)-m+1]
+    return abs.(cumsum(equal .- mean(equal)))
+end
+
+fig = Figure(size=(760, 280))
+for (j, (name, from, to)) in enumerate(periods)
+    window = filter(day -> from <= day <= to, days)
+    x, y = [spx[day] for day in window], [-vix[day] for day in window]
+    path = cusum(x, y)
+    res = test_op_changepoint(x, y; weight=false)
+    ax = Axis(fig[1, j]; title=name, xlabel="Days", ylabel=j == 1 ? "Standardized CUSUM" : "")
+    lines!(ax, path ./ maximum(path) .* res.stat; color="#4063d8")
+    hlines!(ax, [res.asymp_crit]; color="#cb3c33", linestyle=:dash)
+    ylims!(ax, 0, 1.7)
+end
+fig
+```
+
+The figure corresponds to Figures 6 and 7 of the paper. The dashed line is the critical value.
+
+## References
+
+::: {#refs}
+:::

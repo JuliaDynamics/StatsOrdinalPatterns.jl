@@ -8,3 +8,6 @@ docs/Manifest.toml
 *.jl.cov
 *.jl.mem
 lcov.info
+
+# Prices from Yahoo Finance for the replication pages. They are licensed, do not commit them.
+/docs/data/
