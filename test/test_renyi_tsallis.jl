@@ -46,7 +46,8 @@ end
 
 @testset "Rényi and Tsallis in the functions for one series" begin
   iid, dependent = randn(Xoshiro(1), 300), ar1_series(300, 0.9, 2)
-  ic, ar1 = ContinuousDGPIC(Normal(0, 1)), AR1(0.8, Normal(0, 1))
+  # TimeseriesSurrogates exports the name `AR1` as well
+  ic, ar1 = ContinuousDGPIC(Normal(0, 1)), StatsOrdinalPatterns.AR1(0.8, Normal(0, 1))
   for chart_choice in _RT_CHARTS
     for m in 2:4, d in 1:2
       stat, p = stat_op(iid; chart_choice, m, d)

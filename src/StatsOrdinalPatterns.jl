@@ -357,6 +357,7 @@ include("op/op_help_functions.jl")
 include("op/op_bootstrap_functions.jl")
 include("op/op_bp_bootstrap_functions.jl")
 include("op/op_surrogate_functions.jl")
+include("op/op_twosample_functions.jl")
 
 # ACF files
 include("acf/acf_arl_ic_functions.jl")
