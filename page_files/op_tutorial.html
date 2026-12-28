@@ -319,9 +319,6 @@ window.Quarto = {
         </a>
     </div>
   </nav>
-  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
-<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
-</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -517,6 +514,55 @@ window.Quarto = {
 <section id="available-chart-statistics" class="level2">
 <h2 class="anchored" data-anchor-id="available-chart-statistics">Available chart statistics</h2>
 <p>Seven chart statistics have an asymptotic test. They differ in what they measure, the direction of the rejection region, and the limiting distribution under <span class="math inline">\(H_0\)</span>. Two further entropies are described in <a href="#sec-renyi-tsallis">Rényi and Tsallis entropy</a>.</p>
+<p>Each statistic answers a different question about the patterns:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Statistic</th>
+<th style="text-align: left;">What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="../reference/Persistence.html"><code>Persistence()</code></a></td>
+<td style="text-align: left;">Are steady rises and falls more frequent than by chance?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="../reference/UpDownBalance.html"><code>UpDownBalance()</code></a></td>
+<td style="text-align: left;">Are steady rises more frequent than steady falls?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry()</code></a></td>
+<td style="text-align: left;">Is the first value of a pattern the middle one more often than the last value?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="../reference/UpDownScaling.html"><code>UpDownScaling()</code></a></td>
+<td style="text-align: left;">Do non-monotone patterns end above their first value more often than below it?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a></td>
+<td style="text-align: left;">How far are the frequencies from equal frequencies?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Shannon()</code></td>
+<td style="text-align: left;">How evenly are the patterns spread?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ShannonExtropy()</code></td>
+<td style="text-align: left;">How evenly are the patterns spread? It uses <span class="math inline">\(1 - \hat{p}_i\)</span> instead of <span class="math inline">\(\hat{p}_i\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Renyi(q)</code>, <code>Tsallis(q)</code></td>
+<td style="text-align: left;">How evenly are the patterns spread? The order <code>q</code> sets the weight of rare patterns.</td>
+</tr>
+</tbody>
+</table>
+<p>The entropies, the extropy, and the distance to white noise do not show which patterns are too frequent. The first four statistics do.</p>
+<p>The next table shows how the tests use the statistics.</p>
 <div style="font-size: 0.82em;">
 <table class="caption-top table">
 <colgroup>
