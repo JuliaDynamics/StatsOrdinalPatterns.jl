@@ -71,7 +71,7 @@ In the file names below, replace `*` with the family, for example `op_test_funct
 Three groups of functions exist for ordinal patterns only:
 
 - `src/op/op_surrogate_functions.jl`: [`test_op_surrogate`](../reference/test_op_surrogate.qmd). The method itself is in the package extension.
-- `src/op/op_dependence.jl`: [`dependence_op`](../reference/dependence_op.qmd), [`changepoint_op`](../reference/changepoint_op.qmd), [`count_uv_op`](../reference/count_uv_op.qmd), and [`count_mv_op`](../reference/count_mv_op.qmd).
+- `src/op/op_dependence.jl`: [`stat_op_dependence`](../reference/stat_op_dependence.qmd), [`test_op_changepoint`](../reference/test_op_changepoint.qmd), [`count_op`](../reference/count_op.qmd), and [`count_op_dependence`](../reference/count_op_dependence.qmd).
 - `src/op/op_help_functions.jl`: window length, alarm side, and noise for ties.
 
 ### Images and grids
@@ -113,7 +113,7 @@ A chart type is an empty struct that selects the statistic. You pass it as `char
 |:---|:---|:---|
 | OP | [`chart_stat_op`](../reference/chart_stat_op.qmd) | `Shannon`, `ShannonExtropy`, [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd), [`UpDownBalance`](../reference/UpDownBalance.qmd), [`Persistence`](../reference/Persistence.qmd), [`RotationalAsymmetry`](../reference/RotationalAsymmetry.qmd), [`UpDownScaling`](../reference/UpDownScaling.qmd) |
 | GOP | [`chart_stat_gop`](../reference/chart_stat_gop.qmd) | [`D_Chart`](../reference/D_Chart.qmd), [`Persistence`](../reference/Persistence.qmd) |
-| Kappa | [`chart_stat_qual`](../reference/chart_stat_qual.qmd) | [`KappaN1`](../reference/KappaN1.qmd), [`KappaN2`](../reference/KappaN2.qmd), [`KappaO1`](../reference/KappaO1.qmd), [`KappaO2`](../reference/KappaO2.qmd) |
+| Kappa | [`chart_stat_kappa`](../reference/chart_stat_kappa.qmd) | [`KappaN1`](../reference/KappaN1.qmd), [`KappaN2`](../reference/KappaN2.qmd), [`KappaO1`](../reference/KappaO1.qmd), [`KappaO2`](../reference/KappaO2.qmd) |
 | SOP | [`chart_stat_sop`](../reference/chart_stat_sop.qmd) | [`TauHat`](../reference/TauHat.qmd), [`KappaHat`](../reference/KappaHat.qmd), [`TauTilde`](../reference/TauTilde.qmd), [`KappaTilde`](../reference/KappaTilde.qmd), `Shannon`, `ShannonExtropy`, [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd) |
 
 : {tbl-colwidths="[10,20,70]"}
@@ -165,7 +165,7 @@ The steps below add a new statistic for ordinal patterns. Every step makes furth
 |:---|:---|:---|:---|
 | 1 | `src/op/op_information_measures.jl` | a struct `<: ComplexityEstimator` with a docstring, and a method of `chart_stat_op` | [`stat_op`](../reference/stat_op.qmd), [`bootstrap_op`](../reference/bootstrap_op.qmd) |
 | 2 | `src/op/op_help_functions.jl` | a method of `_tail_op` that returns `:lower`, `:upper`, or `:two_sided` | [`arl_op_ic`](../reference/arl_op_ic.qmd), [`arl_op_oc`](../reference/arl_op_oc.qmd), [`cl_op`](../reference/cl_op.qmd), [`monitor_op`](../reference/monitor_op.qmd), [`test_op_bootstrap`](../reference/test_op_bootstrap.qmd), [`test_op_surrogate`](../reference/test_op_surrogate.qmd) |
-| 3 | `src/op/op_test_functions.jl` | a method of `crit_val_op`, and the new type in `_asymp_pval` | [`crit_val_op`](../reference/crit_val_op.qmd), [`test_op`](../reference/test_op.qmd) |
+| 3 | `src/op/op_test_functions.jl` | a method of `_crit_val_op`, which holds the formula of the critical value, and the new type in `_asymp_pval` | [`crit_val_op`](../reference/crit_val_op.qmd), [`test_op`](../reference/test_op.qmd) |
 | 4 | `src/op/op_stat_bp_functions.jl`<br>`src/op/op_test_bp_functions.jl` | the new type in `stat_op_bp`, `crit_val_op_bp`, and the p-value | [`stat_op_bp`](../reference/stat_op_bp.qmd), [`test_op_bp`](../reference/test_op_bp.qmd), [`test_op_bp_bootstrap`](../reference/test_op_bp_bootstrap.qmd) |
 | 5 | `src/other/complexitymeasures_api.jl` | the new type in `OrdinalChart` | `complexity` |
 

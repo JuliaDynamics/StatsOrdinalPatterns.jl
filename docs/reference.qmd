@@ -73,7 +73,7 @@ stat_sacf_bp(data, lam, w)](reference/stat_sacf_bp.qmd)
 ---
 
 
-[dependence_op(tsx, tsy; m::Int=3, d=1)](reference/dependence_op.qmd)
+[stat_op_dependence(tsx, tsy; m::Int=3, d=1)](reference/stat_op_dependence.qmd)
 
 > Compute the ordinal pattern dependence coefficient by Schnurr and Dehling (2017) <doi:10.1080/01621459.2016.1164706>.
 
@@ -133,9 +133,9 @@ stat_sop_bp(data, lam, w; chart_choice=TauTilde(), refinement=OrdinaryType(), ad
 ---
 
 
-[crit_val_op(chart_choice, m, n_patterns; alpha=0.05)](reference/crit_val_op.qmd)
+[crit_val_op(n_patterns; chart_choice, m=3, alpha=0.05)](reference/crit_val_op.qmd)
 
-> Compute the asymptotic critical value of the ordinal-pattern test [`test_op`](@ref).
+> Compute the asymptotic critical value of the ordinal-pattern test `test_op`.
 
 ---
 
@@ -243,8 +243,7 @@ stat_sop_bp(data, lam, w; chart_choice=TauTilde(), refinement=OrdinaryType(), ad
 ---
 
 
-[arl_acf_ic(lam, cl, acf_dgp, reps; ced=false, ad=100, rl_max=typemax(Int))
-arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typemax(Int))](reference/arl_acf_ic.qmd)
+[arl_acf_ic(acf_dgp, lam, cl, reps; acf_version=1, ced=false, ad=100, rl_max=typemax(Int))](reference/arl_acf_ic.qmd)
 
 > Compute the in-control average run length (ARL) of the EWMA lag-1 autocorrelation (ACF) chart via simulation. The computation is multithreaded.
 
@@ -309,7 +308,7 @@ arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typema
 ---
 
 
-[compute_p_array_bp(data, w; chart_choice, refinement, add_noise=false)](reference/compute_p_array_bp.qmd)
+[compute_p_array_sop_bp(data, w; chart_choice, refinement, add_noise=false)](reference/compute_p_array_sop_bp.qmd)
 
 > Compute the relative SOP type frequencies of every image in an image sequence for all delay combinations `(d1, d2) ∈ {1,…,w} × {1,…,w}`. These frequencies are the input of the bootstrap functions for ...
 
@@ -362,9 +361,16 @@ arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typema
 ---
 
 
-[changepoint_op(tsx, tsy; conf_level=0.95, weight=true, bn=log(length(tsx)), m::Int=3, d=1)](reference/changepoint_op.qmd)
+[test_op_changepoint(tsx, tsy; alpha=0.05, weight=true, bn=log(length(tsx)), m=3, d=1)](reference/test_op_changepoint.qmd)
 
-> Compute the changepoint in dependence between two time series based on Schnurr and Dehling (2017) <doi:10.1080/01621459.2016.1164706>.
+> Test for a changepoint in the ordinal pattern dependence of two time series, based on Schnurr and Dehling (2017) <doi:10.1080/01621459.2016.1164706>, and return an `OPChangepointTestResult` wi...
+
+---
+
+
+[OPChangepointTestResult](reference/OPChangepointTestResult.qmd)
+
+> Result of the test for a changepoint in the ordinal pattern dependence of two time series `test_op_changepoint`.
 
 ---
 
@@ -506,10 +512,10 @@ arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typema
 ---
 
 
-[compute_p_array(data, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(),
-  add_noise=false)](reference/compute_p_array.qmd)
+[compute_p_array_sop(data, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(),
+  add_noise=false)](reference/compute_p_array_sop.qmd)
 
-> Compute the relative SOP type frequencies of every image in an image sequence at lag `(d1, d2)`. These frequencies are the input of the bootstrap functions [`arl_sop_bootstrap`](@ref) and [`cl_sop_boo...
+> Compute the relative SOP type frequencies of every image in an image sequence at lag `(d1, d2)`. These frequencies are the input of the bootstrap functions `arl_sop_bootstrap` and [`cl_sop_boo...
 
 ---
 
@@ -772,7 +778,7 @@ chart_stat_gop(p_p0, G1G, ::G_Chart)](reference/chart_stat_gop.qmd)
 ---
 
 
-[stat_acf(data, lam, null_dist, acf_version)](reference/stat_acf.qmd)
+[stat_acf(data, lam, null_dist; acf_version=1)](reference/stat_acf.qmd)
 
 > Compute the sequence of EWMA-smoothed lag-1 autocorrelation (ACF) chart statistics for the time series `data`.
 
@@ -844,7 +850,7 @@ chart_stat_gop(p_p0, G1G, ::G_Chart)](reference/chart_stat_gop.qmd)
 ---
 
 
-[count_uv_op(ts; m::Int=3, d=1)](reference/count_uv_op.qmd)
+[count_op(ts; m::Int=3, d=1)](reference/count_op.qmd)
 
 > Count the ordinal patterns of a single time series `ts`, indexed by their Lehmer code.
 
@@ -1007,7 +1013,7 @@ stat_op(data, lam; chart_choice, m=3, d=1, add_noise=false)](reference/stat_op.q
 ---
 
 
-[chart_stat_qual(q, Q, chart_choice)](reference/chart_stat_qual.qmd)
+[chart_stat_kappa(q, Q, chart_choice)](reference/chart_stat_kappa.qmd)
 
 > Compute the κ (Cohen's kappa type) chart statistic for qualitative processes, $(Q - \sum_i q_i^2) / \sum_i q_i (1 - q_i)$.
 
@@ -1121,15 +1127,15 @@ stat_op(data, lam; chart_choice, m=3, d=1, add_noise=false)](reference/stat_op.q
 ---
 
 
-[arl_acf_oc(lam, cl, acf_dgp, dist_null, reps, acf_version; rl_max=typemax(Int))](reference/arl_acf_oc.qmd)
+[arl_acf_oc(acf_dgp, null_dist, lam, cl, reps; acf_version=1, rl_max=typemax(Int))](reference/arl_acf_oc.qmd)
 
 > Compute the out-of-control average run length (ARL) of the EWMA lag-1 autocorrelation (ACF) chart via simulation. The computation is multithreaded.
 
 ---
 
 
-[stat_gop(data, null_dist, chart_choice, m=3, d=1)
-stat_gop(data, null_dist, lam, chart_choice, m=3, d=1)](reference/stat_gop.qmd)
+[stat_gop(data, null_dist; chart_choice, m=3, d=1)
+stat_gop(data, null_dist, lam; chart_choice, m=3, d=1)](reference/stat_gop.qmd)
 
 > Compute the chart statistic based on generalized ordinal patterns (GOPs) for the discrete-valued time series `data`. GOPs extend ordinal patterns by accounting for ties; see Weiß and Schnurr (2024).
 
@@ -1190,14 +1196,14 @@ stat_gop(data, null_dist, lam, chart_choice, m=3, d=1)](reference/stat_gop.qmd)
 ---
 
 
-[stat_kappa(data, lam, dist_null, chart_choice)](reference/stat_kappa.qmd)
+[stat_kappa(data, lam, null_dist; chart_choice)](reference/stat_kappa.qmd)
 
-> Compute the sequence of EWMA-smoothed κ chart statistics for the discrete-valued time series `data`; see [`chart_stat_qual`](@ref).
+> Compute the sequence of EWMA-smoothed κ chart statistics for the discrete-valued time series `data`; see `chart_stat_kappa`.
 
 ---
 
 
-[count_mv_op(tsx, tsy; m::Int=3, d=1)](reference/count_mv_op.qmd)
+[count_op_dependence(tsx, tsy; m::Int=3, d=1)](reference/count_op_dependence.qmd)
 
 > Count the number of ordinal patterns in bins for two time series `tsx` and `tsy`. The output will be used to compute the ordinal pattern dependence coefficient by Schnurr and Dehling (2017) <doi:10.10...
 

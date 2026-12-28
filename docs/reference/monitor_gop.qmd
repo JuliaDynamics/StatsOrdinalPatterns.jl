@@ -13,7 +13,7 @@ monitor_gop(data, lam, cl, null_dist; chart_choice=D_Chart(), d=1)
 ```
 Monitor the discrete-valued time series `data` with the EWMA control chart based on generalized ordinal patterns (GOPs) of length 3 and return a [`ControlChartResult`](ControlChartResult.qmd) with the chart statistics, the control limit and the first alarm.
  
-The statistics are those of [`stat_gop(data, null_dist, lam, chart_choice, 3, d)`](stat_gop.qmd). The chart signals when the statistic exceeds `cl`.
+The statistics are those of [`stat_gop(data, null_dist, lam; chart_choice, d)`](stat_gop.qmd). The chart signals when the statistic exceeds `cl`.
  
   * `data`: the discrete-valued time series.
   * `lam::Float64`: EWMA smoothing parameter.

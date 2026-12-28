@@ -99,6 +99,6 @@ end
   @test 0 < test_sop(surface, 1, 1; chart_choice=TauTilde()).asymp_pval < 1e-16
 
   a, b = randn(MersenneTwister(3), 4000), randn(MersenneTwister(4), 2000)
-  p_value = changepoint_op(a, vcat(a[1:2000], b))[3]
+  p_value = test_op_changepoint(a, vcat(a[1:2000], b)).asymp_pval
   @test 0 < p_value < 1e-16
 end

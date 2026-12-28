@@ -1,6 +1,6 @@
 
 """
-    count_uv_op(ts; m::Int=3, d=1)
+    count_op(ts; m::Int=3, d=1)
 
 Count the ordinal patterns of a single time series `ts`, indexed by their Lehmer code.
 
@@ -15,10 +15,10 @@ wrapped in a one element vector.
 ```julia
 
 ts = rand(100)
-count_uv_op(ts; m=3, d=1)
+count_op(ts; m=3, d=1)
 ```
 """
-function count_uv_op(ts; m::Int=3, d=1)
+function count_op(ts; m::Int=3, d=1)
 
   m! = factorial(m)
   number_of_patterns = length(ts) - (m - 1) * d
@@ -47,7 +47,7 @@ function count_uv_op(ts; m::Int=3, d=1)
 end
 
 """
-    count_mv_op(tsx, tsy; m::Int=3, d=1)
+    count_op_dependence(tsx, tsy; m::Int=3, d=1)
 
 Count the number of ordinal patterns in bins for two time series `tsx` and `tsy`. The output will be used
 to compute the ordinal pattern dependence coefficient by Schnurr and Dehling (2017) <doi:10.1080/01621459.2016.1164706>.
@@ -66,10 +66,10 @@ indices of both series.
 ```julia
 tsx = rand(100)
 tsy = rand(100)
-count_mv_op(tsx, tsy; m=3, d=1)
+count_op_dependence(tsx, tsy; m=3, d=1)
 ```
 """
-function count_mv_op(tsx, tsy; m::Int=3, d=1)
+function count_op_dependence(tsx, tsy; m::Int=3, d=1)
 
   # Assert that time series have the same length
   @assert length(tsx) == length(tsy) "The time series must have the same length"
@@ -148,7 +148,7 @@ end
 
 
 """
-    dependence_op(tsx, tsy; m::Int=3, d=1)
+    stat_op_dependence(tsx, tsy; m::Int=3, d=1)
 
 Compute the ordinal pattern dependence coefficient by Schnurr and Dehling (2017) <doi:10.1080/01621459.2016.1164706>.
 
@@ -161,11 +161,11 @@ are the sequences of pattern indices of both series.
 - `m::Int=3`: length of the ordinal patterns (2, 3 or 4).
 - `d::Int=1`: time delay.
 """
-function dependence_op(tsx, tsy; m::Int=3, d=1)
+function stat_op_dependence(tsx, tsy; m::Int=3, d=1)
 
   @assert length(tsx) == length(tsy) "The time series must have the same length"
 
-  results_count = count_mv_op(tsx, tsy; m=m, d=d)
+  results_count = count_op_dependence(tsx, tsy; m=m, d=d)
 
   count_x = results_count[1] # all pattern counts for x
   count_y = results_count[2] # all pattern counts for y
@@ -213,30 +213,67 @@ function weightfun(maxdif, x)
 end
 
 """
-    changepoint_op(tsx, tsy; conf_level=0.95, weight=true, bn=log(length(tsx)), m::Int=3, d=1)
+    OPChangepointTestResult
 
-Compute the changepoint in dependence between two time series based on Schnurr and Dehling (2017) <doi:10.1080/01621459.2016.1164706>.
+Result of the test for a changepoint in the ordinal pattern dependence of two time series
+[`test_op_changepoint`](@ref).
 
-Returns the tuple `(Tn_max, changepoint, p_value, conf_iv)`: the maximum of the CUSUM
-statistic, the time index at which it is attained (the estimated changepoint), the
-asymptotic p-value based on the Kolmogorov distribution, and the interval
-`(-q, q)` with `q` the `conf_level` quantile of that distribution.
+Fields:
+- `stat::Float64`: value of the test statistic, the maximum of the CUSUM statistic.
+- `changepoint::Int`: time index at which the maximum is attained. It is the estimated
+  changepoint if the null hypothesis is rejected.
+- `asymp_crit::Float64`: asymptotic critical value.
+- `asymp_pval::Float64`: asymptotic p-value.
+- `asymp_reject::Bool`: whether the null hypothesis is rejected at the chosen level.
+"""
+struct OPChangepointTestResult
+  stat::Float64
+  changepoint::Int
+  asymp_crit::Float64
+  asymp_pval::Float64
+  asymp_reject::Bool
+end
 
-- `tsx`: First time series for which the ordinal patterns are counted.
-- `tsy`: Second time series for which the ordinal patterns are counted.
-- `conf_level::Float64=0.95`: Confidence level for the changepoint detection. Default is 0.95.
-- `weight::Bool=true`: Whether to use a weight function. Default is true.
-- `bn::Float64=log(length(tsx))`: Bandwidth for the kernel function. Default is log(length(tsx)).
-- `m::Int=3`: Length of the ordinal patterns. Default is 3. Minimum is 2, maximum is 4.
-- `d::Int=1`: Time delay. Default is 1.
+function Base.show(io::IO, r::OPChangepointTestResult)
+  println(io, "OPChangepointTestResult")
+  println(io, "  Statistic:        ", round(r.stat,       digits=4))
+  println(io, "  Changepoint:      ", r.changepoint)
+  println(io, "  ─────────────────────────────")
+  println(io, "  Asymptotic test")
+  println(io, "    Critical value: ", round(r.asymp_crit, digits=4))
+  println(io, "    p-value:        ", _fmt_pval(r.asymp_pval))
+  print(io,   "    Reject H₀:      ", r.asymp_reject)
+end
+
+"""
+    test_op_changepoint(tsx, tsy; alpha=0.05, weight=true, bn=log(length(tsx)), m=3, d=1)
+
+Test for a changepoint in the ordinal pattern dependence of two time series, based on
+Schnurr and Dehling (2017) <doi:10.1080/01621459.2016.1164706>, and return an
+[`OPChangepointTestResult`](@ref) with the test statistic, the estimated changepoint, the
+asymptotic critical value, the p-value, and the reject decision.
+
+The null hypothesis is that the dependence between the two series does not change over
+time. It does not say that the series are independent. The dependence itself is measured by
+[`stat_op_dependence`](@ref).
+
+- `tsx`: first time series.
+- `tsy`: second time series, of the same length as `tsx`.
+- `alpha=0.05`: significance level.
+- `weight::Bool=true`: whether to weight the patterns by their distance. With `false`, only
+  windows with equal patterns count.
+- `bn=log(length(tsx))`: bandwidth of the estimator of the long-run variance.
+- `m::Int=3`: length of the ordinal patterns (2, 3 or 4).
+- `d::Int=1`: time delay.
 
 ```julia
 tsx = rand(100)
 tsy = rand(100)
-changepoint_op(tsx, tsy; conf_level=0.95, weight=true, bn=log(length(tsx)), m=3, d=1)
+res = test_op_changepoint(tsx, tsy)
+res.changepoint
 ```
 """
-function changepoint_op(tsx, tsy; conf_level=0.95, weight=true, bn=log(length(tsx)), m::Int=3, d=1)
+function test_op_changepoint(tsx, tsy; alpha=0.05, weight=true, bn=log(length(tsx)), m::Int=3, d=1)
 
   # Defining standard weight function
   # Based on https://github.com/cran/ordinalpattern/blob/17b24cfe203893c3ceb41e867de8021760fea1e4/R/Pattern.R#L173
@@ -244,7 +281,7 @@ function changepoint_op(tsx, tsy; conf_level=0.95, weight=true, bn=log(length(ts
     maxdif = floor(m / 2) * (floor(m / 2) + 1) + floor((m - 1) / 2) * (floor((m - 1) / 2) + 1)
   end
 
-  results_count = count_mv_op(tsx, tsy; m=m, d=d)
+  results_count = count_op_dependence(tsx, tsy; m=m, d=d)
   pattern_x_index::Vector{Int64} = results_count[6]
   pattern_index_y::Vector{Int64} = results_count[7]
 
@@ -288,8 +325,8 @@ function changepoint_op(tsx, tsy; conf_level=0.95, weight=true, bn=log(length(ts
   changepoint = Tn_max[2]
   Tnmax = Tn_max[1]
   p_value = ccdf(Kolmogorov(), Tnmax)
-  conf_iv = (-1, 1) .* quantile(Kolmogorov(), conf_level)
+  crit_val = quantile(Kolmogorov(), 1 - alpha)
 
-  return (Tnmax, changepoint, p_value, conf_iv)
+  return OPChangepointTestResult(Tnmax, changepoint, crit_val, p_value, Tnmax > crit_val)
 
 end

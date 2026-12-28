@@ -13,13 +13,15 @@ Function names are built from a *verb* and a *method family*:
 | `cl_` | a control limit calibrated to a target in-control ARL |
 | `arl_` | an average run length; `rl_` returns the individual run lengths |
 | `monitor_` | a result object with the chart statistics of observed data, the control limit, and the first alarm |
+| `count_` | the frequencies of the ordinal patterns |
 
 The family suffixes are `op` (ordinal patterns), `gop` (generalized ordinal patterns,
 for tied/count data), `sop` (spatial ordinal patterns), `acf` (autocorrelation function)
 [`sacf`](../reference/sacf.qmd) (spatial autocorrelation function), and `kappa` (kappa statistics for qualitative data). Further suffixes qualify the variant:
 `_bp` for Box-Pierce type aggregation over several delays, `_bootstrap` for the bootstrap
-counterpart of an asymptotic procedure, and `_ic` / `_oc` for in-control and
-out-of-control run lengths.
+counterpart of an asymptotic procedure, `_dependence` for the comparison of the patterns of two
+series, `_changepoint` for the test of a change in this dependence, and `_ic` / `_oc` for
+in-control and out-of-control run lengths.
 
 So [`test_sop_bp_bootstrap`](../reference/test_sop_bp_bootstrap.qmd) is the bootstrap Box-Pierce test for spatial ordinal patterns,
 and [`arl_op_ic`](../reference/arl_op_ic.qmd) is the in-control average run length of an ordinal-pattern control chart.
@@ -33,8 +35,9 @@ family transfers to the others:
 being computed and have no meaningful default:
 
 - the data (`data`, `ts`) — always first;
-- sample dimensions for `crit_val_` functions (`n`, or `M` and `N`), which stand in for
+- sample dimensions for `crit_val_` functions (`n`, `n_patterns`, or `M` and `N`), which stand in for
   the data;
+- the null distribution `null_dist`, the smoothing parameter `lam`, and the control limit `cl` of a control chart;
 - the number of replications (`n_boot`, `n_surrogates`, `reps`);
 - delays and window sizes that the procedure is defined in terms of: `h` (ACF lag),
   `w` (maximal delay of a Box-Pierce statistic), `d1` and `d2` (row and column delays).
@@ -46,6 +49,7 @@ being computed and have no meaningful default:
 - `m=3` and `d=1` — ordinal-pattern length and delay;
 - `refinement=OrdinaryType()` — the SOP classification;
 - `block_size=1` — block length of a block bootstrap;
+- `acf_version=1` — the version of the ACF control chart;
 - `add_noise=false`, `ljung_box=false`, `rng`, `rl_max`.
 
 In particular, `alpha` is *always* a keyword and never positional:
@@ -54,6 +58,7 @@ In particular, `alpha` is *always* a keyword and never positional:
 test_op(ts; chart_choice = Shannon(base=exp(1)), alpha = 0.01)
 test_sop(img, 1, 1; chart_choice = TauTilde(), alpha = 0.01)
 test_acf(ts, 1; alpha = 0.01)
+crit_val_op(998; chart_choice = Shannon(base=exp(1)), alpha = 0.01)
 crit_val_sacf(60, 60; alpha = 0.01)
 ```
 

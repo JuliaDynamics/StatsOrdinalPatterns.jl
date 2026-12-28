@@ -87,7 +87,7 @@ function create_index_sop(::DiagonalType)
 end
 
 """
-    compute_p_array(data, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(),
+    compute_p_array_sop(data, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(),
       add_noise=false)
 
 Compute the relative SOP type frequencies of every image in an image sequence at lag
@@ -106,7 +106,7 @@ Returns a matrix with one row per image and one column per SOP type (3 for
   [`RotationType`](@ref)`()`, [`DirectionType`](@ref)`()`, [`DiagonalType`](@ref)`()`.
 - `add_noise=false`: add uniform noise to the data to break ties.
 """
-function compute_p_array(data::Array{T,3}, d1::Int, d2::Int; chart_choice=TauTilde(), refinement::SOPClassification=OrdinaryType(), add_noise=false) where {T<:Real}
+function compute_p_array_sop(data::Array{T,3}, d1::Int, d2::Int; chart_choice=TauTilde(), refinement::SOPClassification=OrdinaryType(), add_noise=false) where {T<:Real}
 
   # pre-allocate
   m = size(data, 1) - d1
@@ -166,7 +166,7 @@ end
 
 
 """
-    compute_p_array_bp(data, w; chart_choice, refinement, add_noise=false)
+    compute_p_array_sop_bp(data, w; chart_choice, refinement, add_noise=false)
 
 Compute the relative SOP type frequencies of every image in an image sequence for all
 delay combinations `(d1, d2) ∈ {1,…,w} × {1,…,w}`. These frequencies are the input of
@@ -182,7 +182,7 @@ Returns a 3-dimensional array of size `(number of images, number of SOP types, w
   [`DirectionType`](@ref)`()`, [`DiagonalType`](@ref)`()`.
 - `add_noise=false`: add uniform noise to the data to break ties.
 """
-function compute_p_array_bp(data::Array{T,3}, w::Int; chart_choice, refinement::SOPClassification, add_noise=false) where {T<:Real}
+function compute_p_array_sop_bp(data::Array{T,3}, w::Int; chart_choice, refinement::SOPClassification, add_noise=false) where {T<:Real}
 
   # pre-allocate
   lookup_array_sop = compute_lookup_array_sop()

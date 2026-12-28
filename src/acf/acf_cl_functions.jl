@@ -70,6 +70,6 @@ function cl_acf(
     L0, cl_init;
     reps_final, reps_bracket, bracket_step, arl_truncation_factor, verbose, cl_tol, seed
   ) do cl, reps, rl_max
-    arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; rl_max=rl_max)
+    arl_acf_ic(acf_dgp, lam, cl, reps; acf_version=acf_version, rl_max=rl_max)
   end
 end

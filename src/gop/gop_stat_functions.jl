@@ -3,8 +3,8 @@
 # ---------------      Methods for non-sequential testing   ------------------ #
 # ---------------------------------------------------------------------------- #
 """
-    stat_gop(data, null_dist, chart_choice, m=3, d=1)
-    stat_gop(data, null_dist, lam, chart_choice, m=3, d=1)
+    stat_gop(data, null_dist; chart_choice, m=3, d=1)
+    stat_gop(data, null_dist, lam; chart_choice, m=3, d=1)
 
 Compute the chart statistic based on generalized ordinal patterns (GOPs) for the
 discrete-valued time series `data`. GOPs extend ordinal patterns by accounting for ties;
@@ -23,8 +23,9 @@ the vector of sequentially computed chart statistics.
 - `d=1`: delay between observations of a pattern.
 """
 function stat_gop(
-  data, null_dist::DiscreteUnivariateDistribution, chart_choice::Union{D_Chart,Persistence}, m::Int=3, d=1
+  data, null_dist::DiscreteUnivariateDistribution; chart_choice, m::Int=3, d=1
 )
+  _check_ewma_gop_chart("stat_gop", chart_choice)
 
   # Compute lookup array and number of ops
   lookup_array_gop = _LOOKUP_GOP
@@ -67,7 +68,10 @@ end
 # ---------------      Methods for sequential testing     -------------------- #
 # ---------------------------------------------------------------------------- #
 # Function to compute chart statistic
-function stat_gop(data, null_dist::DiscreteUnivariateDistribution, lam, chart_choice::Union{D_Chart,Persistence}, m::Int=3, d=1)
+function stat_gop(
+  data, null_dist::DiscreteUnivariateDistribution, lam; chart_choice, m::Int=3, d=1
+)
+  _check_ewma_gop_chart("stat_gop", chart_choice)
 
   # Compute lookup array and number of ops
   lookup_array_gop = _LOOKUP_GOP
@@ -114,7 +118,3 @@ function stat_gop(data, null_dist::DiscreteUnivariateDistribution, lam, chart_ch
   return stats_all
 
 end
-
-# The distances of the bootstrap test are not chart statistics.
-stat_gop(data, null_dist, lam, chart_choice::GOPDistance, m::Int=3, d=1) =
-  _check_ewma_gop_chart("stat_gop", chart_choice)

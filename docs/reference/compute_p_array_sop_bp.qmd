@@ -2,14 +2,14 @@
 engine: markdown
 ---
 
-# compute_p_array_bp {#sec-doc}
+# compute_p_array_sop_bp {#sec-doc}
 
 
 ::: {.callout-note appearance="simple" title="docblock" collapse=false}
 
 
 ```julia
-compute_p_array_bp(data, w; chart_choice, refinement, add_noise=false)
+compute_p_array_sop_bp(data, w; chart_choice, refinement, add_noise=false)
 ```
 Compute the relative SOP type frequencies of every image in an image sequence for all delay combinations `(d1, d2) ∈ {1,…,w} × {1,…,w}`. These frequencies are the input of the bootstrap functions for the BP statistics, [`arl_sop_bp_bootstrap`](arl_sop_bp_bootstrap.qmd) and [`cl_sop_bp_bootstrap`](cl_sop_bp_bootstrap.qmd).
  

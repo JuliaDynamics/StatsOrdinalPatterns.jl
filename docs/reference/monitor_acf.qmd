@@ -13,7 +13,7 @@ monitor_acf(data, lam, cl, null_dist; acf_version=1)
 ```
 Monitor the time series `data` with the EWMA control chart based on the lag-1 autocorrelation (ACF) and return a [`ControlChartResult`](ControlChartResult.qmd) with the chart statistics, the control limit and the first alarm.
  
-The statistics are those of [`stat_acf(data, lam, null_dist, acf_version)`](stat_acf.qmd). The chart signals when `abs(stat) > cl`.
+The statistics are those of [`stat_acf(data, lam, null_dist; acf_version)`](stat_acf.qmd). The chart signals when `abs(stat) > cl`.
  
   * `data`: the time series.
   * `lam::Float64`: EWMA smoothing parameter.

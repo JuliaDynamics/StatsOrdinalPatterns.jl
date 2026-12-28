@@ -8,13 +8,13 @@ eval: false
 
 # Dependency test
 
-`OrdinalPatterns.jl` allows to compute the dependency statistic based on @schnurr2017.
+`StatsOrdinalPatterns.jl` allows to compute the dependency statistic based on @schnurr2017.
 
 
 ```{julia}
 #| warning: false
 using RCall
-using OrdinalPatterns
+using StatsOrdinalPatterns
 using BenchmarkTools
 
 tsx = rand(100)
@@ -34,10 +34,10 @@ microbenchmark::microbenchmark(
 ```
 
 ```{julia}
-dependence_op(tsx, tsy; op_length=3, d=1)
-@btime dependence_op(tsx, tsy; op_length=3, d=1)
+stat_op_dependence(tsx, tsy; m=3, d=1)
+@btime stat_op_dependence(tsx, tsy; m=3, d=1)
 ```
 
 ```{julia}
-changepoint_op(tsx, tsy, op_length=3)
+test_op_changepoint(tsx, tsy; m=3)
 ```

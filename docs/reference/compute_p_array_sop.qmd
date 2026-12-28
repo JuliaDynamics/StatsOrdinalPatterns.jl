@@ -2,14 +2,14 @@
 engine: markdown
 ---
 
-# compute_p_array {#sec-doc}
+# compute_p_array_sop {#sec-doc}
 
 
 ::: {.callout-note appearance="simple" title="docblock" collapse=false}
 
 
 ```julia
-compute_p_array(data, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(),
+compute_p_array_sop(data, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(),
   add_noise=false)
 ```
 Compute the relative SOP type frequencies of every image in an image sequence at lag `(d1, d2)`. These frequencies are the input of the bootstrap functions [`arl_sop_bootstrap`](arl_sop_bootstrap.qmd) and [`cl_sop_bootstrap`](cl_sop_bootstrap.qmd).

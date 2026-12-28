@@ -13,7 +13,7 @@ function stat_acf(data, h::Int)
 end
 
 """
-    stat_acf(data, lam, null_dist, acf_version)
+    stat_acf(data, lam, null_dist; acf_version=1)
 
 Compute the sequence of EWMA-smoothed lag-1 autocorrelation (ACF) chart statistics for
 the time series `data`.
@@ -22,7 +22,7 @@ the time series `data`.
 - `lam::Float64`: smoothing parameter of the EWMA statistic.
 - `null_dist`: in-control (null) distribution; its mean and variance are used to center
   and scale the statistic.
-- `acf_version::Int`: version of the ACF statistic:
+- `acf_version::Int=1`: version of the ACF statistic:
   1. EWMA of the centered cross products, scaled by an EWMA of the centered squares.
   2. EWMA of the raw cross products, centered and scaled by EWMA estimates of the mean
      and the raw second moment.
@@ -30,7 +30,7 @@ the time series `data`.
 
 Returns a vector with one chart statistic per time step.
 """
-function stat_acf(data, lam, null_dist, acf_version)
+function stat_acf(data, lam, null_dist; acf_version::Int=1)
 
   # Pre-calculate process parameters
   μ₀ = mean(null_dist)

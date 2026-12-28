@@ -2,14 +2,14 @@
 engine: markdown
 ---
 
-# count_mv_op {#sec-doc}
+# count_op_dependence {#sec-doc}
 
 
 ::: {.callout-note appearance="simple" title="docblock" collapse=false}
 
 
 ```julia
-count_mv_op(tsx, tsy; m::Int=3, d=1)
+count_op_dependence(tsx, tsy; m::Int=3, d=1)
 ```
 Count the number of ordinal patterns in bins for two time series `tsx` and `tsy`. The output will be used to compute the ordinal pattern dependence coefficient by Schnurr and Dehling (2017) <doi:10.1080/01621459.2016.1164706>.
  
@@ -23,7 +23,7 @@ Returns the tuple `(count_x, count_y, count_yrev, count_eq, count_neq, pattern_s
 ```julia
 tsx = rand(100)
 tsy = rand(100)
-count_mv_op(tsx, tsy; m=3, d=1)
+count_op_dependence(tsx, tsy; m=3, d=1)
 ```
 
 

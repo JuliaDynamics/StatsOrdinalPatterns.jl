@@ -1,23 +1,26 @@
 """
-    arl_acf_oc(lam, cl, acf_dgp, dist_null, reps, acf_version; rl_max=typemax(Int))
+    arl_acf_oc(acf_dgp, null_dist, lam, cl, reps; acf_version=1, rl_max=typemax(Int))
 
 Compute the out-of-control average run length (ARL) of the EWMA lag-1 autocorrelation
 (ACF) chart via simulation. The computation is multithreaded.
 
+- `acf_dgp`: out-of-control DGP (e.g. `AR1`, `TEAR1`).
+- `null_dist`: in-control (null) distribution used to center and scale the statistic.
 - `lam::Float64`: smoothing parameter of the EWMA statistic.
 - `cl::Float64`: control limit of the ACF chart.
-- `acf_dgp`: out-of-control DGP (e.g. `AR1`, `TEAR1`).
-- `dist_null`: in-control (null) distribution used to center and scale the statistic.
 - `reps::Int`: number of replications.
-- `acf_version::Int`: version of the ACF statistic (see [`stat_acf`](@ref)).
+- `acf_version::Int=1`: version of the ACF statistic (see [`stat_acf`](@ref)).
 - `rl_max::Int=typemax(Int)`: maximal run length after which a replication is stopped.
 
 Returns the tuple `(ARL, standard error)`.
 """
-function arl_acf_oc(lam, cl, acf_dgp, dist_null, reps, acf_version; rl_max::Int=typemax(Int))
+function arl_acf_oc(
+  acf_dgp, null_dist, lam::Real, cl::Real, reps;
+  acf_version::Int=1, rl_max::Int=typemax(Int)
+)
 
   return _simulate_arl(reps) do i
-    rl_acf_oc(lam, cl, i, acf_dgp, acf_dgp.dist, dist_null, acf_version, rl_max)
+    rl_acf_oc(lam, cl, i, acf_dgp, acf_dgp.dist, null_dist, acf_version, rl_max)
   end
 end
 

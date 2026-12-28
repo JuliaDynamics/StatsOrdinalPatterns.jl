@@ -132,7 +132,8 @@ end
   inar1 = StatsOrdinalPatterns.INAR1(0.5, Poisson(2), false)
   for distance in _GOP_DISTANCES
     for call in (
-      () -> stat_gop(x, Poisson(2), 0.1, distance),
+      () -> stat_gop(x, Poisson(2); chart_choice=distance),
+      () -> stat_gop(x, Poisson(2), 0.1; chart_choice=distance),
       () -> cl_gop(dgp, 0.1, 20.0, 0.1; chart_choice=distance),
       () -> arl_gop_ic(dgp, 0.1, 0.1, 10; chart_choice=distance),
       () -> arl_gop_oc(inar1, Poisson(2), 0.1, 0.1, 10; chart_choice=distance),

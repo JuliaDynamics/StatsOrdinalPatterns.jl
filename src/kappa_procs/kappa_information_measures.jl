@@ -48,7 +48,7 @@ fixed at their in-control values and only the agreement statistic is smoothed.
 struct KappaO2 <: ComplexityEstimator end
 
 """
-    chart_stat_qual(q, Q, chart_choice)
+    chart_stat_kappa(q, Q, chart_choice)
 
 Compute the κ (Cohen's kappa type) chart statistic for qualitative processes,
 ``(Q - \\sum_i q_i^2) / \\sum_i q_i (1 - q_i)``.
@@ -59,7 +59,7 @@ Compute the κ (Cohen's kappa type) chart statistic for qualitative processes,
   [`KappaN1`](@ref)`()`, [`KappaN2`](@ref)`()`, [`KappaO1`](@ref)`()`,
   [`KappaO2`](@ref)`()`.
 """
-function chart_stat_qual(q, Q, ::Union{KappaN,KappaO,KappaN1,KappaO1,KappaN2,KappaO2})
+function chart_stat_kappa(q, Q, ::Union{KappaN,KappaO,KappaN1,KappaO1,KappaN2,KappaO2})
 
   # Sum for numerator and denominator part
   numerator_sum = 0.0

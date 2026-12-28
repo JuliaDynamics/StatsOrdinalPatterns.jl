@@ -45,7 +45,7 @@ end
   @test filter(l -> !Base.isexported(StatsOrdinalPatterns, Symbol(l[1])), links) == []
 
   # Internal functions that the instructions on the page refer to
-  for name in (:_tail_op, :_asymp_pval, :OrdinalChart,
+  for name in (:_tail_op, :_crit_val_op, :_asymp_pval, :OrdinalChart,
     :_supports_pattern_length, :_pattern_length_text, :init_dgp_op!, :update_dgp_op!,
     :fill_mat_dgp_sop!, :init_mat!, :rl_op_oc, :ContinuousDGP, :DiscreteDGP, :SpatialDGP)
     @test occursin(string(name), page)

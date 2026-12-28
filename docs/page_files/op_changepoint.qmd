@@ -8,13 +8,13 @@ eval: false
 
 # Changepoint test
 
-`OrdinalPatterns.jl` allows to compute the chanegpoint statistic based on @schnurr2017.
+`StatsOrdinalPatterns.jl` allows to compute the changepoint statistic based on @schnurr2017.
 
 
 ```{julia}
 #| warning: false
 using RCall
-using OrdinalPatterns
+using StatsOrdinalPatterns
 using BenchmarkTools
 
 tsx = rand(100)
@@ -35,5 +35,5 @@ microbenchmark::microbenchmark(
 
 
 ```{julia}
-changepoint_op(tsx, tsy, op_length=3)
+test_op_changepoint(tsx, tsy; m=3)
 ```

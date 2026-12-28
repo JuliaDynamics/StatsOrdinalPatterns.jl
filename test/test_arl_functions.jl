@@ -64,11 +64,11 @@ end
     end
 end
 
-@testset "compute_p_array — every refinement" begin
+@testset "compute_p_array_sop — every refinement" begin
     rng = MersenneTwister(1)
     data = randn(rng, 11, 11, 5)
     for rf in _ARL_REFINEMENTS
-        p_mat = compute_p_array(data, 1, 1; chart_choice=TauTilde(), refinement=rf)
+        p_mat = compute_p_array_sop(data, 1, 1; chart_choice=TauTilde(), refinement=rf)
         # 3 type frequencies for the classical classification, 6 for a refined one.
         @test size(p_mat) == (5, rf isa RefinedType ? 6 : 3)
         @test all(isfinite, p_mat)
@@ -162,7 +162,7 @@ end
 @testset "cl_sop_bp_bootstrap: every refinement" begin
     data = randn(MersenneTwister(1), 8, 8, 60)
     for rf in _ARL_REFINEMENTS, cc in (TauTilde(), KappaTilde())
-        p_array = compute_p_array_bp(data, 2; chart_choice=cc, refinement=rf)
+        p_array = compute_p_array_sop_bp(data, 2; chart_choice=cc, refinement=rf)
         @test _arl_ok(arl_sop_bp_bootstrap(p_array, _ARL_LAM, 0.005, 2, _ARL_REPS; chart_choice=cc, rl_max=_ARL_RL_MAX))
         cl = cl_sop_bp_bootstrap(data, _ARL_LAM, 10.0, 0.004, 2; chart_choice=cc, refinement=rf,
             reps_bracket=200, reps_final=200, bracket_step=0.002, seed=1)
@@ -198,16 +198,14 @@ end
 end
 
 # ── ACF: the method without an explicit acf_version ──────────────────────────
-# Regression: `arl_acf_ic(lam, cl, dgp, reps)` spawned
-# `rl_acf_ic(lam, cl, i, dgp, dgp.dist; …)`, a 5-argument worker that does not
-# exist — only the 6-argument one taking `acf_version` is defined. As the
-# docstring states, the short method uses version 1.
+# Regression: without `acf_version`, `arl_acf_ic` called a worker method that does not
+# exist. The default is version 1.
 @testset "arl_acf_ic — with and without acf_version" begin
     dgp = ContinuousDGPIC(Normal(0, 1))
-    res_default = arl_acf_ic(_ARL_LAM, 0.3, dgp, _ARL_REPS; rl_max=_ARL_RL_MAX)
-    res_v1 = arl_acf_ic(_ARL_LAM, 0.3, dgp, _ARL_REPS, 1; rl_max=_ARL_RL_MAX)
+    res_default = (Random.seed!(1); arl_acf_ic(dgp, _ARL_LAM, 0.3, _ARL_REPS; rl_max=_ARL_RL_MAX))
+    res_v1 = (Random.seed!(1); arl_acf_ic(dgp, _ARL_LAM, 0.3, _ARL_REPS; acf_version=1, rl_max=_ARL_RL_MAX))
     @test _arl_ok(res_default)
-    @test _arl_ok(res_v1)
+    @test res_default == res_v1
 end
 
 # ── create_index_sop covers every classification and nothing else ────────────

@@ -2,14 +2,14 @@
 engine: markdown
 ---
 
-# chart_stat_qual {#sec-doc}
+# chart_stat_kappa {#sec-doc}
 
 
 ::: {.callout-note appearance="simple" title="docblock" collapse=false}
 
 
 ```julia
-chart_stat_qual(q, Q, chart_choice)
+chart_stat_kappa(q, Q, chart_choice)
 ```
 Compute the κ (Cohen's kappa type) chart statistic for qualitative processes, $(Q - \sum_i q_i^2) / \sum_i q_i (1 - q_i)$.
  

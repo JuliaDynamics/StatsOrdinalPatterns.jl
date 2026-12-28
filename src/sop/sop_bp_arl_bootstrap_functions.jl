@@ -10,7 +10,7 @@ type frequencies. The computation is multithreaded.
 - `p_array::Array{Float64, 3}`: 3-dimensional array with the relative SOP type
   frequencies for each delay combination. The first dimension is the picture, the second
   the pattern group (s₁, s₂, s₃), and the third the d₁-d₂ combination. This array is
-  used for resampling; it can be computed with [`compute_p_array_bp`](@ref).
+  used for resampling; it can be computed with [`compute_p_array_sop_bp`](@ref).
 - `lam::Float64`: smoothing parameter of the EWMA statistic.
 - `cl::Float64`: control limit of the chart.
 - `w::Int`: window size of the BP statistic.
