@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>compute_p_array</title>
+<title>opconfintresult</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -144,6 +144,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -165,12 +169,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -240,6 +256,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -250,7 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-doc" id="toc-sec-doc" class="nav-link active" data-scroll-target="#sec-doc">compute_p_array</a></li>
+  <li><a href="#sec-doc" id="toc-sec-doc" class="nav-link active" data-scroll-target="#sec-doc">OPConfintResult</a></li>
   </ul>
 </nav>
     </div>
@@ -261,7 +280,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <section id="sec-doc" class="level1">
-<h1>compute_p_array</h1>
+<h1>OPConfintResult</h1>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -274,17 +293,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">compute_p_array</span>(data, d1, d2; chart_choice<span class="op">=</span><span class="fu">TauTilde</span>(), refinement<span class="op">=</span><span class="fu">OrdinaryType</span>(),</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  add_noise<span class="op">=</span><span class="cn">false</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Compute the relative SOP type frequencies of every image in an image sequence at lag <code>(d1, d2)</code>. These frequencies are the input of the bootstrap functions <a href="../reference/arl_sop_bootstrap.html"><code>arl_sop_bootstrap</code></a> and <a href="../reference/cl_sop_bootstrap.html"><code>cl_sop_bootstrap</code></a>.</p>
-<p>Returns a matrix with one row per image and one column per SOP type (3 for <a href="../reference/OrdinaryType.html"><code>OrdinaryType</code></a>, 6 for a refined classification).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>OPConfintResult</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Asymptotic confidence interval for a statistic based on ordinal patterns, see <a href="../reference/confint_op.html"><code>confint_op</code></a>.</p>
+<p>Fields:</p>
 <ul>
-<li><code>data::Array{T,3}</code>: image sequence (third dimension = time).</li>
-<li><code>d1::Int</code>: row delay.</li>
-<li><code>d2::Int</code>: column delay.</li>
-<li><code>chart_choice=TauTilde()</code>: chart the frequencies are computed for. It determines how the SOP types are grouped; see <a href="../reference/stat_sop.html"><code>stat_sop</code></a> for the available charts.</li>
-<li><code>refinement=OrdinaryType()</code>: <a href="../reference/OrdinaryType.html"><code>OrdinaryType</code></a><code>()</code> or one of <a href="../reference/RotationType.html"><code>RotationType</code></a><code>()</code>, <a href="../reference/DirectionType.html"><code>DirectionType</code></a><code>()</code>, <a href="../reference/DiagonalType.html"><code>DiagonalType</code></a><code>()</code>.</li>
-<li><code>add_noise=false</code>: add uniform noise to the data to break ties.</li>
+<li><code>chart</code>: the chart choice the interval was computed for.</li>
+<li><code>est::Float64</code>: estimate, as returned by <a href="../reference/stat_op.html"><code>stat_op</code></a>.</li>
+<li><code>se::Float64</code>: standard error of the estimate. It is <code>NaN</code> if the estimated variance is negative.</li>
+<li><code>ci::Tuple{Float64,Float64}</code>: lower and upper limit of the interval.</li>
+<li><code>alpha::Float64</code>: the confidence level is <code>1 - alpha</code>.</li>
+<li><code>n_patterns::Int</code>: number of ordinal patterns.</li>
+<li><code>near_uniform::Bool</code>: whether the series is close to equally likely patterns, for example because it is white noise. The intervals for the entropies, the extropy, and <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a> are then not reliable.</li>
 </ul>
 </div>
 </div>

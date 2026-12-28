@@ -138,6 +138,10 @@ window.Quarto = {
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="./page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -159,12 +163,24 @@ window.Quarto = {
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="./page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="./page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./page_files/op_replication_adammer_weiss_2026.html">
@@ -234,6 +250,9 @@ window.Quarto = {
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="./page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -301,7 +320,7 @@ window.Quarto = {
 <p>Compute the bootstrap distribution of the ordinal-pattern chart statistic for the time series <code>data</code> and return a vector of <code>n_boot</code> bootstrap statistics.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/dependence_op.html">dependence_op(tsx, tsy; m::Int=3, d=1)</a></p>
+<p><a href="./reference/stat_op_dependence.html">stat_op_dependence(tsx, tsy; m::Int=3, d=1)</a></p>
 <blockquote class="blockquote">
 <p>Compute the ordinal pattern dependence coefficient by Schnurr and Dehling (2017) <a href="doi:10.1080/01621459.2016.1164706" class="uri">doi:10.1080/01621459.2016.1164706</a>.</p>
 </blockquote>
@@ -341,9 +360,9 @@ window.Quarto = {
 <p>Chart choice for the β-chart (up-down balance) by Bandt (2019), Equation (3). The statistic is the relative frequency of the increasing pattern minus the relative frequency of the decreasing pattern. …</p>
 </blockquote>
 <hr>
-<p><a href="./reference/crit_val_op.html">crit_val_op(chart_choice, m, n_patterns; alpha=0.05)</a></p>
+<p><a href="./reference/crit_val_op.html">crit_val_op(n_patterns; chart_choice, m=3, alpha=0.05)</a></p>
 <blockquote class="blockquote">
-<p>Compute the asymptotic critical value of the ordinal-pattern test <a href="@ref"><code>test_op</code></a>.</p>
+<p>Compute the asymptotic critical value of the ordinal-pattern test <code>test_op</code>.</p>
 </blockquote>
 <hr>
 <p><a href="./reference/test_sop.html">test_sop(data, d1, d2; chart_choice, refinement=OrdinaryType(), alpha=0.05, add_noise=false)</a></p>
@@ -356,7 +375,7 @@ window.Quarto = {
 <p>Chart choice for spatial ordinal patterns (SOPs): the statistic <span class="math inline">\(\hat{\kappa} = \hat{p}_2 - \hat{p}_3\)</span>, the difference of the relative frequencies of the second and third SOP type.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/test_op_bp_bootstrap.html">test_op_bp_bootstrap(data, n_boot, w; chart_choice, m=3, alpha=0.05, ljung_box=false, block_size=1)</a></p>
+<p><a href="./reference/test_op_bp_bootstrap.html">test_op_bp_bootstrap(data, n_boot, w; chart_choice, m=3, alpha=0.05, ljung_box=false, block_size=1, add_noise=false)</a></p>
 <blockquote class="blockquote">
 <p>Compute a bootstrap Box-Pierce type hypothesis test for ordinal patterns and return an <code>OPBPTestResultBoot</code> with the bootstrap critical value, p-value, and reject decision.</p>
 </blockquote>
@@ -416,7 +435,7 @@ window.Quarto = {
 <p>Chart choice for spatial ordinal patterns (SOPs): the statistic <span class="math inline">\(\tilde{\tau} = \tilde{p}_3 - 1/3\)</span>, based on the third type frequency of the refined SOP classification.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/arl_acf_ic.html">arl_acf_ic(lam, cl, acf_dgp, reps; ced=false, ad=100, rl_max=typemax(Int)) arl_acf_ic(lam, cl, acf_dgp, reps, acf_version; ced=false, ad=100, rl_max=typemax(Int))</a></p>
+<p><a href="./reference/arl_acf_ic.html">arl_acf_ic(acf_dgp, lam, cl, reps; acf_version=1, ced=false, ad=100, rl_max=typemax(Int))</a></p>
 <blockquote class="blockquote">
 <p>Compute the in-control average run length (ARL) of the EWMA lag-1 autocorrelation (ACF) chart via simulation. The computation is multithreaded.</p>
 </blockquote>
@@ -441,7 +460,7 @@ window.Quarto = {
 <p>Generate a bootstrap distribution of the BP-SACF statistic for a single spatial image. Returns the vector of the <code>n_boot</code> resampled statistics.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/test_op_bootstrap.html">test_op_bootstrap(data, n_boot; chart_choice, m=3, d=1, alpha=0.05, block_size=1)</a></p>
+<p><a href="./reference/test_op_bootstrap.html">test_op_bootstrap(data, n_boot; chart_choice, m=3, d=1, alpha=0.05, block_size=1, add_noise=false)</a></p>
 <blockquote class="blockquote">
 <p>Compute a bootstrap hypothesis test for ordinal patterns and return an <code>OPTestResultBoot</code> with the bootstrap critical value, p-value, and reject decision.</p>
 </blockquote>
@@ -456,7 +475,7 @@ window.Quarto = {
 <p>A struct to define a Spatial quadratic moving-average (SQMA(1, 1)):</p>
 </blockquote>
 <hr>
-<p><a href="./reference/compute_p_array_bp.html">compute_p_array_bp(data, w; chart_choice, refinement, add_noise=false)</a></p>
+<p><a href="./reference/compute_p_array_sop_bp.html">compute_p_array_sop_bp(data, w; chart_choice, refinement, add_noise=false)</a></p>
 <blockquote class="blockquote">
 <p>Compute the relative SOP type frequencies of every image in an image sequence for all delay combinations <code>(d1, d2) ∈ {1,…,w} × {1,…,w}</code>. These frequencies are the input of the bootstrap functions for …</p>
 </blockquote>
@@ -491,12 +510,47 @@ window.Quarto = {
 <p>Compute the average run length (ARL) using a bootstrap approach for a particular delay (d₁-d₂) combination. The computation is multithreaded.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/changepoint_op.html">changepoint_op(tsx, tsy; conf_level=0.95, weight=true, bn=log(length(tsx)), m::Int=3, d=1)</a></p>
+<p><a href="./reference/test_op_changepoint.html">test_op_changepoint(tsx, tsy; alpha=0.05, weight=true, bn=log(length(tsx)), m=3, d=1)</a></p>
 <blockquote class="blockquote">
-<p>Compute the changepoint in dependence between two time series based on Schnurr and Dehling (2017) <a href="doi:10.1080/01621459.2016.1164706" class="uri">doi:10.1080/01621459.2016.1164706</a>.</p>
+<p>Test for a changepoint in the ordinal pattern dependence of two time series, based on Schnurr and Dehling (2017) <a href="doi:10.1080/01621459.2016.1164706" class="uri">doi:10.1080/01621459.2016.1164706</a>, and return an <code>OPChangepointTestResult</code> wi…</p>
 </blockquote>
 <hr>
-<p><a href="./reference/test_op_bp.html">test_op_bp(data, w; chart_choice, m=3, alpha=0.05, ljung_box=false)</a></p>
+<p><a href="./reference/OPTwoSampleTestResult.html">OPTwoSampleTestResult</a></p>
+<blockquote class="blockquote">
+<p>Result of the asymptotic test for two independent time series <code>test_op_twosample</code>.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/test_op_twosample.html">test_op_twosample(ts_x, ts_y; chart_choice, m=3, d=1, alpha=0.05, max_lag=(m - 1) * d, add_noise=false)</a></p>
+<blockquote class="blockquote">
+<p>Test whether a statistic based on ordinal patterns has the same value for the processes behind two independent time series, and return an <code>OPTwoSampleTestResult</code>. The test is two-sided.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/OPTwoSampleTestResultBoot.html">OPTwoSampleTestResultBoot</a></p>
+<blockquote class="blockquote">
+<p>Result of the bootstrap test for two independent time series <code>test_op_twosample_bootstrap</code>.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/test_op_twosample_bootstrap.html">test_op_twosample_bootstrap(ts_x, ts_y, n_boot; chart_choice, block_size, m=3, d=1, alpha=0.05, add_noise=false)</a></p>
+<blockquote class="blockquote">
+<p>Test with a block bootstrap whether a statistic based on ordinal patterns has the same value for the processes behind two independent time series, and return an <code>OPTwoSampleTestResultBoot</code>. Th…</p>
+</blockquote>
+<hr>
+<p><a href="./reference/OPConfintResult.html">OPConfintResult</a></p>
+<blockquote class="blockquote">
+<p>Asymptotic confidence interval for a statistic based on ordinal patterns, see <code>confint_op</code>.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/confint_op.html">confint_op(ts; chart_choice, m=3, d=1, alpha=0.05, max_lag=(m - 1) * d, add_noise=false)</a></p>
+<blockquote class="blockquote">
+<p>Compute an asymptotic confidence interval with level <code>1 - alpha</code> for a statistic based on ordinal patterns, and return an <code>OPConfintResult</code>. It shows how precisely the statistic is estimated f…</p>
+</blockquote>
+<hr>
+<p><a href="./reference/OPChangepointTestResult.html">OPChangepointTestResult</a></p>
+<blockquote class="blockquote">
+<p>Result of the test for a changepoint in the ordinal pattern dependence of two time series <code>test_op_changepoint</code>.</p>
+</blockquote>
+<hr>
+<p><a href="./reference/test_op_bp.html">test_op_bp(data, w; chart_choice, m=3, alpha=0.05, ljung_box=false, add_noise=false)</a></p>
 <blockquote class="blockquote">
 <p>Perform the asymptotic Box-Pierce type test for serial dependence based on ordinal patterns, aggregating the chart statistics over the delays <code>d = 1, …, w</code>, and return an <a href="@ref"><code>OPBPTestResult</code></a> with…</p>
 </blockquote>
@@ -526,7 +580,7 @@ window.Quarto = {
 <p>Result of the surrogate-data ordinal-pattern test <a href="@ref"><code>test_op_surrogate</code></a>.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/test_sop_bp_bootstrap.html">test_sop_bp_bootstrap(data, n_boot, w; chart_choice, refinement, alpha, block_size)</a></p>
+<p><a href="./reference/test_sop_bp_bootstrap.html">test_sop_bp_bootstrap(data, n_boot, w; chart_choice=TauTilde(), refinement=OrdinaryType(), alpha=0.05, block_size=1, add_noise=false)</a></p>
 <blockquote class="blockquote">
 <p>Compute a bootstrap Box-Pierce type hypothesis test for spatial ordinal patterns (SOPs), aggregating the squared chart statistics over all delay combinations <code>(d1, d2) ∈ {1,…,w}²</code>, and return a `SOPBP…</p>
 </blockquote>
@@ -586,9 +640,9 @@ window.Quarto = {
 <p>Compute the out-of-control average run length (ARL) of the EWMA chart based on the Box-Pierce type statistic for spatial ordinal patterns (SOPs) via simulation. The computation is multithreaded.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/compute_p_array.html">compute_p_array(data, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(), add_noise=false)</a></p>
+<p><a href="./reference/compute_p_array_sop.html">compute_p_array_sop(data, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(), add_noise=false)</a></p>
 <blockquote class="blockquote">
-<p>Compute the relative SOP type frequencies of every image in an image sequence at lag <code>(d1, d2)</code>. These frequencies are the input of the bootstrap functions <a href="@ref"><code>arl_sop_bootstrap</code></a> and [`cl_sop_boo…</p>
+<p>Compute the relative SOP type frequencies of every image in an image sequence at lag <code>(d1, d2)</code>. These frequencies are the input of the bootstrap functions <code>arl_sop_bootstrap</code> and [`cl_sop_boo…</p>
 </blockquote>
 <hr>
 <p><a href="./reference/arl_sop_oc.html">arl_sop_oc(spatial_dgp, lam, cl, d1, d2, reps=10_000; chart_choice=TauTilde(), refinement=OrdinaryType(), rl_max=typemax(Int))</a></p>
@@ -746,7 +800,7 @@ window.Quarto = {
 <p>Compute a 4D array to lookup the index of the sops. The original SOPs are based on ranks. Here we use sortperm which computes the order of the elements in the vector.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/test_op.html">test_op(ts; chart_choice, m=3, d=1, alpha=0.05)</a></p>
+<p><a href="./reference/test_op.html">test_op(ts; chart_choice, m=3, d=1, alpha=0.05, add_noise=false)</a></p>
 <blockquote class="blockquote">
 <p>Perform the asymptotic hypothesis test for serial dependence based on ordinal patterns and return an <a href="@ref"><code>OPTestResult</code></a> containing the test statistic, the asymptotic critical value, the p-value, a…</p>
 </blockquote>
@@ -766,7 +820,7 @@ window.Quarto = {
 <p>Compute the classical sample autocorrelation of the time series <code>data</code> at lag <code>h</code>, using <code>StatsBase.autocor</code> (demeaned, normalized by the full-sample variance).</p>
 </blockquote>
 <hr>
-<p><a href="./reference/stat_acf.html">stat_acf(data, lam, null_dist, acf_version)</a></p>
+<p><a href="./reference/stat_acf.html">stat_acf(data, lam, null_dist; acf_version=1)</a></p>
 <blockquote class="blockquote">
 <p>Compute the sequence of EWMA-smoothed lag-1 autocorrelation (ACF) chart statistics for the time series <code>data</code>.</p>
 </blockquote>
@@ -781,7 +835,7 @@ window.Quarto = {
 <p>Test the null hypothesis that the count or ordinal time series <code>data</code> is serially independent with the bootstrap test based on generalized ordinal patterns (GOPs) of Weiß and Schnurr (2024, Scheme 3). Returns a <code>GOPTestResultBoot</code>.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/stat_op_bp.html">stat_op_bp(data, w; chart_choice, m=3, ljung_box=false)</a></p>
+<p><a href="./reference/stat_op_bp.html">stat_op_bp(data, w; chart_choice, m=3, ljung_box=false, add_noise=false)</a></p>
 <blockquote class="blockquote">
 <p>Compute the Box-Pierce (BP) type test statistic for ordinal patterns, which aggregates the chart statistics over the delays <code>d = 1, …, w</code>.</p>
 </blockquote>
@@ -801,7 +855,7 @@ window.Quarto = {
 <p>Chart choice for spatial ordinal patterns (SOPs): the statistic <span class="math inline">\(\hat{\tau} = \hat{p}_1 - 1/3\)</span>, based on the relative frequency of the first SOP type.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/test_sop_bootstrap.html">test_sop_bootstrap(data, n_boot, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(), alpha=0.05, block_size=1)</a></p>
+<p><a href="./reference/test_sop_bootstrap.html">test_sop_bootstrap(data, n_boot, d1, d2; chart_choice=TauTilde(), refinement=OrdinaryType(), alpha=0.05, block_size=1, add_noise=false)</a></p>
 <blockquote class="blockquote">
 <p>Compute a bootstrap hypothesis test for spatial ordinal patterns and return an <a href="@ref"><code>SOPTestResultBoot</code></a> with the bootstrap critical value, p-value, and reject decision.</p>
 </blockquote>
@@ -816,7 +870,7 @@ window.Quarto = {
 <p>Return the critical value for the Box-Pierce type ordinal-pattern test statistic computed by <a href="@ref"><code>stat_op_bp</code></a>.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/count_uv_op.html">count_uv_op(ts; m::Int=3, d=1)</a></p>
+<p><a href="./reference/count_op.html">count_op(ts; m::Int=3, d=1)</a></p>
 <blockquote class="blockquote">
 <p>Count the ordinal patterns of a single time series <code>ts</code>, indexed by their Lehmer code.</p>
 </blockquote>
@@ -926,7 +980,7 @@ window.Quarto = {
 <p>Variant 2 of the nominal κ-chart (<a href="@ref"><code>KappaN</code></a>); the marginal probabilities are kept fixed at their in-control values and only the agreement statistic is smoothed.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/chart_stat_qual.html">chart_stat_qual(q, Q, chart_choice)</a></p>
+<p><a href="./reference/chart_stat_kappa.html">chart_stat_kappa(q, Q, chart_choice)</a></p>
 <blockquote class="blockquote">
 <p>Compute the κ (Cohen’s kappa type) chart statistic for qualitative processes, <span class="math inline">\((Q - \sum_i q_i^2) / \sum_i q_i (1 - q_i)\)</span>.</p>
 </blockquote>
@@ -1001,12 +1055,12 @@ window.Quarto = {
 <p>Add standard-uniform noise to each element of <code>vec</code> in-place if <code>dist</code> is a <code>DiscreteDistribution</code>, in order to break ties before computing ordinal patterns. If <code>dist</code> is a <code>ContinuousDistribution</code>, `…</p>
 </blockquote>
 <hr>
-<p><a href="./reference/arl_acf_oc.html">arl_acf_oc(lam, cl, acf_dgp, dist_null, reps, acf_version; rl_max=typemax(Int))</a></p>
+<p><a href="./reference/arl_acf_oc.html">arl_acf_oc(acf_dgp, null_dist, lam, cl, reps; acf_version=1, rl_max=typemax(Int))</a></p>
 <blockquote class="blockquote">
 <p>Compute the out-of-control average run length (ARL) of the EWMA lag-1 autocorrelation (ACF) chart via simulation. The computation is multithreaded.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/stat_gop.html">stat_gop(data, null_dist, chart_choice, m=3, d=1) stat_gop(data, null_dist, lam, chart_choice, m=3, d=1)</a></p>
+<p><a href="./reference/stat_gop.html">stat_gop(data, null_dist; chart_choice, m=3, d=1) stat_gop(data, null_dist, lam; chart_choice, m=3, d=1)</a></p>
 <blockquote class="blockquote">
 <p>Compute the chart statistic based on generalized ordinal patterns (GOPs) for the discrete-valued time series <code>data</code>. GOPs extend ordinal patterns by accounting for ties; see Weiß and Schnurr (2024).</p>
 </blockquote>
@@ -1046,12 +1100,12 @@ window.Quarto = {
 <p>Variant 1 of the ordinal κ-chart (<a href="@ref"><code>KappaO</code></a>); the EWMA recursion smooths both the marginal probabilities and the agreement statistic.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/stat_kappa.html">stat_kappa(data, lam, dist_null, chart_choice)</a></p>
+<p><a href="./reference/stat_kappa.html">stat_kappa(data, lam, null_dist; chart_choice)</a></p>
 <blockquote class="blockquote">
-<p>Compute the sequence of EWMA-smoothed κ chart statistics for the discrete-valued time series <code>data</code>; see <a href="@ref"><code>chart_stat_qual</code></a>.</p>
+<p>Compute the sequence of EWMA-smoothed κ chart statistics for the discrete-valued time series <code>data</code>; see <code>chart_stat_kappa</code>.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/count_mv_op.html">count_mv_op(tsx, tsy; m::Int=3, d=1)</a></p>
+<p><a href="./reference/count_op_dependence.html">count_op_dependence(tsx, tsy; m::Int=3, d=1)</a></p>
 <blockquote class="blockquote">
 <p>Count the number of ordinal patterns in bins for two time series <code>tsx</code> and <code>tsy</code>. The output will be used to compute the ordinal pattern dependence coefficient by Schnurr and Dehling (2017) &lt;doi:10.10…</p>
 </blockquote>

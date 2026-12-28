@@ -145,6 +145,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -166,12 +170,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -251,6 +267,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -429,13 +448,13 @@ Shannon                 1.7694    1.7828   6.15e-04  True</code></pre>
   Statistic:        0.0077
   ─────────────────────────────
   Bootstrap  (n_boot = 1000)
-    Critical value: 0.0029
+    Critical value: 0.0028
     p-value:        &lt; 0.001
     Reject H₀:      true</code></pre>
 <p>The resampled statistics can be converted to a NumPy array, for example for a histogram.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>boot_dist <span class="op">=</span> np.asarray(boot.boot_dist)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(boot_dist.shape, boot_dist.<span class="bu">min</span>().<span class="bu">round</span>(<span class="dv">4</span>), boot_dist.<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<pre class="text"><code>(1000,) 0.0003 0.0051</code></pre>
+<pre class="text"><code>(1000,) 0.0004 0.0041</code></pre>
 </section>
 </section>
 <section id="things-to-know" class="level2">
@@ -446,7 +465,7 @@ Shannon                 1.7694    1.7828   6.15e-04  True</code></pre>
 <li><strong>Spatial data are two-dimensional arrays</strong>, for example <code>jl.test_sop(jl.collect(img), 1, 1, chart_choice=jl.TauTilde())</code>.</li>
 <li><strong>Remove missing values first.</strong> The tests expect a complete series without <code>nan</code>.</li>
 <li><strong>Function names with <code>!</code></strong> are not valid in Python. Call them through <code>jl.seval()</code>, as shown above for <code>Random.seed!</code>.</li>
-<li><strong>Use several threads for simulations.</strong> The functions that start with <code>arl_</code> and <code>cl_</code> run in parallel. Set the environment variables <code>PYTHON_JULIACALL_THREADS=auto</code> and <code>PYTHON_JULIACALL_HANDLE_SIGNALS=yes</code> before you start Python.</li>
+<li><strong>Use several threads for simulations.</strong> The functions that start with <code>arl_</code>, <code>cl_</code>, and <code>bootstrap_</code> and the bootstrap tests run in parallel. Set the environment variables <code>PYTHON_JULIACALL_THREADS=auto</code> and <code>PYTHON_JULIACALL_HANDLE_SIGNALS=yes</code> before you start Python.</li>
 </ul>
 <p>All functions and their arguments are described in the <a href="../page_files/api_reference.html">API reference</a>. Julia keyword arguments, which follow the semicolon in the reference, are keyword arguments in Python.</p>
 

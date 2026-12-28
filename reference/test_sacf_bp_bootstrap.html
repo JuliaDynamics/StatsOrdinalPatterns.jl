@@ -144,6 +144,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -165,12 +169,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -240,6 +256,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -277,6 +296,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_sacf_bp_bootstrap</span>(data, n_boot, w; alpha, block_size)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute a bootstrap hypothesis test for the BP-SACF statistic with window <code>w</code> and return a <a href="../reference/SACFBPTestResultBoot.html"><code>SACFBPTestResultBoot</code></a> with the bootstrap critical value, p-value, and reject decision.</p>
 <p>Unlike <a href="../reference/test_sacf_bp.html"><code>test_sacf_bp()</code></a>, this does not rely on the asymptotic χ²(2w(w+1)) distribution and is therefore more reliable for small images or large <code>w</code>.</p>
+<p>The resampling runs in parallel. <code>Random.seed!</code> before the call makes the result reproducible for any number of threads.</p>
 <ul>
 <li><code>data</code>: the 2D image (M × N matrix).</li>
 <li><code>n_boot</code>: number of bootstrap replications.</li>

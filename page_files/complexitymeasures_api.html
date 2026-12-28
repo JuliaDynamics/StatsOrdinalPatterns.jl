@@ -194,6 +194,10 @@ window.Quarto = {
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -215,12 +219,24 @@ window.Quarto = {
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -300,6 +316,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -517,6 +536,36 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../reference/crit_val_op.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">crit_val_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_op_dependence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_op_dependence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_changepoint.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_changepoint</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_twosample.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_twosample</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_twosample_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_twosample_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/confint_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">confint_op</span></a>
   </div>
 </li>
       </ul>
@@ -758,6 +807,16 @@ window.Quarto = {
 <td style="text-align: left;"><code>information(ShannonExtropy(base=exp(1)), OrdinalPatterns{m}(d), x)</code></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\widehat{H}^R_q\)</span></td>
+<td style="text-align: left;"><code>stat_op(x; chart_choice=Renyi(q), m=m, d=d)[1]</code></td>
+<td style="text-align: left;"><code>information(Renyi(q), OrdinalPatterns{m}(d), x)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\widehat{H}^T_q\)</span></td>
+<td style="text-align: left;"><code>stat_op(x; chart_choice=Tsallis(q), m=m, d=d)[1]</code></td>
+<td style="text-align: left;"><code>information(Tsallis(q), OrdinalPatterns{m}(d), x)</code></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\widehat{\Delta}\)</span></td>
 <td style="text-align: left;"><code>stat_op(x; chart_choice=DistanceToWhiteNoise(), m=m, d=d)[1]</code></td>
 <td style="text-align: left;"><code>complexity(DistanceToWhiteNoise(), probabilities(OrdinalPatterns{m}(d), x))</code></td>
@@ -807,6 +866,7 @@ window.Quarto = {
  (statistic = "H_ex", information_route = 0.9104014512723928, stat_op_route = 0.9104014512723928)</code></pre>
 </div>
 </div>
+<p>The same holds for <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi"><code>Renyi(q)</code></a> and <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis"><code>Tsallis(q)</code></a>. They have no asymptotic test, see <a href="../page_files/op_tutorial.html#sec-renyi-tsallis">Rényi and Tsallis entropy</a>.</p>
 <p>Note that <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon()</code></a> and <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy"><code>ShannonExtropy()</code></a> use base 2 by default. The papers and the asymptotic tests use the natural logarithm; see <a href="../page_files/op_tutorial.html#sec-log-base">Logarithm base</a>.</p>
 </section>
 <section id="the-distance-to-white-noise" class="level2">

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>compute_p_array_bp</title>
+<title>count_op_dependence</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -144,6 +144,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -165,12 +169,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -240,6 +256,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -250,7 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sec-doc" id="toc-sec-doc" class="nav-link active" data-scroll-target="#sec-doc">compute_p_array_bp</a></li>
+  <li><a href="#sec-doc" id="toc-sec-doc" class="nav-link active" data-scroll-target="#sec-doc">count_op_dependence</a></li>
   </ul>
 </nav>
     </div>
@@ -261,7 +280,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <section id="sec-doc" class="level1">
-<h1>compute_p_array_bp</h1>
+<h1>count_op_dependence</h1>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -274,16 +293,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">compute_p_array_bp</span>(data, w; chart_choice, refinement, add_noise<span class="op">=</span><span class="cn">false</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Compute the relative SOP type frequencies of every image in an image sequence for all delay combinations <code>(d1, d2) ∈ {1,…,w} × {1,…,w}</code>. These frequencies are the input of the bootstrap functions for the BP statistics, <a href="../reference/arl_sop_bp_bootstrap.html"><code>arl_sop_bp_bootstrap</code></a> and <a href="../reference/cl_sop_bp_bootstrap.html"><code>cl_sop_bp_bootstrap</code></a>.</p>
-<p>Returns a 3-dimensional array of size <code>(number of images, number of SOP types, w²)</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">count_op_dependence</span>(tsx, tsy; m<span class="op">::</span><span class="dt">Int</span>=<span class="fl">3</span>, d<span class="op">=</span><span class="fl">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Count the number of ordinal patterns in bins for two time series <code>tsx</code> and <code>tsy</code>. The output will be used to compute the ordinal pattern dependence coefficient by Schnurr and Dehling (2017) <a href="doi:10.1080/01621459.2016.1164706" class="uri">doi:10.1080/01621459.2016.1164706</a>.</p>
+<p>Returns the tuple <code>(count_x, count_y, count_yrev, count_eq, count_neq, pattern_seq_tsx, pattern_seq_tsy)</code>: the pattern counts of <code>tsx</code>, of <code>tsy</code> and of the reversed patterns of <code>tsy</code>, the counts of time points at which both series show the same pattern (<code>count_eq</code>) and the reversed pattern (<code>count_neq</code>), and the sequences of pattern indices of both series.</p>
 <ul>
-<li><code>data::Array{T,3}</code>: image sequence (third dimension = time).</li>
-<li><code>w::Int</code>: maximal delay in both directions.</li>
-<li><code>chart_choice</code>: chart the frequencies are computed for; see <a href="../reference/stat_sop_bp.html"><code>stat_sop_bp</code></a>.</li>
-<li><code>refinement</code>: <a href="../reference/OrdinaryType.html"><code>OrdinaryType</code></a><code>()</code> or one of <a href="../reference/RotationType.html"><code>RotationType</code></a><code>()</code>, <a href="../reference/DirectionType.html"><code>DirectionType</code></a><code>()</code>, <a href="../reference/DiagonalType.html"><code>DiagonalType</code></a><code>()</code>.</li>
-<li><code>add_noise=false</code>: add uniform noise to the data to break ties.</li>
+<li><code>tsx</code>: First time series for which the ordinal patterns are counted.</li>
+<li><code>tsy</code>: Second time series for which the ordinal patterns are counted.</li>
+<li><code>m::Int=3</code>: Length of the ordinal patterns. Default is 3. Minimum is 2, maximum is 4.</li>
+<li><code>d::Int=1</code>: Time delay. Default is 1.</li>
 </ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>tsx <span class="op">=</span> <span class="fu">rand</span>(<span class="fl">100</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>tsy <span class="op">=</span> <span class="fu">rand</span>(<span class="fl">100</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">count_op_dependence</span>(tsx, tsy; m<span class="op">=</span><span class="fl">3</span>, d<span class="op">=</span><span class="fl">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>

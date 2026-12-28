@@ -146,6 +146,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -167,12 +171,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -252,6 +268,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -469,6 +488,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../reference/crit_val_op.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">crit_val_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_op_dependence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_op_dependence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_changepoint.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_changepoint</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_twosample.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_twosample</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_twosample_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_twosample_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/confint_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">confint_op</span></a>
   </div>
 </li>
       </ul>
@@ -837,10 +886,12 @@ exist. The figures are plain SVG files in `images/` and can be edited by hand.
 </tr>
 </tbody>
 </table>
-<p>Three groups of functions exist for ordinal patterns only:</p>
+<p>Five groups of functions exist for ordinal patterns only:</p>
 <ul>
 <li><code>src/op/op_surrogate_functions.jl</code>: <a href="../reference/test_op_surrogate.html"><code>test_op_surrogate</code></a>. The method itself is in the package extension.</li>
-<li><code>src/op/op_dependence.jl</code>: <a href="../reference/dependence_op.html"><code>dependence_op</code></a>, <a href="../reference/changepoint_op.html"><code>changepoint_op</code></a>, <a href="../reference/count_uv_op.html"><code>count_uv_op</code></a>, and <a href="../reference/count_mv_op.html"><code>count_mv_op</code></a>.</li>
+<li><code>src/op/op_dependence.jl</code>: <a href="../reference/stat_op_dependence.html"><code>stat_op_dependence</code></a>, <a href="../reference/test_op_changepoint.html"><code>test_op_changepoint</code></a>, <a href="../reference/count_op.html"><code>count_op</code></a>, and <a href="../reference/count_op_dependence.html"><code>count_op_dependence</code></a>.</li>
+<li><code>src/op/op_twosample_functions.jl</code>: the test for two independent series <a href="../reference/test_op_twosample.html"><code>test_op_twosample</code></a> and the confidence interval <a href="../reference/confint_op.html"><code>confint_op</code></a>. Both use the asymptotic variance of a statistic, from the covariance matrix of the pattern frequencies and the derivatives in <code>_op_gradient</code>.</li>
+<li><code>src/op/op_twosample_bootstrap_functions.jl</code>: the bootstrap version <a href="../reference/test_op_twosample_bootstrap.html"><code>test_op_twosample_bootstrap</code></a>, which resamples blocks of patterns.</li>
 <li><code>src/op/op_help_functions.jl</code>: window length, alarm side, and noise for ties.</li>
 </ul>
 </section>
@@ -980,7 +1031,7 @@ exist. The figures are plain SVG files in `images/` and can be edited by hand.
 <tr class="odd">
 <td style="text-align: left;">OP</td>
 <td style="text-align: left;"><a href="../reference/chart_stat_op.html"><code>chart_stat_op</code></a></td>
-<td style="text-align: left;"><code>Shannon</code>, <code>ShannonExtropy</code>, <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise</code></a>, <a href="../reference/UpDownBalance.html"><code>UpDownBalance</code></a>, <a href="../reference/Persistence.html"><code>Persistence</code></a>, <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry</code></a>, <a href="../reference/UpDownScaling.html"><code>UpDownScaling</code></a></td>
+<td style="text-align: left;"><code>Shannon</code>, <code>ShannonExtropy</code>, <code>Renyi</code>, <code>Tsallis</code>, <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise</code></a>, <a href="../reference/UpDownBalance.html"><code>UpDownBalance</code></a>, <a href="../reference/Persistence.html"><code>Persistence</code></a>, <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry</code></a>, <a href="../reference/UpDownScaling.html"><code>UpDownScaling</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">GOP</td>
@@ -989,7 +1040,7 @@ exist. The figures are plain SVG files in `images/` and can be edited by hand.
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Kappa</td>
-<td style="text-align: left;"><a href="../reference/chart_stat_qual.html"><code>chart_stat_qual</code></a></td>
+<td style="text-align: left;"><a href="../reference/chart_stat_kappa.html"><code>chart_stat_kappa</code></a></td>
 <td style="text-align: left;"><a href="../reference/KappaN1.html"><code>KappaN1</code></a>, <a href="../reference/KappaN2.html"><code>KappaN2</code></a>, <a href="../reference/KappaO1.html"><code>KappaO1</code></a>, <a href="../reference/KappaO2.html"><code>KappaO2</code></a></td>
 </tr>
 <tr class="even">
@@ -999,7 +1050,7 @@ exist. The figures are plain SVG files in `images/` and can be edited by hand.
 </tr>
 </tbody>
 </table>
-<p><code>Shannon</code> and <code>ShannonExtropy</code> come from ComplexityMeasures.jl. The GOP bootstrap test uses the distances <a href="../reference/L1Distance.html"><code>L1Distance</code></a>, <a href="../reference/L2Distance.html"><code>L2Distance</code></a>, and <a href="../reference/HellingerDistance.html"><code>HellingerDistance</code></a>, which are defined in <code>src/gop/gop_bootstrap_functions.jl</code>. The refined classifications of spatial patterns, such as <a href="../reference/RotationType.html"><code>RotationType</code></a>, are in <code>src/sop/sop_information_measures.jl</code>.</p>
+<p><code>Shannon</code>, <code>ShannonExtropy</code>, <code>Renyi</code>, and <code>Tsallis</code> come from ComplexityMeasures.jl. The GOP bootstrap test uses the distances <a href="../reference/L1Distance.html"><code>L1Distance</code></a>, <a href="../reference/L2Distance.html"><code>L2Distance</code></a>, and <a href="../reference/HellingerDistance.html"><code>HellingerDistance</code></a>, which are defined in <code>src/gop/gop_bootstrap_functions.jl</code>. The refined classifications of spatial patterns, such as <a href="../reference/RotationType.html"><code>RotationType</code></a>, are in <code>src/sop/sop_information_measures.jl</code>.</p>
 </section>
 <section id="data-processes" class="level3">
 <h3 class="anchored" data-anchor-id="data-processes">Data processes</h3>
@@ -1063,7 +1114,7 @@ exist. The figures are plain SVG files in `images/` and can be edited by hand.
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>src/other/parallel.jl</code></td>
-<td style="text-align: left;">simulation of run lengths with several threads</td>
+<td style="text-align: left;">simulation of run lengths and bootstrap resampling with several threads</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>src/other/alarm_rule.jl</code></td>
@@ -1156,7 +1207,7 @@ exist. The figures are plain SVG files in `images/` and can be edited by hand.
 <tr class="odd">
 <td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>src/op/op_test_functions.jl</code></td>
-<td style="text-align: left;">a method of <code>crit_val_op</code>, and the new type in <code>_asymp_pval</code></td>
+<td style="text-align: left;">a method of <code>_crit_val_op</code>, which holds the formula of the critical value, and the new type in <code>_asymp_pval</code></td>
 <td style="text-align: left;"><a href="../reference/crit_val_op.html"><code>crit_val_op</code></a>, <a href="../reference/test_op.html"><code>test_op</code></a></td>
 </tr>
 <tr class="even">
@@ -1170,6 +1221,12 @@ exist. The figures are plain SVG files in `images/` and can be edited by hand.
 <td style="text-align: left;"><code>src/other/complexitymeasures_api.jl</code></td>
 <td style="text-align: left;">the new type in <code>OrdinalChart</code></td>
 <td style="text-align: left;"><code>complexity</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;"><code>src/op/op_twosample_functions.jl</code></td>
+<td style="text-align: left;">a method of <code>_op_gradient</code> with the derivatives of the statistic with respect to the pattern frequencies, and the new type in <code>_op_degenerate_at_uniform</code> if these derivatives are not all equal for white noise</td>
+<td style="text-align: left;"><a href="../reference/test_op_twosample.html"><code>test_op_twosample</code></a>, <a href="../reference/confint_op.html"><code>confint_op</code></a>, <a href="../reference/test_op_twosample_bootstrap.html"><code>test_op_twosample_bootstrap</code></a></td>
 </tr>
 </tbody>
 </table>

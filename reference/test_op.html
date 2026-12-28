@@ -144,6 +144,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -165,12 +169,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -240,6 +256,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -274,14 +293,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op</span>(ts; chart_choice, m<span class="op">=</span><span class="fl">3</span>, d<span class="op">=</span><span class="fl">1</span>, alpha<span class="op">=</span><span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op</span>(ts; chart_choice, m<span class="op">=</span><span class="fl">3</span>, d<span class="op">=</span><span class="fl">1</span>, alpha<span class="op">=</span><span class="fl">0.05</span>, add_noise<span class="op">=</span><span class="cn">false</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Perform the asymptotic hypothesis test for serial dependence based on ordinal patterns and return an <a href="../reference/OPTestResult.html"><code>OPTestResult</code></a> containing the test statistic, the asymptotic critical value, the p-value, and the reject decision.</p>
 <ul>
 <li><code>ts</code>: the time series.</li>
 <li><code>chart_choice</code>: one of <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon()</code></a>, <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy"><code>ShannonExtropy()</code></a>, <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a>, <a href="../reference/UpDownBalance.html"><code>UpDownBalance()</code></a>, <a href="../reference/Persistence.html"><code>Persistence()</code></a>, <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry()</code></a>, <a href="../reference/UpDownScaling.html"><code>UpDownScaling()</code></a>. Asymptotic theory is available for <code>m = 3</code> (and <code>m = 2</code> for <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon()</code></a>, <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a>, and <a href="../reference/UpDownBalance.html"><code>UpDownBalance()</code></a>). For <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon</code></a> and <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy"><code>ShannonExtropy</code></a>, the statistic is in the logarithm base of the chart, which must be larger than 1. Both default to base 2 in ComplexityMeasures.jl; use <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon(base=exp(1))</code></a> for the natural logarithm used in the papers. Statistic and critical value are both in that base, so the test decision and the p-value do not depend on it.</li>
 <li><code>m::Int=3</code>: length of the ordinal patterns.</li>
 <li><code>d::Int=1</code>: delay between observations of a pattern.</li>
-<li><code>alpha=0.05</code>: significance level. For pattern lengths without asymptotic theory, use <a href="../reference/test_op_bootstrap.html"><code>test_op_bootstrap</code></a>.</li>
+<li><code>alpha=0.05</code>: significance level.</li>
+<li><code>add_noise::Bool=false</code>: add uniform noise to the data to break ties (recommended for discrete-valued series). For pattern lengths without asymptotic theory, and for the entropies <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi"><code>Renyi(q)</code></a> and <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis"><code>Tsallis(q)</code></a>, use <a href="../reference/test_op_bootstrap.html"><code>test_op_bootstrap</code></a>.</li>
 </ul>
 </div>
 </div>

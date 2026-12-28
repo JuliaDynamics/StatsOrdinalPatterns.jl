@@ -144,6 +144,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -165,12 +169,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -240,6 +256,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -275,9 +294,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_sop_bootstrap</span>(data, n_boot, d1, d2; chart_choice<span class="op">=</span><span class="fu">TauTilde</span>(),</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  refinement<span class="op">=</span><span class="fu">OrdinaryType</span>(), alpha<span class="op">=</span><span class="fl">0.05</span>, block_size<span class="op">=</span><span class="fl">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  refinement<span class="op">=</span><span class="fu">OrdinaryType</span>(), alpha<span class="op">=</span><span class="fl">0.05</span>, block_size<span class="op">=</span><span class="fl">1</span>, add_noise<span class="op">=</span><span class="cn">false</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compute a bootstrap hypothesis test for spatial ordinal patterns and return an <a href="../reference/SOPTestResultBoot.html"><code>SOPTestResultBoot</code></a> with the bootstrap critical value, p-value, and reject decision.</p>
 <p>For Tau/Kappa charts the raw statistic is used. For entropy charts (<a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon</code></a>, <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy"><code>ShannonExtropy</code></a>, <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise</code></a>) the same <code>rescale_sop</code> transformation used by <a href="../reference/test_sop.html"><code>test_sop</code></a> is applied so that the bootstrap critical value is on the same scale as the asymptotic critical value and the two can be compared directly.</p>
+<p>The resampling runs in parallel. <code>Random.seed!</code> before the call makes the result reproducible for any number of threads.</p>
 <ul>
 <li><code>data</code>: the 2D image (M × N matrix).</li>
 <li><code>n_boot</code>: number of bootstrap replications.</li>
@@ -286,6 +306,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>refinement=OrdinaryType()</code>: <a href="../reference/OrdinaryType.html"><code>OrdinaryType</code></a><code>()</code> for the classical SOP classification, or one of <a href="../reference/RotationType.html"><code>RotationType</code></a><code>()</code>, <a href="../reference/DirectionType.html"><code>DirectionType</code></a><code>()</code>, <a href="../reference/DiagonalType.html"><code>DiagonalType</code></a><code>()</code>.</li>
 <li><code>alpha=0.05</code>: significance level.</li>
 <li><code>block_size=1</code>: set <code>&gt; 1</code> for a 2D block bootstrap that preserves spatial dependencies.</li>
+<li><code>add_noise::Bool=false</code>: add uniform noise to the data to break ties (recommended for discrete-valued data). The noise is added once, before the statistic is computed and the data are resampled.</li>
 </ul>
 </div>
 </div>

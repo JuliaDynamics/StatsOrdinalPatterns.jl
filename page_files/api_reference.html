@@ -174,6 +174,10 @@ window.Quarto = {
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -195,12 +199,24 @@ window.Quarto = {
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -280,6 +296,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -499,6 +518,36 @@ window.Quarto = {
  <span class="menu-text">crit_val_op</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_op_dependence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_op_dependence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_changepoint.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_changepoint</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_twosample.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_twosample</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_twosample_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_twosample_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/confint_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">confint_op</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -716,24 +765,32 @@ window.Quarto = {
 <td style="text-align: left;">a result object with statistic, critical value, p-value and reject decision</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><code>confint_</code></td>
+<td style="text-align: left;">a result object with estimate, standard error, and confidence interval</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><code>bootstrap_</code></td>
 <td style="text-align: left;">the vector of resampled statistics under <span class="math inline">\(H_0\)</span></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>cl_</code></td>
 <td style="text-align: left;">a control limit calibrated to a target in-control ARL</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>arl_</code></td>
 <td style="text-align: left;">an average run length; <code>rl_</code> returns the individual run lengths</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>monitor_</code></td>
 <td style="text-align: left;">a result object with the chart statistics of observed data, the control limit, and the first alarm</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;"><code>count_</code></td>
+<td style="text-align: left;">the frequencies of the ordinal patterns</td>
+</tr>
 </tbody>
 </table>
-<p>The family suffixes are <code>op</code> (ordinal patterns), <code>gop</code> (generalized ordinal patterns, for tied/count data), <code>sop</code> (spatial ordinal patterns), <code>acf</code> (autocorrelation function) <a href="../reference/sacf.html"><code>sacf</code></a> (spatial autocorrelation function), and <code>kappa</code> (kappa statistics for qualitative data). Further suffixes qualify the variant: <code>_bp</code> for Box-Pierce type aggregation over several delays, <code>_bootstrap</code> for the bootstrap counterpart of an asymptotic procedure, and <code>_ic</code> / <code>_oc</code> for in-control and out-of-control run lengths.</p>
+<p>The family suffixes are <code>op</code> (ordinal patterns), <code>gop</code> (generalized ordinal patterns, for tied/count data), <code>sop</code> (spatial ordinal patterns), <code>acf</code> (autocorrelation function) <a href="../reference/sacf.html"><code>sacf</code></a> (spatial autocorrelation function), and <code>kappa</code> (kappa statistics for qualitative data). Further suffixes qualify the variant: <code>_bp</code> for Box-Pierce type aggregation over several delays, <code>_bootstrap</code> for the bootstrap counterpart of an asymptotic procedure, <code>_dependence</code> for the comparison of the patterns of two series, <code>_changepoint</code> for the test of a change in this dependence, <code>_twosample</code> for the comparison of a statistic between two independent series, and <code>_ic</code> / <code>_oc</code> for in-control and out-of-control run lengths.</p>
 <p>So <a href="../reference/test_sop_bp_bootstrap.html"><code>test_sop_bp_bootstrap</code></a> is the bootstrap Box-Pierce test for spatial ordinal patterns, and <a href="../reference/arl_op_ic.html"><code>arl_op_ic</code></a> is the in-control average run length of an ordinal-pattern control chart.</p>
 </section>
 <section id="argument-conventions" class="level2">
@@ -742,7 +799,8 @@ window.Quarto = {
 <p><strong>Positional arguments</strong> are the data and the quantities that define <em>which</em> statistic is being computed and have no meaningful default:</p>
 <ul>
 <li>the data (<code>data</code>, <code>ts</code>) — always first;</li>
-<li>sample dimensions for <code>crit_val_</code> functions (<code>n</code>, or <code>M</code> and <code>N</code>), which stand in for the data;</li>
+<li>sample dimensions for <code>crit_val_</code> functions (<code>n</code>, <code>n_patterns</code>, or <code>M</code> and <code>N</code>), which stand in for the data;</li>
+<li>the null distribution <code>null_dist</code>, the smoothing parameter <code>lam</code>, and the control limit <code>cl</code> of a control chart;</li>
 <li>the number of replications (<code>n_boot</code>, <code>n_surrogates</code>, <code>reps</code>);</li>
 <li>delays and window sizes that the procedure is defined in terms of: <code>h</code> (ACF lag), <code>w</code> (maximal delay of a Box-Pierce statistic), <code>d1</code> and <code>d2</code> (row and column delays).</li>
 </ul>
@@ -753,13 +811,15 @@ window.Quarto = {
 <li><code>m=3</code> and <code>d=1</code> — ordinal-pattern length and delay;</li>
 <li><code>refinement=OrdinaryType()</code> — the SOP classification;</li>
 <li><code>block_size=1</code> — block length of a block bootstrap;</li>
+<li><code>acf_version=1</code> — the version of the ACF control chart;</li>
 <li><code>add_noise=false</code>, <code>ljung_box=false</code>, <code>rng</code>, <code>rl_max</code>.</li>
 </ul>
 <p>In particular, <code>alpha</code> is <em>always</em> a keyword and never positional:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op</span>(ts; chart_choice <span class="op">=</span> <span class="fu">Shannon</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>)), alpha <span class="op">=</span> <span class="fl">0.01</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">test_sop</span>(img, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice <span class="op">=</span> <span class="fu">TauTilde</span>(), alpha <span class="op">=</span> <span class="fl">0.01</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">test_acf</span>(ts, <span class="fl">1</span>; alpha <span class="op">=</span> <span class="fl">0.01</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">crit_val_sacf</span>(<span class="fl">60</span>, <span class="fl">60</span>; alpha <span class="op">=</span> <span class="fl">0.01</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">crit_val_op</span>(<span class="fl">998</span>; chart_choice <span class="op">=</span> <span class="fu">Shannon</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>)), alpha <span class="op">=</span> <span class="fl">0.01</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">crit_val_sacf</span>(<span class="fl">60</span>, <span class="fl">60</span>; alpha <span class="op">=</span> <span class="fl">0.01</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="result-objects" class="level2">
 <h2 class="anchored" data-anchor-id="result-objects">Result objects</h2>
@@ -840,7 +900,7 @@ window.Quarto = {
 </section>
 <section id="random-numbers" class="level2">
 <h2 class="anchored" data-anchor-id="random-numbers">Random numbers</h2>
-<p>The simulations of the <code>arl_</code> and <code>cl_</code> functions run in parallel. The replications are split into 112 chunks with their own random numbers, whatever the number of threads. After the same <code>Random.seed!</code>, or with the same <code>seed</code> of a <code>cl_</code> function, the results are therefore the same on every machine with the same version of Julia and its packages. The <code>cl_</code> functions do not change the state of the global random number generator, except for drawing one seed if none is given.</p>
+<p>The simulations of the <code>arl_</code> and <code>cl_</code> functions and the resampling of the <code>bootstrap_</code> functions and the bootstrap tests run in parallel. The replications are split into 112 chunks with their own random numbers, whatever the number of threads. After the same <code>Random.seed!</code>, or with the same <code>seed</code> of a <code>cl_</code> function, the results are therefore the same on every machine with the same version of Julia and its packages. The <code>cl_</code> functions do not change the state of the global random number generator, except for drawing one seed if none is given.</p>
 </section>
 <section id="plotting" class="level2">
 <h2 class="anchored" data-anchor-id="plotting">Plotting</h2>

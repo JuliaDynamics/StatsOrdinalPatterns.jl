@@ -196,6 +196,10 @@ window.Quarto = {
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -217,12 +221,24 @@ window.Quarto = {
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -302,6 +318,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -463,7 +482,7 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
   Statistic:        0.4011
   ─────────────────────────────
   Bootstrap  (n_boot = 1000)
-    Critical value: 0.0785
+    Critical value: 0.0777
     p-value:        &lt; 0.001
     Reject H₀:      true</code></pre>
 </div>
@@ -477,8 +496,8 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
   Statistic:        0.035
   ─────────────────────────────
   Bootstrap  (n_boot = 1000)
-    Critical value: 0.0854
-    p-value:        0.54
+    Critical value: 0.0766
+    p-value:        0.522
     Reject H₀:      false</code></pre>
 </div>
 </div>
@@ -490,7 +509,7 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># simulate n replications: observed and resampled GOP statistics, rejections of the other tests</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">simulate</span>(T, α, n)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    crit_acf <span class="op">=</span> <span class="fu">crit_val_acf</span>(T; alpha<span class="op">=</span>level)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    crit_op <span class="op">=</span> [<span class="fu">crit_val_op</span>(cc, <span class="fl">3</span>, T <span class="op">-</span> <span class="fl">2</span>; alpha<span class="op">=</span>level) for cc <span class="kw">in</span> op_tests]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    crit_op <span class="op">=</span> [<span class="fu">crit_val_op</span>(T <span class="op">-</span> <span class="fl">2</span>; chart_choice<span class="op">=</span>cc, m<span class="op">=</span><span class="fl">3</span>, alpha<span class="op">=</span>level) for cc <span class="kw">in</span> op_tests]</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    stats, boot <span class="op">=</span> <span class="fu">zeros</span>(n, <span class="fl">6</span>), <span class="fu">zeros</span>(n, <span class="fl">6</span>)</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    hits <span class="op">=</span> <span class="fu">zeros</span>(<span class="dt">Int</span>, <span class="fl">3</span>)</span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="fu">zeros</span>(T)</span>
@@ -566,15 +585,15 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: right;">0.25</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">0.925</td>
-<td style="text-align: right;">0.932</td>
-<td style="text-align: right;">0.895</td>
-<td style="text-align: right;">0.406</td>
-<td style="text-align: right;">0.402</td>
-<td style="text-align: right;">0.346</td>
-<td style="text-align: right;">0.617</td>
-<td style="text-align: right;">0.119</td>
-<td style="text-align: right;">0.248</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">0.936</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.394</td>
+<td style="text-align: right;">0.404</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">0.615</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">0.259</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
@@ -583,12 +602,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.792</td>
-<td style="text-align: right;">0.774</td>
-<td style="text-align: right;">0.752</td>
-<td style="text-align: right;">0.944</td>
-<td style="text-align: right;">0.236</td>
-<td style="text-align: right;">0.473</td>
+<td style="text-align: right;">0.794</td>
+<td style="text-align: right;">0.783</td>
+<td style="text-align: right;">0.744</td>
+<td style="text-align: right;">0.948</td>
+<td style="text-align: right;">0.239</td>
+<td style="text-align: right;">0.478</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
@@ -597,12 +616,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.976</td>
-<td style="text-align: right;">0.976</td>
-<td style="text-align: right;">0.969</td>
+<td style="text-align: right;">0.972</td>
+<td style="text-align: right;">0.972</td>
+<td style="text-align: right;">0.965</td>
 <td style="text-align: right;">0.999</td>
-<td style="text-align: right;">0.453</td>
-<td style="text-align: right;">0.741</td>
+<td style="text-align: right;">0.447</td>
+<td style="text-align: right;">0.735</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
@@ -615,8 +634,8 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.794</td>
-<td style="text-align: right;">0.957</td>
+<td style="text-align: right;">0.791</td>
+<td style="text-align: right;">0.955</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
@@ -625,12 +644,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.143</td>
-<td style="text-align: right;">0.151</td>
-<td style="text-align: right;">0.131</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">0.144</td>
+<td style="text-align: right;">0.123</td>
 <td style="text-align: right;">0.989</td>
-<td style="text-align: right;">0.192</td>
-<td style="text-align: right;">0.382</td>
+<td style="text-align: right;">0.186</td>
+<td style="text-align: right;">0.38</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
@@ -639,12 +658,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.24</td>
-<td style="text-align: right;">0.247</td>
-<td style="text-align: right;">0.223</td>
+<td style="text-align: right;">0.266</td>
+<td style="text-align: right;">0.269</td>
+<td style="text-align: right;">0.242</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.414</td>
-<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">0.677</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
@@ -653,12 +672,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">0.419</td>
-<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.426</td>
+<td style="text-align: right;">0.425</td>
+<td style="text-align: right;">0.395</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">0.735</td>
-<td style="text-align: right;">0.927</td>
+<td style="text-align: right;">0.923</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
@@ -667,9 +686,9 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.666</td>
-<td style="text-align: right;">0.674</td>
-<td style="text-align: right;">0.634</td>
+<td style="text-align: right;">0.672</td>
+<td style="text-align: right;">0.671</td>
+<td style="text-align: right;">0.626</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">0.969</td>
 <td style="text-align: right;">0.997</td>
@@ -681,12 +700,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.802</td>
-<td style="text-align: right;">0.801</td>
-<td style="text-align: right;">0.793</td>
+<td style="text-align: right;">0.805</td>
+<td style="text-align: right;">0.805</td>
+<td style="text-align: right;">0.799</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.128</td>
-<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.126</td>
+<td style="text-align: right;">0.248</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
@@ -696,11 +715,11 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">0.986</td>
-<td style="text-align: right;">0.985</td>
-<td style="text-align: right;">0.982</td>
+<td style="text-align: right;">0.984</td>
+<td style="text-align: right;">0.983</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.245</td>
-<td style="text-align: right;">0.469</td>
+<td style="text-align: right;">0.241</td>
+<td style="text-align: right;">0.472</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
@@ -714,7 +733,7 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">0.455</td>
-<td style="text-align: right;">0.728</td>
+<td style="text-align: right;">0.724</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
@@ -727,8 +746,8 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
 <td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.788</td>
-<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">0.784</td>
+<td style="text-align: right;">0.948</td>
 </tr>
 </tbody>
 </table>
@@ -803,15 +822,15 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: right;">0.25</td>
 <td style="text-align: right;">100</td>
-<td style="text-align: right;">0.002</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.006</td>
-<td style="text-align: right;">-0.009</td>
+<td style="text-align: right;">-0.003</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">-0.001</td>
+<td style="text-align: right;">-0.02</td>
+<td style="text-align: right;">-0.008</td>
 <td style="text-align: right;">-0.01</td>
-<td style="text-align: right;">-0.024</td>
-<td style="text-align: right;">-0.004</td>
 <td style="text-align: right;">-0.006</td>
-<td style="text-align: right;">-0.009</td>
+<td style="text-align: right;">-0.005</td>
+<td style="text-align: right;">0.003</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
@@ -820,12 +839,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.015</td>
-<td style="text-align: right;">-0.007</td>
-<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">0.002</td>
 <td style="text-align: right;">-0.001</td>
-<td style="text-align: right;">0.001</td>
 <td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.008</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
@@ -834,12 +853,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.001</td>
-<td style="text-align: right;">0.001</td>
-<td style="text-align: right;">-0.001</td>
+<td style="text-align: right;">-0.005</td>
+<td style="text-align: right;">-0.003</td>
+<td style="text-align: right;">-0.005</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.01</td>
-<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.004</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
@@ -852,8 +871,8 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.008</td>
-<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">-0.002</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
@@ -862,12 +881,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.005</td>
-<td style="text-align: right;">0.003</td>
-<td style="text-align: right;">0.006</td>
-<td style="text-align: right;">0.001</td>
-<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">-0.008</td>
+<td style="text-align: right;">-0.004</td>
 <td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">-0.005</td>
+<td style="text-align: right;">-0.004</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
@@ -876,12 +895,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.015</td>
-<td style="text-align: right;">-0.006</td>
-<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.011</td>
+<td style="text-align: right;">0.016</td>
+<td style="text-align: right;">0.022</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.004</td>
-<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">-0.008</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
@@ -890,12 +909,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.004</td>
-<td style="text-align: right;">0.011</td>
-<td style="text-align: right;">-0.011</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">0.014</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">-0.001</td>
-<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">-0.006</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
@@ -904,9 +923,9 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.002</td>
-<td style="text-align: right;">0.016</td>
-<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: right;">-0.005</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">-0.001</td>
 <td style="text-align: right;">0.0</td>
@@ -918,12 +937,12 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.01</td>
 <td style="text-align: right;">-0.007</td>
-<td style="text-align: right;">-0.007</td>
+<td style="text-align: right;">-0.003</td>
+<td style="text-align: right;">-0.001</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.003</td>
-<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">-0.006</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
@@ -933,11 +952,11 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.001</td>
-<td style="text-align: right;">0.002</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.001</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.01</td>
-<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.008</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
@@ -951,7 +970,7 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.002</td>
-<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
@@ -964,8 +983,8 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
 <td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.002</td>
-<td style="text-align: right;">-0.002</td>
+<td style="text-align: right;">-0.005</td>
+<td style="text-align: right;">-0.004</td>
 </tr>
 </tbody>
 </table>
@@ -974,7 +993,7 @@ D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
 </div>
 <div id="16" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>largest absolute deviation: 0.024
+<pre><code>largest absolute deviation: 0.022
 mean absolute deviation:    0.003</code></pre>
 </div>
 </div>

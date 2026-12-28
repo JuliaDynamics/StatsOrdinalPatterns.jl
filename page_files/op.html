@@ -158,6 +158,10 @@ window.Quarto = {
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -179,12 +183,24 @@ window.Quarto = {
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -264,6 +280,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -281,6 +300,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_tutorial.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Tutorial for time series ordinal pattern tests</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/op_twosample.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing two time series</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -303,6 +328,18 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../page_files/op_replication_schnurr_2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schnurr (2014)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/op_replication_schnurr_dehling_2017.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schnurr and Dehling (2017)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../page_files/op_replication_weiss_2022.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Weiß (2022)</span></a>
   </div>
@@ -311,6 +348,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_replication_weiss_testik_2023.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Weiß and Testik (2023)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/op_replication_rey_2024.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rey et al.&nbsp;(2024)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -346,6 +389,11 @@ window.Quarto = {
 <p>Ordinal patterns are a useful tool in time series analysis that convert short segments of data into permutations describing their relative order. This transformation makes it easier to study complex dynamics because ordinal patterns are unaffected by strictly monotonic transformations and are robust to outliers.</p>
 <p>Ordinal patterns are well suited for distribution-free tests. In statistical process control (SPC), they can also be used to build nonparametric control charts that monitor processes without requiring specific distributional assumptions.</p>
 <p><code>StatsOrdinalPatterns.jl</code> provides functions for computing ordinal patterns from time series data and for conducting tests based on these patterns. It also enables the replication of several studies listed below.</p>
+<ul>
+<li><a href="../page_files/op_tutorial.html">Tutorial for time series ordinal pattern tests</a>: is a single series white noise?</li>
+<li><a href="../page_files/op_twosample.html">Comparing two time series</a>: do two series move together, did their dependence change, and do they have the same entropy?</li>
+<li><a href="../page_files/op_sequential.html">Control charts</a>: did a running process change?</li>
+</ul>
 
 
 
@@ -360,6 +408,12 @@ Bandt, Chstoph, and Faten Shiha. 2007. <span>“Order Patterns in Time Series.�
 </div>
 <div id="ref-keller2007" class="csl-entry" role="listitem">
 Keller, Karsten, Mathieu Sinn, and Jan Emonds. 2007. <span>“Time Series from the Ordinal Viewpoint.”</span> <em>Stochastics and Dynamics</em> 7 (02): 247–72.
+</div>
+<div id="ref-rey2024" class="csl-entry" role="listitem">
+Rey, Andrea, Alejandro C. Frery, Juliana Gambini, and Magdalena Lucini. 2024. <span>“Asymptotic Distribution of Entropies and <span>Fisher</span> Information Measure of Ordinal Patterns with Applications.”</span> <em>Chaos, Solitons &amp; Fractals</em> 188: 115481. <a href="https://doi.org/10.1016/j.chaos.2024.115481">https://doi.org/10.1016/j.chaos.2024.115481</a>.
+</div>
+<div id="ref-schnurr2014" class="csl-entry" role="listitem">
+Schnurr, Alexander. 2014. <span>“An Ordinal Pattern Approach to Detect and to Model Leverage Effects and Dependence Structures Between Financial Time Series.”</span> <em>Statistical Papers</em> 55 (4): 919–31. <a href="https://doi.org/10.1007/s00362-013-0536-8">https://doi.org/10.1007/s00362-013-0536-8</a>.
 </div>
 <div id="ref-schnurr2017" class="csl-entry" role="listitem">
 Schnurr, Alexander, and Herold Dehling. 2017. <span>“Testing for Structural Breaks via Ordinal Pattern Dependence.”</span> <em>Journal of the American Statistical Association</em> 112 (518): 706–20. <a href="https://doi.org/10.1080/01621459.2016.1164706">https://doi.org/10.1080/01621459.2016.1164706</a>.

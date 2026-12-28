@@ -91,7 +91,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../page_files/plotting.html" rel="next">
-<link href="../page_files/op_tutorial.html" rel="prev">
+<link href="../page_files/op_twosample.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -197,6 +197,10 @@ window.Quarto = {
  <span class="dropdown-text">Ordinal patterns (time series)</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../page_files/op_twosample.html">
+ <span class="dropdown-text">Comparing two time series</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
  <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
   </li>  
@@ -218,12 +222,24 @@ window.Quarto = {
     <ul class="dropdown-menu" aria-labelledby="nav-menu-replications">    
         <li class="dropdown-header">Ordinal patterns</li>
         <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_2014.html">
+ <span class="dropdown-text">Schnurr (2014)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_schnurr_dehling_2017.html">
+ <span class="dropdown-text">Schnurr and Dehling (2017)</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_2022.html">
  <span class="dropdown-text">Weiß (2022)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_weiss_testik_2023.html">
  <span class="dropdown-text">Weiß and Testik (2023)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../page_files/op_replication_rey_2024.html">
+ <span class="dropdown-text">Rey et al.&nbsp;(2024)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/op_replication_adammer_weiss_2026.html">
@@ -303,6 +319,9 @@ window.Quarto = {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="ee396464ddd2f47d4794a6f44dc33f72" class="alert alert-primary hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>This website describes the development version. Some functions are new or have other names than in release 0.3.0, see <a href="../page_files/installation.html">Installation</a>.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -320,6 +339,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_tutorial.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Tutorial for time series ordinal pattern tests</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/op_twosample.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing two time series</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -342,6 +367,18 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../page_files/op_replication_schnurr_2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schnurr (2014)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/op_replication_schnurr_dehling_2017.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schnurr and Dehling (2017)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../page_files/op_replication_weiss_2022.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Weiß (2022)</span></a>
   </div>
@@ -350,6 +387,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_replication_weiss_testik_2023.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Weiß and Testik (2023)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/op_replication_rey_2024.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Rey et al.&nbsp;(2024)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -439,7 +482,7 @@ window.Quarto = {
 </section>
 <section id="alarm-rules" class="level2">
 <h2 class="anchored" data-anchor-id="alarm-rules">Alarm rules</h2>
-<p>The same seven statistics as in the classical tests are available; the alarm rule follows the direction of the statistic. <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry()</code></a> and <a href="../reference/UpDownScaling.html"><code>UpDownScaling()</code></a> require <code>m = 3</code>, and <a href="../reference/Persistence.html"><code>Persistence()</code></a> requires <code>m ≥ 3</code> (see <a href="../page_files/op_tutorial.html#sec-pattern-length">Pattern length</a>).</p>
+<p>The same seven statistics as in the classical tests are available. The alarm rule follows the direction of the statistic. <a href="../page_files/op_tutorial.html#sec-renyi-tsallis"><code>Renyi(q)</code> and <code>Tsallis(q)</code></a> work as well and signal below the limit, like the other entropies. <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry()</code></a> and <a href="../reference/UpDownScaling.html"><code>UpDownScaling()</code></a> require <code>m = 3</code>, and <a href="../reference/Persistence.html"><code>Persistence()</code></a> requires <code>m ≥ 3</code> (see <a href="../page_files/op_tutorial.html#sec-pattern-length">Pattern length</a>).</p>
 <div style="font-size: 0.82em;">
 <table class="caption-top table">
 <colgroup>
@@ -502,7 +545,7 @@ window.Quarto = {
 </tbody>
 </table>
 </div>
-<p><a href="../reference/cl_op.html"><code>cl_op</code></a> handles the direction internally: for the two entropy charts the ARL <em>decreases</em> in <code>cl</code>, for all others it increases.</p>
+<p><a href="../reference/cl_op.html"><code>cl_op</code></a> handles the direction internally: for the entropy charts the ARL <em>decreases</em> in <code>cl</code>, for all others it increases.</p>
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
@@ -593,7 +636,7 @@ Trace:
 <div id="8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">arl_op_ic</span>(ic, lam, cl, <span class="fl">10_000</span>; chart_choice<span class="op">=</span><span class="fu">Persistence</span>(), m<span class="op">=</span>m, d<span class="op">=</span>d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>(375.9788, 3.695736966049968)</code></pre>
+<pre><code>(373.7988, 3.6565989831356056)</code></pre>
 </div>
 </div>
 <p>The returned tuple is <code>(ARL, standard error)</code>; the ARL is within a few standard errors of <code>L0</code>.</p>
@@ -642,38 +685,38 @@ Trace:
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: left;">AR(1), α = 0.1</td>
-<td style="text-align: right;">273.52</td>
-<td style="text-align: right;">2.682</td>
+<td style="text-align: right;">269.51</td>
+<td style="text-align: right;">2.659</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
 <td style="text-align: left;">AR(1), α = 0.25</td>
-<td style="text-align: right;">162.28</td>
-<td style="text-align: right;">1.547</td>
+<td style="text-align: right;">159.71</td>
+<td style="text-align: right;">1.484</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
 <td style="text-align: left;">AR(1), α = 0.5</td>
-<td style="text-align: right;">76.93</td>
-<td style="text-align: right;">0.696</td>
+<td style="text-align: right;">75.86</td>
+<td style="text-align: right;">0.675</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
 <td style="text-align: left;">MA(1), α = 0.5</td>
-<td style="text-align: right;">264.9</td>
-<td style="text-align: right;">2.565</td>
+<td style="text-align: right;">265.36</td>
+<td style="text-align: right;">2.554</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
 <td style="text-align: left;">TEAR(1), α = 0.5</td>
-<td style="text-align: right;">72.65</td>
-<td style="text-align: right;">0.64</td>
+<td style="text-align: right;">72.74</td>
+<td style="text-align: right;">0.649</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
 <td style="text-align: left;">INAR(1), α = 0.5</td>
-<td style="text-align: right;">77.11</td>
-<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">77.65</td>
+<td style="text-align: right;">0.706</td>
 </tr>
 </tbody>
 </table>
@@ -740,36 +783,36 @@ Trace:
 <td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
 <td style="text-align: left;">Persistence (τ)</td>
 <td style="text-align: right;">0.2533</td>
-<td style="text-align: right;">375.3</td>
-<td style="text-align: right;">161.5</td>
+<td style="text-align: right;">373.8</td>
+<td style="text-align: right;">163.3</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
 <td style="text-align: left;">UpDownBalance (β)</td>
 <td style="text-align: right;">0.3636</td>
-<td style="text-align: right;">375.2</td>
-<td style="text-align: right;">258.8</td>
+<td style="text-align: right;">366.5</td>
+<td style="text-align: right;">255.4</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
 <td style="text-align: left;">RotationalAsymmetry (γ)</td>
 <td style="text-align: right;">0.4059</td>
-<td style="text-align: right;">368.8</td>
-<td style="text-align: right;">419.6</td>
+<td style="text-align: right;">371.9</td>
+<td style="text-align: right;">420.7</td>
 </tr>
 <tr class="dataRow even">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
 <td style="text-align: left;">DistanceToWhiteNoise (Δ)</td>
 <td style="text-align: right;">0.1114</td>
-<td style="text-align: right;">369.4</td>
-<td style="text-align: right;">215.7</td>
+<td style="text-align: right;">366.5</td>
+<td style="text-align: right;">215.4</td>
 </tr>
 <tr class="dataRow odd">
 <td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
 <td style="text-align: left;">Shannon entropy (H)</td>
 <td style="text-align: right;">1.46</td>
-<td style="text-align: right;">367.4</td>
-<td style="text-align: right;">277.5</td>
+<td style="text-align: right;">368.6</td>
+<td style="text-align: right;">276.3</td>
 </tr>
 </tbody>
 </table>
@@ -1357,8 +1400,8 @@ Weiß, Christian H, and Murat Caner Testik. 2023. <span>“Nonparametric Control
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../page_files/op_tutorial.html" class="pagination-link" aria-label="Tutorial for time series ordinal pattern tests">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Tutorial for time series ordinal pattern tests</span>
+      <a href="../page_files/op_twosample.html" class="pagination-link" aria-label="Comparing two time series">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Comparing two time series</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
