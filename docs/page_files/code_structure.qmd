@@ -72,7 +72,7 @@ Four groups of functions exist for ordinal patterns only:
 
 - `src/op/op_surrogate_functions.jl`: [`test_op_surrogate`](../reference/test_op_surrogate.qmd). The method itself is in the package extension.
 - `src/op/op_dependence.jl`: [`stat_op_dependence`](../reference/stat_op_dependence.qmd), [`test_op_changepoint`](../reference/test_op_changepoint.qmd), [`count_op`](../reference/count_op.qmd), and [`count_op_dependence`](../reference/count_op_dependence.qmd).
-- `src/op/op_twosample_functions.jl`: the asymptotic variance of a statistic, from the covariance matrix of the pattern frequencies and the derivatives in `_op_gradient`.
+- `src/op/op_twosample_functions.jl`: the test for two independent series `test_op_twosample` and the confidence interval `confint_op`. Both use the asymptotic variance of a statistic, from the covariance matrix of the pattern frequencies and the derivatives in `_op_gradient`.
 - `src/op/op_help_functions.jl`: window length, alarm side, and noise for ties.
 
 ### Images and grids

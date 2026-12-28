@@ -84,6 +84,9 @@ export bootstrap_op, test_op_bootstrap, OPTestResultBoot
 # op/op_surrogate_functions.jl (implementation in ext/StatsOrdinalPatternsTimeseriesSurrogatesExt.jl)
 export test_op_surrogate, OPTestResultSurrogate
 
+# op/op_twosample_functions.jl
+export confint_op, test_op_twosample, OPConfintResult, OPTwoSampleTestResult
+
 # ---------------------------------------------#
 # ACF related functions and structs to export  #
 # ---------------------------------------------#
