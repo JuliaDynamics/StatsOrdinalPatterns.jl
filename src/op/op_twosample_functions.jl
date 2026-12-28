@@ -25,8 +25,9 @@ function _op_codes(ts, m::Int, d::Int)
 end
 
 # Relative frequencies of the `n_types` patterns
-function _op_frequencies(codes, n_types::Int)
-  p = zeros(n_types)
+_op_frequencies(codes, n_types::Int) = _op_frequencies!(zeros(n_types), codes)
+function _op_frequencies!(p, codes)
+  fill!(p, 0)
   for c in codes
     p[c] += 1
   end
@@ -211,7 +212,7 @@ function _op_estimate(ts, chart_choice, m::Int, d::Int, max_lag::Int)
   se_value = σ² < 0 ? NaN : sqrt(σ² / n)
   se = se_value * _op_delta_slope(value, chart_choice)
   est = chart_stat_op(p, chart_choice)
-  return (; est, se, value, se_value, n, near_uniform=_op_near_uniform(p, Σ, n))
+  return (; est, se, value, se_value, n, codes, near_uniform=_op_near_uniform(p, Σ, n))
 end
 
 # --- 5. Test for two independent series ---

@@ -87,6 +87,9 @@ export test_op_surrogate, OPTestResultSurrogate
 # op/op_twosample_functions.jl
 export confint_op, test_op_twosample, OPConfintResult, OPTwoSampleTestResult
 
+# op/op_twosample_bootstrap_functions.jl
+export test_op_twosample_bootstrap, OPTwoSampleTestResultBoot
+
 # ---------------------------------------------#
 # ACF related functions and structs to export  #
 # ---------------------------------------------#
@@ -361,6 +364,7 @@ include("op/op_bootstrap_functions.jl")
 include("op/op_bp_bootstrap_functions.jl")
 include("op/op_surrogate_functions.jl")
 include("op/op_twosample_functions.jl")
+include("op/op_twosample_bootstrap_functions.jl")
 
 # ACF files
 include("acf/acf_arl_ic_functions.jl")

@@ -414,3 +414,91 @@ end
   @test rate(r -> test_op_twosample(wn(r), wn(r + reps); chart_choice=Shannon()).asymp_reject) <= 0.01
   @test rate(r -> test_op_twosample(wn(r), rw(r); chart_choice=Shannon()).asymp_reject) >= 0.95
 end
+
+# --- Bootstrap version of the test for two series ---
+
+@testset "test_op_twosample_bootstrap: definition" begin
+  x, y = cumsum(randn(Xoshiro(1), 600)), ar1_series(450, 0.5, 2)
+  boot(a, b, n; kw...) = (Random.seed!(1); test_op_twosample_bootstrap(a, b, n; kw...))
+  for m in 2:4, d in 1:2, chart in _TS_CHARTS
+    _SOP._supports_pattern_length(chart, m) || continue
+    r = boot(x, y, 200; chart_choice=chart, block_size=20, m, d, alpha=0.1)
+    a = test_op_twosample(x, y; chart_choice=chart, m, d)
+    @test (r.est_x, r.est_y, r.near_uniform) == (a.est_x, a.est_y, a.near_uniform)
+    @test r.stat == r.est_x - r.est_y
+    @test r.n_boot == length(r.boot_dist) == 200
+    @test r.boot_crit == quantile(abs.(r.boot_dist), 0.9)
+    @test r.boot_pval == count(abs.(r.boot_dist) .>= abs(r.stat)) / 200
+    @test r.boot_reject == (abs(r.stat) > r.boot_crit)
+  end
+  # The spread of the resampled differences matches the asymptotic standard error
+  for chart in (Shannon(), Renyi(2), DistanceToWhiteNoise(), Persistence())
+    a = test_op_twosample(x, y; chart_choice=chart)
+    r = boot(x, y, 4_000; chart_choice=chart, block_size=20)
+    @test std(r.boot_dist) ≈ hypot(a.se_x, a.se_y) rtol = 0.25
+    @test abs(mean(r.boot_dist)) < std(r.boot_dist)
+  end
+  # The logarithm base has no effect on the p-value
+  @test boot(x, y, 300; chart_choice=Shannon(), block_size=20).boot_pval ==
+        boot(x, y, 300; chart_choice=Shannon(base=6), block_size=20).boot_pval
+end
+
+@testset "blocks consist of patterns" begin
+  # In the up and down series, only 2 patterns occur. Blocks of observations would create others.
+  x = repeat([0.0, 1.0], 100) .+ (1:200) .* 1e-6
+  @test count(>(0), count_op(x)[2]) == 2
+  r = test_op_twosample_bootstrap(x, x[1:150], 200; chart_choice=Persistence(), block_size=5)
+  @test all(b -> abs(b) < 1e-12, r.boot_dist)
+  @test r.stat == 0 && r.boot_pval == 1 && !r.boot_reject
+end
+
+@testset "test_op_twosample_bootstrap: seeds, noise, and errors" begin
+  x, y = randn(Xoshiro(1), 200), randn(Xoshiro(2), 150)
+  f(; kw...) = test_op_twosample_bootstrap(x, y, 150; chart_choice=Persistence(), block_size=10, kw...)
+  Random.seed!(4)
+  first_call, second_call = f(), f()
+  Random.seed!(4)
+  @test _same(f(), first_call) && _same(f(), second_call)
+  @test first_call.boot_dist != second_call.boot_dist
+  ints = rand(Xoshiro(3), 0:2, 200)
+  copy_ints = copy(ints)
+  Random.seed!(1)
+  r = test_op_twosample_bootstrap(ints, y, 50; chart_choice=Shannon(), block_size=10, add_noise=true)
+  Random.seed!(1)
+  noisy, noisy_y = ints .+ rand(200), y .+ rand(150)
+  @test _same(r, test_op_twosample_bootstrap(noisy, noisy_y, 50; chart_choice=Shannon(), block_size=10))
+  @test ints == copy_ints
+
+  @test_throws UndefKeywordError test_op_twosample_bootstrap(x, y, 10; chart_choice=Shannon())
+  for kw in ((; block_size=0), (; block_size=75), (; m=1), (; m=7), (; d=0), (; alpha=1.5), (; m=2),
+    (; chart_choice=Shannon(base=1)), (; chart_choice=UpDownScaling(), m=4))
+    @test_throws ArgumentError f(; kw...)
+  end
+  @test f(; block_size=74) isa OPTwoSampleTestResultBoot
+  @test_throws ArgumentError test_op_twosample_bootstrap(x, y, 0; chart_choice=Shannon(), block_size=5)
+  @test_throws ArgumentError test_op_twosample_bootstrap(x, y[1:5], 9; chart_choice=Shannon(), block_size=1)
+end
+
+@testset "test_op_twosample_bootstrap: printed result" begin
+  wn, rw = randn(Xoshiro(1), 1_000), cumsum(randn(Xoshiro(2), 1_000))
+  text(x, y, chart) = sprint(show, test_op_twosample_bootstrap(x, y, 100; chart_choice=chart, block_size=20))
+  @test occursin("close to equally likely", text(wn, wn[1:700], Shannon()))
+  @test !occursin("Note", text(wn, wn[1:700], Persistence()))
+  t = text(rw, wn, Shannon())
+  @test startswith(t, "OPTwoSampleTestResultBoot") && !occursin("Note", t)
+  @test occursin("n_boot = 100", t) && occursin("< 0.01", t) && occursin("Reject H₀:      true", t)
+end
+
+@testset "test_op_twosample_bootstrap: rejection rates" begin
+  reps, n = 300, 1_000
+  rate(f) = mean(r -> f(r).boot_reject, 1:reps)
+  rw(r) = cumsum(randn(Xoshiro(r), n))
+  wn(r) = randn(Xoshiro(r + 10_000), n)
+  boot(x, y, chart) = test_op_twosample_bootstrap(x, y, 200; chart_choice=chart, block_size=20)
+  Random.seed!(1)
+  for chart in (Shannon(), Tsallis(0.5), Persistence())
+    @test 0.01 <= rate(r -> boot(rw(r), rw(r + reps), chart)) <= 0.10
+  end
+  @test 0.01 <= rate(r -> boot(wn(r), wn(r + reps), Persistence())) <= 0.10
+  @test rate(r -> boot(wn(r), rw(r), Shannon())) >= 0.95
+end
