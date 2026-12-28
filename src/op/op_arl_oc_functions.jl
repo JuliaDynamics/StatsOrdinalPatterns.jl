@@ -11,12 +11,13 @@ multithreaded.
 - `lam::Float64`: smoothing parameter of the EWMA statistic.
 - `cl::Float64`: control limit of the chart.
 - `reps::Int=10_000`: number of replications.
-- `chart_choice`: one of `Shannon()`, `ShannonExtropy()`, `DistanceToWhiteNoise()`,
-  `UpDownBalance()`, `Persistence()`, `RotationalAsymmetry()`, `UpDownScaling()`
+- `chart_choice`: one of `Shannon()`, `ShannonExtropy()`, `Renyi(q)`, `Tsallis(q)`,
+  `DistanceToWhiteNoise()`, `UpDownBalance()`, `Persistence()`, `RotationalAsymmetry()`,
+  `UpDownScaling()`
   (see [`chart_stat_op`](@ref)).
-  For `Shannon` and `ShannonExtropy`, the statistic is in the logarithm base of the
-  chart, which must be larger than 1. Both default to base 2 in ComplexityMeasures.jl;
-  use `Shannon(base=exp(1))` for the natural logarithm used in the papers. The control
+  For `Shannon`, `ShannonExtropy`, and `Renyi`, the statistic is in the logarithm base of
+  the chart, which must be larger than 1. They default to base 2 in ComplexityMeasures.jl.
+  Use `Shannon(base=exp(1))` for the natural logarithm used in the papers. The control
   limit `cl` must be given in the same base.
 - `d::Int=1`: delay between observations of a pattern.
 - `m::Int=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`
@@ -31,7 +32,7 @@ function arl_op_oc(
   op_dgp, lam, cl, reps=10_000; chart_choice, d::Int=1, m::Int=3, ced=false, ad=100, rl_max::Int=typemax(Int)
 )
 
-  _check_pattern_length(chart_choice, m)
+  _check_op_chart(chart_choice, m)
 
   return _simulate_arl(reps) do i
     rl_op_oc(

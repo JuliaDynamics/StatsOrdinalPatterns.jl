@@ -67,6 +67,13 @@ PrecompileTools.@setup_workload begin
     for cc in (Shannon(), shannon_e, Persistence())
       test_op_bp_bootstrap(ts, n_boot, 3; chart_choice=cc)
     end
+    # Rényi and Tsallis entropy with an integer and a decimal order
+    for cc in (Renyi(2), Renyi(0.5), Tsallis(2), Tsallis(0.5))
+      stat_op(ts; chart_choice=cc)
+      test_op_bootstrap(ts, n_boot; chart_choice=cc)
+      monitor_op(ts, lam, 0.4; chart_choice=cc)
+      arl_op_ic(ic_cont, lam, 0.4, reps; chart_choice=cc, rl_max=rl_max)
+    end
     # The start values are close to the limits. Otherwise, the search simulates for seconds.
     for (cc, cl_init) in ((Shannon(), 2.3), (shannon_e, 1.6), (Persistence(), 0.1))
       cl_op(ic_cont, lam, L0, cl_init; chart_choice=cc,

@@ -19,7 +19,7 @@ Perform the asymptotic hypothesis test for serial dependence based on ordinal pa
   * `d::Int=1`: delay between observations of a pattern.
   * `alpha=0.05`: significance level.
   * `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for discrete-valued series).
-For pattern lengths without asymptotic theory, use [`test_op_bootstrap`](test_op_bootstrap.qmd).
+For pattern lengths without asymptotic theory, and for the entropies [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi) and [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis), use [`test_op_bootstrap`](test_op_bootstrap.qmd).
  
 
 

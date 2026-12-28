@@ -51,6 +51,8 @@ use the information measures [`Shannon`](https://juliadynamics.github.io/Complex
 | same, delay 1 | `stat_op(x; chart_choice=Persistence())[1]` | `complexity(Persistence(), x)` |
 | $\widehat{H}$ | `stat_op(x; chart_choice=Shannon(base=exp(1)), m=m, d=d)[1]` | `information(Shannon(base=exp(1)), OrdinalPatterns{m}(d), x)` |
 | $\widehat{H}_{\text{ex}}$ | `stat_op(x; chart_choice=ShannonExtropy(base=exp(1)), m=m, d=d)[1]` | `information(ShannonExtropy(base=exp(1)), OrdinalPatterns{m}(d), x)` |
+| $\widehat{H}^R_q$ | `stat_op(x; chart_choice=Renyi(q), m=m, d=d)[1]` | `information(Renyi(q), OrdinalPatterns{m}(d), x)` |
+| $\widehat{H}^T_q$ | `stat_op(x; chart_choice=Tsallis(q), m=m, d=d)[1]` | `information(Tsallis(q), OrdinalPatterns{m}(d), x)` |
 | $\widehat{\Delta}$ | `stat_op(x; chart_choice=DistanceToWhiteNoise(), m=m, d=d)[1]` | `complexity(DistanceToWhiteNoise(), probabilities(OrdinalPatterns{m}(d), x))` |
 | $\hat{\tau}$, $\hat{\kappa}$, $\tilde{\tau}$, $\tilde{\kappa}$ (SOP) | `stat_sop(X, 1, 1; chart_choice=TauTilde())[1]` | `complexity(TauTilde(), X)` |
 
@@ -91,6 +93,9 @@ o = OrdinalPatterns{3}(1)
   stat_op_route=stat_op(x; chart_choice=e, m=3, d=1)[1])
  for (name, e) in (("H", Shannon(base=exp(1))), ("H_ex", ShannonExtropy(base=exp(1))))]
 ```
+
+The same holds for [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi) and [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis). They have no asymptotic test,
+see [Rényi and Tsallis entropy](op_tutorial.qmd#sec-renyi-tsallis).
 
 Note that [`Shannon()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) and [`ShannonExtropy()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy) use base 2 by default. The papers and the
 asymptotic tests use the natural logarithm; see

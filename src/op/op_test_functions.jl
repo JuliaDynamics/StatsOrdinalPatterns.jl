@@ -155,6 +155,13 @@ function _crit_val_op(::UpDownScaling, m, n_patterns; alpha=0.05)
   return z2 * sqrt(2 / 3 / n_patterns)
 end
 
+# Rényi and Tsallis entropy. The null distribution for these entropies has not been derived yet.
+function _crit_val_op(chart_choice::Union{Renyi,Tsallis}, m, n_patterns; alpha=0.05)
+  throw(ArgumentError(
+    "no asymptotic test is available for $(chart_choice). Use test_op_bootstrap instead."
+  ))
+end
+
 # This helper function performs the calculations common to all chart types.
 # It takes the specific chart type instance (e.g., ::Shannon) as an argument.
 function _common_chart_calculations(ts, chart_type; m::Int=3, d::Int=1, alpha=0.05)
@@ -264,7 +271,8 @@ critical value, the p-value, and the reject decision.
 - `add_noise::Bool=false`: add uniform noise to the data to break ties (recommended for
   discrete-valued series).
 
-For pattern lengths without asymptotic theory, use [`test_op_bootstrap`](@ref).
+For pattern lengths without asymptotic theory, and for the entropies `Renyi(q)` and
+`Tsallis(q)`, use [`test_op_bootstrap`](@ref).
 """
 function test_op(ts; chart_choice, m::Int=3, d::Int=1, alpha=0.05, add_noise::Bool=false)
   if add_noise

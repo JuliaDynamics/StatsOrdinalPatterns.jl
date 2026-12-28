@@ -15,8 +15,8 @@
 # statistics here instead need the probabilities of particular ordinal patterns, or,
 # for Δ, the total number of patterns. Δ is a disequilibrium in the sense of
 # `StatisticalComplexity` of ComplexityMeasures, which is a `ComplexityEstimator` for
-# the same reason. `Shannon` and `ShannonExtropy` are information measures of
-# ComplexityMeasures and need no methods here.
+# the same reason. `Shannon`, `ShannonExtropy`, `Renyi`, and `Tsallis` are information
+# measures of ComplexityMeasures and need no methods here.
 # Every method evaluates the same `chart_stat_op` or `stat_sop` as the functions of
 # this package, so both routes give the same values (see test_complexitymeasures_api.jl).
 

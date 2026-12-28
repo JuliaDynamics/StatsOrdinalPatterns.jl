@@ -111,14 +111,14 @@ A chart type is an empty struct that selects the statistic. You pass it as `char
 
 | Family | Evaluated by | Chart types |
 |:---|:---|:---|
-| OP | [`chart_stat_op`](../reference/chart_stat_op.qmd) | `Shannon`, `ShannonExtropy`, [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd), [`UpDownBalance`](../reference/UpDownBalance.qmd), [`Persistence`](../reference/Persistence.qmd), [`RotationalAsymmetry`](../reference/RotationalAsymmetry.qmd), [`UpDownScaling`](../reference/UpDownScaling.qmd) |
+| OP | [`chart_stat_op`](../reference/chart_stat_op.qmd) | `Shannon`, `ShannonExtropy`, `Renyi`, `Tsallis`, [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd), [`UpDownBalance`](../reference/UpDownBalance.qmd), [`Persistence`](../reference/Persistence.qmd), [`RotationalAsymmetry`](../reference/RotationalAsymmetry.qmd), [`UpDownScaling`](../reference/UpDownScaling.qmd) |
 | GOP | [`chart_stat_gop`](../reference/chart_stat_gop.qmd) | [`D_Chart`](../reference/D_Chart.qmd), [`Persistence`](../reference/Persistence.qmd) |
 | Kappa | [`chart_stat_kappa`](../reference/chart_stat_kappa.qmd) | [`KappaN1`](../reference/KappaN1.qmd), [`KappaN2`](../reference/KappaN2.qmd), [`KappaO1`](../reference/KappaO1.qmd), [`KappaO2`](../reference/KappaO2.qmd) |
 | SOP | [`chart_stat_sop`](../reference/chart_stat_sop.qmd) | [`TauHat`](../reference/TauHat.qmd), [`KappaHat`](../reference/KappaHat.qmd), [`TauTilde`](../reference/TauTilde.qmd), [`KappaTilde`](../reference/KappaTilde.qmd), `Shannon`, `ShannonExtropy`, [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd) |
 
 : {tbl-colwidths="[10,20,70]"}
 
-`Shannon` and `ShannonExtropy` come from ComplexityMeasures.jl. The GOP bootstrap test uses the distances [`L1Distance`](../reference/L1Distance.qmd), [`L2Distance`](../reference/L2Distance.qmd), and [`HellingerDistance`](../reference/HellingerDistance.qmd), which are defined in `src/gop/gop_bootstrap_functions.jl`. The refined classifications of spatial patterns, such as [`RotationType`](../reference/RotationType.qmd), are in `src/sop/sop_information_measures.jl`.
+`Shannon`, `ShannonExtropy`, `Renyi`, and `Tsallis` come from ComplexityMeasures.jl. The GOP bootstrap test uses the distances [`L1Distance`](../reference/L1Distance.qmd), [`L2Distance`](../reference/L2Distance.qmd), and [`HellingerDistance`](../reference/HellingerDistance.qmd), which are defined in `src/gop/gop_bootstrap_functions.jl`. The refined classifications of spatial patterns, such as [`RotationType`](../reference/RotationType.qmd), are in `src/sop/sop_information_measures.jl`.
 
 ### Data processes
 

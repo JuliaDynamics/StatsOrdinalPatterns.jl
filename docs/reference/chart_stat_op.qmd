@@ -14,19 +14,25 @@ chart_stat_op(p_vec, chart_choice)
 Compute the (in-control) chart statistic of an ordinal-pattern distribution `p_vec` for the given chart choice.
  
   * `p_vec`: vector of (relative) ordinal-pattern frequencies of length `m!`, ordered by their Lehmer index (see [`perm_to_lehm_idx`](perm_to_lehm_idx.qmd)).
-  * `chart_choice`: one of [`Shannon()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon), [`ShannonExtropy()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy), [`DistanceToWhiteNoise()`](DistanceToWhiteNoise.qmd), [`UpDownBalance()`](UpDownBalance.qmd), [`Persistence()`](Persistence.qmd), [`RotationalAsymmetry()`](RotationalAsymmetry.qmd), [`UpDownScaling()`](UpDownScaling.qmd).
+  * `chart_choice`: one of [`Shannon()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon), [`ShannonExtropy()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy), [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi), [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis), [`DistanceToWhiteNoise()`](DistanceToWhiteNoise.qmd), [`UpDownBalance()`](UpDownBalance.qmd), [`Persistence()`](Persistence.qmd), [`RotationalAsymmetry()`](RotationalAsymmetry.qmd), [`UpDownScaling()`](UpDownScaling.qmd).
 Returns the value of the chart statistic. The Shannon and Shannon-extropy statistics follow Equation (3) in Weiß and Testik (2023); the β-, τ-, γ- and δ-statistics follow Equations (3) to (6) in Bandt (2019).
  
 The Shannon and Shannon-extropy statistics are computed in the logarithm base of `chart_choice`, which must be larger than 1. Note that [`Shannon()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) and [`ShannonExtropy()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy) default to base 2 in ComplexityMeasures.jl; use [`Shannon(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) for the natural logarithm used in the papers. See the section on the logarithm base in the docs.
  
+The Rényi and the Tsallis entropy of order `q` generalize the Shannon entropy:
+ 
+$H^{R}_q = \frac{1}{1-q} \log \sum_i \hat{p}_i^q, \qquad H^{T}_q = \frac{k}{q-1} \Big(1 - \sum_i \hat{p}_i^q\Big)$
+ 
+The types are those of ComplexityMeasures.jl. An order `q < 1` gives rare patterns more weight than the Shannon entropy, and an order `q > 1` gives them less weight. The order must be positive and finite. [`Renyi(q, base)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi) uses base 2 by default, and the base must be larger than 1. [`Tsallis(q; k)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis) has no logarithm and therefore no base, and the factor `k`, by default 1, must be positive. As in ComplexityMeasures.jl, both return the Shannon entropy in the base of the chart for `q = 1`, for [`Tsallis`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis) without the factor `k`.
+ 
 The statistics support the following pattern lengths. Other lengths raise an `ArgumentError`.
  
-| Chart choice                                              | Pattern length |
-|:--------------------------------------------------------- |:-------------- |
-| [`Shannon()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon), [`ShannonExtropy()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy), [`DistanceToWhiteNoise()`](DistanceToWhiteNoise.qmd) | any `m`        |
-| [`UpDownBalance()`](UpDownBalance.qmd)                                         | `m ≥ 2`        |
-| [`Persistence()`](Persistence.qmd)                                           | `m ≥ 3`        |
-| [`RotationalAsymmetry()`](RotationalAsymmetry.qmd), [`UpDownScaling()`](UpDownScaling.qmd)                | `m = 3` only   |
+| Chart choice                                                                        | Pattern length |
+|:----------------------------------------------------------------------------------- |:-------------- |
+| [`Shannon()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon), [`ShannonExtropy()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy), [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi), [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis), [`DistanceToWhiteNoise()`](DistanceToWhiteNoise.qmd) | any `m`        |
+| [`UpDownBalance()`](UpDownBalance.qmd)                                                                   | `m ≥ 2`        |
+| [`Persistence()`](Persistence.qmd)                                                                     | `m ≥ 3`        |
+| [`RotationalAsymmetry()`](RotationalAsymmetry.qmd), [`UpDownScaling()`](UpDownScaling.qmd)                                          | `m = 3` only   |
 
 
 :::
