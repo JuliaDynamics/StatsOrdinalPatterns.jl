@@ -2,7 +2,7 @@ module StatsOrdinalPatterns
 
 # Packages to use
 using Combinatorics
-using ComplexityMeasures: ComplexityEstimator, Shannon, ShannonExtropy
+using ComplexityMeasures: ComplexityEstimator, Renyi, Shannon, ShannonExtropy, Tsallis
 using Distributions
 using LinearAlgebra
 using QuadGK: quadgk
@@ -18,9 +18,9 @@ import PrecompileTools
 # (`AR1`, `INAR1`, `SAR11`, …) take a distribution object as a constructor argument, so
 # essentially no non-trivial call can be written without one; requiring a separate
 # `using Distributions` would only add a line to every example. From ComplexityMeasures
-# only the two chart types actually used as `chart_choice` values are re-exported.
+# only the four entropies actually used as `chart_choice` values are re-exported.
 @reexport using Distributions
-@reexport using ComplexityMeasures: Shannon, ShannonExtropy
+@reexport using ComplexityMeasures: Renyi, Shannon, ShannonExtropy, Tsallis
 
 # ---------------------------------------------#
 # OP related functions and structs  to export  #
@@ -83,6 +83,12 @@ export bootstrap_op, test_op_bootstrap, OPTestResultBoot
 
 # op/op_surrogate_functions.jl (implementation in ext/StatsOrdinalPatternsTimeseriesSurrogatesExt.jl)
 export test_op_surrogate, OPTestResultSurrogate
+
+# op/op_twosample_functions.jl
+export confint_op, test_op_twosample, OPConfintResult, OPTwoSampleTestResult
+
+# op/op_twosample_bootstrap_functions.jl
+export test_op_twosample_bootstrap, OPTwoSampleTestResultBoot
 
 # ---------------------------------------------#
 # ACF related functions and structs to export  #
@@ -357,6 +363,8 @@ include("op/op_help_functions.jl")
 include("op/op_bootstrap_functions.jl")
 include("op/op_bp_bootstrap_functions.jl")
 include("op/op_surrogate_functions.jl")
+include("op/op_twosample_functions.jl")
+include("op/op_twosample_bootstrap_functions.jl")
 
 # ACF files
 include("acf/acf_arl_ic_functions.jl")

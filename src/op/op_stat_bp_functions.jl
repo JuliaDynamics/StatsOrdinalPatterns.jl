@@ -152,6 +152,10 @@ by [`stat_op_bp`](@ref).
 """
 function crit_val_op_bp(w::Int; chart_choice, m::Int=3, alpha=0.05)
 
+    chart_choice isa Union{Renyi,Tsallis} && throw(ArgumentError(
+        "crit_val_op_bp: no Box-Pierce statistic is defined for $(chart_choice)."
+    ))
+
     # ---------------------------------------------------------------------------#
     #                               op-length of 2
     # ---------------------------------------------------------------------------#

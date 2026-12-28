@@ -9,6 +9,7 @@ Function names are built from a *verb* and a *method family*:
 | `stat_` | the chart statistic itself |
 | `crit_val_` | the asymptotic critical value of a test |
 | `test_` | a result object with statistic, critical value, p-value and reject decision |
+| `confint_` | a result object with estimate, standard error, and confidence interval |
 | `bootstrap_` | the vector of resampled statistics under $H_0$ |
 | `cl_` | a control limit calibrated to a target in-control ARL |
 | `arl_` | an average run length; `rl_` returns the individual run lengths |
@@ -20,7 +21,8 @@ for tied/count data), `sop` (spatial ordinal patterns), `acf` (autocorrelation f
 [`sacf`](../reference/sacf.qmd) (spatial autocorrelation function), and `kappa` (kappa statistics for qualitative data). Further suffixes qualify the variant:
 `_bp` for Box-Pierce type aggregation over several delays, `_bootstrap` for the bootstrap
 counterpart of an asymptotic procedure, `_dependence` for the comparison of the patterns of two
-series, `_changepoint` for the test of a change in this dependence, and `_ic` / `_oc` for
+series, `_changepoint` for the test of a change in this dependence, `_twosample` for the comparison
+of a statistic between two independent series, and `_ic` / `_oc` for
 in-control and out-of-control run lengths.
 
 So [`test_sop_bp_bootstrap`](../reference/test_sop_bp_bootstrap.qmd) is the bootstrap Box-Pierce test for spatial ordinal patterns,

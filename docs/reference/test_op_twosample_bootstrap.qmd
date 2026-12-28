@@ -1,0 +1,40 @@
+---
+engine: markdown
+---
+
+# test_op_twosample_bootstrap {#sec-doc}
+
+
+::: {.callout-note appearance="simple" title="docblock" collapse=false}
+
+
+```julia
+test_op_twosample_bootstrap(ts_x, ts_y, n_boot; chart_choice, block_size, m=3, d=1,
+                            alpha=0.05, add_noise=false)
+```
+Test with a block bootstrap whether a statistic based on ordinal patterns has the same value for the processes behind two independent time series, and return an [`OPTwoSampleTestResultBoot`](OPTwoSampleTestResultBoot.qmd). The test is two-sided.
+ 
+The function tests the same null hypothesis as [`test_op_twosample`](test_op_twosample.qmd). It does not use the asymptotic variance, which can be useful if neighboring patterns are dependent over many lags. Each series is resampled separately in blocks of consecutive patterns. The observed difference of the two estimates is compared with the resampled differences, from which the observed difference is subtracted. The method is an extension of this package and not part of Rey, Frery, Gambini, and Lucini (2024).
+ 
+The resampling runs in parallel. `Random.seed!` before the call makes the result reproducible for any number of threads.
+ 
+  * `ts_x`, `ts_y`: the two time series. Their lengths can differ.
+  * `n_boot::Int`: number of bootstrap replications.
+  * `chart_choice`: one of [`Shannon()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon), [`ShannonExtropy()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy), [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi), [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis), [`DistanceToWhiteNoise()`](DistanceToWhiteNoise.qmd), [`UpDownBalance()`](UpDownBalance.qmd), [`Persistence()`](Persistence.qmd), [`RotationalAsymmetry()`](RotationalAsymmetry.qmd), [`UpDownScaling()`](UpDownScaling.qmd).
+  * `block_size::Int`: number of consecutive patterns in a block, at most half of the patterns of the shorter series. There is no default, because a suitable value depends on the data. Blocks that are too short ignore a part of the dependence. Try several values.
+  * `m::Int=3`: length of the ordinal patterns, from 2 to 6. [`RotationalAsymmetry()`](RotationalAsymmetry.qmd) and [`UpDownScaling()`](UpDownScaling.qmd) require `m = 3`, and [`Persistence()`](Persistence.qmd) requires `m ≥ 3`.
+  * `d::Int=1`: delay between observations of a pattern.
+  * `alpha=0.05`: significance level.
+  * `add_noise::Bool=false`: add uniform noise to both series to break ties. It is only suitable for integer data. The noise is added once, before the resampling.
+The two series must be independent of each other. For two series that are close to white noise, the entropies, the extropy, and [`DistanceToWhiteNoise()`](DistanceToWhiteNoise.qmd) are not reliable, and the field `near_uniform` is `true`.
+ 
+
+```julia
+x, y = cumsum(randn(1000)), randn(1000)
+test_op_twosample_bootstrap(x, y, 1_000; chart_choice=Renyi(2), block_size=40)
+```
+
+
+:::
+
+

@@ -55,10 +55,11 @@ transform of one — making this a nonlinearity test rather than a generic depen
   `AAFT()`, `IAAFT()`, `RandomShuffle()`.
 - `n_surrogates`: number of surrogate replications.
 - `chart_choice`: one of `Persistence()`, `UpDownBalance()`, `RotationalAsymmetry()`,
-  `UpDownScaling()`, `DistanceToWhiteNoise()`, `Shannon()`, `ShannonExtropy()`.
-  For `Shannon` and `ShannonExtropy`, the statistic is in the logarithm base of the
-  chart, which must be larger than 1. Both default to base 2 in ComplexityMeasures.jl;
-  use `Shannon(base=exp(1))` for the natural logarithm used in the papers. Statistic
+  `UpDownScaling()`, `DistanceToWhiteNoise()`, `Shannon()`, `ShannonExtropy()`,
+  `Renyi(q)`, `Tsallis(q)`.
+  For `Shannon`, `ShannonExtropy`, and `Renyi`, the statistic is in the logarithm base of
+  the chart, which must be larger than 1. They default to base 2 in ComplexityMeasures.jl.
+  Use `Shannon(base=exp(1))` for the natural logarithm used in the papers. Statistic
   and critical value are both in that base, so the test decision and the p-value do
   not depend on it.
 - `m=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`

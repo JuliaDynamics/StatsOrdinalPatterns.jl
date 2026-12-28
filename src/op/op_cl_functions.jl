@@ -35,11 +35,12 @@ across calls, or fix the seed for reproducibility.
 - `bracket_step=0.01`: Step size for the bracketing search.
 - `arl_truncation_factor=50`: Individual simulation runs are capped at
   `arl_truncation_factor * L0` steps during bracketing.
-- `chart_choice`: Control chart statistic to use. Required. For `Shannon` and
-  `ShannonExtropy`, the statistic and the returned limit are in the logarithm base of the
-  chart, which must be larger than 1. Both default to base 2 in ComplexityMeasures.jl. Use
-  `Shannon(base=exp(1))` for the natural logarithm used in the papers. The limit can only be
-  used with the same base in [`monitor_op`](@ref), `arl_op_ic`, and `arl_op_oc`.
+- `chart_choice`: Control chart statistic to use. Required. For `Shannon`,
+  `ShannonExtropy`, and `Renyi`, the statistic and the returned limit are in the logarithm
+  base of the chart, which must be larger than 1. They default to base 2 in
+  ComplexityMeasures.jl. Use `Shannon(base=exp(1))` for the natural logarithm used in the
+  papers. The limit can only be used with the same base in [`monitor_op`](@ref),
+  `arl_op_ic`, and `arl_op_oc`.
 - `d::Union{Int,Vector{Int}}=1`: Delay value or vector.
 - `m::Int=3`: Pattern length. `RotationalAsymmetry()` and `UpDownScaling()` require `m = 3`,
   and `Persistence()` requires `m ≥ 3`.

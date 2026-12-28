@@ -171,10 +171,23 @@ end
     @test 0.0 <= res.asymp_pval <= 1.0
 end
 
+@testset "test_op_changepoint — statistic of Schnurr and Dehling (2017)" begin
+    # Direct implementation of Equations (6), (11), and (12) for the unweighted version
+    k(x) = abs(x) <= 1 ? 1 - abs(x) : 0.0
+    for (x, y) in (_indep_pair(1), _constant_dependence_pair(2), _break_pair(3, 150)), bn in (log(_DEP_N), 3, 0.5)
+        ξ = [Float64(sortperm(x[i:i+2]) == sortperm(y[i:i+2])) for i in 1:_DEP_N-2]
+        n, z = length(ξ), ξ .- mean(ξ)
+        σ² = sum(k((i - j) / bn) * z[i] * z[j] for i in 1:n, j in 1:n) / n
+        res = test_op_changepoint(x, y; weight=false, bn)
+        @test res.stat ≈ maximum(abs(sum(z[1:l])) for l in 1:n) / sqrt(n * σ²)
+        @test abs(sum(z[1:res.changepoint])) ≈ maximum(abs, cumsum(z))
+    end
+end
+
 @testset "test_op_changepoint — does not over-reject when dependence is constant" begin
     # H0 is "the dependence does not CHANGE", so it must hold both when the two
     # series are independent throughout and when they are dependent throughout.
-    # The procedure is conservative in both cases (≈ 3% at a nominal 5%), so the
+    # The rejection rate is slightly below the nominal 5% in both cases, so the
     # binding assertion is the upper one. The power testset below is what rules
     # out the degenerate alternative of a test that simply never rejects.
     size_indep = rejection_rate(

@@ -81,6 +81,7 @@ end
     @test_throws ArgumentError test_op(x; chart_choice=chart)
     @test_throws ArgumentError crit_val_op(98; chart_choice=chart)
     @test_throws ArgumentError test_op_bp(x, 2; chart_choice=chart)
+    @test_throws ArgumentError arl_op_ic(ContinuousDGPIC(Normal(0, 1)), 0.1, 1.0, 20; chart_choice=chart)
     @test_throws ArgumentError stat_sop(img, 1, 1; chart_choice=chart)
     @test_throws ArgumentError test_sop(img, 1, 1; chart_choice=chart)
   end

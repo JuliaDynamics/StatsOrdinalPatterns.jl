@@ -37,6 +37,8 @@ website:
         menu:
           - text: "Ordinal patterns (time series)"
             href: page_files/op.qmd
+          - text: "Comparing two time series"
+            href: page_files/op_twosample.qmd
           - text: "Generalized ordinal patterns (time series with ties)"
             href: page_files/gop_tutorials.qmd
           - text: "Spatial ordinal patterns (images and grids)"
@@ -47,10 +49,16 @@ website:
       - text: "Replications"
         menu:
           - text: "Ordinal patterns"
+          - text: "Schnurr (2014)"
+            href: page_files/op_replication_schnurr_2014.qmd
+          - text: "Schnurr and Dehling (2017)"
+            href: page_files/op_replication_schnurr_dehling_2017.qmd
           - text: "Weiß (2022)"
             href: page_files/op_replication_weiss_2022.qmd
           - text: "Weiß and Testik (2023)"
             href: page_files/op_replication_weiss_testik_2023.qmd
+          - text: "Rey et al. (2024)"
+            href: page_files/op_replication_rey_2024.qmd
           - text: "Adämmer and Weiß (2027)"
             href: page_files/op_replication_adammer_weiss_2026.qmd
           - text: "---"
@@ -130,6 +138,11 @@ website:
             - reference/arl_op_oc.qmd
             - reference/cl_op.qmd
             - reference/crit_val_op.qmd
+            - reference/stat_op_dependence.qmd
+            - reference/test_op_changepoint.qmd
+            - reference/test_op_twosample.qmd
+            - reference/test_op_twosample_bootstrap.qmd
+            - reference/confint_op.qmd
         - section: "Functions for generalized ordinal patterns"
           contents:
             - reference/arl_gop_ic.qmd
@@ -182,14 +195,21 @@ website:
       contents:
         - page_files/op.qmd
         - page_files/op_tutorial.qmd
+        - page_files/op_twosample.qmd
         - page_files/op_sequential.qmd
         - page_files/plotting.qmd
         - section: "Replications"
           contents:
+            - text: "Schnurr (2014)"
+              href: page_files/op_replication_schnurr_2014.qmd
+            - text: "Schnurr and Dehling (2017)"
+              href: page_files/op_replication_schnurr_dehling_2017.qmd
             - text: "Weiß (2022)"
               href: page_files/op_replication_weiss_2022.qmd
             - text: "Weiß and Testik (2023)"
               href: page_files/op_replication_weiss_testik_2023.qmd
+            - text: "Rey et al. (2024)"
+              href: page_files/op_replication_rey_2024.qmd
             - text: "Adämmer and Weiß (2027)"
               href: page_files/op_replication_adammer_weiss_2026.qmd
         #- page_files/op_dependence.qmd

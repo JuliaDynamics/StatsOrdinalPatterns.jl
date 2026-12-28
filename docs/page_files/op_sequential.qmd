@@ -62,8 +62,9 @@ dependence is detected. See @weiss2023.
 
 ## Alarm rules
 
-The same seven statistics as in the classical tests are available; the alarm rule follows
-the direction of the statistic. [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) and
+The same seven statistics as in the classical tests are available. The alarm rule follows
+the direction of the statistic. [`Renyi(q)` and `Tsallis(q)`](op_tutorial.qmd#sec-renyi-tsallis)
+work as well and signal below the limit, like the other entropies. [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) and
 [`UpDownScaling()`](../reference/UpDownScaling.qmd) require `m = 3`, and [`Persistence()`](../reference/Persistence.qmd) requires
 `m ≥ 3` (see [Pattern length](op_tutorial.qmd#sec-pattern-length)).
 
@@ -83,7 +84,7 @@ the direction of the statistic. [`RotationalAsymmetry()`](../reference/Rotationa
 
 :::
 
-[`cl_op`](../reference/cl_op.qmd) handles the direction internally: for the two entropy charts the ARL *decreases*
+[`cl_op`](../reference/cl_op.qmd) handles the direction internally: for the entropy charts the ARL *decreases*
 in `cl`, for all others it increases.
 
 ## Setup

@@ -256,6 +256,7 @@ end
     OPTestResultBoot(Shannon(base=exp(1)), fake_test...),
     OPTestResultBoot(DistanceToWhiteNoise(), fake_test...),
     OPBPTestResultBoot(Persistence(), fake_test...),
+    OPTwoSampleTestResultBoot(Shannon(), fake_test..., 0.0, 0.0, false),
     SOPTestResultBoot(TauTilde(), fake_test...),
     SOPBPTestResultBoot(TauTilde(), fake_test...),
     ACFTestResultBoot(fake_test...),

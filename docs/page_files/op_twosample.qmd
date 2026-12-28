@@ -1,0 +1,212 @@
+---
+engine: julia
+julia:
+  exeflags: ["--project=../."]
+---
+
+# Comparing two time series
+
+This page shows how to compare two time series with ordinal patterns, and how to compute a confidence
+interval for the statistic of one series. Which function you need depends on your question.
+
+| Question | Function | The two series |
+|:---------|:---------|:---------------|
+| Do the two series move together? | [`stat_op_dependence`](../reference/stat_op_dependence.qmd) | observed at the same times |
+| Did this dependence change over time? | [`test_op_changepoint`](../reference/test_op_changepoint.qmd) | observed at the same times |
+| Does a statistic, such as the entropy, have the same value in both series? | [`test_op_twosample`](../reference/test_op_twosample.qmd), [`test_op_twosample_bootstrap`](../reference/test_op_twosample_bootstrap.qmd) | independent of each other |
+| How precise is the statistic of one series? | [`confint_op`](../reference/confint_op.qmd) | only one series |
+
+: {tbl-colwidths="[38,38,24]"}
+
+None of these functions tests whether a single series is white noise. Use [`test_op`](../reference/test_op.qmd)
+for that, see the [tutorial](op_tutorial.qmd).
+
+## Libraries
+
+```{julia}
+#| output: false
+#| message: false
+using StatsOrdinalPatterns, Random, DataFrames
+```
+
+## Do two series move together?
+
+Ordinal pattern dependence was introduced by @schnurr2014 and @schnurr2017. It compares how often both
+series show the same pattern at the same time with the frequency expected for independent series. The
+result lies between -1 and 1. Positive values mean that the series tend to move in the same
+direction, negative values that they move in opposite directions.
+
+```{julia}
+Random.seed!(1)
+x = cumsum(randn(1_000))
+noise = cumsum(randn(1_000))
+same_direction = x .+ 0.5 .* noise
+opposite_direction = -x .+ 0.5 .* noise
+
+(same=stat_op_dependence(x, same_direction)[1],
+ opposite=stat_op_dependence(x, opposite_direction)[1],
+ independent=stat_op_dependence(x, noise)[1])
+```
+
+## Did the dependence change?
+
+The test of @schnurr2017 has the null hypothesis that the dependence does not change over
+time. In this example, the second series follows the first one only until time 500.
+
+```{julia}
+y = vcat(same_direction[1:500], same_direction[500] .+ cumsum(randn(500)))
+test_op_changepoint(x, y)
+```
+
+The field `changepoint` estimates the time of the change. By default, similar patterns also count, with a
+smaller weight. With `weight=false`, only equal patterns count.
+
+If the series contain ties, note that the two functions treat them differently.
+[`stat_op_dependence`](../reference/stat_op_dependence.qmd) breaks ties by position, whereas
+[`test_op_changepoint`](../reference/test_op_changepoint.qmd) gives equal values the same rank, so a tie in only one of the
+series never counts as an equal pattern.
+
+## Do two series have the same entropy?
+
+@rey2024 proposed a test for two independent series, for example the heart rates of two
+patients. The null hypothesis is that the processes behind the two series have the same entropy. The test
+statistic is the difference of the two estimates divided by its standard error,
+
+$$
+W = \frac{\hat{H}_x - \hat{H}_y}{\sqrt{\hat\sigma_x^2 / n_x + \hat\sigma_y^2 / n_y}},
+$$
+
+and is compared with the standard normal distribution. The standard error measures how much an estimate
+would vary if we observed a new series from the same process. Neighboring patterns share
+observations, and the variances $\hat\sigma^2$ take this into account.
+
+```{julia}
+function ar1(n, φ; burnin=100)
+    z = zeros(n + burnin)
+    for t in 2:n+burnin
+        z[t] = φ * z[t-1] + randn()
+    end
+    return z[burnin+1:end]
+end
+
+Random.seed!(2)
+x, y = ar1(1_000, 0.9), ar1(1_500, 0.3)
+test_op_twosample(x, y; chart_choice=Shannon(base=6))
+```
+
+The two series can have different lengths. `Shannon(base=factorial(m))` scales the entropy to values between 0
+and 1. The scale does not change the test decision.
+
+### Which statistic?
+
+The argument `chart_choice` selects the statistic. @rey2024 derived the test for the Shannon, the Rényi, and the Tsallis
+entropy. The other statistics are an extension of this package.
+
+```{julia}
+statistics = ("Shannon" => Shannon(), "Rényi, order 2" => Renyi(2), "Tsallis, order 1/2" => Tsallis(0.5),
+    "Shannon extropy" => ShannonExtropy(), "Distance to white noise" => DistanceToWhiteNoise(),
+    "Up-down balance" => UpDownBalance(), "Persistence" => Persistence(),
+    "Rotational asymmetry" => RotationalAsymmetry(), "Up-down scaling" => UpDownScaling())
+
+results = [name => test_op_twosample(x, y; chart_choice) for (name, chart_choice) in statistics]
+DataFrame(statistic=first.(results),
+    W=[round(r.stat; digits=2) for (_, r) in results],
+    p_value=[round(r.asymp_pval; sigdigits=2) for (_, r) in results],
+    reject=[r.asymp_reject for (_, r) in results])
+```
+
+Up-down balance, rotational asymmetry, and up-down scaling have the same value for both processes, because Gaussian AR(1) processes are symmetric and
+reversible. A rejection would be a false alarm. The table below shows how often the test rejected in simulations with
+two independent series of the same length, in percent, at the 5% level.
+
+| First series | Second series | Length | Shannon | Persistence | Up-down balance |
+|:-------------|:--------------|-------:|--------:|------------:|----------------:|
+| Random walk | Random walk | 1,000 | 4.5 | 5.1 | 4.2 |
+| White noise | AR(1), 0.5 | 300 | 14.8 | 68.8 | 3.6 |
+| White noise | AR(1), 0.5 | 1,000 | 86.7 | 99.2 | 2.3 |
+| White noise | Skewed AR(1), 0.5 | 300 | 79.0 | 85.9 | 88.1 |
+| AR(1), 0.5 | Skewed AR(1), 0.5 | 300 | 37.2 | 9.2 | 82.3 |
+
+The skewed processes have exponential errors. Each row uses 2,000 pairs of series.
+
+* **[`Persistence()`](../reference/Persistence.qmd)** is the best choice for differences in the strength of linear dependence.
+* **[`UpDownBalance()`](../reference/UpDownBalance.qmd)** finds differences between the lengths of upward and downward movements.
+* **The entropies, the extropy, and [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd)** react to all kinds of differences, but they need longer series. Their
+  results are usually very similar.
+
+### What to keep in mind
+
+* **Not rejected does not mean equal.** Two different processes can have the same entropy.
+* **The two series must be independent of each other.** The test is not valid for two series that were recorded at the
+  same time and influence each other.
+* **Two series close to white noise** are almost never rejected with the entropies, the extropy, and
+  [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd), because the variance of these statistics is then zero. The field
+  `near_uniform` is `true` in this case. The four other statistics do not have this problem.
+* **Length.** Each series should have at least about $40 \cdot m!$ patterns, which is 240 for `m = 3` and 960 for `m = 4`. With
+  shorter series, `Tsallis(q)` with a small order rejects too often if `m` is 4 or larger.
+* **Long memory.** The test is not suitable for processes with a long memory. For fractional Brownian motion with
+  Hurst exponent 0.7, two series of the same process were rejected in about 8% to 14% of the cases.
+
+```{julia}
+Random.seed!(3)
+test_op_twosample(randn(1_000), randn(1_000); chart_choice=Shannon())
+```
+
+### Strong dependence: `max_lag` {#sec-max-lag}
+
+By default, the variance accounts for the dependence of patterns that share observations. These are the lags up to
+$(m-1)d$. Patterns further apart can also be dependent. For most processes in our simulations, the default worked well. For strongly dependent and skewed
+processes, it made the test too cautious. A larger `max_lag` repairs this, but it needs long series.
+
+| Skewed AR(1), 0.8 | `max_lag` | 2 (default) | 5 | 10 | 20 | 40 |
+|:--|:--|--:|--:|--:|--:|--:|
+| Shannon | Length 300 | 2.5 | 4.3 | 6.2 | 7.8 | 9.4 |
+| Shannon | Length 1,000 | 1.5 | 2.9 | 4.3 | 5.6 | 7.1 |
+| Up-down balance | Length 300 | 0.7 | 2.3 | 5.4 | 8.1 | 7.4 |
+| Up-down balance | Length 1,000 | 0.7 | 1.8 | 3.5 | 5.8 | 7.2 |
+
+The table shows the rejections in percent for two series of the same process. The target is 5%. Values of 10 to 20 are a good start for series
+with at least 1,000 observations.
+
+## Bootstrap version
+
+[`test_op_twosample_bootstrap`](../reference/test_op_twosample_bootstrap.qmd) tests the same null hypothesis without the asymptotic variance. It resamples blocks of
+consecutive patterns within each series. This version is an extension of this package and not part of @rey2024.
+
+```{julia}
+Random.seed!(4)
+test_op_twosample_bootstrap(x, y, 2_000; chart_choice=Shannon(base=6), block_size=20)
+```
+
+The block length `block_size` has no default, because a suitable value depends on the data. In our simulations, 10 to 20 worked well
+for series with 300 observations, and 20 to 40 for 1,000 observations. Longer blocks capture more dependence, but
+too long blocks cause false alarms. We recommend trying several values.
+
+## Confidence interval for one series
+
+[`confint_op`](../reference/confint_op.qmd) returns the estimate, its standard error, and an asymptotic confidence interval for one series.
+
+```{julia}
+confint_op(x; chart_choice=Shannon(base=6))
+```
+
+```{julia}
+confint_op(x; chart_choice=Persistence(), alpha=0.01)
+```
+
+In a simulation with random walks, the 95% interval for the Shannon entropy contained the true value in 95.0% of the cases for 100 observations and
+in 95.4% for 500 observations. For [`Persistence()`](../reference/Persistence.qmd), it was 92.7% and 94.6%.
+
+The interval is not reliable if the series is close to white noise. The field `near_uniform` then warns you, as in the
+two-sample test.
+
+## Replications
+
+The pages for [Schnurr (2014)](op_replication_schnurr_2014.qmd),
+[Schnurr and Dehling (2017)](op_replication_schnurr_dehling_2017.qmd), and [Rey et al. (2024)](op_replication_rey_2024.qmd)
+compare the results of this package with the published numbers.
+
+## References
+
+::: {#refs}
+:::

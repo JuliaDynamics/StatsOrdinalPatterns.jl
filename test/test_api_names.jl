@@ -7,7 +7,7 @@
 
 @testset "function names start with an operation and name the family" begin
   operations = ("arl", "bootstrap", "chart_stat", "cl", "compute_lookup_array", "compute_p_array",
-    "count", "crit_val", "monitor", "rl", "stat", "test")
+    "confint", "count", "crit_val", "monitor", "rl", "stat", "test")
   pattern = Regex("^($(join(operations, '|')))_(op|gop|sop|acf|sacf|kappa)(_[a-z]+)*\$")
   functions = filter(names(StatsOrdinalPatterns)) do name
     f = getfield(StatsOrdinalPatterns, name)

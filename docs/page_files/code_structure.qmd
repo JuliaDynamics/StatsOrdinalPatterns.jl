@@ -68,10 +68,12 @@ In the file names below, replace `*` with the family, for example `op_test_funct
 | **Out-of-control ARL**<br>`*_arl_oc_functions.jl` | [`arl_op_oc`](../reference/arl_op_oc.qmd) | [`arl_gop_oc`](../reference/arl_gop_oc.qmd) | [`arl_acf_oc`](../reference/arl_acf_oc.qmd) | [`arl_kappa_oc`](../reference/arl_kappa_oc.qmd) |
 | **Monitoring**<br>`src/other/control_chart.jl` | [`monitor_op`](../reference/monitor_op.qmd) | [`monitor_gop`](../reference/monitor_gop.qmd) | [`monitor_acf`](../reference/monitor_acf.qmd) | [`monitor_kappa`](../reference/monitor_kappa.qmd) |
 
-Three groups of functions exist for ordinal patterns only:
+Five groups of functions exist for ordinal patterns only:
 
 - `src/op/op_surrogate_functions.jl`: [`test_op_surrogate`](../reference/test_op_surrogate.qmd). The method itself is in the package extension.
 - `src/op/op_dependence.jl`: [`stat_op_dependence`](../reference/stat_op_dependence.qmd), [`test_op_changepoint`](../reference/test_op_changepoint.qmd), [`count_op`](../reference/count_op.qmd), and [`count_op_dependence`](../reference/count_op_dependence.qmd).
+- `src/op/op_twosample_functions.jl`: the test for two independent series [`test_op_twosample`](../reference/test_op_twosample.qmd) and the confidence interval [`confint_op`](../reference/confint_op.qmd). Both use the asymptotic variance of a statistic, from the covariance matrix of the pattern frequencies and the derivatives in `_op_gradient`.
+- `src/op/op_twosample_bootstrap_functions.jl`: the bootstrap version [`test_op_twosample_bootstrap`](../reference/test_op_twosample_bootstrap.qmd), which resamples blocks of patterns.
 - `src/op/op_help_functions.jl`: window length, alarm side, and noise for ties.
 
 ### Images and grids
@@ -111,14 +113,14 @@ A chart type is an empty struct that selects the statistic. You pass it as `char
 
 | Family | Evaluated by | Chart types |
 |:---|:---|:---|
-| OP | [`chart_stat_op`](../reference/chart_stat_op.qmd) | `Shannon`, `ShannonExtropy`, [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd), [`UpDownBalance`](../reference/UpDownBalance.qmd), [`Persistence`](../reference/Persistence.qmd), [`RotationalAsymmetry`](../reference/RotationalAsymmetry.qmd), [`UpDownScaling`](../reference/UpDownScaling.qmd) |
+| OP | [`chart_stat_op`](../reference/chart_stat_op.qmd) | `Shannon`, `ShannonExtropy`, `Renyi`, `Tsallis`, [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd), [`UpDownBalance`](../reference/UpDownBalance.qmd), [`Persistence`](../reference/Persistence.qmd), [`RotationalAsymmetry`](../reference/RotationalAsymmetry.qmd), [`UpDownScaling`](../reference/UpDownScaling.qmd) |
 | GOP | [`chart_stat_gop`](../reference/chart_stat_gop.qmd) | [`D_Chart`](../reference/D_Chart.qmd), [`Persistence`](../reference/Persistence.qmd) |
 | Kappa | [`chart_stat_kappa`](../reference/chart_stat_kappa.qmd) | [`KappaN1`](../reference/KappaN1.qmd), [`KappaN2`](../reference/KappaN2.qmd), [`KappaO1`](../reference/KappaO1.qmd), [`KappaO2`](../reference/KappaO2.qmd) |
 | SOP | [`chart_stat_sop`](../reference/chart_stat_sop.qmd) | [`TauHat`](../reference/TauHat.qmd), [`KappaHat`](../reference/KappaHat.qmd), [`TauTilde`](../reference/TauTilde.qmd), [`KappaTilde`](../reference/KappaTilde.qmd), `Shannon`, `ShannonExtropy`, [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd) |
 
 : {tbl-colwidths="[10,20,70]"}
 
-`Shannon` and `ShannonExtropy` come from ComplexityMeasures.jl. The GOP bootstrap test uses the distances [`L1Distance`](../reference/L1Distance.qmd), [`L2Distance`](../reference/L2Distance.qmd), and [`HellingerDistance`](../reference/HellingerDistance.qmd), which are defined in `src/gop/gop_bootstrap_functions.jl`. The refined classifications of spatial patterns, such as [`RotationType`](../reference/RotationType.qmd), are in `src/sop/sop_information_measures.jl`.
+`Shannon`, `ShannonExtropy`, `Renyi`, and `Tsallis` come from ComplexityMeasures.jl. The GOP bootstrap test uses the distances [`L1Distance`](../reference/L1Distance.qmd), [`L2Distance`](../reference/L2Distance.qmd), and [`HellingerDistance`](../reference/HellingerDistance.qmd), which are defined in `src/gop/gop_bootstrap_functions.jl`. The refined classifications of spatial patterns, such as [`RotationType`](../reference/RotationType.qmd), are in `src/sop/sop_information_measures.jl`.
 
 ### Data processes
 
@@ -168,6 +170,7 @@ The steps below add a new statistic for ordinal patterns. Every step makes furth
 | 3 | `src/op/op_test_functions.jl` | a method of `_crit_val_op`, which holds the formula of the critical value, and the new type in `_asymp_pval` | [`crit_val_op`](../reference/crit_val_op.qmd), [`test_op`](../reference/test_op.qmd) |
 | 4 | `src/op/op_stat_bp_functions.jl`<br>`src/op/op_test_bp_functions.jl` | the new type in `stat_op_bp`, `crit_val_op_bp`, and the p-value | [`stat_op_bp`](../reference/stat_op_bp.qmd), [`test_op_bp`](../reference/test_op_bp.qmd), [`test_op_bp_bootstrap`](../reference/test_op_bp_bootstrap.qmd) |
 | 5 | `src/other/complexitymeasures_api.jl` | the new type in `OrdinalChart` | `complexity` |
+| 6 | `src/op/op_twosample_functions.jl` | a method of `_op_gradient` with the derivatives of the statistic with respect to the pattern frequencies, and the new type in `_op_degenerate_at_uniform` if these derivatives are not all equal for white noise | [`test_op_twosample`](../reference/test_op_twosample.qmd), [`confint_op`](../reference/confint_op.qmd), [`test_op_twosample_bootstrap`](../reference/test_op_twosample_bootstrap.qmd) |
 
 Finally, export the struct in `src/StatsOrdinalPatterns.jl`.
 

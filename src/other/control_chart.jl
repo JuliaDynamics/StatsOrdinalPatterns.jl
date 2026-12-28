@@ -167,18 +167,19 @@ return a [`ControlChartResult`](@ref) with the chart statistics, the control lim
 the first alarm.
 
 The statistics are those of `stat_op(data, lam; ...)`, and the alarm rule is the one of
-the chart: the chart signals when the statistic falls below `cl` for `Shannon()` and
-`ShannonExtropy()`, exceeds `cl` for `DistanceToWhiteNoise()`, and exceeds `cl` in
+the chart: the chart signals when the statistic falls below `cl` for `Shannon()`,
+`ShannonExtropy()`, `Renyi(q)`, and `Tsallis(q)`, exceeds `cl` for `DistanceToWhiteNoise()`, and exceeds `cl` in
 absolute value for the four statistics of Bandt (2019).
 
 - `data`: the time series.
 - `lam::Float64`: EWMA smoothing parameter.
 - `cl::Float64`: control limit, typically obtained from [`cl_op`](@ref).
-- `chart_choice`: one of `Shannon()`, `ShannonExtropy()`, `DistanceToWhiteNoise()`,
-  `UpDownBalance()`, `Persistence()`, `RotationalAsymmetry()`, `UpDownScaling()`.
-  For `Shannon` and `ShannonExtropy`, the statistic is in the logarithm base of the
-  chart, which must be larger than 1. Both default to base 2 in ComplexityMeasures.jl;
-  use `Shannon(base=exp(1))` for the natural logarithm used in the papers. The control
+- `chart_choice`: one of `Shannon()`, `ShannonExtropy()`, `Renyi(q)`, `Tsallis(q)`,
+  `DistanceToWhiteNoise()`, `UpDownBalance()`, `Persistence()`, `RotationalAsymmetry()`,
+  `UpDownScaling()`.
+  For `Shannon`, `ShannonExtropy`, and `Renyi`, the statistic is in the logarithm base of
+  the chart, which must be larger than 1. They default to base 2 in ComplexityMeasures.jl.
+  Use `Shannon(base=exp(1))` for the natural logarithm used in the papers. The control
   limit `cl` must be given in the same base. A limit above the largest possible entropy
   gives a warning, because every statistic would be an alarm.
 - `m::Int=3`: length of the ordinal patterns. `RotationalAsymmetry()` and `UpDownScaling()`
@@ -201,7 +202,7 @@ function monitor_op(data, lam, cl; chart_choice, m::Int=3, d::Int=1, add_noise::
     cl > max_stat && @warn "monitor_op: cl = $cl is larger than the largest possible value " *
                            "$(_fmt_sig(max_stat)) of $chart_choice for m = $m, so every " *
                            "statistic is an alarm. The limit was probably computed for " *
-                           "another logarithm base."
+                           "another logarithm base or another entropy."
   end
   return _control_chart(:op, chart_choice, lam, cl, stats, _op_window_length(m, d), tail)
 end

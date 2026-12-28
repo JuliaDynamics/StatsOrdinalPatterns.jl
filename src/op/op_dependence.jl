@@ -160,6 +160,8 @@ are the sequences of pattern indices of both series.
 - `tsy`: second time series, of the same length as `tsx`.
 - `m::Int=3`: length of the ordinal patterns (2, 3 or 4).
 - `d::Int=1`: time delay.
+
+Equal values in a window are ordered by position, so an earlier value counts as the smaller one.
 """
 function stat_op_dependence(tsx, tsy; m::Int=3, d=1)
 
@@ -201,10 +203,8 @@ function stat_op_dependence(tsx, tsy; m::Int=3, d=1)
 
 end
 
-# Kernel function that is used for the changepoint detection
-function kernel_change(x)
-  return maximum([0, 1 - abs(x)])
-end
+# Kernel function k(x) of Schnurr and Dehling (2017, p. 710), used for the changepoint detection
+kernel_change(x) = max(0.0, 1 - abs(x))
 
 # Weight function that is used for the changepoint detection
 # Based on https://github.com/cran/ordinalpattern/blob/17b24cfe203893c3ceb41e867de8021760fea1e4/R/Pattern.R#L175 
@@ -262,9 +262,15 @@ time. It does not say that the series are independent. The dependence itself is 
 - `alpha=0.05`: significance level.
 - `weight::Bool=true`: whether to weight the patterns by their distance. With `false`, only
   windows with equal patterns count.
-- `bn=log(length(tsx))`: bandwidth of the estimator of the long-run variance.
+- `bn=log(length(tsx))`: bandwidth of the estimator of the long-run variance. The
+  autocovariance at lag `l` has the weight `1 - l / bn` for `l < bn` and 0 otherwise.
 - `m::Int=3`: length of the ordinal patterns (2, 3 or 4).
 - `d::Int=1`: time delay.
+
+Equal values in a window get the same rank. A tie in only one of the two series therefore never
+counts as an equal pattern. [`stat_op_dependence`](@ref) breaks ties by position instead, so that
+an earlier value counts as the smaller one. The difference only matters for data with ties, for
+example rounded prices.
 
 ```julia
 tsx = rand(100)
@@ -314,10 +320,12 @@ function test_op_changepoint(tsx, tsy; alpha=0.05, weight=true, bn=log(length(ts
     obs = L1_vec .== 0
   end
 
-  # Calculation of long-run-variance
+  # Long-run variance, Equation (11) of Schnurr and Dehling (2017). The double sum there equals
+  # a sum of the autocovariances with the weights k(l / bn). The function `patternchange` of the
+  # R package ordinalpattern (version 0.2.9) computes these weights, but does not use them.
   n = length(obs)
   acfv = StatsBase.autocov(obs, 0:floor(Int, bn), demean=true)
-  sigma = acfv[1] + 2 * sum(acfv[2:floor(Int, bn)])
+  sigma = acfv[1] + 2 * sum(l -> kernel_change(l / bn) * acfv[l+1], 1:floor(Int, bn); init=0.0)
 
   # Calculation of Cusum statistic
   Tn = 1 / sqrt(n) * abs.(cumsum(obs .- mean(obs))) ./ sqrt(sigma)

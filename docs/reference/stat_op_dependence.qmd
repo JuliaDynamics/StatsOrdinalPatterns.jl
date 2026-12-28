@@ -19,6 +19,8 @@ Returns the tuple `(dependence, pattern_seq_tsx, pattern_seq_tsy)`, where `depen
   * `tsy`: second time series, of the same length as `tsx`.
   * `m::Int=3`: length of the ordinal patterns (2, 3 or 4).
   * `d::Int=1`: time delay.
+Equal values in a window are ordered by position, so an earlier value counts as the smaller one.
+ 
 
 
 :::

@@ -23,13 +23,15 @@ const REF_LINK = r"\[`([^`]+)`\]\(@ref\)"
 
 # Many docstrings also mention exported names as plain code, e.g. `Persistence()` in a
 # list of chart choices. These get linked as well, except on the page of the name
-# itself. `Shannon` and `ShannonExtropy` come from ComplexityMeasures.jl and link to
+# itself. The four entropies below come from ComplexityMeasures.jl and link to
 # its documentation. Code blocks and headings are left untouched, and so are code spans
 # that already are links.
 const CM_DOCS = "https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/"
 const EXTERNAL = Dict(
   "Shannon" => CM_DOCS * "#ComplexityMeasures.Shannon",
   "ShannonExtropy" => CM_DOCS * "#ComplexityMeasures.ShannonExtropy",
+  "Renyi" => CM_DOCS * "#ComplexityMeasures.Renyi",
+  "Tsallis" => CM_DOCS * "#ComplexityMeasures.Tsallis",
 )
 const EXPORTED = Set(string.(names(StatsOrdinalPatterns)))
 const CODE_SPAN = r"(?<!\[)`([A-Za-z_][A-Za-z0-9_!]*)(\([^`]*\))?`(?!\]\()"

@@ -100,6 +100,13 @@ function _check_pattern_length(chart_choice, m)
   return nothing
 end
 
+# Check the pattern length and the parameters of a chart, such as the logarithm base, by
+# computing its statistic once. The simulations call this before they start their tasks.
+function _check_op_chart(chart_choice, m)
+  chart_stat_op(fill(1 / factorial(m), factorial(m)), chart_choice)
+  return nothing
+end
+
 # Pattern length m of a vector with the frequencies of all m! patterns
 function _pattern_length(p_vec)
   m, m_fact = 1, 1
@@ -121,8 +128,9 @@ given chart choice.
 
 - `p_vec`: vector of (relative) ordinal-pattern frequencies of length `m!`, ordered by
   their Lehmer index (see [`perm_to_lehm_idx`](@ref)).
-- `chart_choice`: one of `Shannon()`, `ShannonExtropy()`, `DistanceToWhiteNoise()`,
-  `UpDownBalance()`, `Persistence()`, `RotationalAsymmetry()`, `UpDownScaling()`.
+- `chart_choice`: one of `Shannon()`, `ShannonExtropy()`, `Renyi(q)`, `Tsallis(q)`,
+  `DistanceToWhiteNoise()`, `UpDownBalance()`, `Persistence()`, `RotationalAsymmetry()`,
+  `UpDownScaling()`.
 
 Returns the value of the chart statistic. The Shannon and Shannon-extropy statistics
 follow Equation (3) in Weiß and Testik (2023); the β-, τ-, γ- and δ-statistics follow
@@ -133,12 +141,24 @@ The Shannon and Shannon-extropy statistics are computed in the logarithm base of
 default to base 2 in ComplexityMeasures.jl; use `Shannon(base=exp(1))` for the natural
 logarithm used in the papers. See the section on the logarithm base in the docs.
 
+The Rényi and the Tsallis entropy of order `q` generalize the Shannon entropy:
+
+``H^{R}_q = \\frac{1}{1-q} \\log \\sum_i \\hat{p}_i^q, \\qquad
+H^{T}_q = \\frac{k}{q-1} \\Big(1 - \\sum_i \\hat{p}_i^q\\Big)``
+
+The types are those of ComplexityMeasures.jl. An order `q < 1` gives rare patterns more
+weight than the Shannon entropy, and an order `q > 1` gives them less weight. The order must
+be positive and finite. `Renyi(q, base)` uses base 2 by default, and the base must be larger
+than 1. `Tsallis(q; k)` has no logarithm and therefore no base, and the factor `k`, by default
+1, must be positive. As in ComplexityMeasures.jl, both return the Shannon entropy in the base
+of the chart for `q = 1`, for `Tsallis` without the factor `k`.
+
 The statistics support the following pattern lengths. Other lengths raise an
 `ArgumentError`.
 
 | Chart choice | Pattern length |
 |:-------------|:---------------|
-| `Shannon()`, `ShannonExtropy()`, `DistanceToWhiteNoise()` | any `m` |
+| `Shannon()`, `ShannonExtropy()`, `Renyi(q)`, `Tsallis(q)`, `DistanceToWhiteNoise()` | any `m` |
 | `UpDownBalance()` | `m ≥ 2` |
 | `Persistence()` | `m ≥ 3` |
 | `RotationalAsymmetry()`, `UpDownScaling()` | `m = 3` only |
@@ -160,24 +180,68 @@ function chart_stat_op(p_vec, chart_choice::ShannonExtropy)
   return value / log_base(chart_choice)
 end
 
+# Rényi entropy of order q. The largest frequency is taken out of the sum, because all p^q
+# are rounded to zero for a large order q, and the entropy would be infinite.
+function chart_stat_op(p_vec, chart_choice::Renyi)
+  _check_entropy_parameters(chart_choice)
+  q = chart_choice.q
+  q ≈ 1 && return chart_stat_op(p_vec, Shannon(base=chart_choice.base))
+  p_max = maximum(p_vec)
+  value = 0.0
+  for i in axes(p_vec, 1)
+    p_vec[i] > 0 && (value += (p_vec[i] / p_max)^q)
+  end
+  return (log(value) + q * log(p_max)) / (1 - q) / log_base(chart_choice)
+end
+
+# Tsallis entropy of order q
+function chart_stat_op(p_vec, chart_choice::Tsallis)
+  _check_entropy_parameters(chart_choice)
+  (; q, k) = chart_choice
+  q ≈ 1 && return chart_stat_op(p_vec, Shannon(base=chart_choice.base))
+  value = 0.0
+  for i in axes(p_vec, 1)
+    p_vec[i] > 0 && (value += p_vec[i]^q)
+  end
+  return k * (1 - value) / (q - 1)
+end
+
+# The order q = 0 only counts the patterns that occur, and q = Inf only uses the largest
+# frequency. Both are not differentiable and are left out. A negative factor k would flip the
+# sign of the entropy and thereby the direction of the lower sided tests.
+function _check_entropy_parameters(chart_choice::Union{Renyi,Tsallis})
+  q = chart_choice.q
+  isfinite(q) && q > 0 || throw(ArgumentError(
+    "the order q of $(chart_choice) must be positive and finite, got q = $q."
+  ))
+  chart_choice isa Tsallis && !(isfinite(chart_choice.k) && chart_choice.k > 0) && throw(
+    ArgumentError("the factor k of $(chart_choice) must be positive and finite, " *
+                  "got k = $(chart_choice.k).")
+  )
+  return nothing
+end
+
 # Natural logarithm of the logarithm base of an entropy chart.
 #
 # The asymptotic theory of all tests is derived for the natural logarithm. An entropy in
 # base b equals the entropy under the natural logarithm divided by log(b), so the
 # statistics are computed with the natural logarithm and divided by `log_base` at the end,
-# and theoretical quantities are converted the same way. Every Shannon or ShannonExtropy
+# and theoretical quantities are converted the same way. Every Shannon, ShannonExtropy, or Renyi
 # computation passes through this function, which makes it the single place where the
 # base is validated. Bases in (0, 1) are rejected because log(b) < 0 flips the sign of the
 # entropy and thereby the direction of every lower sided test, without raising an error.
-function log_base(chart_choice::Union{Shannon,ShannonExtropy})
+function log_base(chart_choice::Union{Shannon,ShannonExtropy,Renyi})
   base = chart_choice.base
   base > 1 || throw(ArgumentError(
     "the logarithm base of $(chart_choice) must be larger than 1, got base = $base. " *
-    "Use for example $(nameof(typeof(chart_choice)))(base=exp(1)) for the natural " *
+    "Use for example $(_natural_log_example(chart_choice)) for the natural " *
     "logarithm."
   ))
   return log(base)
 end
+
+_natural_log_example(chart_choice) = "$(nameof(typeof(chart_choice)))(base=exp(1))"
+_natural_log_example(chart_choice::Renyi) = "Renyi($(chart_choice.q), exp(1))"
 
 # All other charts carry no logarithm base.
 log_base(_) = 1.0

@@ -34,7 +34,8 @@ The key functions in  `StatsOrdinalPatterns.jl` for testing time series regardin
             - [`UpDownScaling()`](../reference/UpDownScaling.qmd)
             -  [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd)
             - [`Shannon(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon)
-            -  [`ShannonExtropy(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy).
+            -  [`ShannonExtropy(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy)
+            - [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi), [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis), see [Rényi and Tsallis entropy](#sec-renyi-tsallis)
         - `m`: pattern length (window size). Not every statistic supports every length, see [Pattern length](#sec-pattern-length).
         - `d`: delay between observations within a window.
 
@@ -57,11 +58,32 @@ The key functions in  `StatsOrdinalPatterns.jl` for testing time series regardin
         - Returns an [`OPTestResultBoot`](../reference/OPTestResultBoot.qmd) struct with the observed statistic, bootstrap critical value, bootstrap p-value, and reject decision.
         - Handles the correct bootstrap direction (two-sided, upper-tail, lower-tail) automatically.
         - `alpha`: significance level. `block_size`: as in [`bootstrap_op()`](../reference/bootstrap_op.qmd).
-        - Works for all pattern lengths of the chosen statistic, see [Pattern length](#sec-pattern-length). It is the only inference option when `m > 3`.
+        - Works for all pattern lengths of the chosen statistic, see [Pattern length](#sec-pattern-length). It is the only test of a single series when `m > 3`.
+
+This page is about a single series. The page [Comparing two time series](op_twosample.qmd) covers the comparison of two series and confidence intervals.
 
 ## Available chart statistics
 
-Seven chart statistics are available. They differ in what they measure, the direction of the rejection region, and the limiting distribution under $H_0$.
+Seven chart statistics have an asymptotic test. They differ in what they measure, the direction of the rejection region, and the limiting distribution under $H_0$. Two further entropies are described in [Rényi and Tsallis entropy](#sec-renyi-tsallis).
+
+Each statistic answers a different question about the patterns:
+
+| Statistic | What it measures |
+|:----------|:-----------------|
+| [`Persistence()`](../reference/Persistence.qmd) | Are steady rises and falls more frequent than by chance? |
+| [`UpDownBalance()`](../reference/UpDownBalance.qmd) | Are steady rises more frequent than steady falls? |
+| [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) | Is the first value of a pattern the middle one more often than the last value? |
+| [`UpDownScaling()`](../reference/UpDownScaling.qmd) | Do non-monotone patterns end above their first value more often than below it? |
+| [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd) | How far are the frequencies from equal frequencies? |
+| `Shannon()` | How evenly are the patterns spread? |
+| `ShannonExtropy()` | How evenly are the patterns spread? It uses $1 - \hat{p}_i$ instead of $\hat{p}_i$. |
+| `Renyi(q)`, `Tsallis(q)` | How evenly are the patterns spread? The order `q` sets the weight of rare patterns. |
+
+: {tbl-colwidths="[32,68]"}
+
+The entropies, the extropy, and the distance to white noise do not show which patterns are too frequent. The first four statistics do.
+
+The next table shows how the tests use the statistics.
 
 ::: {style="font-size: 0.82em;"}
 
@@ -98,6 +120,7 @@ not support raises an error.
 | [`UpDownScaling()`](../reference/UpDownScaling.qmd) | $\hat{p}_2 + \hat{p}_3 - \hat{p}_4 - \hat{p}_5$ | $m = 3$ | $m = 3$ |
 | [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd), `Shannon()` | all $m!$ frequencies | any $m$ | $m = 2, 3$ |
 | `ShannonExtropy()` | all $m!$ frequencies | any $m$ | $m = 3$ |
+| `Renyi(q)`, `Tsallis(q)` | all $m!$ frequencies | any $m$ | none |
 
 : {tbl-colwidths="[34,32,17,17]"}
 
@@ -105,6 +128,31 @@ The patterns are numbered by their Lehmer index. For every `m`, the increasing p
 and the decreasing pattern has index $m!$. [`Persistence()`](../reference/Persistence.qmd) and [`UpDownBalance()`](../reference/UpDownBalance.qmd) only
 use these two patterns, so their definition carries over to every length. For `m = 3`, all four
 definitions are those of @bandt2019.
+
+### Rényi and Tsallis entropy {#sec-renyi-tsallis}
+
+[`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi) and [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis) generalize the Shannon entropy by an order $q > 0$:
+
+$$
+\hat{H}^{R}_q = \frac{1}{1-q} \log \sum_{i=1}^{m!} \hat{p}_i^{\,q}, \qquad
+\hat{H}^{T}_q = \frac{k}{q-1} \Big(1 - \sum_{i=1}^{m!} \hat{p}_i^{\,q}\Big).
+$$
+
+The order controls the weight of rare patterns. With $q < 1$, rare patterns count more than in the Shannon entropy. With $q > 1$, they count less. For $q = 1$, both are the Shannon entropy. Both types come from ComplexityMeasures.jl.
+
+Like the other entropies, they are largest if all patterns are equally likely, so the tests are **lower-tail**. No asymptotic test of a single series is available. Use the bootstrap test instead:
+
+```{julia}
+let x = cumsum(randn(Xoshiro(1), 300))
+    Random.seed!(1)
+    test_op_bootstrap(x, 1_000; chart_choice=Tsallis(0.5))
+end
+```
+
+- `Renyi(q)` uses base 2 by default. `Renyi(q, exp(1))` uses the natural logarithm, and `Renyi(q, factorial(m))` gives values between 0 and 1.
+- `Tsallis(q; k)` has no logarithm base. The factor `k` is 1 by default.
+- With the same order $q$, both entropies lead to the same test decision, because the Rényi entropy is an increasing function of the Tsallis entropy.
+- Different orders $q$ often lead to the same decision as well. For i.i.d. series with $n = 300$, the tests with $q = 0.5$, $q = 2$, and $q = 5$ agreed with the Shannon entropy in at least 98% of 500 simulated series. For an AR(1) process with coefficient 0.5 and $n = 100$, the agreement was 90% for $q = 5$.
 
 ## Logarithm base {#sec-log-base}
 
