@@ -13,13 +13,6 @@ execute:
 website:
   site-url: https://juliadynamics.github.io/StatsOrdinalPatterns.jl/
   repo-url: https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl
-  # Remove this note when the next version is released.
-  announcement:
-    icon: info-circle
-    dismissable: true
-    type: primary
-    position: below-navbar
-    content: "This website describes the development version. Some functions are new or have other names than in release 0.3.0, see [Installation](/page_files/installation.qmd)."
   page-navigation: true
   bread-crumbs: true
 

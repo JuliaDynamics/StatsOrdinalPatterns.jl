@@ -66,6 +66,25 @@ This page is about a single series. The page [Comparing two time series](op_twos
 
 Seven chart statistics have an asymptotic test. They differ in what they measure, the direction of the rejection region, and the limiting distribution under $H_0$. Two further entropies are described in [Rényi and Tsallis entropy](#sec-renyi-tsallis).
 
+Each statistic answers a different question about the patterns:
+
+| Statistic | What it measures |
+|:----------|:-----------------|
+| [`Persistence()`](../reference/Persistence.qmd) | Are steady rises and falls more frequent than by chance? |
+| [`UpDownBalance()`](../reference/UpDownBalance.qmd) | Are steady rises more frequent than steady falls? |
+| [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) | Is the first value of a pattern the middle one more often than the last value? |
+| [`UpDownScaling()`](../reference/UpDownScaling.qmd) | Do non-monotone patterns end above their first value more often than below it? |
+| [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd) | How far are the frequencies from equal frequencies? |
+| `Shannon()` | How evenly are the patterns spread? |
+| `ShannonExtropy()` | How evenly are the patterns spread? It uses $1 - \hat{p}_i$ instead of $\hat{p}_i$. |
+| `Renyi(q)`, `Tsallis(q)` | How evenly are the patterns spread? The order `q` sets the weight of rare patterns. |
+
+: {tbl-colwidths="[32,68]"}
+
+The entropies, the extropy, and the distance to white noise do not show which patterns are too frequent. The first four statistics do.
+
+The next table shows how the tests use the statistics.
+
 ::: {style="font-size: 0.82em;"}
 
 | Statistic | Constructor | Under $H_0$ | Reject $H_0$ when | Distribution |
