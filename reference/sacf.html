@@ -71,6 +71,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../reference/stat_sacf.html" rel="next">
+<link href="../reference/monitor_acf.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -114,7 +116,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -149,7 +151,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
- <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
+ <span class="dropdown-text">Generalized ordinal patterns (counts and ties)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/sop.html">
@@ -256,10 +258,1059 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/sacf.html">Spatial autocorrelation</a></li><li class="breadcrumb-item"><a href="../reference/sacf.html">sacf</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/api_reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">API overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/complexitymeasures_api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ComplexityMeasures.jl</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../page_files/code_structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Code structure</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Ordinal patterns</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_surrogate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_surrogate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/crit_val_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">crit_val_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/bootstrap_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bootstrap_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/count_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">count_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_op_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_op_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_bp_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_bp_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/crit_val_op_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">crit_val_op_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/bootstrap_op_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bootstrap_op_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_op_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_op_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_op_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_op_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_op</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Comparing two time series</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_op_dependence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_op_dependence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/count_op_dependence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">count_op_dependence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_changepoint.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_changepoint</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_twosample.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_twosample</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_op_twosample_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_op_twosample_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/confint_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">confint_op</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Generalized ordinal patterns</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_gop_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_gop_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/bootstrap_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bootstrap_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_gop_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_gop_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_gop_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_gop_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_gop</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Spatial ordinal patterns</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_sop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_sop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_sop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_sop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_sop_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_sop_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/crit_val_sop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">crit_val_sop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/bootstrap_sop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bootstrap_sop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_sop_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_sop_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_sop_bp_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_sop_bp_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/bootstrap_sop_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bootstrap_sop_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_sop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_sop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_sop_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_sop_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_sop_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_sop_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_sop_bp_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_sop_bp_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sop_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sop_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sop_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sop_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sop_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sop_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sop_bp_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sop_bp_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sop_bp_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sop_bp_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sop_bp_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sop_bp_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_sop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sop_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_sop_bp</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Autocorrelation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_acf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_acf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_acf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_acf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_acf_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_acf_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/crit_val_acf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">crit_val_acf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/bootstrap_acf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bootstrap_acf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_acf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_acf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_acf_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_acf_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_acf_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_acf_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_acf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_acf</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Spatial autocorrelation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/sacf.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">sacf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_sacf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_sacf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_sacf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_sacf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_sacf_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_sacf_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/crit_val_sacf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">crit_val_sacf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/bootstrap_sacf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bootstrap_sacf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_sacf_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_sacf_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_sacf_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_sacf_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/test_sacf_bp_bootstrap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">test_sacf_bp_bootstrap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/crit_val_sacf_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">crit_val_sacf_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/bootstrap_sacf_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bootstrap_sacf_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_sacf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_sacf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_sacf_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_sacf_bp</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sacf_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sacf_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sacf_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sacf_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sacf_bp_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sacf_bp_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_sacf_bp_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_sacf_bp_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sacf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_sacf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_sacf_bp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_sacf_bp</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Kappa statistics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/stat_kappa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">stat_kappa</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/cl_kappa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cl_kappa</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_kappa_ic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_kappa_ic</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/arl_kappa_oc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">arl_kappa_oc</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/monitor_kappa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">monitor_kappa</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Statistics (chart types)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/Persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Persistence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/UpDownBalance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UpDownBalance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/RotationalAsymmetry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RotationalAsymmetry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/UpDownScaling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UpDownScaling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/DistanceToWhiteNoise.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DistanceToWhiteNoise</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/D_Chart.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D_Chart</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/GOPDistance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GOPDistance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/L1Distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L1Distance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/L2Distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L2Distance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/HellingerDistance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">HellingerDistance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/TauHat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TauHat</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/KappaHat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">KappaHat</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/TauTilde.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TauTilde</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/KappaTilde.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">KappaTilde</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/KappaN1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">KappaN1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/KappaN2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">KappaN2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/KappaO1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">KappaO1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/KappaO2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">KappaO2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/chart_stat_op.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chart_stat_op</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/chart_stat_gop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chart_stat_gop</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/chart_stat_kappa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chart_stat_kappa</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/chart_stat_sop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">chart_stat_sop</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Classifications of spatial patterns</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SOPClassification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SOPClassification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OrdinaryType.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OrdinaryType</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/RefinedType.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RefinedType</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/RotationType.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RotationType</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/DirectionType.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DirectionType</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/DiagonalType.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DiagonalType</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Processes for time series</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/ContinuousDGPIC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ContinuousDGPIC</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/DiscreteDGPIC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DiscreteDGPIC</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/AR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/MA1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MA1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/MA2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MA2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/TEAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TEAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/AAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/QAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">QAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/INAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">INAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SINAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SINAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/TINAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TINAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/DAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/WDAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">WDAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/BAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BAR1</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Processes for images</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/ICSTS.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ICSTS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SAR1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SAR1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SAR11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SAR11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SAR22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SAR22</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SINAR11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SINAR11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SQMA11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SQMA11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SQMA22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SQMA22</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SQINMA11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SQINMA11</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/BSQMA11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BSQMA11</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/ControlChartResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ControlChartResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OPTestResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OPTestResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OPTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OPTestResultBoot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OPTestResultSurrogate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OPTestResultSurrogate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OPBPTestResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OPBPTestResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OPBPTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OPBPTestResultBoot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OPChangepointTestResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OPChangepointTestResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OPTwoSampleTestResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OPTwoSampleTestResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OPTwoSampleTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OPTwoSampleTestResultBoot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/OPConfintResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">OPConfintResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/GOPTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GOPTestResultBoot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SOPTestResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SOPTestResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SOPTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SOPTestResultBoot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SOPBPTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SOPBPTestResultBoot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/ACFTestResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ACFTestResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/ACFTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ACFTestResultBoot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SACFTestResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SACFTestResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SACFTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SACFTestResultBoot</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SACFBPTestResult.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SACFBPTestResult</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reference/SACFBPTestResultBoot.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SACFBPTestResultBoot</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
@@ -271,7 +1322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reference/sacf.html">Spatial autocorrelation</a></li><li class="breadcrumb-item"><a href="../reference/sacf.html">sacf</a></li></ol></nav></header>
 
 
 
@@ -781,6 +1832,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../reference/monitor_acf.html" class="pagination-link" aria-label="monitor_acf">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">monitor_acf</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../reference/stat_sacf.html" class="pagination-link" aria-label="stat_sacf">
+        <span class="nav-page-text">stat_sacf</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

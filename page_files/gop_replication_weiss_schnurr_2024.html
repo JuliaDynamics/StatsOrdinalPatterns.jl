@@ -201,7 +201,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
- <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
+ <span class="dropdown-text">Generalized ordinal patterns (counts and ties)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/sop.html">
@@ -328,7 +328,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/gop_tutorials.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Generalized Ordinal Patterns</span></a>
+ <span class="menu-text">Generalized ordinal patterns</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -363,16 +363,8 @@ window.Quarto = {
   <ul>
   <li><a href="#replication-weiß-and-schnurr-2024" id="toc-replication-weiß-and-schnurr-2024" class="nav-link active" data-scroll-target="#replication-weiß-and-schnurr-2024">Replication: Weiß and Schnurr (2024)</a>
   <ul class="collapse">
-  <li><a href="#libraries" id="toc-libraries" class="nav-link" data-scroll-target="#libraries">Libraries</a></li>
-  <li><a href="#statistics-of-the-paper-and-their-functions-in-the-package" id="toc-statistics-of-the-paper-and-their-functions-in-the-package" class="nav-link" data-scroll-target="#statistics-of-the-paper-and-their-functions-in-the-package">Statistics of the paper and their functions in the package</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
-  <li><a href="#a-single-test" id="toc-a-single-test" class="nav-link" data-scroll-target="#a-single-test">A single test</a></li>
-  <li><a href="#running-the-power-study" id="toc-running-the-power-study" class="nav-link" data-scroll-target="#running-the-power-study">Running the power study</a></li>
-  <li><a href="#table-a8-poisson-dar1-counts-mu-2" id="toc-table-a8-poisson-dar1-counts-mu-2" class="nav-link" data-scroll-target="#table-a8-poisson-dar1-counts-mu-2">Table A8: Poisson DAR(1) counts, <span class="math inline">\(\mu = 2\)</span></a>
-  <ul class="collapse">
-  <li><a href="#comparison-with-the-published-rates" id="toc-comparison-with-the-published-rates" class="nav-link" data-scroll-target="#comparison-with-the-published-rates">Comparison with the published rates</a></li>
-  </ul></li>
-  <li><a href="#reading-the-table" id="toc-reading-the-table" class="nav-link" data-scroll-target="#reading-the-table">Reading the table</a></li>
+  <li><a href="#table-a8-poisson-dar1-counts" id="toc-table-a8-poisson-dar1-counts" class="nav-link" data-scroll-target="#table-a8-poisson-dar1-counts">Table A8: Poisson DAR(1) counts</a></li>
+  <li><a href="#statistics-and-functions" id="toc-statistics-and-functions" class="nav-link" data-scroll-target="#statistics-and-functions">Statistics and functions</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></li>
   </ul>
@@ -386,23 +378,394 @@ window.Quarto = {
 
 <section id="replication-weiß-and-schnurr-2024" class="level1">
 <h1>Replication: Weiß and Schnurr (2024)</h1>
-<p>This page reproduces the <span class="math inline">\(\mu = 2\)</span> block of <strong>Table A8</strong> in <span class="citation" data-cites="weiss2024">Weiß and Schnurr (<a href="#ref-weiss2024" role="doc-biblioref">2024</a>)</span>. The table reports simulated rejection rates of the bootstrap tests based on generalized ordinal patterns (GOPs) at the 5 % level for a count process with many ties. Three competitors serve as benchmarks: the ACF test and two tests based on ordinary ordinal patterns, for which random noise breaks the ties.</p>
-<section id="libraries" class="level2">
-<h2 class="anchored" data-anchor-id="libraries">Libraries</h2>
+<p><span class="citation" data-cites="weiss2024">Weiß and Schnurr (<a href="#ref-weiss2024" role="doc-biblioref">2024</a>)</span> proposed tests for serial dependence based on generalized ordinal patterns (GOPs), which allow for ties. This page reproduces the block for <span class="math inline">\(\mu = 2\)</span> of <strong>Table A8</strong>. The table reports rejection rates at the 5% level for count data with many ties.</p>
+<section id="table-a8-poisson-dar1-counts" class="level2">
+<h2 class="anchored" data-anchor-id="table-a8-poisson-dar1-counts">Table A8: Poisson DAR(1) counts</h2>
+<p>The data follow the process</p>
+<p><span class="math display">\[
+X_t = D_t X_{t-1} + (1 - D_t)\, \epsilon_t, \qquad
+D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(2).
+\]</span></p>
+<p>With probability <span class="math inline">\(\alpha\)</span>, the process repeats its last value, so it produces long runs of equal counts. Three benchmarks are included, the ACF test and two tests based on ordinary patterns, for which random noise breaks the ties. As in the paper, each rate is based on 10,000 simulated series, and the critical values of the GOP tests come from the warp-speed bootstrap. This method resamples every simulated series only once and pools the results.</p>
 <div id="2" class="cell" data-message="false" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">Random</span>, <span class="bu">Statistics</span>, <span class="bu">Printf</span>, <span class="bu">DataFrames</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="bu">StatsOrdinalPatterns</span>: init_dgp_op!</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Simulation and published rates</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">Random</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="bu">StatsOrdinalPatterns</span>: init_dgp_op!</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">include</span>(<span class="st">"_replication.jl"</span>)   <span class="co"># tables</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>gop_tests <span class="op">=</span> [(dist, grouped) for grouped <span class="kw">in</span> (<span class="cn">false</span>, <span class="cn">true</span>) for dist <span class="kw">in</span> (<span class="fu">L1Distance</span>(), <span class="fu">L2Distance</span>(), <span class="fu">HellingerDistance</span>())]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>extropy, persistence <span class="op">=</span> <span class="fu">ShannonExtropy</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>)), <span class="fu">Persistence</span>()</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># statistics of n series: observed and resampled GOP statistics, rejections of the benchmarks</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">simulate</span>(T, α, n)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    dgp <span class="op">=</span> <span class="fu">DAR1</span>(α, <span class="fu">Poisson</span>(<span class="fl">2</span>), <span class="cn">false</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    crit_acf <span class="op">=</span> <span class="fu">crit_val_acf</span>(T)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    crit_extropy, crit_persistence <span class="op">=</span> (<span class="fu">crit_val_op</span>(T <span class="op">-</span> <span class="fl">2</span>; chart_choice) <span class="cf">for</span> chart_choice <span class="kw">in</span> (extropy, persistence))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    stats, boot, benchmarks <span class="op">=</span> <span class="fu">zeros</span>(n, <span class="fl">6</span>), <span class="fu">zeros</span>(n, <span class="fl">6</span>), <span class="fu">zeros</span>(n, <span class="fl">3</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="fu">zeros</span>(T)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span>n</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        <span class="fu">init_dgp_op!</span>(dgp, x, dgp.dist, <span class="fl">1</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> (j, (chart_choice, grouped)) <span class="kw">in</span> <span class="fu">enumerate</span>(gop_tests)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>            res <span class="op">=</span> <span class="fu">test_gop_bootstrap</span>(x, <span class="fl">1</span>; chart_choice, grouped)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>            stats[i, j], boot[i, j] <span class="op">=</span> res.stat, res.boot_dist[<span class="fl">1</span>]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> <span class="fu">stat_op</span>(x <span class="op">.+</span> <span class="fu">rand</span>(T); chart_choice<span class="op">=</span>extropy)[<span class="fl">2</span>]      <span class="co"># uniform noise breaks the ties</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        benchmarks[i, <span class="op">:</span>] <span class="op">.=</span> (<span class="fu">abs</span>(<span class="fu">stat_acf</span>(x, <span class="fl">1</span>)) <span class="op">&gt;</span> crit_acf, <span class="fu">chart_stat_op</span>(p, extropy) <span class="op">&lt;</span> crit_extropy,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>            <span class="fu">abs</span>(<span class="fu">chart_stat_op</span>(p, persistence)) <span class="op">&gt;</span> crit_persistence)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> stats, boot, benchmarks</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">power</span>(T, α; reps<span class="op">=</span><span class="fl">10_000</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    parts <span class="op">=</span> <span class="fu">fetch</span>.([<span class="bu">Threads</span>.<span class="pp">@spawn</span> <span class="fu">simulate</span>(T, α, <span class="fl">100</span>) for _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span>(reps <span class="op">÷</span> <span class="fl">100</span>)])</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    stats, boot, benchmarks <span class="op">=</span> (<span class="fu">reduce</span>(vcat, <span class="fu">getindex</span>.(parts, k)) <span class="cf">for</span> k <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    gop <span class="op">=</span> [<span class="fu">mean</span>(stats[<span class="op">:</span>, j] <span class="op">.&gt;</span> <span class="fu">quantile</span>(boot[<span class="op">:</span>, j], <span class="fl">0.95</span>)) for j <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">6</span>]</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [gop; <span class="fu">vec</span>(<span class="fu">mean</span>(benchmarks; dims<span class="op">=</span><span class="fl">1</span>))]</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">2024</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>αs, Ts <span class="op">=</span> [<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>], [<span class="fl">100</span>, <span class="fl">250</span>, <span class="fl">500</span>, <span class="fl">1000</span>]</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>rates <span class="op">=</span> <span class="fu">stack</span>([<span class="fu">power</span>(T, α) for α <span class="kw">in</span> αs for T <span class="kw">in</span> Ts]; dims<span class="op">=</span><span class="fl">1</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>paper <span class="op">=</span> [</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.923</span> <span class="fl">0.932</span> <span class="fl">0.901</span> <span class="fl">0.415</span> <span class="fl">0.412</span> <span class="fl">0.370</span> <span class="fl">0.621</span> <span class="fl">0.125</span> <span class="fl">0.256</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.777</span> <span class="fl">0.781</span> <span class="fl">0.745</span> <span class="fl">0.945</span> <span class="fl">0.235</span> <span class="fl">0.470</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.977</span> <span class="fl">0.975</span> <span class="fl">0.970</span> <span class="fl">0.999</span> <span class="fl">0.443</span> <span class="fl">0.731</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.786</span> <span class="fl">0.957</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.148</span> <span class="fl">0.148</span> <span class="fl">0.125</span> <span class="fl">0.988</span> <span class="fl">0.191</span> <span class="fl">0.384</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.255</span> <span class="fl">0.253</span> <span class="fl">0.220</span> <span class="fl">1.000</span> <span class="fl">0.410</span> <span class="fl">0.685</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.414</span> <span class="fl">0.408</span> <span class="fl">0.381</span> <span class="fl">1.000</span> <span class="fl">0.736</span> <span class="fl">0.929</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.664</span> <span class="fl">0.658</span> <span class="fl">0.631</span> <span class="fl">1.000</span> <span class="fl">0.970</span> <span class="fl">0.997</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.812</span> <span class="fl">0.808</span> <span class="fl">0.800</span> <span class="fl">1.000</span> <span class="fl">0.126</span> <span class="fl">0.254</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.985</span> <span class="fl">0.983</span> <span class="fl">0.982</span> <span class="fl">1.000</span> <span class="fl">0.235</span> <span class="fl">0.464</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.453</span> <span class="fl">0.724</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.789</span> <span class="fl">0.952</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
+<div id="4" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<table class="table table-sm results-table caption-top table-striped small">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">α</th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">d1</th>
+<th data-quarto-table-cell-role="th">d2</th>
+<th data-quarto-table-cell-role="th">dK</th>
+<th data-quarto-table-cell-role="th">d1, grouped</th>
+<th data-quarto-table-cell-role="th">d2, grouped</th>
+<th data-quarto-table-cell-role="th">dK, grouped</th>
+<th data-quarto-table-cell-role="th">ACF</th>
+<th data-quarto-table-cell-role="th">Hex</th>
+<th data-quarto-table-cell-role="th">τ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.25</td>
+<td>100</td>
+<td>0.920<br>
+<span class="paper-value">0.923</span></td>
+<td>0.936<br>
+<span class="paper-value">0.932</span></td>
+<td>0.900<br>
+<span class="paper-value">0.901</span></td>
+<td>0.395<br>
+<span class="paper-value">0.415</span></td>
+<td>0.404<br>
+<span class="paper-value">0.412</span></td>
+<td>0.360<br>
+<span class="paper-value">0.370</span></td>
+<td>0.615<br>
+<span class="paper-value">0.621</span></td>
+<td>0.120<br>
+<span class="paper-value">0.125</span></td>
+<td>0.259<br>
+<span class="paper-value">0.256</span></td>
+</tr>
+<tr class="even">
+<td>0.25</td>
+<td>250</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.794<br>
+<span class="paper-value">0.777</span></td>
+<td>0.783<br>
+<span class="paper-value">0.781</span></td>
+<td>0.744<br>
+<span class="paper-value">0.745</span></td>
+<td>0.948<br>
+<span class="paper-value">0.945</span></td>
+<td>0.239<br>
+<span class="paper-value">0.235</span></td>
+<td>0.478<br>
+<span class="paper-value">0.470</span></td>
+</tr>
+<tr class="odd">
+<td>0.25</td>
+<td>500</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.972<br>
+<span class="paper-value">0.977</span></td>
+<td>0.972<br>
+<span class="paper-value">0.975</span></td>
+<td>0.965<br>
+<span class="paper-value">0.970</span></td>
+<td>0.999<br>
+<span class="paper-value">0.999</span></td>
+<td>0.447<br>
+<span class="paper-value">0.443</span></td>
+<td>0.735<br>
+<span class="paper-value">0.731</span></td>
+</tr>
+<tr class="even">
+<td>0.25</td>
+<td>1000</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.791<br>
+<span class="paper-value">0.786</span></td>
+<td>0.955<br>
+<span class="paper-value">0.957</span></td>
+</tr>
+<tr class="odd">
+<td>0.5</td>
+<td>100</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.140<br>
+<span class="paper-value">0.148</span></td>
+<td>0.144<br>
+<span class="paper-value">0.148</span></td>
+<td>0.123<br>
+<span class="paper-value">0.125</span></td>
+<td>0.989<br>
+<span class="paper-value">0.988</span></td>
+<td>0.186<br>
+<span class="paper-value">0.191</span></td>
+<td>0.380<br>
+<span class="paper-value">0.384</span></td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td>250</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.266<br>
+<span class="paper-value">0.255</span></td>
+<td>0.269<br>
+<span class="paper-value">0.253</span></td>
+<td>0.242<br>
+<span class="paper-value">0.220</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.410<br>
+<span class="paper-value">0.410</span></td>
+<td>0.677<br>
+<span class="paper-value">0.685</span></td>
+</tr>
+<tr class="odd">
+<td>0.5</td>
+<td>500</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.426<br>
+<span class="paper-value">0.414</span></td>
+<td>0.425<br>
+<span class="paper-value">0.408</span></td>
+<td>0.395<br>
+<span class="paper-value">0.381</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.735<br>
+<span class="paper-value">0.736</span></td>
+<td>0.923<br>
+<span class="paper-value">0.929</span></td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td>1000</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.672<br>
+<span class="paper-value">0.664</span></td>
+<td>0.671<br>
+<span class="paper-value">0.658</span></td>
+<td>0.626<br>
+<span class="paper-value">0.631</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.969<br>
+<span class="paper-value">0.970</span></td>
+<td>0.997<br>
+<span class="paper-value">0.997</span></td>
+</tr>
+<tr class="odd">
+<td>0.75</td>
+<td>100</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.805<br>
+<span class="paper-value">0.812</span></td>
+<td>0.805<br>
+<span class="paper-value">0.808</span></td>
+<td>0.799<br>
+<span class="paper-value">0.800</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.126<br>
+<span class="paper-value">0.126</span></td>
+<td>0.248<br>
+<span class="paper-value">0.254</span></td>
+</tr>
+<tr class="even">
+<td>0.75</td>
+<td>250</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.986<br>
+<span class="paper-value">0.985</span></td>
+<td>0.984<br>
+<span class="paper-value">0.983</span></td>
+<td>0.983<br>
+<span class="paper-value">0.982</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.241<br>
+<span class="paper-value">0.235</span></td>
+<td>0.472<br>
+<span class="paper-value">0.464</span></td>
+</tr>
+<tr class="odd">
+<td>0.75</td>
+<td>500</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.455<br>
+<span class="paper-value">0.453</span></td>
+<td>0.724<br>
+<span class="paper-value">0.724</span></td>
+</tr>
+<tr class="even">
+<td>0.75</td>
+<td>1000</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>0.784<br>
+<span class="paper-value">0.789</span></td>
+<td>0.948<br>
+<span class="paper-value">0.952</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><span class="table-note">Rejection rates. Black: this package. Gray: paper.</span></p>
+<div id="6" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<p><strong>108 values compared.</strong> The mean absolute difference is 0.003, the largest is 0.022.</p>
+</div>
+</div>
+<p>The rates agree up to simulation error. The grouped GOP tests vary most, with a standard deviation of up to 0.008 in 20 repeated runs, because their critical value is simulated as well.</p>
+<ul>
+<li><strong>All 13 GOPs</strong> give the most powerful tests. They detect the constant pattern <span class="math inline">\((1, 1, 1)\)</span>, which is frequent in runs of equal counts.</li>
+<li><strong>Grouped GOPs</strong> combine the constant pattern with other patterns and lose this information. Their power is lowest for <span class="math inline">\(\alpha = 0.5\)</span>.</li>
+<li><strong>Ordinary patterns</strong> give much weaker tests, because the noise that breaks the ties also hides the runs.</li>
+</ul>
 </section>
-<section id="statistics-of-the-paper-and-their-functions-in-the-package" class="level2">
-<h2 class="anchored" data-anchor-id="statistics-of-the-paper-and-their-functions-in-the-package">Statistics of the paper and their functions in the package</h2>
-<p>The GOP statistics are distances between the observed pattern frequencies <span class="math inline">\(\hat{\mathbf{p}}\)</span> and the frequencies <span class="math inline">\(\mathbf{p}_0\)</span> expected under independence.</p>
+<section id="statistics-and-functions" class="level2">
+<h2 class="anchored" data-anchor-id="statistics-and-functions">Statistics and functions</h2>
+<p>The GOP statistics are distances between the observed pattern frequencies and the frequencies expected under independence. The columns “grouped” use three groups of patterns instead of all 13 patterns, which is <code>grouped=true</code>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Table A8 column</th>
+<th style="text-align: left;">Paper</th>
 <th style="text-align: left;">Function</th>
-<th style="text-align: left;">Choice of statistic</th>
+<th style="text-align: left;"><code>chart_choice</code></th>
 </tr>
 </thead>
 <tbody>
@@ -422,9 +785,9 @@ window.Quarto = {
 <td style="text-align: left;"><a href="../reference/HellingerDistance.html"><code>HellingerDistance()</code></a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">acf</td>
-<td style="text-align: left;"><a href="../reference/test_acf.html"><code>test_acf</code></a></td>
-<td style="text-align: left;">lag 1</td>
+<td style="text-align: left;">ACF</td>
+<td style="text-align: left;"><a href="../reference/test_acf.html"><code>test_acf</code></a> at lag 1</td>
+<td style="text-align: left;">none</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(H_{\text{ex}}\)</span></td>
@@ -438,572 +801,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>The paper applies the three distances to all 13 GOPs and to three groups of GOPs. The groups correspond to the keyword <code>grouped=true</code>. The paper calls <span class="math inline">\(d_K\)</span> the Kolmogorov distance and notes that it is also known as the squared Hellinger distance.</p>
-</section>
-<section id="setup" class="level2">
-<h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<p>The data come from the Poisson DAR(1) process, Equation (A2) of the paper,</p>
-<p><span class="math display">\[
-X_t = D_t X_{t-1} + (1 - D_t)\, \epsilon_t, \qquad
-D_t \sim \text{Bin}(1, \alpha), \quad \epsilon_t \sim \text{Poi}(\mu).
-\]</span></p>
-<p>With probability <span class="math inline">\(\alpha\)</span>, the process repeats its last value. It therefore produces long runs of equal counts. The package provides it as <a href="../reference/DAR1.html"><code>DAR1</code></a>.</p>
-<div id="4" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>μ <span class="op">=</span> <span class="fl">2</span>                               <span class="co"># mean of the counts</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>αs <span class="op">=</span> (<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>)              <span class="co"># dependence parameters of Table A8</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>Ts <span class="op">=</span> (<span class="fl">100</span>, <span class="fl">250</span>, <span class="fl">500</span>, <span class="fl">1000</span>)          <span class="co"># sample sizes of Table A8</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>level <span class="op">=</span> <span class="fl">0.05</span>                        <span class="co"># nominal significance level</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>reps <span class="op">=</span> <span class="fl">10_000</span>                       <span class="co"># Monte Carlo replications, as in the paper</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">sim_dar1!</span>(x, α)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    dgp <span class="op">=</span> <span class="fu">DAR1</span>(α, <span class="fu">Poisson</span>(μ), <span class="cn">false</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">init_dgp_op!</span>(dgp, x, dgp.dist, <span class="fl">1</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> (<span class="fu">L1Distance</span>(), <span class="fu">L2Distance</span>(), <span class="fu">HellingerDistance</span>())</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>gop_tests <span class="op">=</span> [(dist, grouped) for grouped <span class="kw">in</span> (<span class="cn">false</span>, <span class="cn">true</span>) for dist <span class="kw">in</span> distances]</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>op_tests <span class="op">=</span> (<span class="fu">ShannonExtropy</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>)), <span class="fu">Persistence</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="a-single-test" class="level2">
-<h2 class="anchored" data-anchor-id="a-single-test">A single test</h2>
-<div id="6" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">1</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="fu">sim_dar1!</span>(<span class="fu">zeros</span>(<span class="fl">250</span>), <span class="fl">0.5</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">test_gop_bootstrap</span>(x, <span class="fl">1000</span>; chart_choice<span class="op">=</span><span class="fu">L2Distance</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>GOPTestResultBoot
-  Chart:            L2Distance()
-  Patterns:         all 13
-  Statistic:        0.4011
-  ─────────────────────────────
-  Bootstrap  (n_boot = 1000)
-    Critical value: 0.0777
-    p-value:        &lt; 0.001
-    Reject H₀:      true</code></pre>
-</div>
-</div>
-<div id="8" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_gop_bootstrap</span>(x, <span class="fl">1000</span>; chart_choice<span class="op">=</span><span class="fu">L2Distance</span>(), grouped<span class="op">=</span><span class="cn">true</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>GOPTestResultBoot
-  Chart:            L2Distance()
-  Patterns:         3 groups
-  Statistic:        0.035
-  ─────────────────────────────
-  Bootstrap  (n_boot = 1000)
-    Critical value: 0.0766
-    p-value:        0.522
-    Reject H₀:      false</code></pre>
-</div>
-</div>
-</section>
-<section id="running-the-power-study" class="level2">
-<h2 class="anchored" data-anchor-id="running-the-power-study">Running the power study</h2>
-<p>A bootstrap test with 1,000 resampled series in each of the 10,000 replications would be slow. The paper uses the warp-speed method instead, and so does this page. Every replication draws only <strong>one</strong> resampled series. The resampled statistics of all replications together form the null distribution, and its 95 % quantile is the critical value for every replication. A call of <a href="../reference/test_gop_bootstrap.html"><code>test_gop_bootstrap</code></a> with <code>n_boot = 1</code> returns both numbers that are needed: the observed statistic <code>stat</code> and one resampled statistic in <code>boot_dist</code>.</p>
-<div id="10" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># simulate n replications: observed and resampled GOP statistics, rejections of the other tests</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">simulate</span>(T, α, n)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    crit_acf <span class="op">=</span> <span class="fu">crit_val_acf</span>(T; alpha<span class="op">=</span>level)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    crit_op <span class="op">=</span> [<span class="fu">crit_val_op</span>(T <span class="op">-</span> <span class="fl">2</span>; chart_choice<span class="op">=</span>cc, m<span class="op">=</span><span class="fl">3</span>, alpha<span class="op">=</span>level) for cc <span class="kw">in</span> op_tests]</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    stats, boot <span class="op">=</span> <span class="fu">zeros</span>(n, <span class="fl">6</span>), <span class="fu">zeros</span>(n, <span class="fl">6</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    hits <span class="op">=</span> <span class="fu">zeros</span>(<span class="dt">Int</span>, <span class="fl">3</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="fu">zeros</span>(T)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span>n</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">sim_dar1!</span>(x, α)</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> (j, (dist, grouped)) <span class="kw">in</span> <span class="fu">enumerate</span>(gop_tests)</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>            res <span class="op">=</span> <span class="fu">test_gop_bootstrap</span>(x, <span class="fl">1</span>; chart_choice<span class="op">=</span>dist, grouped<span class="op">=</span>grouped)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>            stats[i, j] <span class="op">=</span> res.stat</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>            boot[i, j] <span class="op">=</span> res.boot_dist[<span class="fl">1</span>]</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        hits[<span class="fl">1</span>] <span class="op">+=</span> <span class="fu">abs</span>(<span class="fu">stat_acf</span>(x, <span class="fl">1</span>)) <span class="op">&gt;</span> crit_acf</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        <span class="co"># uniform noise breaks the ties for the ordinary patterns</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        p̂ <span class="op">=</span> <span class="fu">stat_op</span>(x <span class="op">.+</span> <span class="fu">rand</span>(T); chart_choice<span class="op">=</span>op_tests[<span class="fl">1</span>])[<span class="fl">2</span>]</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        hits[<span class="fl">2</span>] <span class="op">+=</span> <span class="fu">chart_stat_op</span>(p̂, op_tests[<span class="fl">1</span>]) <span class="op">&lt;</span> crit_op[<span class="fl">1</span>]</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        hits[<span class="fl">3</span>] <span class="op">+=</span> <span class="fu">abs</span>(<span class="fu">chart_stat_op</span>(p̂, op_tests[<span class="fl">2</span>])) <span class="op">&gt;</span> crit_op[<span class="fl">2</span>]</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (; stats, boot, hits)</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">power</span>(T, α, reps)</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 100 replications per task, so the result does not depend on the number of threads</span></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    tasks <span class="op">=</span> [<span class="bu">Threads</span>.<span class="pp">@spawn</span> <span class="fu">simulate</span>(T, α, <span class="fl">100</span>) for _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span>(reps <span class="op">÷</span> <span class="fl">100</span>)]</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    parts <span class="op">=</span> <span class="fu">fetch</span>.(tasks)</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    stats <span class="op">=</span> <span class="fu">reduce</span>(vcat, [part.stats for part <span class="kw">in</span> parts])</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    boot <span class="op">=</span> <span class="fu">reduce</span>(vcat, [part.boot for part <span class="kw">in</span> parts])</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    gop <span class="op">=</span> [<span class="fu">mean</span>(stats[<span class="op">:</span>, j] <span class="op">.&gt;</span> <span class="fu">quantile</span>(boot[<span class="op">:</span>, j], <span class="fl">1</span> <span class="op">-</span> level)) for j <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">6</span>]</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [gop; <span class="fu">sum</span>(part.hits for part <span class="kw">in</span> parts) <span class="op">./</span> reps]</span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">2024</span>)</span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> <span class="fu">Dict</span>((α, T) <span class="op">=&gt;</span> <span class="fu">power</span>(T, α, reps) <span class="cf">for</span> α <span class="kw">in</span> αs <span class="cf">for</span> T <span class="kw">in</span> Ts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="table-a8-poisson-dar1-counts-mu-2" class="level2">
-<h2 class="anchored" data-anchor-id="table-a8-poisson-dar1-counts-mu-2">Table A8: Poisson DAR(1) counts, <span class="math inline">\(\mu = 2\)</span></h2>
-<p>The columns <code>d1</code>, <code>d2</code>, and <code>dK</code> use all 13 GOPs. The columns with the suffix <code>_grouped</code> use the three groups.</p>
-<div id="12" class="cell" data-execution_count="1">
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>12×11 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
-<thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">α</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">T</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">d1</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">d2</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">dK</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">d1_grouped</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">d2_grouped</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">dK_grouped</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">acf</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Hex</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">τ</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-</tr>
-</thead>
-<tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">0.92</td>
-<td style="text-align: right;">0.936</td>
-<td style="text-align: right;">0.9</td>
-<td style="text-align: right;">0.394</td>
-<td style="text-align: right;">0.404</td>
-<td style="text-align: right;">0.36</td>
-<td style="text-align: right;">0.615</td>
-<td style="text-align: right;">0.12</td>
-<td style="text-align: right;">0.259</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">250</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.794</td>
-<td style="text-align: right;">0.783</td>
-<td style="text-align: right;">0.744</td>
-<td style="text-align: right;">0.948</td>
-<td style="text-align: right;">0.239</td>
-<td style="text-align: right;">0.478</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.972</td>
-<td style="text-align: right;">0.972</td>
-<td style="text-align: right;">0.965</td>
-<td style="text-align: right;">0.999</td>
-<td style="text-align: right;">0.447</td>
-<td style="text-align: right;">0.735</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">1000</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.791</td>
-<td style="text-align: right;">0.955</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.14</td>
-<td style="text-align: right;">0.144</td>
-<td style="text-align: right;">0.123</td>
-<td style="text-align: right;">0.989</td>
-<td style="text-align: right;">0.186</td>
-<td style="text-align: right;">0.38</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">250</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.266</td>
-<td style="text-align: right;">0.269</td>
-<td style="text-align: right;">0.242</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">0.677</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.426</td>
-<td style="text-align: right;">0.425</td>
-<td style="text-align: right;">0.395</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.735</td>
-<td style="text-align: right;">0.923</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">1000</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.672</td>
-<td style="text-align: right;">0.671</td>
-<td style="text-align: right;">0.626</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.969</td>
-<td style="text-align: right;">0.997</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">9</td>
-<td style="text-align: right;">0.75</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.805</td>
-<td style="text-align: right;">0.805</td>
-<td style="text-align: right;">0.799</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.126</td>
-<td style="text-align: right;">0.248</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
-<td style="text-align: right;">0.75</td>
-<td style="text-align: right;">250</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.986</td>
-<td style="text-align: right;">0.984</td>
-<td style="text-align: right;">0.983</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.241</td>
-<td style="text-align: right;">0.472</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
-<td style="text-align: right;">0.75</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.455</td>
-<td style="text-align: right;">0.724</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
-<td style="text-align: right;">0.75</td>
-<td style="text-align: right;">1000</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">0.784</td>
-<td style="text-align: right;">0.948</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-<section id="comparison-with-the-published-rates" class="level3">
-<h3 class="anchored" data-anchor-id="comparison-with-the-published-rates">Comparison with the published rates</h3>
-<p>The table shows the replicated rate minus the published rate.</p>
-<div id="14" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>Published rates and computation of the differences</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># published values in the order of the columns above</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>published <span class="op">=</span> <span class="fu">Dict</span>(</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.25</span>, <span class="fl">100</span>) <span class="op">=&gt;</span> (<span class="fl">0.923</span>, <span class="fl">0.932</span>, <span class="fl">0.901</span>, <span class="fl">0.415</span>, <span class="fl">0.412</span>, <span class="fl">0.370</span>, <span class="fl">0.621</span>, <span class="fl">0.125</span>, <span class="fl">0.256</span>),</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.25</span>, <span class="fl">250</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.777</span>, <span class="fl">0.781</span>, <span class="fl">0.745</span>, <span class="fl">0.945</span>, <span class="fl">0.235</span>, <span class="fl">0.470</span>),</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.25</span>, <span class="fl">500</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.977</span>, <span class="fl">0.975</span>, <span class="fl">0.970</span>, <span class="fl">0.999</span>, <span class="fl">0.443</span>, <span class="fl">0.731</span>),</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.25</span>, <span class="fl">1000</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.786</span>, <span class="fl">0.957</span>),</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.5</span>, <span class="fl">100</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.148</span>, <span class="fl">0.148</span>, <span class="fl">0.125</span>, <span class="fl">0.988</span>, <span class="fl">0.191</span>, <span class="fl">0.384</span>),</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.5</span>, <span class="fl">250</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.255</span>, <span class="fl">0.253</span>, <span class="fl">0.220</span>, <span class="fl">1.000</span>, <span class="fl">0.410</span>, <span class="fl">0.685</span>),</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.5</span>, <span class="fl">500</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.414</span>, <span class="fl">0.408</span>, <span class="fl">0.381</span>, <span class="fl">1.000</span>, <span class="fl">0.736</span>, <span class="fl">0.929</span>),</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.5</span>, <span class="fl">1000</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.664</span>, <span class="fl">0.658</span>, <span class="fl">0.631</span>, <span class="fl">1.000</span>, <span class="fl">0.970</span>, <span class="fl">0.997</span>),</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.75</span>, <span class="fl">100</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.812</span>, <span class="fl">0.808</span>, <span class="fl">0.800</span>, <span class="fl">1.000</span>, <span class="fl">0.126</span>, <span class="fl">0.254</span>),</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.75</span>, <span class="fl">250</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.985</span>, <span class="fl">0.983</span>, <span class="fl">0.982</span>, <span class="fl">1.000</span>, <span class="fl">0.235</span>, <span class="fl">0.464</span>),</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.75</span>, <span class="fl">500</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.453</span>, <span class="fl">0.724</span>),</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">0.75</span>, <span class="fl">1000</span>) <span class="op">=&gt;</span> (<span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">1.000</span>, <span class="fl">0.789</span>, <span class="fl">0.952</span>),</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>deviation <span class="op">=</span> <span class="fu">Dict</span>(key <span class="op">=&gt;</span> res[key] <span class="op">.-</span> published[key] <span class="cf">for</span> key <span class="kw">in</span> <span class="fu">keys</span>(published))</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>cmp <span class="op">=</span> <span class="fu">DataFrame</span>(α<span class="op">=</span>tab.α, T<span class="op">=</span>tab.T)</span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j, name) <span class="kw">in</span> <span class="fu">enumerate</span>(names)</span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># adding 0.0 turns -0.0 into 0.0</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    cmp[!, name] <span class="op">=</span> [<span class="fu">round</span>(deviation[(α, T)][j], digits<span class="op">=</span><span class="fl">3</span>) <span class="op">+</span> <span class="fl">0.0</span> for α <span class="kw">in</span> αs for T <span class="kw">in</span> Ts]</span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>cmp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>12×11 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
-<thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">α</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">T</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">d1</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">d2</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">dK</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">d1_grouped</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">d2_grouped</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">dK_grouped</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">acf</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Hex</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">τ</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-</tr>
-</thead>
-<tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">-0.003</td>
-<td style="text-align: right;">0.004</td>
-<td style="text-align: right;">-0.001</td>
-<td style="text-align: right;">-0.02</td>
-<td style="text-align: right;">-0.008</td>
-<td style="text-align: right;">-0.01</td>
-<td style="text-align: right;">-0.006</td>
-<td style="text-align: right;">-0.005</td>
-<td style="text-align: right;">0.003</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">250</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.017</td>
-<td style="text-align: right;">0.002</td>
-<td style="text-align: right;">-0.001</td>
-<td style="text-align: right;">0.003</td>
-<td style="text-align: right;">0.004</td>
-<td style="text-align: right;">0.008</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.005</td>
-<td style="text-align: right;">-0.003</td>
-<td style="text-align: right;">-0.005</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.004</td>
-<td style="text-align: right;">0.004</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">1000</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.005</td>
-<td style="text-align: right;">-0.002</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.008</td>
-<td style="text-align: right;">-0.004</td>
-<td style="text-align: right;">-0.002</td>
-<td style="text-align: right;">0.001</td>
-<td style="text-align: right;">-0.005</td>
-<td style="text-align: right;">-0.004</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">250</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.011</td>
-<td style="text-align: right;">0.016</td>
-<td style="text-align: right;">0.022</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.008</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.012</td>
-<td style="text-align: right;">0.017</td>
-<td style="text-align: right;">0.014</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.001</td>
-<td style="text-align: right;">-0.006</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">1000</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.008</td>
-<td style="text-align: right;">0.013</td>
-<td style="text-align: right;">-0.005</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.001</td>
-<td style="text-align: right;">0.0</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">9</td>
-<td style="text-align: right;">0.75</td>
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.007</td>
-<td style="text-align: right;">-0.003</td>
-<td style="text-align: right;">-0.001</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.006</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
-<td style="text-align: right;">0.75</td>
-<td style="text-align: right;">250</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.001</td>
-<td style="text-align: right;">0.001</td>
-<td style="text-align: right;">0.001</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.006</td>
-<td style="text-align: right;">0.008</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
-<td style="text-align: right;">0.75</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.002</td>
-<td style="text-align: right;">0.0</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
-<td style="text-align: right;">0.75</td>
-<td style="text-align: right;">1000</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">0.0</td>
-<td style="text-align: right;">-0.005</td>
-<td style="text-align: right;">-0.004</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-<div id="16" class="cell" data-execution_count="1">
-<div class="cell-output cell-output-stdout">
-<pre><code>largest absolute deviation: 0.022
-mean absolute deviation:    0.003</code></pre>
-</div>
-</div>
-<p>The replicated rates agree with all 108 published values up to simulation error. A rejection rate from 10,000 replications has a standard error of at most 0.005. The grouped GOP tests vary more, with a standard deviation of up to 0.008 in 20 repeated runs, because their critical value is simulated as well. The published values contain errors of the same size.</p>
-</section>
-</section>
-<section id="reading-the-table" class="level2">
-<h2 class="anchored" data-anchor-id="reading-the-table">Reading the table</h2>
-<ul>
-<li>The tests with all 13 GOPs are the most powerful ones. For <span class="math inline">\(\alpha = 0.25\)</span> and <span class="math inline">\(T = 100\)</span>, they reject in more than 89 % of the replications, compared with about 62 % for the ACF test. They detect the constant pattern <span class="math inline">\((1, 1, 1)\)</span>, which is frequent in runs of equal counts.</li>
-<li>The grouped GOPs combine the constant pattern with other patterns and lose this information. Their power is lowest for the medium value <span class="math inline">\(\alpha = 0.5\)</span>.</li>
-<li>The tests based on ordinary patterns are much weaker than the tests with all 13 GOPs. The random noise that breaks the ties also hides the runs of equal counts.</li>
-</ul>
+<p>The paper calls <span class="math inline">\(d_K\)</span> the Kolmogorov distance and notes that it is also known as the squared Hellinger distance.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>

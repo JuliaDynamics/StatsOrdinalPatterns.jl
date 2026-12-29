@@ -149,7 +149,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="./page_files/gop_tutorials.html">
- <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
+ <span class="dropdown-text">Generalized ordinal patterns (counts and ties)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./page_files/sop.html">
@@ -271,7 +271,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sop-hero-inner">
 <div class="sop-hero-text">
 <p><span class="sop-tagline">Distribution-free tests for serial and spatial dependence, built on ordinal patterns.</span></p>
-<p><span class="sop-lede">Ordinal patterns replace the values of a data set by the rank order within small windows. The resulting frequencies say a great deal about the dependence structure while staying invariant under monotone transformations and robust to outliers. This package turns that idea into fast tests and control charts for time series, count data and spatial grids.</span></p>
+<p><span class="sop-lede">Ordinal patterns describe the rank order of neighboring values. Their frequencies reveal dependence, are robust to outliers, and do not require a distributional assumption. This package provides fast tests and control charts for time series, counts, and images.</span></p>
 <div class="sop-buttons">
 <p><a href="./page_files/op_tutorial.html" class="sop-btn sop-btn-primary" role="button">Get started</a> <a href="https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl" class="sop-btn sop-btn-secondary" role="button">View on GitHub</a></p>
 </div>
@@ -285,31 +285,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sop-section sop-section-alt">
 <div class="sop-container">
 <p><span class="sop-section-title">What the package covers</span></p>
-<p><span class="sop-section-sub">Three pattern families, each with descriptive statistics, hypothesis tests and sequential monitoring.</span></p>
+<p><span class="sop-section-sub">Three kinds of patterns, each with statistics, tests, and control charts.</span></p>
 <div class="sop-cards">
 <div class="sop-card sop-card-op">
-<p><a href="./page_files/op.html" class="sop-card-title">Ordinal Patterns</a></p>
-<p>Serial dependence in continuous time series. Nine chart statistics, asymptotic and bootstrap inference, the comparison of two series, and EWMA control charts.</p>
+<p><a href="./page_files/op.html" class="sop-card-title">Ordinal patterns</a></p>
+<p>Serial dependence in time series, the comparison of two series, and control charts.</p>
 </div>
 <div class="sop-card sop-card-gop">
-<p><a href="./page_files/gop_tutorials.html" class="sop-card-title">Generalized Ordinal Patterns</a></p>
-<p>Discrete and rounded data where ties occur. Cayley permutations keep the ties intact instead of breaking them artificially.</p>
+<p><a href="./page_files/gop_tutorials.html" class="sop-card-title">Generalized ordinal patterns</a></p>
+<p>Counts and rounded data with many equal values. The patterns keep the ties instead of breaking them.</p>
 </div>
 <div class="sop-card sop-card-sop">
-<p><a href="./page_files/sop.html" class="sop-card-title">Spatial Ordinal Patterns</a></p>
-<p>Dependence on gridded data, read off the rank order inside small neighbourhoods such as a 2×2 block.</p>
+<p><a href="./page_files/sop.html" class="sop-card-title">Spatial ordinal patterns</a></p>
+<p>Spatial dependence in images and other data on a grid, based on the rank order in 2×2 blocks.</p>
 </div>
 <div class="sop-card sop-card-rep">
-<p><a href="./page_files/op_replication_weiss_2022.html" class="sop-card-title">Reproducible papers</a></p>
-<p>A growing set of published studies, replicated from source and re-executed every time the site is built. Ten papers on ordinal, generalized, and spatial ordinal patterns are available now.</p>
+<p><a href="./page_files/op_replication_schnurr_2014.html" class="sop-card-title">Replications</a></p>
+<p>Published results of ten papers, reproduced with this package. Two pages also compare it with the R package ordinalpattern.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="sop-section">
 <div class="sop-container">
-<p><span class="sop-section-title">A test in five lines</span></p>
-<p><span class="sop-section-sub">Simulate an AR(1) series and ask whether its ordinal pattern frequencies are consistent with white noise.</span></p>
+<p><span class="sop-section-title">A first test</span></p>
+<p><span class="sop-section-sub">Is this AR(1) series white noise?</span></p>
 <div class="sop-example">
 <div id="2" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">Random</span></span>
@@ -335,7 +335,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The result object carries the statistic, the critical value, the p-value and the decision. Swapping <code>test_op</code> for <code>test_op_bootstrap</code> replaces the asymptotic critical value by a bootstrap one and lifts the restriction to pattern lengths <code>m = 2</code> and <code>m = 3</code>.</p>
+<p>The test rejects the null hypothesis, so the series is not white noise. The <a href="./page_files/op_tutorial.html">tutorial</a> explains the statistics and the bootstrap version of the test.</p>
 </div>
 </div>
 <div class="sop-section sop-section-alt">
@@ -344,12 +344,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><span class="sop-section-sub">The package is in the General registry of Julia.</span></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Pkg</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Pkg</span>.<span class="fu">add</span>(<span class="st">"StatsOrdinalPatterns"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You can also install the <a href="./page_files/installation.html">development version</a>.</p>
 </div>
 </div>
 <div class="sop-cta">
 <div class="sop-container">
 <p><span class="sop-section-title">Where to go next</span></p>
-<p><span class="sop-section-sub">Work through a tutorial, or look up a function in the reference.</span></p>
+<p><span class="sop-section-sub">Start with a tutorial, or look up a function in the reference.</span></p>
 <div class="sop-buttons">
 <p><a href="./page_files/op_tutorial.html" class="sop-btn sop-btn-primary" role="button">Time series tutorial</a> <a href="./page_files/sop_tutorial.html" class="sop-btn sop-btn-secondary" role="button">Spatial tutorial</a> <a href="./page_files/api_reference.html" class="sop-btn sop-btn-secondary" role="button">API reference</a></p>
 </div>

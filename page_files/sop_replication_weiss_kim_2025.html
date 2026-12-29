@@ -202,7 +202,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
- <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
+ <span class="dropdown-text">Generalized ordinal patterns (counts and ties)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/sop.html">
@@ -329,19 +329,19 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/sop.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Spatial Ordinal Patterns</span></a>
+ <span class="menu-text">Spatial ordinal patterns</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/sop_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial for spatial ordinal pattern tests</span></a>
+ <span class="menu-text">Testing an image for spatial dependence</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/sop_sequential.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial for sequential spatial ordinal pattern tests</span></a>
+ <span class="menu-text">Control charts for images</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -388,19 +388,8 @@ window.Quarto = {
   <ul>
   <li><a href="#replication-weiß-and-kim-2025" id="toc-replication-weiß-and-kim-2025" class="nav-link active" data-scroll-target="#replication-weiß-and-kim-2025">Replication: Weiß and Kim (2025)</a>
   <ul class="collapse">
-  <li><a href="#libraries" id="toc-libraries" class="nav-link" data-scroll-target="#libraries">Libraries</a></li>
-  <li><a href="#statistics-of-the-paper-and-their-types-in-the-package" id="toc-statistics-of-the-paper-and-their-types-in-the-package" class="nav-link" data-scroll-target="#statistics-of-the-paper-and-their-types-in-the-package">Statistics of the paper and their types in the package</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
-  <li><a href="#a-single-test" id="toc-a-single-test" class="nav-link" data-scroll-target="#a-single-test">A single test</a></li>
-  <li><a href="#running-the-power-study" id="toc-running-the-power-study" class="nav-link" data-scroll-target="#running-the-power-study">Running the power study</a></li>
-  <li><a href="#table-8-dgp-4-beta_1-beta_2-beta_3-0.8-0.8-0.8" id="toc-table-8-dgp-4-beta_1-beta_2-beta_3-0.8-0.8-0.8" class="nav-link" data-scroll-target="#table-8-dgp-4-beta_1-beta_2-beta_3-0.8-0.8-0.8">Table 8: DGP 4, <span class="math inline">\((\beta_1, \beta_2, \beta_3) = (0.8, 0.8, 0.8)\)</span></a>
-  <ul class="collapse">
-  <li><a href="#ordinary-types" id="toc-ordinary-types" class="nav-link" data-scroll-target="#ordinary-types">Ordinary types</a></li>
-  <li><a href="#rotation-types" id="toc-rotation-types" class="nav-link" data-scroll-target="#rotation-types">Rotation types</a></li>
-  <li><a href="#direction-types" id="toc-direction-types" class="nav-link" data-scroll-target="#direction-types">Direction types</a></li>
-  <li><a href="#diagonal-types" id="toc-diagonal-types" class="nav-link" data-scroll-target="#diagonal-types">Diagonal types</a></li>
-  <li><a href="#comparison-with-the-published-rates" id="toc-comparison-with-the-published-rates" class="nav-link" data-scroll-target="#comparison-with-the-published-rates">Comparison with the published rates</a></li>
-  </ul></li>
+  <li><a href="#table-8-sqma11-process" id="toc-table-8-sqma11-process" class="nav-link" data-scroll-target="#table-8-sqma11-process">Table 8: SQMA(1,1) process</a></li>
+  <li><a href="#statistics-and-functions" id="toc-statistics-and-functions" class="nav-link" data-scroll-target="#statistics-and-functions">Statistics and functions</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></li>
   </ul>
@@ -414,20 +403,870 @@ window.Quarto = {
 
 <section id="replication-weiß-and-kim-2025" class="level1">
 <h1>Replication: Weiß and Kim (2025)</h1>
-<p>This page reproduces <strong>Table 8</strong> of <span class="citation" data-cites="weiss2025">Weiß and Kim (<a href="#ref-weiss2025" role="doc-biblioref">2025</a>)</span>. The table reports simulated rejection rates at level <span class="math inline">\(\alpha = 0.05\)</span> for DGP 4, an SQMA(1,1) model with <span class="math inline">\((\beta_1, \beta_2, \beta_3) = (0.8, 0.8, 0.8)\)</span>, for the classical spatial ordinal pattern (SOP) classification and for the three refined ones.</p>
-<section id="libraries" class="level2">
-<h2 class="anchored" data-anchor-id="libraries">Libraries</h2>
+<p><span class="citation" data-cites="weiss2025">Weiß and Kim (<a href="#ref-weiss2025" role="doc-biblioref">2025</a>)</span> refined the classification of spatial ordinal patterns (SOPs). This page reproduces <strong>Table 8</strong>. The table reports how often tests with the ordinary classification and with the three refined classifications reject the null hypothesis of spatial independence at the 5% level.</p>
+<section id="table-8-sqma11-process" class="level2">
+<h2 class="anchored" data-anchor-id="table-8-sqma11-process">Table 8: SQMA(1,1) process</h2>
+<p>The data follow the spatial quadratic moving average process SQMA(1,1), called DGP 4 in the paper, with <span class="math inline">\(\beta_1 = \beta_2 = \beta_3 = 0.8\)</span> and standard normal errors. The four models differ in the exponents of the three error terms, written “<span class="math inline">\(1^a\,2^b\,3^c\)</span>” in the paper. The size <span class="math inline">\((m, n)\)</span> is the number of SOPs in each direction, so a field has <span class="math inline">\((m+1) \times (n+1)\)</span> values. Every rate is based on 10,000 simulated fields.</p>
 <div id="2" class="cell" data-message="false" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">Random</span>, <span class="bu">Statistics</span>, <span class="bu">Printf</span>, <span class="bu">DataFrames</span>, <span class="bu">Distributions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Simulation and published rates</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">Random</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="bu">StatsOrdinalPatterns</span>: fill_mat_dgp_sop!, rescale_sop</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">include</span>(<span class="st">"_replication.jl"</span>)   <span class="co"># tables and simulation loop</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>entropies <span class="op">=</span> [<span class="st">"H"</span> <span class="op">=&gt;</span> <span class="fu">Shannon</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>)), <span class="st">"Hex"</span> <span class="op">=&gt;</span> <span class="fu">ShannonExtropy</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>)), <span class="st">"Δ"</span> <span class="op">=&gt;</span> <span class="fu">DistanceToWhiteNoise</span>()]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>schemes <span class="op">=</span> [<span class="fu">OrdinaryType</span>() <span class="op">=&gt;</span> [<span class="st">"τ̃"</span> <span class="op">=&gt;</span> <span class="fu">TauTilde</span>(); entropies], <span class="fu">RotationType</span>() <span class="op">=&gt;</span> entropies,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">DirectionType</span>() <span class="op">=&gt;</span> entropies, <span class="fu">DiagonalType</span>() <span class="op">=&gt;</span> entropies]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>models <span class="op">=</span> [<span class="st">"1² 2² 3²"</span> <span class="op">=&gt;</span> (<span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>), <span class="st">"1² 2¹ 3²"</span> <span class="op">=&gt;</span> (<span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">2</span>), <span class="st">"1¹ 2¹ 3²"</span> <span class="op">=&gt;</span> (<span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>), <span class="st">"1² 2¹ 3¹"</span> <span class="op">=&gt;</span> (<span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">1</span>)]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>sizes <span class="op">=</span> [(<span class="fl">10</span>, <span class="fl">10</span>), (<span class="fl">15</span>, <span class="fl">15</span>), (<span class="fl">20</span>, <span class="fl">20</span>), (<span class="fl">40</span>, <span class="fl">25</span>)]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">field</span>(exponents, M, N)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    dgp <span class="op">=</span> <span class="fu">SQMA11</span>((<span class="fl">0.8</span>, <span class="fl">0.8</span>, <span class="fl">0.8</span>), exponents, M, N, <span class="fu">Normal</span>(<span class="fl">0</span>, <span class="fl">1</span>), <span class="cn">nothing</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">fill_mat_dgp_sop!</span>(dgp, dgp.dist, dgp.dist_ao, <span class="fu">zeros</span>(M <span class="op">+</span> <span class="fl">1</span>, N <span class="op">+</span> <span class="fl">1</span>), <span class="fu">zeros</span>(M <span class="op">+</span> <span class="fl">1</span>, N <span class="op">+</span> <span class="fl">1</span>), <span class="fu">zeros</span>(M <span class="op">+</span> <span class="fl">1</span>, N <span class="op">+</span> <span class="fl">1</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># two-sided test for τ̃, upper tail of the rescaled statistic for the others</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">rejects</span>(cc<span class="op">::</span><span class="dt">TauTilde</span>, p, crit) <span class="op">=</span> <span class="fu">abs</span>(<span class="fu">chart_stat_sop</span>(p, cc)) <span class="op">&gt;</span> crit</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">rejects</span>(cc, p, crit) <span class="op">=</span> <span class="fu">rescale_sop</span>(<span class="fu">chart_stat_sop</span>(p, cc), <span class="fu">length</span>(p), cc) <span class="op">&gt;</span> crit</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">power</span>(exponents, (m, n); reps<span class="op">=</span><span class="fl">10_000</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    M, N <span class="op">=</span> m <span class="op">+</span> <span class="fl">1</span>, n <span class="op">+</span> <span class="fl">1</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    crits <span class="op">=</span> [[<span class="fu">crit_val_sop</span>(M, N, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice, refinement) for (_, chart_choice) <span class="kw">in</span> charts] for (refinement, charts) <span class="kw">in</span> schemes]</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">rejection_rates</span>(reps) <span class="cf">do</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="fu">field</span>(exponents, M, N)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mapreduce</span>(vcat, schemes, crits) <span class="cf">do</span> (refinement, charts), crit</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>            p <span class="op">=</span> <span class="fu">stat_sop</span>(x, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span><span class="fu">Shannon</span>(), refinement)[<span class="fl">2</span>]     <span class="co"># type frequencies, used by all statistics</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>            [<span class="fu">rejects</span>(cc, p, c) for ((_, cc), c) <span class="kw">in</span> <span class="fu">zip</span>(charts, crit)]</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">1</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>rates <span class="op">=</span> <span class="fu">stack</span>([<span class="fu">power</span>(exponents, size) for (_, exponents) <span class="kw">in</span> models for size <span class="kw">in</span> sizes]; dims<span class="op">=</span><span class="fl">1</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="co"># columns: ordinary (τ̃, H, Hex, Δ), rotation, direction, and diagonal types (H, Hex, Δ)</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>paper <span class="op">=</span> [</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.245</span> <span class="fl">0.194</span> <span class="fl">0.186</span> <span class="fl">0.193</span> <span class="fl">0.195</span> <span class="fl">0.173</span> <span class="fl">0.174</span> <span class="fl">0.124</span> <span class="fl">0.128</span> <span class="fl">0.123</span> <span class="fl">0.262</span> <span class="fl">0.266</span> <span class="fl">0.259</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.473</span> <span class="fl">0.427</span> <span class="fl">0.413</span> <span class="fl">0.411</span> <span class="fl">0.383</span> <span class="fl">0.361</span> <span class="fl">0.363</span> <span class="fl">0.272</span> <span class="fl">0.270</span> <span class="fl">0.268</span> <span class="fl">0.548</span> <span class="fl">0.555</span> <span class="fl">0.553</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.764</span> <span class="fl">0.686</span> <span class="fl">0.671</span> <span class="fl">0.674</span> <span class="fl">0.625</span> <span class="fl">0.608</span> <span class="fl">0.610</span> <span class="fl">0.504</span> <span class="fl">0.498</span> <span class="fl">0.498</span> <span class="fl">0.816</span> <span class="fl">0.821</span> <span class="fl">0.819</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.990</span> <span class="fl">0.982</span> <span class="fl">0.981</span> <span class="fl">0.981</span> <span class="fl">0.969</span> <span class="fl">0.967</span> <span class="fl">0.967</span> <span class="fl">0.935</span> <span class="fl">0.931</span> <span class="fl">0.931</span> <span class="fl">0.998</span> <span class="fl">0.998</span> <span class="fl">0.998</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.593</span> <span class="fl">0.489</span> <span class="fl">0.469</span> <span class="fl">0.485</span> <span class="fl">0.449</span> <span class="fl">0.407</span> <span class="fl">0.410</span> <span class="fl">0.854</span> <span class="fl">0.870</span> <span class="fl">0.862</span> <span class="fl">0.462</span> <span class="fl">0.444</span> <span class="fl">0.439</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.916</span> <span class="fl">0.884</span> <span class="fl">0.870</span> <span class="fl">0.870</span> <span class="fl">0.837</span> <span class="fl">0.817</span> <span class="fl">0.820</span> <span class="fl">0.999</span> <span class="fl">0.999</span> <span class="fl">0.999</span> <span class="fl">0.846</span> <span class="fl">0.837</span> <span class="fl">0.838</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.997</span> <span class="fl">0.991</span> <span class="fl">0.990</span> <span class="fl">0.990</span> <span class="fl">0.986</span> <span class="fl">0.983</span> <span class="fl">0.984</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.987</span> <span class="fl">0.986</span> <span class="fl">0.986</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.375</span> <span class="fl">0.307</span> <span class="fl">0.290</span> <span class="fl">0.301</span> <span class="fl">0.288</span> <span class="fl">0.268</span> <span class="fl">0.268</span> <span class="fl">0.200</span> <span class="fl">0.205</span> <span class="fl">0.199</span> <span class="fl">0.328</span> <span class="fl">0.323</span> <span class="fl">0.315</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.699</span> <span class="fl">0.664</span> <span class="fl">0.651</span> <span class="fl">0.650</span> <span class="fl">0.608</span> <span class="fl">0.588</span> <span class="fl">0.590</span> <span class="fl">0.484</span> <span class="fl">0.481</span> <span class="fl">0.476</span> <span class="fl">0.667</span> <span class="fl">0.666</span> <span class="fl">0.667</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.943</span> <span class="fl">0.916</span> <span class="fl">0.908</span> <span class="fl">0.910</span> <span class="fl">0.882</span> <span class="fl">0.873</span> <span class="fl">0.875</span> <span class="fl">0.801</span> <span class="fl">0.795</span> <span class="fl">0.795</span> <span class="fl">0.921</span> <span class="fl">0.919</span> <span class="fl">0.919</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">0.999</span> <span class="fl">0.999</span> <span class="fl">0.999</span> <span class="fl">0.998</span> <span class="fl">0.998</span> <span class="fl">0.998</span> <span class="fl">1.000</span> <span class="fl">1.000</span> <span class="fl">1.000</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.212</span> <span class="fl">0.171</span> <span class="fl">0.162</span> <span class="fl">0.169</span> <span class="fl">0.171</span> <span class="fl">0.161</span> <span class="fl">0.161</span> <span class="fl">0.126</span> <span class="fl">0.133</span> <span class="fl">0.128</span> <span class="fl">0.228</span> <span class="fl">0.232</span> <span class="fl">0.227</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.414</span> <span class="fl">0.380</span> <span class="fl">0.370</span> <span class="fl">0.369</span> <span class="fl">0.341</span> <span class="fl">0.323</span> <span class="fl">0.325</span> <span class="fl">0.258</span> <span class="fl">0.263</span> <span class="fl">0.258</span> <span class="fl">0.467</span> <span class="fl">0.476</span> <span class="fl">0.473</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.687</span> <span class="fl">0.620</span> <span class="fl">0.606</span> <span class="fl">0.609</span> <span class="fl">0.559</span> <span class="fl">0.545</span> <span class="fl">0.546</span> <span class="fl">0.469</span> <span class="fl">0.470</span> <span class="fl">0.467</span> <span class="fl">0.736</span> <span class="fl">0.741</span> <span class="fl">0.740</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.971</span> <span class="fl">0.950</span> <span class="fl">0.950</span> <span class="fl">0.949</span> <span class="fl">0.931</span> <span class="fl">0.927</span> <span class="fl">0.928</span> <span class="fl">0.905</span> <span class="fl">0.904</span> <span class="fl">0.904</span> <span class="fl">0.991</span> <span class="fl">0.991</span> <span class="fl">0.991</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="fu">group_table</span>(columns, names) <span class="op">=</span> <span class="fu">show_table</span>(<span class="st">"Model"</span> <span class="op">=&gt;</span> <span class="fu">repeat</span>(<span class="fu">first</span>.(models), inner<span class="op">=</span><span class="fl">4</span>), <span class="st">"(m, n)"</span> <span class="op">=&gt;</span> <span class="fu">repeat</span>(sizes, <span class="fl">4</span>),</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    (name <span class="op">=&gt;</span> rates[<span class="op">:</span>, j] <span class="op">.=&gt;</span> paper[<span class="op">:</span>, j] <span class="cf">for</span> (j, name) <span class="kw">in</span> <span class="fu">zip</span>(columns, names))<span class="op">...</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Ordinary types</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Rotation types</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Direction types</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Diagonal types</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="4" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<table class="table table-sm results-table caption-top table-striped small">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Model</th>
+<th data-quarto-table-cell-role="th">(m, n)</th>
+<th data-quarto-table-cell-role="th">τ̃</th>
+<th data-quarto-table-cell-role="th">H</th>
+<th data-quarto-table-cell-role="th">Hex</th>
+<th data-quarto-table-cell-role="th">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1² 2² 3²</td>
+<td>(10, 10)</td>
+<td>0.249<br>
+<span class="paper-value">0.245</span></td>
+<td>0.193<br>
+<span class="paper-value">0.194</span></td>
+<td>0.184<br>
+<span class="paper-value">0.186</span></td>
+<td>0.191<br>
+<span class="paper-value">0.193</span></td>
+</tr>
+<tr class="even">
+<td>1² 2² 3²</td>
+<td>(15, 15)</td>
+<td>0.478<br>
+<span class="paper-value">0.473</span></td>
+<td>0.426<br>
+<span class="paper-value">0.427</span></td>
+<td>0.411<br>
+<span class="paper-value">0.413</span></td>
+<td>0.409<br>
+<span class="paper-value">0.411</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2² 3²</td>
+<td>(20, 20)</td>
+<td>0.767<br>
+<span class="paper-value">0.764</span></td>
+<td>0.684<br>
+<span class="paper-value">0.686</span></td>
+<td>0.670<br>
+<span class="paper-value">0.671</span></td>
+<td>0.672<br>
+<span class="paper-value">0.674</span></td>
+</tr>
+<tr class="even">
+<td>1² 2² 3²</td>
+<td>(40, 25)</td>
+<td>0.989<br>
+<span class="paper-value">0.990</span></td>
+<td>0.978<br>
+<span class="paper-value">0.982</span></td>
+<td>0.976<br>
+<span class="paper-value">0.981</span></td>
+<td>0.976<br>
+<span class="paper-value">0.981</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3²</td>
+<td>(10, 10)</td>
+<td>0.599<br>
+<span class="paper-value">0.593</span></td>
+<td>0.491<br>
+<span class="paper-value">0.489</span></td>
+<td>0.471<br>
+<span class="paper-value">0.469</span></td>
+<td>0.487<br>
+<span class="paper-value">0.485</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3²</td>
+<td>(15, 15)</td>
+<td>0.920<br>
+<span class="paper-value">0.916</span></td>
+<td>0.886<br>
+<span class="paper-value">0.884</span></td>
+<td>0.876<br>
+<span class="paper-value">0.870</span></td>
+<td>0.876<br>
+<span class="paper-value">0.870</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3²</td>
+<td>(20, 20)</td>
+<td>0.997<br>
+<span class="paper-value">0.997</span></td>
+<td>0.994<br>
+<span class="paper-value">0.991</span></td>
+<td>0.993<br>
+<span class="paper-value">0.990</span></td>
+<td>0.993<br>
+<span class="paper-value">0.990</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3²</td>
+<td>(40, 25)</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+</tr>
+<tr class="odd">
+<td>1¹ 2¹ 3²</td>
+<td>(10, 10)</td>
+<td>0.379<br>
+<span class="paper-value">0.375</span></td>
+<td>0.310<br>
+<span class="paper-value">0.307</span></td>
+<td>0.295<br>
+<span class="paper-value">0.290</span></td>
+<td>0.305<br>
+<span class="paper-value">0.301</span></td>
+</tr>
+<tr class="even">
+<td>1¹ 2¹ 3²</td>
+<td>(15, 15)</td>
+<td>0.704<br>
+<span class="paper-value">0.699</span></td>
+<td>0.672<br>
+<span class="paper-value">0.664</span></td>
+<td>0.658<br>
+<span class="paper-value">0.651</span></td>
+<td>0.658<br>
+<span class="paper-value">0.650</span></td>
+</tr>
+<tr class="odd">
+<td>1¹ 2¹ 3²</td>
+<td>(20, 20)</td>
+<td>0.944<br>
+<span class="paper-value">0.943</span></td>
+<td>0.921<br>
+<span class="paper-value">0.916</span></td>
+<td>0.915<br>
+<span class="paper-value">0.908</span></td>
+<td>0.916<br>
+<span class="paper-value">0.910</span></td>
+</tr>
+<tr class="even">
+<td>1¹ 2¹ 3²</td>
+<td>(40, 25)</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3¹</td>
+<td>(10, 10)</td>
+<td>0.221<br>
+<span class="paper-value">0.212</span></td>
+<td>0.177<br>
+<span class="paper-value">0.171</span></td>
+<td>0.167<br>
+<span class="paper-value">0.162</span></td>
+<td>0.174<br>
+<span class="paper-value">0.169</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3¹</td>
+<td>(15, 15)</td>
+<td>0.404<br>
+<span class="paper-value">0.414</span></td>
+<td>0.373<br>
+<span class="paper-value">0.380</span></td>
+<td>0.358<br>
+<span class="paper-value">0.370</span></td>
+<td>0.357<br>
+<span class="paper-value">0.369</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3¹</td>
+<td>(20, 20)</td>
+<td>0.692<br>
+<span class="paper-value">0.687</span></td>
+<td>0.608<br>
+<span class="paper-value">0.620</span></td>
+<td>0.595<br>
+<span class="paper-value">0.606</span></td>
+<td>0.597<br>
+<span class="paper-value">0.609</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3¹</td>
+<td>(40, 25)</td>
+<td>0.974<br>
+<span class="paper-value">0.971</span></td>
+<td>0.959<br>
+<span class="paper-value">0.950</span></td>
+<td>0.958<br>
+<span class="paper-value">0.950</span></td>
+<td>0.958<br>
+<span class="paper-value">0.949</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="6" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<table class="table table-sm results-table caption-top table-striped small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Model</th>
+<th data-quarto-table-cell-role="th">(m, n)</th>
+<th data-quarto-table-cell-role="th">H</th>
+<th data-quarto-table-cell-role="th">Hex</th>
+<th data-quarto-table-cell-role="th">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1² 2² 3²</td>
+<td>(10, 10)</td>
+<td>0.190<br>
+<span class="paper-value">0.195</span></td>
+<td>0.173<br>
+<span class="paper-value">0.173</span></td>
+<td>0.174<br>
+<span class="paper-value">0.174</span></td>
+</tr>
+<tr class="even">
+<td>1² 2² 3²</td>
+<td>(15, 15)</td>
+<td>0.383<br>
+<span class="paper-value">0.383</span></td>
+<td>0.362<br>
+<span class="paper-value">0.361</span></td>
+<td>0.364<br>
+<span class="paper-value">0.363</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2² 3²</td>
+<td>(20, 20)</td>
+<td>0.631<br>
+<span class="paper-value">0.625</span></td>
+<td>0.610<br>
+<span class="paper-value">0.608</span></td>
+<td>0.613<br>
+<span class="paper-value">0.610</span></td>
+</tr>
+<tr class="even">
+<td>1² 2² 3²</td>
+<td>(40, 25)</td>
+<td>0.967<br>
+<span class="paper-value">0.969</span></td>
+<td>0.964<br>
+<span class="paper-value">0.967</span></td>
+<td>0.964<br>
+<span class="paper-value">0.967</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3²</td>
+<td>(10, 10)</td>
+<td>0.455<br>
+<span class="paper-value">0.449</span></td>
+<td>0.413<br>
+<span class="paper-value">0.407</span></td>
+<td>0.418<br>
+<span class="paper-value">0.410</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3²</td>
+<td>(15, 15)</td>
+<td>0.841<br>
+<span class="paper-value">0.837</span></td>
+<td>0.821<br>
+<span class="paper-value">0.817</span></td>
+<td>0.824<br>
+<span class="paper-value">0.820</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3²</td>
+<td>(20, 20)</td>
+<td>0.987<br>
+<span class="paper-value">0.986</span></td>
+<td>0.984<br>
+<span class="paper-value">0.983</span></td>
+<td>0.985<br>
+<span class="paper-value">0.984</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3²</td>
+<td>(40, 25)</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+</tr>
+<tr class="odd">
+<td>1¹ 2¹ 3²</td>
+<td>(10, 10)</td>
+<td>0.288<br>
+<span class="paper-value">0.288</span></td>
+<td>0.268<br>
+<span class="paper-value">0.268</span></td>
+<td>0.269<br>
+<span class="paper-value">0.268</span></td>
+</tr>
+<tr class="even">
+<td>1¹ 2¹ 3²</td>
+<td>(15, 15)</td>
+<td>0.614<br>
+<span class="paper-value">0.608</span></td>
+<td>0.592<br>
+<span class="paper-value">0.588</span></td>
+<td>0.595<br>
+<span class="paper-value">0.590</span></td>
+</tr>
+<tr class="odd">
+<td>1¹ 2¹ 3²</td>
+<td>(20, 20)</td>
+<td>0.886<br>
+<span class="paper-value">0.882</span></td>
+<td>0.879<br>
+<span class="paper-value">0.873</span></td>
+<td>0.880<br>
+<span class="paper-value">0.875</span></td>
+</tr>
+<tr class="even">
+<td>1¹ 2¹ 3²</td>
+<td>(40, 25)</td>
+<td>1.000<br>
+<span class="paper-value">0.999</span></td>
+<td>1.000<br>
+<span class="paper-value">0.999</span></td>
+<td>1.000<br>
+<span class="paper-value">0.999</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3¹</td>
+<td>(10, 10)</td>
+<td>0.173<br>
+<span class="paper-value">0.171</span></td>
+<td>0.159<br>
+<span class="paper-value">0.161</span></td>
+<td>0.159<br>
+<span class="paper-value">0.161</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3¹</td>
+<td>(15, 15)</td>
+<td>0.331<br>
+<span class="paper-value">0.341</span></td>
+<td>0.314<br>
+<span class="paper-value">0.323</span></td>
+<td>0.316<br>
+<span class="paper-value">0.325</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3¹</td>
+<td>(20, 20)</td>
+<td>0.555<br>
+<span class="paper-value">0.559</span></td>
+<td>0.539<br>
+<span class="paper-value">0.545</span></td>
+<td>0.540<br>
+<span class="paper-value">0.546</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3¹</td>
+<td>(40, 25)</td>
+<td>0.938<br>
+<span class="paper-value">0.931</span></td>
+<td>0.935<br>
+<span class="paper-value">0.927</span></td>
+<td>0.936<br>
+<span class="paper-value">0.928</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="8" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<table class="table table-sm results-table caption-top table-striped small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Model</th>
+<th data-quarto-table-cell-role="th">(m, n)</th>
+<th data-quarto-table-cell-role="th">H</th>
+<th data-quarto-table-cell-role="th">Hex</th>
+<th data-quarto-table-cell-role="th">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1² 2² 3²</td>
+<td>(10, 10)</td>
+<td>0.122<br>
+<span class="paper-value">0.124</span></td>
+<td>0.130<br>
+<span class="paper-value">0.128</span></td>
+<td>0.124<br>
+<span class="paper-value">0.123</span></td>
+</tr>
+<tr class="even">
+<td>1² 2² 3²</td>
+<td>(15, 15)</td>
+<td>0.272<br>
+<span class="paper-value">0.272</span></td>
+<td>0.272<br>
+<span class="paper-value">0.270</span></td>
+<td>0.269<br>
+<span class="paper-value">0.268</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2² 3²</td>
+<td>(20, 20)</td>
+<td>0.502<br>
+<span class="paper-value">0.504</span></td>
+<td>0.495<br>
+<span class="paper-value">0.498</span></td>
+<td>0.495<br>
+<span class="paper-value">0.498</span></td>
+</tr>
+<tr class="even">
+<td>1² 2² 3²</td>
+<td>(40, 25)</td>
+<td>0.933<br>
+<span class="paper-value">0.935</span></td>
+<td>0.931<br>
+<span class="paper-value">0.931</span></td>
+<td>0.931<br>
+<span class="paper-value">0.931</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3²</td>
+<td>(10, 10)</td>
+<td>0.856<br>
+<span class="paper-value">0.854</span></td>
+<td>0.871<br>
+<span class="paper-value">0.870</span></td>
+<td>0.864<br>
+<span class="paper-value">0.862</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3²</td>
+<td>(15, 15)</td>
+<td>0.998<br>
+<span class="paper-value">0.999</span></td>
+<td>0.998<br>
+<span class="paper-value">0.999</span></td>
+<td>0.998<br>
+<span class="paper-value">0.999</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3²</td>
+<td>(20, 20)</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3²</td>
+<td>(40, 25)</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+</tr>
+<tr class="odd">
+<td>1¹ 2¹ 3²</td>
+<td>(10, 10)</td>
+<td>0.200<br>
+<span class="paper-value">0.200</span></td>
+<td>0.206<br>
+<span class="paper-value">0.205</span></td>
+<td>0.199<br>
+<span class="paper-value">0.199</span></td>
+</tr>
+<tr class="even">
+<td>1¹ 2¹ 3²</td>
+<td>(15, 15)</td>
+<td>0.484<br>
+<span class="paper-value">0.484</span></td>
+<td>0.481<br>
+<span class="paper-value">0.481</span></td>
+<td>0.478<br>
+<span class="paper-value">0.476</span></td>
+</tr>
+<tr class="odd">
+<td>1¹ 2¹ 3²</td>
+<td>(20, 20)</td>
+<td>0.805<br>
+<span class="paper-value">0.801</span></td>
+<td>0.797<br>
+<span class="paper-value">0.795</span></td>
+<td>0.797<br>
+<span class="paper-value">0.795</span></td>
+</tr>
+<tr class="even">
+<td>1¹ 2¹ 3²</td>
+<td>(40, 25)</td>
+<td>0.999<br>
+<span class="paper-value">0.998</span></td>
+<td>0.999<br>
+<span class="paper-value">0.998</span></td>
+<td>0.999<br>
+<span class="paper-value">0.998</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3¹</td>
+<td>(10, 10)</td>
+<td>0.120<br>
+<span class="paper-value">0.126</span></td>
+<td>0.127<br>
+<span class="paper-value">0.133</span></td>
+<td>0.122<br>
+<span class="paper-value">0.128</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3¹</td>
+<td>(15, 15)</td>
+<td>0.255<br>
+<span class="paper-value">0.258</span></td>
+<td>0.261<br>
+<span class="paper-value">0.263</span></td>
+<td>0.257<br>
+<span class="paper-value">0.258</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3¹</td>
+<td>(20, 20)</td>
+<td>0.471<br>
+<span class="paper-value">0.469</span></td>
+<td>0.473<br>
+<span class="paper-value">0.470</span></td>
+<td>0.470<br>
+<span class="paper-value">0.467</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3¹</td>
+<td>(40, 25)</td>
+<td>0.915<br>
+<span class="paper-value">0.905</span></td>
+<td>0.914<br>
+<span class="paper-value">0.904</span></td>
+<td>0.914<br>
+<span class="paper-value">0.904</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="10" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<table class="table table-sm results-table caption-top table-striped small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Model</th>
+<th data-quarto-table-cell-role="th">(m, n)</th>
+<th data-quarto-table-cell-role="th">H</th>
+<th data-quarto-table-cell-role="th">Hex</th>
+<th data-quarto-table-cell-role="th">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1² 2² 3²</td>
+<td>(10, 10)</td>
+<td>0.268<br>
+<span class="paper-value">0.262</span></td>
+<td>0.271<br>
+<span class="paper-value">0.266</span></td>
+<td>0.264<br>
+<span class="paper-value">0.259</span></td>
+</tr>
+<tr class="even">
+<td>1² 2² 3²</td>
+<td>(15, 15)</td>
+<td>0.548<br>
+<span class="paper-value">0.548</span></td>
+<td>0.557<br>
+<span class="paper-value">0.555</span></td>
+<td>0.555<br>
+<span class="paper-value">0.553</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2² 3²</td>
+<td>(20, 20)</td>
+<td>0.822<br>
+<span class="paper-value">0.816</span></td>
+<td>0.827<br>
+<span class="paper-value">0.821</span></td>
+<td>0.826<br>
+<span class="paper-value">0.819</span></td>
+</tr>
+<tr class="even">
+<td>1² 2² 3²</td>
+<td>(40, 25)</td>
+<td>0.998<br>
+<span class="paper-value">0.998</span></td>
+<td>0.998<br>
+<span class="paper-value">0.998</span></td>
+<td>0.998<br>
+<span class="paper-value">0.998</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3²</td>
+<td>(10, 10)</td>
+<td>0.464<br>
+<span class="paper-value">0.462</span></td>
+<td>0.446<br>
+<span class="paper-value">0.444</span></td>
+<td>0.442<br>
+<span class="paper-value">0.439</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3²</td>
+<td>(15, 15)</td>
+<td>0.851<br>
+<span class="paper-value">0.846</span></td>
+<td>0.842<br>
+<span class="paper-value">0.837</span></td>
+<td>0.844<br>
+<span class="paper-value">0.838</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3²</td>
+<td>(20, 20)</td>
+<td>0.988<br>
+<span class="paper-value">0.987</span></td>
+<td>0.987<br>
+<span class="paper-value">0.986</span></td>
+<td>0.987<br>
+<span class="paper-value">0.986</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3²</td>
+<td>(40, 25)</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+</tr>
+<tr class="odd">
+<td>1¹ 2¹ 3²</td>
+<td>(10, 10)</td>
+<td>0.331<br>
+<span class="paper-value">0.328</span></td>
+<td>0.331<br>
+<span class="paper-value">0.323</span></td>
+<td>0.322<br>
+<span class="paper-value">0.315</span></td>
+</tr>
+<tr class="even">
+<td>1¹ 2¹ 3²</td>
+<td>(15, 15)</td>
+<td>0.684<br>
+<span class="paper-value">0.667</span></td>
+<td>0.681<br>
+<span class="paper-value">0.666</span></td>
+<td>0.681<br>
+<span class="paper-value">0.667</span></td>
+</tr>
+<tr class="odd">
+<td>1¹ 2¹ 3²</td>
+<td>(20, 20)</td>
+<td>0.924<br>
+<span class="paper-value">0.921</span></td>
+<td>0.923<br>
+<span class="paper-value">0.919</span></td>
+<td>0.924<br>
+<span class="paper-value">0.919</span></td>
+</tr>
+<tr class="even">
+<td>1¹ 2¹ 3²</td>
+<td>(40, 25)</td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+<td>1.000<br>
+<span class="paper-value">1.000</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3¹</td>
+<td>(10, 10)</td>
+<td>0.231<br>
+<span class="paper-value">0.228</span></td>
+<td>0.236<br>
+<span class="paper-value">0.232</span></td>
+<td>0.231<br>
+<span class="paper-value">0.227</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3¹</td>
+<td>(15, 15)</td>
+<td>0.459<br>
+<span class="paper-value">0.467</span></td>
+<td>0.470<br>
+<span class="paper-value">0.476</span></td>
+<td>0.468<br>
+<span class="paper-value">0.473</span></td>
+</tr>
+<tr class="odd">
+<td>1² 2¹ 3¹</td>
+<td>(20, 20)</td>
+<td>0.733<br>
+<span class="paper-value">0.736</span></td>
+<td>0.738<br>
+<span class="paper-value">0.741</span></td>
+<td>0.736<br>
+<span class="paper-value">0.740</span></td>
+</tr>
+<tr class="even">
+<td>1² 2¹ 3¹</td>
+<td>(40, 25)</td>
+<td>0.990<br>
+<span class="paper-value">0.991</span></td>
+<td>0.990<br>
+<span class="paper-value">0.991</span></td>
+<td>0.990<br>
+<span class="paper-value">0.991</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><span class="table-note">Rejection rates. Black: this package. Gray: paper.</span></p>
+<div id="12" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<p><strong>208 values compared.</strong> The mean absolute difference is 0.004, the largest is 0.017.</p>
+</div>
+</div>
+<p>A simulated rate has a standard error of up to 0.005, so the differences are in line with the simulation error.</p>
+<p>No classification is best for all models. The diagonal types have the highest power for the first and the last model, the direction types for the second one, and <span class="math inline">\(\tilde\tau\)</span> with the ordinary types for the third one.</p>
 </section>
-<section id="statistics-of-the-paper-and-their-types-in-the-package" class="level2">
-<h2 class="anchored" data-anchor-id="statistics-of-the-paper-and-their-types-in-the-package">Statistics of the paper and their types in the package</h2>
-<p>The four column groups of Table 8 are the <code>refinement</code> argument of <a href="../reference/test_sop.html"><code>test_sop</code></a>:</p>
+<section id="statistics-and-functions" class="level2">
+<h2 class="anchored" data-anchor-id="statistics-and-functions">Statistics and functions</h2>
+<p><a href="../reference/test_sop.html"><code>test_sop</code></a> computes these tests for a given field. The keyword <code>refinement</code> selects the classification.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Table 8 group</th>
+<th style="text-align: left;">Table 8</th>
 <th style="text-align: left;"><code>refinement</code></th>
 </tr>
 </thead>
@@ -450,14 +1289,12 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>The columns within a group are its <code>chart_choice</code>:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Table 8 column</th>
+<th style="text-align: left;">Table 8</th>
 <th style="text-align: left;"><code>chart_choice</code></th>
-<th style="text-align: left;">Rejects <span class="math inline">\(H_0\)</span> when</th>
-<th style="text-align: left;">Label below</th>
+<th style="text-align: left;">Rejects when</th>
 </tr>
 </thead>
 <tbody>
@@ -465,1231 +1302,25 @@ window.Quarto = {
 <td style="text-align: left;"><span class="math inline">\(\tilde{\tau}\)</span></td>
 <td style="text-align: left;"><a href="../reference/TauTilde.html"><code>TauTilde()</code></a></td>
 <td style="text-align: left;"><span class="math inline">\(\lvert\tilde{\tau}\rvert &gt; c\)</span></td>
-<td style="text-align: left;"><code>tau_tilde</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\widehat{H}\)</span></td>
 <td style="text-align: left;"><a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon(base=exp(1))</code></a></td>
 <td style="text-align: left;">rescaled <span class="math inline">\(\widehat{H} &gt; c\)</span></td>
-<td style="text-align: left;"><code>H</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\widehat{H}_{ex}\)</span></td>
 <td style="text-align: left;"><a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy"><code>ShannonExtropy(base=exp(1))</code></a></td>
 <td style="text-align: left;">rescaled <span class="math inline">\(\widehat{H}_{ex} &gt; c\)</span></td>
-<td style="text-align: left;"><code>H_ex</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\widehat{\Delta}\)</span></td>
 <td style="text-align: left;"><a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a></td>
 <td style="text-align: left;"><span class="math inline">\(\widehat{\Delta} &gt; c\)</span></td>
-<td style="text-align: left;"><code>Delta</code></td>
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">\(\tilde{\tau}\)</span> appears in the ordinary group only; the refined classifications have asymptotic theory for the entropy type charts. The rescaling of the entropy statistics and the generalized <span class="math inline">\(\chi^2\)</span> critical value are what <a href="../reference/test_sop.html"><code>test_sop</code></a> applies internally, and <a href="../reference/crit_val_sop.html"><code>crit_val_sop</code></a> returns the critical value for a given scheme, level and field size.</p>
-</section>
-<section id="setup" class="level2">
-<h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<p>DGP 4 is the <a href="../reference/SQMA11.html"><code>SQMA11</code></a> type of the package: <code>dgp_params</code> are the <span class="math inline">\(\beta_j\)</span>, <code>eps_params</code> are the exponents <span class="math inline">\((a, b, c)\)</span> of the three error terms, written “<span class="math inline">\(1^a\,2^b\,3^c\)</span>” in the paper, and <code>M_rows</code>, <code>N_cols</code> are the dimensions of the field. <code>m</code> and <code>n</code> in the table are the dimensions of the SOP matrix, so the field is <span class="math inline">\((m+1) \times (n+1)\)</span>.</p>
-<div id="4" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>Parameters of Table 8 and one field of DGP 4</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>β <span class="op">=</span> (<span class="fl">0.8</span>, <span class="fl">0.8</span>, <span class="fl">0.8</span>)                                <span class="co"># dependence parameters of Table 8</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>level <span class="op">=</span> <span class="fl">0.05</span>                                       <span class="co"># nominal significance level</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>sizes <span class="op">=</span> ((<span class="fl">10</span>, <span class="fl">10</span>), (<span class="fl">15</span>, <span class="fl">15</span>), (<span class="fl">20</span>, <span class="fl">20</span>), (<span class="fl">40</span>, <span class="fl">25</span>))   <span class="co"># SOP matrix dimensions (m, n)</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>reps <span class="op">=</span> <span class="fl">10_000</span>                                      <span class="co"># Monte Carlo replications</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>models <span class="op">=</span> [</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"DGP4-1"</span>, <span class="st">"1² 2² 3²"</span>, (<span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>)),</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"DGP4-2"</span>, <span class="st">"1² 2¹ 3²"</span>, (<span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">2</span>)),</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"DGP4-3"</span>, <span class="st">"1¹ 2¹ 3²"</span>, (<span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>)),</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"DGP4-4"</span>, <span class="st">"1² 2¹ 3¹"</span>, (<span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">1</span>)),</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>entropies <span class="op">=</span> [(<span class="st">"H"</span>, <span class="fu">Shannon</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>))), (<span class="st">"H_ex"</span>, <span class="fu">ShannonExtropy</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>))), (<span class="st">"Delta"</span>, <span class="fu">DistanceToWhiteNoise</span>())]</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>schemes <span class="op">=</span> [</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"ord"</span>, <span class="fu">OrdinaryType</span>(), <span class="fu">vcat</span>([(<span class="st">"tau_tilde"</span>, <span class="fu">TauTilde</span>())], entropies)),</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"rot"</span>, <span class="fu">RotationType</span>(), entropies),</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"dir"</span>, <span class="fu">DirectionType</span>(), entropies),</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"diag"</span>, <span class="fu">DiagonalType</span>(), entropies),</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>stats <span class="op">=</span> [<span class="st">"</span><span class="sc">$</span>(sn)<span class="st">_</span><span class="sc">$</span>(cn)<span class="st">"</span> for (sn, _, cs) <span class="kw">in</span> schemes for (cn, _) <span class="kw">in</span> cs]   <span class="co"># 13 columns</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="co"># One field of the DGP. `fill_mat_dgp_sop!` is the routine the ARL functions of the</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co"># package use internally; it writes into the caller's buffers and returns a view of the</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"># field. `mat` receives the field, `mat_ma` the errors, `mat_ao` the additive outliers,</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"># which DGP 4 does not have.</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="fu">sqma11</span>(eps, m, n) <span class="op">=</span> <span class="fu">SQMA11</span>(β, eps, m <span class="op">+</span> <span class="fl">1</span>, n <span class="op">+</span> <span class="fl">1</span>, <span class="fu">Normal</span>(<span class="fl">0</span>, <span class="fl">1</span>), <span class="cn">nothing</span>)</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="fu">buffers</span>(dgp) <span class="op">=</span> <span class="fu">ntuple</span>(_ <span class="op">-&gt;</span> <span class="fu">zeros</span>(dgp.M_rows <span class="op">+</span> <span class="fl">1</span>, dgp.N_cols <span class="op">+</span> <span class="fl">1</span>), <span class="fl">3</span>)</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="fu">draw_field!</span>(dgp, mat, mat_ao, mat_ma) <span class="op">=</span></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    StatsOrdinalPatterns.<span class="fu">fill_mat_dgp_sop!</span>(dgp, dgp.dist, dgp.dist_ao, mat, mat_ao, mat_ma)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</section>
-<section id="a-single-test" class="level2">
-<h2 class="anchored" data-anchor-id="a-single-test">A single test</h2>
-<div id="6" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>One field of DGP 4 and one SOP test</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">1</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>dgp <span class="op">=</span> <span class="fu">sqma11</span>((<span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span>), <span class="fl">10</span>, <span class="fl">10</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> <span class="fu">collect</span>(<span class="fu">draw_field!</span>(dgp, <span class="fu">buffers</span>(dgp)<span class="op">...</span>))   <span class="co"># copy out of the buffer</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">test_sop</span>(Y, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span><span class="fu">ShannonExtropy</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>)), refinement<span class="op">=</span><span class="fu">DiagonalType</span>(), alpha<span class="op">=</span>level)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div class="ansi-escaped-output">
-<pre>SOPTestResult
-  Chart:            <span class="ansi-yellow-fg ansi-bold">ShannonExtropy</span><span class="ansi-yellow-fg ansi-bold">(</span>base = 2.718281828459045<span class="ansi-yellow-fg ansi-bold">)</span>
-  Statistic:        0.0169
-  ─────────────────────────────
-  Asymptotic test
-    Critical value: 0.015
-    p-value:        0.0309
-    Reject H₀:      true</pre>
-</div>
-</div>
-</div>
-</section>
-<section id="running-the-power-study" class="level2">
-<h2 class="anchored" data-anchor-id="running-the-power-study">Running the power study</h2>
-<p><a href="../reference/crit_val_sop.html"><code>crit_val_sop</code></a> returns the critical value alone, which depends on the field size, the level and the classification scheme, not on the data, so it is computed once per row of the table. <a href="../reference/test_sop.html"><code>test_sop</code></a> additionally computes the <span class="math inline">\(p\)</span> value, which for the entropy charts means evaluating a generalized <span class="math inline">\(\chi^2\)</span> distribution numerically and which a power study does not use. Each replication then costs one <a href="../reference/stat_sop.html"><code>stat_sop</code></a> pass per classification scheme, and the charts of that scheme are read off the resulting <span class="math inline">\(\hat{\mathbf{p}}\)</span> with <a href="../reference/chart_stat_sop.html"><code>chart_stat_sop</code></a>.</p>
-<div id="8" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>Rejection rates of the 13 tests for one field size</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># two sided for τ̃, upper tail on the rescaled statistic for the entropy charts</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rejects</span>(<span class="op">::</span><span class="dt">TauTilde</span>, p̂, crit) <span class="op">=</span> <span class="fu">abs</span>(<span class="fu">chart_stat_sop</span>(p̂, <span class="fu">TauTilde</span>())) <span class="op">&gt;</span> crit</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rejects</span>(cc, p̂, crit) <span class="op">=</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    StatsOrdinalPatterns.<span class="fu">rescale_sop</span>(<span class="fu">chart_stat_sop</span>(p̂, cc), <span class="fu">length</span>(p̂), cc) <span class="op">&gt;</span> crit</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">power</span>(m, n, eps, reps; level<span class="op">=</span><span class="fl">0.05</span>)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    dgp <span class="op">=</span> <span class="fu">sqma11</span>(eps, m, n)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    M, N <span class="op">=</span> dgp.M_rows, dgp.N_cols</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    crits <span class="op">=</span> [<span class="fu">crit_val_sop</span>(M, N, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span>cc, refinement<span class="op">=</span>ref, alpha<span class="op">=</span>level)</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>             for (_, ref, cs) <span class="kw">in</span> schemes for (_, cc) <span class="kw">in</span> cs]</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    tasks <span class="op">=</span> <span class="fu">map</span>(<span class="bu">Iterators</span>.<span class="fu">partition</span>(<span class="fl">1</span><span class="op">:</span>reps, <span class="fu">cld</span>(reps, <span class="bu">Threads</span>.<span class="fu">nthreads</span>()))) <span class="cf">do</span> idx</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Threads</span>.<span class="pp">@spawn</span> <span class="cf">begin</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            bufs <span class="op">=</span> <span class="fu">buffers</span>(dgp)                     <span class="co"># one set of buffers per task</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>            hits <span class="op">=</span> <span class="fu">zeros</span>(<span class="dt">Int</span>, <span class="fu">length</span>(crits))</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> _ <span class="kw">in</span> idx</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                Y <span class="op">=</span> <span class="fu">draw_field!</span>(dgp, bufs<span class="op">...</span>)</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>                k <span class="op">=</span> <span class="fl">0</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> (_, ref, cs) <span class="kw">in</span> schemes</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>                    p̂ <span class="op">=</span> <span class="fu">stat_sop</span>(Y, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span><span class="fu">Shannon</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>)), refinement<span class="op">=</span>ref)[<span class="fl">2</span>]</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> (_, cc) <span class="kw">in</span> cs</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>                        k <span class="op">+=</span> <span class="fl">1</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>                        hits[k] <span class="op">+=</span> <span class="fu">rejects</span>(cc, p̂, crits[k])</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">end</span></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>                <span class="cf">end</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>            <span class="cf">end</span></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>            hits</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end</span></span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">sum</span>(<span class="fu">fetch</span>.(tasks)) <span class="op">./</span> reps</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<p>The shortcut has to give the same decision as <a href="../reference/test_sop.html"><code>test_sop</code></a> in all 13 columns, not merely a similar one:</p>
-<div id="10" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>Check against test_sop</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> dgp <span class="op">=</span> <span class="fu">sqma11</span>((<span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>), <span class="fl">20</span>, <span class="fl">20</span>), M <span class="op">=</span> <span class="fl">21</span>, N <span class="op">=</span> <span class="fl">21</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    Y <span class="op">=</span> <span class="fu">collect</span>(<span class="fu">draw_field!</span>(dgp, <span class="fu">buffers</span>(dgp)<span class="op">...</span>))</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    ok <span class="op">=</span> <span class="cn">true</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (_, ref, cs) <span class="kw">in</span> schemes</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        p̂ <span class="op">=</span> <span class="fu">stat_sop</span>(Y, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span><span class="fu">Shannon</span>(base<span class="op">=</span><span class="fu">exp</span>(<span class="fl">1</span>)), refinement<span class="op">=</span>ref)[<span class="fl">2</span>]</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> (_, cc) <span class="kw">in</span> cs</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>            r <span class="op">=</span> <span class="fu">test_sop</span>(Y, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span>cc, refinement<span class="op">=</span>ref, alpha<span class="op">=</span>level)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>            c <span class="op">=</span> <span class="fu">crit_val_sop</span>(M, N, <span class="fl">1</span>, <span class="fl">1</span>; chart_choice<span class="op">=</span>cc, refinement<span class="op">=</span>ref, alpha<span class="op">=</span>level)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>            ok <span class="op">&amp;=</span> c <span class="op">≈</span> r.asymp_crit <span class="op">&amp;&amp;</span> <span class="fu">rejects</span>(cc, p̂, c) <span class="op">==</span> r.asymp_reject</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">end</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    (shortcut_matches_test_sop<span class="op">=</span>ok,)</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>(shortcut_matches_test_sop = true,)</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>With <code>reps = 10_000</code> the page runs in a few seconds and the standard error of a rejection rate is at most <span class="math inline">\(\sqrt{0.25 / 10^4} = 0.005\)</span>.</p>
-</div>
-</div>
-</section>
-<section id="table-8-dgp-4-beta_1-beta_2-beta_3-0.8-0.8-0.8" class="level2">
-<h2 class="anchored" data-anchor-id="table-8-dgp-4-beta_1-beta_2-beta_3-0.8-0.8-0.8">Table 8: DGP 4, <span class="math inline">\((\beta_1, \beta_2, \beta_3) = (0.8, 0.8, 0.8)\)</span></h2>
-<div id="12" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>Run the study for every model and field size</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> <span class="fu">Dict</span>(</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    (name, m, n) <span class="op">=&gt;</span> <span class="fu">power</span>(m, n, eps, reps; level<span class="op">=</span>level)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (name, _, eps) <span class="kw">in</span> models <span class="cf">for</span> (m, n) <span class="kw">in</span> sizes</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<section id="ordinary-types" class="level3">
-<h3 class="anchored" data-anchor-id="ordinary-types">Ordinary types</h3>
-<div id="16" class="cell" data-execution_count="1">
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>16×8 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
-<thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">model</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">label</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">m</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">n</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">tau_tilde</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">H</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">H_ex</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Delta</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-</tr>
-</thead>
-<tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">0.196</td>
-<td style="text-align: right;">0.185</td>
-<td style="text-align: right;">0.194</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.469</td>
-<td style="text-align: right;">0.424</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">0.409</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.766</td>
-<td style="text-align: right;">0.687</td>
-<td style="text-align: right;">0.672</td>
-<td style="text-align: right;">0.675</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0.991</td>
-<td style="text-align: right;">0.98</td>
-<td style="text-align: right;">0.978</td>
-<td style="text-align: right;">0.978</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.591</td>
-<td style="text-align: right;">0.491</td>
-<td style="text-align: right;">0.469</td>
-<td style="text-align: right;">0.485</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.926</td>
-<td style="text-align: right;">0.889</td>
-<td style="text-align: right;">0.876</td>
-<td style="text-align: right;">0.876</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.997</td>
-<td style="text-align: right;">0.994</td>
-<td style="text-align: right;">0.993</td>
-<td style="text-align: right;">0.993</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">9</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.382</td>
-<td style="text-align: right;">0.312</td>
-<td style="text-align: right;">0.301</td>
-<td style="text-align: right;">0.31</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.702</td>
-<td style="text-align: right;">0.666</td>
-<td style="text-align: right;">0.651</td>
-<td style="text-align: right;">0.65</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.943</td>
-<td style="text-align: right;">0.913</td>
-<td style="text-align: right;">0.907</td>
-<td style="text-align: right;">0.908</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">13</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.215</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">0.162</td>
-<td style="text-align: right;">0.167</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">14</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.419</td>
-<td style="text-align: right;">0.382</td>
-<td style="text-align: right;">0.37</td>
-<td style="text-align: right;">0.368</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">15</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.694</td>
-<td style="text-align: right;">0.62</td>
-<td style="text-align: right;">0.607</td>
-<td style="text-align: right;">0.609</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">16</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0.974</td>
-<td style="text-align: right;">0.957</td>
-<td style="text-align: right;">0.955</td>
-<td style="text-align: right;">0.955</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</section>
-<section id="rotation-types" class="level3">
-<h3 class="anchored" data-anchor-id="rotation-types">Rotation types</h3>
-<div id="18" class="cell" data-execution_count="1">
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>16×7 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
-<thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">model</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">label</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">m</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">n</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">H</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">H_ex</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Delta</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-</tr>
-</thead>
-<tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.192</td>
-<td style="text-align: right;">0.173</td>
-<td style="text-align: right;">0.172</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.379</td>
-<td style="text-align: right;">0.356</td>
-<td style="text-align: right;">0.358</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.633</td>
-<td style="text-align: right;">0.614</td>
-<td style="text-align: right;">0.616</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0.967</td>
-<td style="text-align: right;">0.965</td>
-<td style="text-align: right;">0.965</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.453</td>
-<td style="text-align: right;">0.414</td>
-<td style="text-align: right;">0.418</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.845</td>
-<td style="text-align: right;">0.823</td>
-<td style="text-align: right;">0.826</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.987</td>
-<td style="text-align: right;">0.984</td>
-<td style="text-align: right;">0.985</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">9</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.293</td>
-<td style="text-align: right;">0.275</td>
-<td style="text-align: right;">0.276</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.608</td>
-<td style="text-align: right;">0.587</td>
-<td style="text-align: right;">0.589</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.877</td>
-<td style="text-align: right;">0.868</td>
-<td style="text-align: right;">0.869</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">13</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.174</td>
-<td style="text-align: right;">0.156</td>
-<td style="text-align: right;">0.155</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">14</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.35</td>
-<td style="text-align: right;">0.332</td>
-<td style="text-align: right;">0.335</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">15</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.567</td>
-<td style="text-align: right;">0.552</td>
-<td style="text-align: right;">0.554</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">16</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0.938</td>
-<td style="text-align: right;">0.934</td>
-<td style="text-align: right;">0.935</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</section>
-<section id="direction-types" class="level3">
-<h3 class="anchored" data-anchor-id="direction-types">Direction types</h3>
-<div id="20" class="cell" data-execution_count="1">
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>16×7 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
-<thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">model</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">label</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">m</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">n</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">H</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">H_ex</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Delta</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-</tr>
-</thead>
-<tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.124</td>
-<td style="text-align: right;">0.129</td>
-<td style="text-align: right;">0.124</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.274</td>
-<td style="text-align: right;">0.271</td>
-<td style="text-align: right;">0.269</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.504</td>
-<td style="text-align: right;">0.5</td>
-<td style="text-align: right;">0.498</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0.934</td>
-<td style="text-align: right;">0.931</td>
-<td style="text-align: right;">0.931</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.854</td>
-<td style="text-align: right;">0.868</td>
-<td style="text-align: right;">0.862</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.998</td>
-<td style="text-align: right;">0.998</td>
-<td style="text-align: right;">0.998</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">9</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.204</td>
-<td style="text-align: right;">0.208</td>
-<td style="text-align: right;">0.201</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.481</td>
-<td style="text-align: right;">0.474</td>
-<td style="text-align: right;">0.471</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.796</td>
-<td style="text-align: right;">0.788</td>
-<td style="text-align: right;">0.788</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0.998</td>
-<td style="text-align: right;">0.998</td>
-<td style="text-align: right;">0.998</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">13</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.124</td>
-<td style="text-align: right;">0.13</td>
-<td style="text-align: right;">0.124</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">14</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.269</td>
-<td style="text-align: right;">0.269</td>
-<td style="text-align: right;">0.265</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">15</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.481</td>
-<td style="text-align: right;">0.478</td>
-<td style="text-align: right;">0.477</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">16</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0.912</td>
-<td style="text-align: right;">0.91</td>
-<td style="text-align: right;">0.91</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</section>
-<section id="diagonal-types" class="level3">
-<h3 class="anchored" data-anchor-id="diagonal-types">Diagonal types</h3>
-<div id="22" class="cell" data-execution_count="1">
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>16×7 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
-<thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">model</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">label</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">m</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">n</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">H</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">H_ex</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Delta</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-</tr>
-</thead>
-<tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.265</td>
-<td style="text-align: right;">0.269</td>
-<td style="text-align: right;">0.261</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.543</td>
-<td style="text-align: right;">0.551</td>
-<td style="text-align: right;">0.548</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.819</td>
-<td style="text-align: right;">0.825</td>
-<td style="text-align: right;">0.823</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: left;">1² 2² 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0.998</td>
-<td style="text-align: right;">0.998</td>
-<td style="text-align: right;">0.998</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.462</td>
-<td style="text-align: right;">0.444</td>
-<td style="text-align: right;">0.438</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.853</td>
-<td style="text-align: right;">0.843</td>
-<td style="text-align: right;">0.845</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.989</td>
-<td style="text-align: right;">0.988</td>
-<td style="text-align: right;">0.988</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: left;">1² 2¹ 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">9</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.334</td>
-<td style="text-align: right;">0.33</td>
-<td style="text-align: right;">0.325</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.676</td>
-<td style="text-align: right;">0.674</td>
-<td style="text-align: right;">0.675</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.92</td>
-<td style="text-align: right;">0.921</td>
-<td style="text-align: right;">0.921</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: left;">1¹ 2¹ 3²</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">13</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">0.228</td>
-<td style="text-align: right;">0.23</td>
-<td style="text-align: right;">0.223</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">14</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">0.468</td>
-<td style="text-align: right;">0.476</td>
-<td style="text-align: right;">0.474</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">15</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0.737</td>
-<td style="text-align: right;">0.745</td>
-<td style="text-align: right;">0.744</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">16</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: left;">1² 2¹ 3¹</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0.99</td>
-<td style="text-align: right;">0.991</td>
-<td style="text-align: right;">0.99</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-<p>The paper prints the largest power value of each row in bold:</p>
-<div id="24" class="cell" data-execution_count="1">
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>16×5 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
-<thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">model</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">m</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">n</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">max_stat</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">rate</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-</tr>
-</thead>
-<tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: left;">diag_H_ex</td>
-<td style="text-align: right;">0.269</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: left;">diag_H_ex</td>
-<td style="text-align: right;">0.551</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: left;">diag_H_ex</td>
-<td style="text-align: right;">0.825</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
-<td style="text-align: left;">DGP4-1</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: left;">diag_H, diag_H_ex, diag_Delta</td>
-<td style="text-align: right;">0.998</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: left;">dir_H_ex</td>
-<td style="text-align: right;">0.868</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: left;">dir_H, dir_H_ex, dir_Delta</td>
-<td style="text-align: right;">0.998</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: left;">dir_H, dir_H_ex, dir_Delta</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: left;">13 columns tied</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">9</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: left;">ord_tau_tilde</td>
-<td style="text-align: right;">0.382</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: left;">ord_tau_tilde</td>
-<td style="text-align: right;">0.702</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: left;">ord_tau_tilde</td>
-<td style="text-align: right;">0.943</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">12</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: left;">10 columns tied</td>
-<td style="text-align: right;">1.0</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">13</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: left;">diag_H_ex</td>
-<td style="text-align: right;">0.23</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">14</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: left;">diag_H_ex</td>
-<td style="text-align: right;">0.476</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">15</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: left;">diag_H_ex</td>
-<td style="text-align: right;">0.745</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">16</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: left;">diag_H_ex</td>
-<td style="text-align: right;">0.991</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</section>
-<section id="comparison-with-the-published-rates" class="level3">
-<h3 class="anchored" data-anchor-id="comparison-with-the-published-rates">Comparison with the published rates</h3>
-<div id="28" class="cell" data-execution_count="1">
-<div class="cell-output cell-output-stdout">
-<pre><code>entries compared:           208
-largest absolute deviation: 0.012
-mean absolute deviation:    0.003
-Monte Carlo standard error: at most 0.005</code></pre>
-</div>
-</div>
-<p>The five largest deviations:</p>
-<div id="30" class="cell" data-execution_count="1">
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>5×7 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
-<thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">model</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">m</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">n</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">statistic</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">paper</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">replicated</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">dev</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-</tr>
-</thead>
-<tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: left;">dir_H</td>
-<td style="text-align: right;">0.469</td>
-<td style="text-align: right;">0.481</td>
-<td style="text-align: right;">0.012</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: left;">ord_H_ex</td>
-<td style="text-align: right;">0.29</td>
-<td style="text-align: right;">0.301</td>
-<td style="text-align: right;">0.011</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: left;">DGP4-4</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: left;">dir_H</td>
-<td style="text-align: right;">0.258</td>
-<td style="text-align: right;">0.269</td>
-<td style="text-align: right;">0.011</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
-<td style="text-align: left;">DGP4-2</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: left;">ord_tau_tilde</td>
-<td style="text-align: right;">0.916</td>
-<td style="text-align: right;">0.926</td>
-<td style="text-align: right;">0.01</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
-<td style="text-align: left;">DGP4-3</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: left;">ord_Delta</td>
-<td style="text-align: right;">0.301</td>
-<td style="text-align: right;">0.31</td>
-<td style="text-align: right;">0.01</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</section>
+<p>The statistic <span class="math inline">\(\tilde\tau\)</span> exists for the ordinary types only.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>

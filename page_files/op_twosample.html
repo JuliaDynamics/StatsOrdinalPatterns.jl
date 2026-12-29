@@ -202,7 +202,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
- <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
+ <span class="dropdown-text">Generalized ordinal patterns (counts and ties)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/sop.html">
@@ -329,13 +329,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/op.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ordinal Patterns</span></a>
+ <span class="menu-text">Ordinal patterns</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial for time series ordinal pattern tests</span></a>
+ <span class="menu-text">Testing a time series for dependence</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -347,7 +347,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_sequential.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial for sequential ordinal pattern tests</span></a>
+ <span class="menu-text">Control charts for time series</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -412,7 +412,6 @@ window.Quarto = {
   <ul>
   <li><a href="#comparing-two-time-series" id="toc-comparing-two-time-series" class="nav-link active" data-scroll-target="#comparing-two-time-series">Comparing two time series</a>
   <ul class="collapse">
-  <li><a href="#libraries" id="toc-libraries" class="nav-link" data-scroll-target="#libraries">Libraries</a></li>
   <li><a href="#do-two-series-move-together" id="toc-do-two-series-move-together" class="nav-link" data-scroll-target="#do-two-series-move-together">Do two series move together?</a></li>
   <li><a href="#did-the-dependence-change" id="toc-did-the-dependence-change" class="nav-link" data-scroll-target="#did-the-dependence-change">Did the dependence change?</a></li>
   <li><a href="#do-two-series-have-the-same-entropy" id="toc-do-two-series-have-the-same-entropy" class="nav-link" data-scroll-target="#do-two-series-have-the-same-entropy">Do two series have the same entropy?</a>
@@ -437,7 +436,7 @@ window.Quarto = {
 
 <section id="comparing-two-time-series" class="level1">
 <h1>Comparing two time series</h1>
-<p>This page shows how to compare two time series with ordinal patterns, and how to compute a confidence interval for the statistic of one series. Which function you need depends on your question.</p>
+<p>This page shows how to compare two time series with ordinal patterns. It also covers confidence intervals for the statistic of one series. The right function depends on your question.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 38%">
@@ -474,13 +473,10 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>None of these functions tests whether a single series is white noise. Use <a href="../reference/test_op.html"><code>test_op</code></a> for that, see the <a href="../page_files/op_tutorial.html">tutorial</a>.</p>
-<section id="libraries" class="level2">
-<h2 class="anchored" data-anchor-id="libraries">Libraries</h2>
+<p>To test whether a single series is white noise, see <a href="../page_files/op_tutorial.html">Testing a time series for dependence</a>.</p>
 <div id="2" class="cell" data-message="false" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">Random</span>, <span class="bu">DataFrames</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
 <section id="do-two-series-move-together" class="level2">
 <h2 class="anchored" data-anchor-id="do-two-series-move-together">Do two series move together?</h2>
 <p>Ordinal pattern dependence was introduced by <span class="citation" data-cites="schnurr2014">Schnurr (<a href="#ref-schnurr2014" role="doc-biblioref">2014</a>)</span> and <span class="citation" data-cites="schnurr2017">Schnurr and Dehling (<a href="#ref-schnurr2017" role="doc-biblioref">2017</a>)</span>. It compares how often both series show the same pattern at the same time with the frequency expected for independent series. The result lies between -1 and 1. Positive values mean that the series tend to move in the same direction, negative values that they move in opposite directions.</p>
@@ -873,7 +869,7 @@ W = \frac{\hat{H}_x - \hat{H}_y}{\sqrt{\hat\sigma_x^2 / n_x + \hat\sigma_y^2 / n
 </section>
 <section id="replications" class="level2">
 <h2 class="anchored" data-anchor-id="replications">Replications</h2>
-<p>The pages for <a href="../page_files/op_replication_schnurr_2014.html">Schnurr (2014)</a>, <a href="../page_files/op_replication_schnurr_dehling_2017.html">Schnurr and Dehling (2017)</a>, and <a href="../page_files/op_replication_rey_2024.html">Rey et al.&nbsp;(2024)</a> compare the results of this package with the published numbers.</p>
+<p>The pages for <a href="../page_files/op_replication_schnurr_2014.html">Schnurr (2014)</a>, <a href="../page_files/op_replication_schnurr_dehling_2017.html">Schnurr and Dehling (2017)</a>, and <a href="../page_files/op_replication_rey_2024.html">Rey et al.&nbsp;(2024)</a> compare the results of this package with the published numbers. The first two also compare them with the R package ordinalpattern.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
@@ -1372,13 +1368,13 @@ Schnurr, Alexander, and Herold Dehling. 2017. <span>“Testing for Structural Br
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../page_files/op_tutorial.html" class="pagination-link" aria-label="Tutorial for time series ordinal pattern tests">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Tutorial for time series ordinal pattern tests</span>
+      <a href="../page_files/op_tutorial.html" class="pagination-link" aria-label="Testing a time series for dependence">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Testing a time series for dependence</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../page_files/op_sequential.html" class="pagination-link" aria-label="Tutorial for sequential ordinal pattern tests">
-        <span class="nav-page-text">Tutorial for sequential ordinal pattern tests</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../page_files/op_sequential.html" class="pagination-link" aria-label="Control charts for time series">
+        <span class="nav-page-text">Control charts for time series</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

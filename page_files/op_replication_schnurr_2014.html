@@ -202,7 +202,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
- <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
+ <span class="dropdown-text">Generalized ordinal patterns (counts and ties)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/sop.html">
@@ -329,13 +329,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/op.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ordinal Patterns</span></a>
+ <span class="menu-text">Ordinal patterns</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial for time series ordinal pattern tests</span></a>
+ <span class="menu-text">Testing a time series for dependence</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -347,7 +347,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_sequential.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial for sequential ordinal pattern tests</span></a>
+ <span class="menu-text">Control charts for time series</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -412,13 +412,10 @@ window.Quarto = {
   <ul>
   <li><a href="#replication-schnurr-2014" id="toc-replication-schnurr-2014" class="nav-link active" data-scroll-target="#replication-schnurr-2014">Replication: Schnurr (2014)</a>
   <ul class="collapse">
-  <li><a href="#libraries" id="toc-libraries" class="nav-link" data-scroll-target="#libraries">Libraries</a></li>
-  <li><a href="#notation-of-the-paper-and-of-the-package" id="toc-notation-of-the-paper-and-of-the-package" class="nav-link" data-scroll-target="#notation-of-the-paper-and-of-the-package">Notation of the paper and of the package</a></li>
-  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#comparison-with-the-r-package" id="toc-comparison-with-the-r-package" class="nav-link" data-scroll-target="#comparison-with-the-r-package">Comparison with the R package</a></li>
   <li><a href="#dependence-over-time" id="toc-dependence-over-time" class="nav-link" data-scroll-target="#dependence-over-time">Dependence over time</a></li>
   <li><a href="#shifting-one-series-by-a-day" id="toc-shifting-one-series-by-a-day" class="nav-link" data-scroll-target="#shifting-one-series-by-a-day">Shifting one series by a day</a></li>
-  <li><a href="#the-complete-period" id="toc-the-complete-period" class="nav-link" data-scroll-target="#the-complete-period">The complete period</a></li>
-  <li><a href="#what-we-cannot-reproduce" id="toc-what-we-cannot-reproduce" class="nav-link" data-scroll-target="#what-we-cannot-reproduce">What we cannot reproduce</a></li>
+  <li><a href="#the-complete-sample" id="toc-the-complete-sample" class="nav-link" data-scroll-target="#the-complete-sample">The complete sample</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></li>
   </ul>
@@ -432,373 +429,347 @@ window.Quarto = {
 
 <section id="replication-schnurr-2014" class="level1">
 <h1>Replication: Schnurr (2014)</h1>
-<p><span class="citation" data-cites="schnurr2014">Schnurr (<a href="#ref-schnurr2014" role="doc-biblioref">2014</a>)</span> introduced ordinal pattern dependence. This page reproduces the main numbers of Section 3.3, which compares the S&amp;P 500 (SPX) with the volatility index VIX. When one index rises, the other one usually falls. The paper therefore counts <strong>reflected patterns</strong>, which are time points at which one series shows the upside down pattern of the other.</p>
-<section id="libraries" class="level2">
-<h2 class="anchored" data-anchor-id="libraries">Libraries</h2>
+<p><span class="citation" data-cites="schnurr2014">Schnurr (<a href="#ref-schnurr2014" role="doc-biblioref">2014</a>)</span> introduced ordinal pattern dependence and applied it to the S&amp;P 500 and the volatility index VIX. The two indices usually move in opposite directions. The paper therefore counts <strong>reflected patterns</strong>, which are time points at which one series shows the upside down pattern of the other. This page compares three sources:</p>
+<ul>
+<li><strong>Paper</strong>: the counts published in Section 3.3.</li>
+<li><strong>R package</strong>: the function <code>patterndependence</code> of <a href="https://cran.r-project.org/package=ordinalpattern">ordinalpattern</a>, which Alexander Schnurr, the author of the paper, wrote with colleagues.</li>
+<li><strong>This package</strong>: the functions <a href="../reference/count_op_dependence.html"><code>count_op_dependence</code></a> and <a href="../reference/stat_op_dependence.html"><code>stat_op_dependence</code></a>.</li>
+</ul>
+<p>Both packages use the same closing prices from Yahoo Finance. The order <span class="math inline">\(h\)</span> of the paper corresponds to the pattern length <code>m = h + 1</code>.</p>
 <div id="2" class="cell" data-message="false" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">DataFrames</span>, <span class="bu">Dates</span>, <span class="bu">Downloads</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Data, windows, and published counts</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">CSV</span>, <span class="bu">DataFrames</span>, <span class="bu">Dates</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">include</span>(<span class="st">"_replication.jl"</span>)   <span class="co"># tables, download of the prices, and call of R</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>spx, vix <span class="op">=</span> <span class="fu">yahoo</span>(<span class="st">"GSPC"</span>), <span class="fu">yahoo</span>(<span class="st">"VIX"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> <span class="fu">sort!</span>(<span class="fu">collect</span>(<span class="fu">intersect</span>(<span class="fu">keys</span>(spx), <span class="fu">keys</span>(vix))))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> <span class="fu">DataFrame</span>(spx<span class="op">=</span>[spx[day] for day <span class="kw">in</span> days], vix<span class="op">=</span>[vix[day] for day <span class="kw">in</span> days])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># start, end, reflected patterns for h = 2 and h = 3</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>periods <span class="op">=</span> [</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2010</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fu">Date</span>(<span class="fl">2012</span>, <span class="fl">5</span>, <span class="fl">8</span>), <span class="fl">279</span>, <span class="fl">176</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2008</span>, <span class="fl">5</span>, <span class="fl">13</span>), <span class="fu">Date</span>(<span class="fl">2010</span>, <span class="fl">5</span>, <span class="fl">11</span>), <span class="fl">306</span>, <span class="fl">196</span>),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2006</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fu">Date</span>(<span class="fl">2008</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fl">297</span>, <span class="fl">197</span>),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2004</span>, <span class="fl">5</span>, <span class="fl">13</span>), <span class="fu">Date</span>(<span class="fl">2006</span>, <span class="fl">5</span>, <span class="fl">11</span>), <span class="fl">268</span>, <span class="fl">163</span>),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2002</span>, <span class="fl">5</span>, <span class="fl">15</span>), <span class="fu">Date</span>(<span class="fl">2004</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fl">253</span>, <span class="fl">139</span>),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2000</span>, <span class="fl">5</span>, <span class="fl">10</span>), <span class="fu">Date</span>(<span class="fl">2002</span>, <span class="fl">5</span>, <span class="fl">14</span>), <span class="fl">281</span>, <span class="fl">179</span>),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">1998</span>, <span class="fl">5</span>, <span class="fl">13</span>), <span class="fu">Date</span>(<span class="fl">2000</span>, <span class="fl">5</span>, <span class="fl">9</span>), <span class="fl">318</span>, <span class="fl">212</span>),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">1996</span>, <span class="fl">5</span>, <span class="fl">13</span>), <span class="fu">Date</span>(<span class="fl">1998</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fl">258</span>, <span class="fl">150</span>),</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">1994</span>, <span class="fl">5</span>, <span class="fl">17</span>), <span class="fu">Date</span>(<span class="fl">1996</span>, <span class="fl">5</span>, <span class="fl">10</span>), <span class="fl">184</span>, <span class="fl">97</span>),</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">1992</span>, <span class="fl">5</span>, <span class="fl">20</span>), <span class="fu">Date</span>(<span class="fl">1994</span>, <span class="fl">5</span>, <span class="fl">16</span>), <span class="fl">202</span>, <span class="fl">107</span>),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">1990</span>, <span class="fl">5</span>, <span class="fl">23</span>), <span class="fu">Date</span>(<span class="fl">1992</span>, <span class="fl">5</span>, <span class="fl">19</span>), <span class="fl">210</span>, <span class="fl">110</span>),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># `shift` moves the S&amp;P 500 against the VIX</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">rows</span>(from, to) <span class="op">=</span> <span class="fu">findfirst</span>(<span class="op">&gt;=</span>(from), days), <span class="fu">findlast</span>(<span class="op">&lt;=</span>(to), days)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>windows <span class="op">=</span> <span class="fu">DataFrame</span>(set<span class="op">=</span><span class="dt">String</span>[], h<span class="op">=</span><span class="dt">Int</span>[], first<span class="op">=</span><span class="dt">Int</span>[], last<span class="op">=</span><span class="dt">Int</span>[], shift<span class="op">=</span><span class="dt">Int</span>[], paper<span class="op">=</span><span class="dt">Int</span>[], paper_coincident<span class="op">=</span><span class="dt">Union</span>{<span class="dt">Int</span>,<span class="dt">Missing</span>}[])</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (from, to, h2, h3) <span class="kw">in</span> periods</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    a, b <span class="op">=</span> <span class="fu">rows</span>(from, to)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(windows, (<span class="st">"periods"</span>, <span class="fl">2</span>, a <span class="op">+</span> <span class="fl">1</span>, b, <span class="fl">0</span>, h2, <span class="cn">missing</span>))      <span class="co"># 500 patterns for both orders</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(windows, (<span class="st">"periods"</span>, <span class="fl">3</span>, a, b, <span class="fl">0</span>, h3, <span class="cn">missing</span>))</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> <span class="fu">rows</span>(<span class="fu">Date</span>(<span class="fl">2010</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fu">Date</span>(<span class="fl">2012</span>, <span class="fl">5</span>, <span class="fl">8</span>))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (h, shift, paper) <span class="kw">in</span> ((<span class="fl">2</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">106</span>), (<span class="fl">2</span>, <span class="fl">1</span>, <span class="fl">116</span>), (<span class="fl">3</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">40</span>), (<span class="fl">3</span>, <span class="fl">1</span>, <span class="fl">47</span>))</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(windows, (<span class="st">"shift"</span>, h, a, b, shift, paper, <span class="cn">missing</span>))</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> <span class="fu">rows</span>(<span class="fu">Date</span>(<span class="fl">1990</span>, <span class="fl">1</span>, <span class="fl">2</span>), <span class="fu">Date</span>(<span class="fl">2012</span>, <span class="fl">12</span>, <span class="fl">20</span>))</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (h, reflected, coincident) <span class="kw">in</span> ((<span class="fl">1</span>, <span class="fl">4487</span>, <span class="fl">1303</span>), (<span class="fl">2</span>, <span class="fl">2992</span>, <span class="fl">216</span>), (<span class="fl">3</span>, <span class="fl">1788</span>, <span class="fl">37</span>))</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(windows, (<span class="st">"complete"</span>, h, a, b, <span class="fl">0</span>, reflected, coincident))</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> <span class="fu">rows</span>(<span class="fu">Date</span>(<span class="fl">2010</span>, <span class="fl">1</span>, <span class="fl">27</span>), <span class="fu">Date</span>(<span class="fl">2012</span>, <span class="fl">1</span>, <span class="fl">24</span>))</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (h, paper) <span class="kw">in</span> ((<span class="fl">2</span>, <span class="fl">241</span>), (<span class="fl">3</span>, <span class="fl">144</span>))</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(windows, (<span class="st">"first example"</span>, h, a, b, <span class="fl">0</span>, paper, <span class="cn">missing</span>))</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
-</section>
-<section id="notation-of-the-paper-and-of-the-package" class="level2">
-<h2 class="anchored" data-anchor-id="notation-of-the-paper-and-of-the-package">Notation of the paper and of the package</h2>
-<table class="caption-top table">
+<div id="4" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Counts of this package</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the paper counts a tie as a decrease. This package counts it as an increase, hence the minus signs</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>julia <span class="op">=</span> <span class="fu">map</span>(<span class="fu">eachrow</span>(windows)) <span class="cf">do</span> w</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="op">-</span>prices.spx[(w.first<span class="op">:</span>w.last)<span class="op">.+</span>w.shift]</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> <span class="op">-</span>prices.vix[w.first<span class="op">:</span>w.last]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> <span class="fu">count_op_dependence</span>(x, y; m<span class="op">=</span>w.h <span class="op">+</span> <span class="fl">1</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    (coincident<span class="op">=</span><span class="fu">sum</span>(counts[<span class="fl">4</span>]), reflected<span class="op">=</span><span class="fu">sum</span>(counts[<span class="fl">5</span>]), coefficient<span class="op">=</span><span class="fu">stat_op_dependence</span>(x, y; m<span class="op">=</span>w.h <span class="op">+</span> <span class="fl">1</span>)[<span class="fl">1</span>])</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span> <span class="op">|&gt;</span> DataFrame</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="6" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Counts of the R package</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fu">run_r</span>(<span class="st">"""</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="st">suppressMessages(library(ordinalpattern))</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="st">files &lt;- commandArgs(TRUE)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="st">prices &lt;- read.csv(files[1])</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="st">windows &lt;- read.csv(files[2])</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="st">results &lt;- lapply(split(windows, seq_len(nrow(windows))), function(w) {</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="st">  days &lt;- w\$first:w\$last</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="st">  res &lt;- patterndependence(prices\$spx[days + w\$shift], prices\$vix[days], d = w\$h + 1, tiesmethod = "first")</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="st">  data.frame(coincident = res\$numbequal, reflected = res\$numbopposite, coefficient = res\$patterncoef)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="st">})</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="st">write.csv(format(do.call(rbind, results), digits = 16), row.names = FALSE)</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span>, prices, windows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="comparison-with-the-r-package" class="level2">
+<h2 class="anchored" data-anchor-id="comparison-with-the-r-package">Comparison with the R package</h2>
+<p>We compare both packages on every sample of this page, which gives 31 samples.</p>
+<div id="8" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+<table class="table table-sm results-table caption-top table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Paper</th>
-<th style="text-align: left;">Package</th>
+<th data-quarto-table-cell-role="th">Quantity</th>
+<th data-quarto-table-cell-role="th">Identical samples</th>
+<th data-quarto-table-cell-role="th">Largest difference</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Order <span class="math inline">\(h\)</span></td>
-<td style="text-align: left;"><code>m = h + 1</code>, the number of observations in a pattern</td>
+<td>Coincident and reflected patterns</td>
+<td>31 of 31</td>
+<td>0</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Coincident patterns</td>
-<td style="text-align: left;">4th output of <a href="../reference/count_op_dependence.html"><code>count_op_dependence</code></a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Reflected patterns</td>
-<td style="text-align: left;">5th output of <a href="../reference/count_op_dependence.html"><code>count_op_dependence</code></a></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\hat\alpha\)</span> and <span class="math inline">\(\hat\beta\)</span> in one standardized number</td>
-<td style="text-align: left;"><a href="../reference/stat_op_dependence.html"><code>stat_op_dependence</code></a></td>
+<td>Ordinal pattern dependence, the standardized coefficient</td>
+<td>30 of 31</td>
+<td>0.00002</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Ties.</strong> Closing prices have two decimals, so equal values on neighboring days occur. In the paper, a tie counts as a decrease. In the package, a tie counts as an increase, which is the rule of the later paper <span class="citation" data-cites="schnurr2017">Schnurr and Dehling (<a href="#ref-schnurr2017" role="doc-biblioref">2017</a>)</span>. Changing the sign of both series turns one rule into the other and leaves the numbers of coincident and reflected patterns otherwise unchanged. All counts below use this step.</p>
-</section>
-<section id="data" class="level2">
-<h2 class="anchored" data-anchor-id="data">Data</h2>
-<p>The daily prices come from Yahoo Finance and are joined by day. The code downloads them once and stores them in a local file. The prices are licensed, so they are not part of the package.</p>
-<div id="4" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># download the prices once and read the local copy afterwards</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">yahoo</span>(index; field<span class="op">=</span><span class="st">"close"</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    file <span class="op">=</span> <span class="fu">joinpath</span>(<span class="fu">mkpath</span>(<span class="fu">joinpath</span>(<span class="st">".."</span>, <span class="st">"data"</span>)), <span class="st">"</span><span class="sc">$</span>index<span class="st">.json"</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> !<span class="fu">isfile</span>(file)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        url <span class="op">=</span> <span class="st">"https://query1.finance.yahoo.com/v8/finance/chart/%5E</span><span class="sc">$</span>index<span class="st">?period1=631152000&amp;period2=1356998400&amp;interval=1d"</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Downloads</span>.<span class="fu">download</span>(url, file; headers<span class="op">=</span>[<span class="st">"User-Agent"</span> <span class="op">=&gt;</span> <span class="st">"Mozilla/5.0"</span>])</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">end</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    json <span class="op">=</span> <span class="fu">read</span>(file, <span class="dt">String</span>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">entries</span>(name) <span class="op">=</span> <span class="fu">split</span>(<span class="fu">match</span>(<span class="fu">Regex</span>(<span class="st">"</span><span class="sc">\"$</span>name<span class="sc">\"</span><span class="st">:</span><span class="sc">\\</span><span class="st">[(.*?)</span><span class="sc">\\</span><span class="st">]"</span>), json)[<span class="fl">1</span>], <span class="ch">','</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    days <span class="op">=</span> <span class="fu">Date</span>.(<span class="fu">unix2datetime</span>.(<span class="fu">parse</span>.(<span class="dt">Int</span>, <span class="fu">entries</span>(<span class="st">"timestamp"</span>))))</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">Dict</span>(day <span class="op">=&gt;</span> <span class="fu">round</span>(<span class="fu">parse</span>(<span class="dt">Float64</span>, v); digits<span class="op">=</span><span class="fl">2</span>)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> (day, v) <span class="kw">in</span> <span class="fu">zip</span>(days, <span class="fu">entries</span>(field)) <span class="cf">if</span> v <span class="op">!=</span> <span class="st">"null"</span>)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="6" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>spx, vix <span class="op">=</span> <span class="fu">yahoo</span>(<span class="st">"GSPC"</span>), <span class="fu">yahoo</span>(<span class="st">"VIX"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> <span class="fu">sort!</span>(<span class="fu">collect</span>(<span class="fu">intersect</span>(<span class="fu">keys</span>(spx), <span class="fu">keys</span>(vix))))</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="op">-</span>spx[day] for day <span class="kw">in</span> days]      <span class="co"># the sign gives the tie rule of the paper</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="op">-</span>vix[day] for day <span class="kw">in</span> days]</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">counts</span>(x, y, h)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> <span class="fu">count_op_dependence</span>(x, y; m<span class="op">=</span>h <span class="op">+</span> <span class="fl">1</span>)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (coincident<span class="op">=</span><span class="fu">sum</span>(result[<span class="fl">4</span>]), reflected<span class="op">=</span><span class="fu">sum</span>(result[<span class="fl">5</span>]))</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>The only difference comes from a tie. Closing prices have two decimals, so equal values on neighboring days occur. The paper counts a tie as a decrease. The R package with <code>tiesmethod = "first"</code> does the same, except in the first pattern of a sample (version 0.2.9). One sample starts with such a tie. This package counts a tie as an increase, so we change the sign of both series to obtain the rule of the paper.</p>
 </section>
 <section id="dependence-over-time" class="level2">
 <h2 class="anchored" data-anchor-id="dependence-over-time">Dependence over time</h2>
-<p>The second table of the paper shows the number of reflected patterns in eleven periods, with 500 patterns each. For <span class="math inline">\(h = 2\)</span>, we leave out the first day of a period, so that there are again 500 patterns.</p>
-<div id="8" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>Published counts</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># first day, last day, reflected patterns for h = 3 and h = 2</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>published <span class="op">=</span> [</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2010</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fu">Date</span>(<span class="fl">2012</span>, <span class="fl">5</span>, <span class="fl">8</span>), <span class="fl">176</span>, <span class="fl">279</span>),</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2008</span>, <span class="fl">5</span>, <span class="fl">13</span>), <span class="fu">Date</span>(<span class="fl">2010</span>, <span class="fl">5</span>, <span class="fl">11</span>), <span class="fl">196</span>, <span class="fl">306</span>),</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2006</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fu">Date</span>(<span class="fl">2008</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fl">197</span>, <span class="fl">297</span>),</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2004</span>, <span class="fl">5</span>, <span class="fl">13</span>), <span class="fu">Date</span>(<span class="fl">2006</span>, <span class="fl">5</span>, <span class="fl">11</span>), <span class="fl">163</span>, <span class="fl">268</span>),</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2002</span>, <span class="fl">5</span>, <span class="fl">15</span>), <span class="fu">Date</span>(<span class="fl">2004</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fl">139</span>, <span class="fl">253</span>),</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">2000</span>, <span class="fl">5</span>, <span class="fl">10</span>), <span class="fu">Date</span>(<span class="fl">2002</span>, <span class="fl">5</span>, <span class="fl">14</span>), <span class="fl">179</span>, <span class="fl">281</span>),</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">1998</span>, <span class="fl">5</span>, <span class="fl">13</span>), <span class="fu">Date</span>(<span class="fl">2000</span>, <span class="fl">5</span>, <span class="fl">9</span>), <span class="fl">212</span>, <span class="fl">318</span>),</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">1996</span>, <span class="fl">5</span>, <span class="fl">13</span>), <span class="fu">Date</span>(<span class="fl">1998</span>, <span class="fl">5</span>, <span class="fl">12</span>), <span class="fl">150</span>, <span class="fl">258</span>),</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">1994</span>, <span class="fl">5</span>, <span class="fl">17</span>), <span class="fu">Date</span>(<span class="fl">1996</span>, <span class="fl">5</span>, <span class="fl">10</span>), <span class="fl">97</span>, <span class="fl">184</span>),</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">1992</span>, <span class="fl">5</span>, <span class="fl">20</span>), <span class="fu">Date</span>(<span class="fl">1994</span>, <span class="fl">5</span>, <span class="fl">16</span>), <span class="fl">107</span>, <span class="fl">202</span>),</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">Date</span>(<span class="fl">1990</span>, <span class="fl">5</span>, <span class="fl">23</span>), <span class="fu">Date</span>(<span class="fl">1992</span>, <span class="fl">5</span>, <span class="fl">19</span>), <span class="fl">110</span>, <span class="fl">210</span>),</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>];</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
+<p>The paper divides the data into eleven periods with 500 patterns each and reports the number of reflected patterns.</p>
 <div id="10" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> <span class="fu">DataFrame</span>()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (from, to, h3, h2) <span class="kw">in</span> published</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> <span class="fu">findall</span>(day <span class="op">-&gt;</span> from <span class="op">&lt;=</span> day <span class="op">&lt;=</span> to, days)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(table, (; from, to,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        h3_paper<span class="op">=</span>h3, h3_package<span class="op">=</span><span class="fu">counts</span>(x[i], y[i], <span class="fl">3</span>).reflected,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        h2_paper<span class="op">=</span>h2, h2_package<span class="op">=</span><span class="fu">counts</span>(x[i[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>]], y[i[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>]], <span class="fl">2</span>).reflected))</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>11×6 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
+<table class="table table-sm results-table caption-top table-striped small">
 <thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">from</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">to</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">h3_paper</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">h3_package</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">h2_paper</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">h2_package</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Dates.Date">Date</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Dates.Date">Date</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Period</th>
+<th data-quarto-table-cell-role="th">h = 2, paper</th>
+<th data-quarto-table-cell-role="th">h = 2, R package</th>
+<th data-quarto-table-cell-role="th">h = 2, this package</th>
+<th data-quarto-table-cell-role="th">h = 3, paper</th>
+<th data-quarto-table-cell-role="th">h = 3, R package</th>
+<th data-quarto-table-cell-role="th">h = 3, this package</th>
 </tr>
 </thead>
 <tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: left;">2010-05-12</td>
-<td style="text-align: left;">2012-05-08</td>
-<td style="text-align: right;">176</td>
-<td style="text-align: right;">176</td>
-<td style="text-align: right;">279</td>
-<td style="text-align: right;">279</td>
+<tr class="odd">
+<td>2010-05-12 to 2012-05-08</td>
+<td>279</td>
+<td>279</td>
+<td>279</td>
+<td>176</td>
+<td>176</td>
+<td>176</td>
 </tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: left;">2008-05-13</td>
-<td style="text-align: left;">2010-05-11</td>
-<td style="text-align: right;">196</td>
-<td style="text-align: right;">196</td>
-<td style="text-align: right;">306</td>
-<td style="text-align: right;">306</td>
+<tr class="even">
+<td>2008-05-13 to 2010-05-11</td>
+<td>306</td>
+<td>306</td>
+<td>306</td>
+<td>196</td>
+<td>196</td>
+<td>196</td>
 </tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: left;">2006-05-12</td>
-<td style="text-align: left;">2008-05-12</td>
-<td style="text-align: right;">197</td>
-<td style="text-align: right;">197</td>
-<td style="text-align: right;">297</td>
-<td style="text-align: right;">297</td>
+<tr class="odd">
+<td>2006-05-12 to 2008-05-12</td>
+<td>297</td>
+<td>297</td>
+<td>297</td>
+<td>197</td>
+<td>197</td>
+<td>197</td>
 </tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
-<td style="text-align: left;">2004-05-13</td>
-<td style="text-align: left;">2006-05-11</td>
-<td style="text-align: right;">163</td>
-<td style="text-align: right;">163</td>
-<td style="text-align: right;">268</td>
-<td style="text-align: right;">268</td>
+<tr class="even">
+<td>2004-05-13 to 2006-05-11</td>
+<td>268</td>
+<td>268</td>
+<td>268</td>
+<td>163</td>
+<td>163</td>
+<td>163</td>
 </tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
-<td style="text-align: left;">2002-05-15</td>
-<td style="text-align: left;">2004-05-12</td>
-<td style="text-align: right;">139</td>
-<td style="text-align: right;">139</td>
-<td style="text-align: right;">253</td>
-<td style="text-align: right;">254</td>
+<tr class="odd">
+<td>2002-05-15 to 2004-05-12</td>
+<td>253</td>
+<td>254</td>
+<td>254</td>
+<td>139</td>
+<td>139</td>
+<td>139</td>
 </tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
-<td style="text-align: left;">2000-05-10</td>
-<td style="text-align: left;">2002-05-14</td>
-<td style="text-align: right;">179</td>
-<td style="text-align: right;">175</td>
-<td style="text-align: right;">281</td>
-<td style="text-align: right;">277</td>
+<tr class="even">
+<td>2000-05-10 to 2002-05-14</td>
+<td>281</td>
+<td>277</td>
+<td>277</td>
+<td>179</td>
+<td>175</td>
+<td>175</td>
 </tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
-<td style="text-align: left;">1998-05-13</td>
-<td style="text-align: left;">2000-05-09</td>
-<td style="text-align: right;">212</td>
-<td style="text-align: right;">210</td>
-<td style="text-align: right;">318</td>
-<td style="text-align: right;">321</td>
+<tr class="odd">
+<td>1998-05-13 to 2000-05-09</td>
+<td>318</td>
+<td>321</td>
+<td>321</td>
+<td>212</td>
+<td>210</td>
+<td>210</td>
 </tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
-<td style="text-align: left;">1996-05-13</td>
-<td style="text-align: left;">1998-05-12</td>
-<td style="text-align: right;">150</td>
-<td style="text-align: right;">153</td>
-<td style="text-align: right;">258</td>
-<td style="text-align: right;">261</td>
+<tr class="even">
+<td>1996-05-13 to 1998-05-12</td>
+<td>258</td>
+<td>261</td>
+<td>261</td>
+<td>150</td>
+<td>153</td>
+<td>153</td>
 </tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">9</td>
-<td style="text-align: left;">1994-05-17</td>
-<td style="text-align: left;">1996-05-10</td>
-<td style="text-align: right;">97</td>
-<td style="text-align: right;">98</td>
-<td style="text-align: right;">184</td>
-<td style="text-align: right;">189</td>
+<tr class="odd">
+<td>1994-05-17 to 1996-05-10</td>
+<td>184</td>
+<td>189</td>
+<td>189</td>
+<td>97</td>
+<td>98</td>
+<td>98</td>
 </tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">10</td>
-<td style="text-align: left;">1992-05-20</td>
-<td style="text-align: left;">1994-05-16</td>
-<td style="text-align: right;">107</td>
-<td style="text-align: right;">110</td>
-<td style="text-align: right;">202</td>
-<td style="text-align: right;">205</td>
+<tr class="even">
+<td>1992-05-20 to 1994-05-16</td>
+<td>202</td>
+<td>205</td>
+<td>205</td>
+<td>107</td>
+<td>110</td>
+<td>110</td>
 </tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">11</td>
-<td style="text-align: left;">1990-05-23</td>
-<td style="text-align: left;">1992-05-19</td>
-<td style="text-align: right;">110</td>
-<td style="text-align: right;">106</td>
-<td style="text-align: right;">210</td>
-<td style="text-align: right;">208</td>
+<tr class="odd">
+<td>1990-05-23 to 1992-05-19</td>
+<td>210</td>
+<td>208</td>
+<td>208</td>
+<td>110</td>
+<td>106</td>
+<td>106</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-</div>
-<p>The four most recent periods agree exactly, for both values of <span class="math inline">\(h\)</span>. In the older periods, the counts differ by at most a few patterns out of 500. The code is the same for all periods. The most likely reason is therefore that the older prices of today are not the prices of 2012, but we cannot check this. The conclusion of the paper is the same with both sets of counts. The dependence is much weaker in the period from 1994 to 1996 than in the period from 1998 to 2000.</p>
+<p>The four most recent periods agree exactly with the paper. In the older periods, the counts differ by at most five out of 500 patterns. Both packages agree there as well, so the most likely reason is that Yahoo Finance has revised its older prices since 2012. The conclusion of the paper does not change. The dependence is much weaker from 1994 to 1996 than from 1998 to 2000.</p>
 </section>
 <section id="shifting-one-series-by-a-day" class="level2">
 <h2 class="anchored" data-anchor-id="shifting-one-series-by-a-day">Shifting one series by a day</h2>
-<p>The paper shifts the S&amp;P 500 by one day against the VIX, for the period from May 12, 2010 to May 8, 2012. Almost all of the dependence disappears.</p>
+<p>Most of the dependence disappears if the S&amp;P 500 is shifted by one day against the VIX. The table shows the reflected patterns from May 12, 2010 to May 8, 2012.</p>
 <div id="12" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> <span class="fu">findall</span>(day <span class="op">-&gt;</span> <span class="fu">Date</span>(<span class="fl">2010</span>, <span class="fl">5</span>, <span class="fl">12</span>) <span class="op">&lt;=</span> day <span class="op">&lt;=</span> <span class="fu">Date</span>(<span class="fl">2012</span>, <span class="fl">5</span>, <span class="fl">8</span>), days)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">DataFrame</span>(</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    shift<span class="op">=</span>[<span class="st">"S&amp;P 500 one day earlier"</span>, <span class="st">"S&amp;P 500 one day later"</span>],</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    h2_paper<span class="op">=</span>[<span class="fl">106</span>, <span class="fl">116</span>],</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    h2_package<span class="op">=</span>[<span class="fu">counts</span>(x[i<span class="op">.+</span>s], y[i], <span class="fl">2</span>).reflected for s <span class="kw">in</span> (<span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span>)],</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    h3_paper<span class="op">=</span>[<span class="fl">40</span>, <span class="fl">47</span>],</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    h3_package<span class="op">=</span>[<span class="fu">counts</span>(x[i<span class="op">.+</span>s], y[i], <span class="fl">3</span>).reflected for s <span class="kw">in</span> (<span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>2×5 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
+<table class="table table-sm results-table caption-top table-striped small">
 <thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">shift</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">h2_paper</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">h2_package</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">h3_paper</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">h3_package</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Shift of the S&amp;P 500</th>
+<th data-quarto-table-cell-role="th">h = 2, paper</th>
+<th data-quarto-table-cell-role="th">h = 2, R package</th>
+<th data-quarto-table-cell-role="th">h = 2, this package</th>
+<th data-quarto-table-cell-role="th">h = 3, paper</th>
+<th data-quarto-table-cell-role="th">h = 3, R package</th>
+<th data-quarto-table-cell-role="th">h = 3, this package</th>
 </tr>
 </thead>
 <tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: left;">S&amp;P 500 one day earlier</td>
-<td style="text-align: right;">106</td>
-<td style="text-align: right;">106</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">40</td>
+<tr class="odd">
+<td>one day earlier</td>
+<td>106</td>
+<td>106</td>
+<td>106</td>
+<td>40</td>
+<td>40</td>
+<td>40</td>
 </tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: left;">S&amp;P 500 one day later</td>
-<td style="text-align: right;">116</td>
-<td style="text-align: right;">116</td>
-<td style="text-align: right;">47</td>
-<td style="text-align: right;">47</td>
+<tr class="even">
+<td>one day later</td>
+<td>116</td>
+<td>116</td>
+<td>116</td>
+<td>47</td>
+<td>47</td>
+<td>47</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-</div>
-<p>All four counts agree exactly.</p>
 </section>
-<section id="the-complete-period" class="level2">
-<h2 class="anchored" data-anchor-id="the-complete-period">The complete period</h2>
-<p>The last table of the paper uses all 5,791 days from January 2, 1990 to December 20, 2012. The package supports patterns up to <span class="math inline">\(h = 3\)</span> for the dependence of two series.</p>
+<section id="the-complete-sample" class="level2">
+<h2 class="anchored" data-anchor-id="the-complete-sample">The complete sample</h2>
+<p>The last table of the paper uses all 5,791 days from January 2, 1990 to December 20, 2012.</p>
 <div id="14" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> <span class="fu">findall</span>(<span class="op">&lt;=</span>(<span class="fu">Date</span>(<span class="fl">2012</span>, <span class="fl">12</span>, <span class="fl">20</span>)), days)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>all_days <span class="op">=</span> [<span class="fu">counts</span>(x[i], y[i], h) for h <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>]</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="pp">@assert</span> <span class="fu">length</span>(i) <span class="op">==</span> <span class="fl">5791</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">DataFrame</span>(h<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span>,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    coincident_paper<span class="op">=</span>[<span class="fl">1303</span>, <span class="fl">216</span>, <span class="fl">37</span>], coincident_package<span class="op">=</span><span class="fu">getfield</span>.(all_days, <span class="op">:</span>coincident),</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    reflected_paper<span class="op">=</span>[<span class="fl">4487</span>, <span class="fl">2992</span>, <span class="fl">1788</span>], reflected_package<span class="op">=</span><span class="fu">getfield</span>.(all_days, <span class="op">:</span>reflected))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>3×5 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
+<table class="table table-sm results-table caption-top table-striped small">
 <thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">h</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">coincident_paper</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">coincident_package</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">reflected_paper</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">reflected_package</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Int64">Int64</th>
+<tr class="header">
+<th data-quarto-table-cell-role="th">h</th>
+<th data-quarto-table-cell-role="th">Coincident, paper</th>
+<th data-quarto-table-cell-role="th">R package</th>
+<th data-quarto-table-cell-role="th">this package</th>
+<th data-quarto-table-cell-role="th">Reflected, paper</th>
+<th data-quarto-table-cell-role="th">R package</th>
+<th data-quarto-table-cell-role="th">this package</th>
+<th data-quarto-table-cell-role="th">Coefficient, R package</th>
+<th data-quarto-table-cell-role="th">this package</th>
 </tr>
 </thead>
 <tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1303</td>
-<td style="text-align: right;">1296</td>
-<td style="text-align: right;">4487</td>
-<td style="text-align: right;">4494</td>
+<tr class="odd">
+<td>1</td>
+<td>1303</td>
+<td>1296</td>
+<td>1296</td>
+<td>4487</td>
+<td>4494</td>
+<td>4494</td>
+<td>-0.5508</td>
+<td>-0.5508</td>
 </tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">216</td>
-<td style="text-align: right;">216</td>
-<td style="text-align: right;">2992</td>
-<td style="text-align: right;">3001</td>
+<tr class="even">
+<td>2</td>
+<td>216</td>
+<td>216</td>
+<td>216</td>
+<td>2992</td>
+<td>3001</td>
+<td>3001</td>
+<td>-0.4076</td>
+<td>-0.4076</td>
 </tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">37</td>
-<td style="text-align: right;">45</td>
-<td style="text-align: right;">1788</td>
-<td style="text-align: right;">1791</td>
+<tr class="odd">
+<td>3</td>
+<td>37</td>
+<td>45</td>
+<td>45</td>
+<td>1788</td>
+<td>1791</td>
+<td>1791</td>
+<td>-0.2652</td>
+<td>-0.2652</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-</div>
-<p>The counts differ by fewer than ten out of more than 5,700 patterns.</p>
-</section>
-<section id="what-we-cannot-reproduce" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-cannot-reproduce">What we cannot reproduce</h2>
-<p>The first example of the paper covers January 27, 2010 to January 24, 2012. It reports 241 reflected patterns for <span class="math inline">\(h = 2\)</span> and 144 for <span class="math inline">\(h = 3\)</span>. We obtain</p>
-<div id="16" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> <span class="fu">findall</span>(day <span class="op">-&gt;</span> <span class="fu">Date</span>(<span class="fl">2010</span>, <span class="fl">1</span>, <span class="fl">27</span>) <span class="op">&lt;=</span> day <span class="op">&lt;=</span> <span class="fu">Date</span>(<span class="fl">2012</span>, <span class="fl">1</span>, <span class="fl">24</span>), days)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>(h2<span class="op">=</span><span class="fu">counts</span>(x[i], y[i], <span class="fl">2</span>).reflected, h3<span class="op">=</span><span class="fu">counts</span>(x[i], y[i], <span class="fl">3</span>).reflected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>(h2 = 282, h3 = 178)</code></pre>
-</div>
-</div>
-<p>These values are close to the 279 and 176 patterns that the paper itself reports for the period from May 2010 to May 2012, which contains most of the same days. We do not know the reason for the difference in the first example.</p>
+<p>One published result differs more. For January 27, 2010 to January 24, 2012, the paper reports 241 reflected patterns for <span class="math inline">\(h = 2\)</span> and 144 for <span class="math inline">\(h = 3\)</span>, whereas both packages count 282 and 178.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-schnurr2014" class="csl-entry" role="listitem">
 Schnurr, Alexander. 2014. <span>“An Ordinal Pattern Approach to Detect and to Model Leverage Effects and Dependence Structures Between Financial Time Series.”</span> <em>Statistical Papers</em> 55 (4): 919–31. <a href="https://doi.org/10.1007/s00362-013-0536-8">https://doi.org/10.1007/s00362-013-0536-8</a>.
-</div>
-<div id="ref-schnurr2017" class="csl-entry" role="listitem">
-Schnurr, Alexander, and Herold Dehling. 2017. <span>“Testing for Structural Breaks via Ordinal Pattern Dependence.”</span> <em>Journal of the American Statistical Association</em> 112 (518): 706–20. <a href="https://doi.org/10.1080/01621459.2016.1164706">https://doi.org/10.1080/01621459.2016.1164706</a>.
 </div>
 </div>
 

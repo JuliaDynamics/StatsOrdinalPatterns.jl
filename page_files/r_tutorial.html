@@ -150,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
- <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
+ <span class="dropdown-text">Generalized ordinal patterns (counts and ties)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/sop.html">
@@ -432,7 +432,7 @@ OPTestResult
 2        UpDownBalance 0.0080   0.0507 7.56e-01  FALSE
 3 DistanceToWhiteNoise 0.0044   0.0030 1.12e-02   TRUE
 4              Shannon 1.7789   1.7828 1.30e-02   TRUE</code></pre>
-<p>The <a href="../page_files/op_tutorial.html">tutorial on ordinal pattern tests</a> explains all statistics and their rejection regions.</p>
+<p>The page <a href="../page_files/op_tutorial.html">Testing a time series for dependence</a> explains all statistics and their rejection regions.</p>
 </section>
 <section id="bootstrap-version" class="level3">
 <h3 class="anchored" data-anchor-id="bootstrap-version">Bootstrap version</h3>
@@ -461,7 +461,7 @@ OPTestResultBoot
 <h2 class="anchored" data-anchor-id="things-to-know">Things to know</h2>
 <ul>
 <li><strong>Integers need an <code>L</code>.</strong> Julia distinguishes integers from floating point numbers. Write <code>m = 3L</code>, <code>d = 1L</code>, and <code>1000L</code>. With <code>m = 3</code>, R sends a floating point number and Julia raises a <code>TypeError</code>.</li>
-<li><strong>Pass numeric vectors.</strong> Convert <code>ts</code> objects and data frame columns with <code>as.numeric()</code>. For spatial data, pass a numeric matrix, for example <code>StatsOP$test_StatsOP(img, 1L, 1L, chart_choice = StatsOP$TauTilde())</code>.</li>
+<li><strong>Pass numeric vectors.</strong> Convert <code>ts</code> objects and data frame columns with <code>as.numeric()</code>. For spatial data, pass a numeric matrix, for example <code>StatsOP$test_sop(img, 1L, 1L, chart_choice = StatsOP$TauTilde())</code>.</li>
 <li><strong>Remove missing values first.</strong> The tests expect a complete series without <code>NA</code>.</li>
 <li><strong>Function names with <code>!</code> need backticks</strong>, as in <code>Random$`seed!`(42L)</code>.</li>
 <li><strong>Use several threads for simulations.</strong> The functions that start with <code>arl_</code>, <code>cl_</code>, and <code>bootstrap_</code> and the bootstrap tests run in parallel. Call <code>Sys.setenv(JULIA_NUM_THREADS = "auto")</code> before the first call to Julia.</li>

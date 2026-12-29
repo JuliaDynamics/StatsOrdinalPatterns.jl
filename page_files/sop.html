@@ -134,7 +134,7 @@ div.csl-indent {
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
- <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
+ <span class="dropdown-text">Generalized ordinal patterns (counts and ties)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/sop.html">
@@ -246,7 +246,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../page_files/sop.html">Spatial Ordinal Patterns</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../page_files/sop.html">Spatial ordinal patterns</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -261,19 +261,19 @@ div.csl-indent {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/sop.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Spatial Ordinal Patterns</span></a>
+ <span class="menu-text">Spatial ordinal patterns</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/sop_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial for spatial ordinal pattern tests</span></a>
+ <span class="menu-text">Testing an image for spatial dependence</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/sop_sequential.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial for sequential spatial ordinal pattern tests</span></a>
+ <span class="menu-text">Control charts for images</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -318,7 +318,10 @@ div.csl-indent {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#spatial-ordinal-patterns" id="toc-spatial-ordinal-patterns" class="nav-link active" data-scroll-target="#spatial-ordinal-patterns">Spatial Ordinal Patterns</a></li>
+  <li><a href="#spatial-ordinal-patterns" id="toc-spatial-ordinal-patterns" class="nav-link active" data-scroll-target="#spatial-ordinal-patterns">Spatial ordinal patterns</a>
+  <ul class="collapse">
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -329,16 +332,31 @@ div.csl-indent {
 
 
 <section id="spatial-ordinal-patterns" class="level1">
-<h1>Spatial Ordinal Patterns</h1>
-<p>Spatial ordinal patterns extend the idea of ordinal patterns from time series to spatial data arranged on a grid. Instead of comparing values across time, they compare the relative ordering of values within small spatial neighborhoods (for example a 2×2 block) and encode these order relations as spatial patterns.</p>
-<p>The frequencies of these patterns summarize the local spatial structure of the data without relying on the exact values themselves. Under spatial independence, the patterns occur with equal probability, so deviations from this uniform distribution can be used for non-parametric tests of spatial dependence. Because the approach only uses ranks, it is robust to outliers and distributional assumptions and can detect complex or nonlinear spatial relationships that traditional measures like spatial autocorrelation might miss.</p>
-<p><code>StatsOrdinalPatterns.jl</code> provides functions for computing spatial ordinal patterns from gridded data and for conducting (sequential) tests based on these patterns. It also enables the replication of several studies listed below.</p>
-
-
-
-</section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<h1>Spatial ordinal patterns</h1>
+<p>Spatial ordinal patterns (SOPs) extend ordinal patterns to images and other data on a grid. A pattern is the rank order of the four values in a 2×2 block. The 24 possible patterns are grouped into three types.</p>
+<p>If the values are spatially independent with a continuous distribution, all types are equally likely. The type frequencies can therefore be used for distribution-free tests of spatial dependence. The tests are robust to outliers and also detect nonlinear dependence that the spatial autocorrelation can miss.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Page</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Is an image spatially dependent?</td>
+<td style="text-align: left;"><a href="../page_files/sop_tutorial.html">Testing an image for spatial dependence</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Did a sequence of images change?</td>
+<td style="text-align: left;"><a href="../page_files/sop_sequential.html">Control charts for images</a></td>
+</tr>
+</tbody>
+</table>
+<p>The replications in the sidebar compare the package with published results.</p>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-adammer2026" class="csl-entry" role="listitem">
 Adämmer, Philipp, Philipp Wittenberg, Christian H Weiß, and Murat Caner Testik. 2026. <span>“Nonparametric Monitoring of Spatial Dependence.”</span> <em>Technometrics</em> 68 (2): 267–81.
 </div>
@@ -348,7 +366,13 @@ Weiß, Christian H, and Hee-Young Kim. 2024. <span>“Using Spatial Ordinal Patt
 <div id="ref-weiss2025" class="csl-entry" role="listitem">
 Weiß, Christian H, and Hee-Young Kim. 2025. <span>“Non-Parametric Entropy Tests for Spatial Dependence.”</span> <em>Computational Statistics</em>, 1–38.
 </div>
-</div></section></div></main> <!-- /main -->
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -829,8 +853,8 @@ Weiß, Christian H, and Hee-Young Kim. 2025. <span>“Non-Parametric Entropy Tes
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../page_files/sop_tutorial.html" class="pagination-link" aria-label="Tutorial for spatial ordinal pattern tests">
-        <span class="nav-page-text">Tutorial for spatial ordinal pattern tests</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../page_files/sop_tutorial.html" class="pagination-link" aria-label="Testing an image for spatial dependence">
+        <span class="nav-page-text">Testing an image for spatial dependence</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

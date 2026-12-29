@@ -163,7 +163,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/gop_tutorials.html">
- <span class="dropdown-text">Generalized ordinal patterns (time series with ties)</span></a>
+ <span class="dropdown-text">Generalized ordinal patterns (counts and ties)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../page_files/sop.html">
@@ -275,7 +275,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../page_files/op.html">Ordinal Patterns</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../page_files/op.html">Ordinal patterns</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -290,13 +290,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/op.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Ordinal Patterns</span></a>
+ <span class="menu-text">Ordinal patterns</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial for time series ordinal pattern tests</span></a>
+ <span class="menu-text">Testing a time series for dependence</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -308,7 +308,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../page_files/op_sequential.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorial for sequential ordinal pattern tests</span></a>
+ <span class="menu-text">Control charts for time series</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -371,7 +371,10 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#ordinal-patterns" id="toc-ordinal-patterns" class="nav-link active" data-scroll-target="#ordinal-patterns">Ordinal Patterns</a></li>
+  <li><a href="#ordinal-patterns" id="toc-ordinal-patterns" class="nav-link active" data-scroll-target="#ordinal-patterns">Ordinal patterns</a>
+  <ul class="collapse">
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -382,21 +385,35 @@ window.Quarto = {
 
 
 <section id="ordinal-patterns" class="level1">
-<h1>Ordinal Patterns</h1>
-<p>Ordinal patterns are a useful tool in time series analysis that convert short segments of data into permutations describing their relative order. This transformation makes it easier to study complex dynamics because ordinal patterns are unaffected by strictly monotonic transformations and are robust to outliers.</p>
-<p>Ordinal patterns are well suited for distribution-free tests. In statistical process control (SPC), they can also be used to build nonparametric control charts that monitor processes without requiring specific distributional assumptions.</p>
-<p><code>StatsOrdinalPatterns.jl</code> provides functions for computing ordinal patterns from time series data and for conducting tests based on these patterns. It also enables the replication of several studies listed below.</p>
-<ul>
-<li><a href="../page_files/op_tutorial.html">Tutorial for time series ordinal pattern tests</a>: is a single series white noise?</li>
-<li><a href="../page_files/op_twosample.html">Comparing two time series</a>: do two series move together, did their dependence change, and do they have the same entropy?</li>
-<li><a href="../page_files/op_sequential.html">Control charts</a>: did a running process change?</li>
-</ul>
-
-
-
-</section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<h1>Ordinal patterns</h1>
+<p>An ordinal pattern is the rank order of a few consecutive values of a time series. The frequencies of these patterns describe the dynamics of the series. They do not change under strictly increasing transformations and are robust to outliers.</p>
+<p>If the series is i.i.d. with a continuous distribution, all patterns are equally likely, whatever the distribution is. This makes ordinal patterns well suited for distribution-free tests and control charts.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Page</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Is a single series serially dependent?</td>
+<td style="text-align: left;"><a href="../page_files/op_tutorial.html">Testing a time series for dependence</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Do two series move together, did their dependence change, and do they have the same entropy?</td>
+<td style="text-align: left;"><a href="../page_files/op_twosample.html">Comparing two time series</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Did a running process change?</td>
+<td style="text-align: left;"><a href="../page_files/op_sequential.html">Control charts for time series</a></td>
+</tr>
+</tbody>
+</table>
+<p>If your series contains many equal values, for example counts, see <a href="../page_files/gop_tutorials.html">Generalized ordinal patterns</a>. The replications in the sidebar compare the package with published results.</p>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-bandt2002" class="csl-entry" role="listitem">
 Bandt, Christoph, and Bernd Pompe. 2002. <span>“Permutation Entropy: A Natural Complexity Measure for Time Series.”</span> <em>Physical Review Letters</em> 88 (17). <a href="https://doi.org/10.1103/physrevlett.88.174102">https://doi.org/10.1103/physrevlett.88.174102</a>.
 </div>
@@ -424,7 +441,13 @@ Weiß, Christian H. 2022. <span>“Non-Parametric Tests for Serial Dependence in
 <div id="ref-weiss2023" class="csl-entry" role="listitem">
 Weiß, Christian H, and Murat Caner Testik. 2023. <span>“Nonparametric Control Charts for Monitoring Serial Dependence Based on Ordinal Patterns.”</span> <em>Technometrics</em> 65 (3): 340–50.
 </div>
-</div></section></div></main> <!-- /main -->
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -905,8 +928,8 @@ Weiß, Christian H, and Murat Caner Testik. 2023. <span>“Nonparametric Control
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../page_files/op_tutorial.html" class="pagination-link" aria-label="Tutorial for time series ordinal pattern tests">
-        <span class="nav-page-text">Tutorial for time series ordinal pattern tests</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../page_files/op_tutorial.html" class="pagination-link" aria-label="Testing a time series for dependence">
+        <span class="nav-page-text">Testing a time series for dependence</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
