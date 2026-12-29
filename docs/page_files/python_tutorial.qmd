@@ -155,7 +155,7 @@ DistanceToWhiteNoise    0.0080    0.0030   3.74e-04  True
 Shannon                 1.7694    1.7828   6.15e-04  True
 ```
 
-The [tutorial on ordinal pattern tests](op_tutorial.qmd) explains all statistics and their rejection regions.
+The page [Testing a time series for dependence](op_tutorial.qmd) explains all statistics and their rejection regions.
 
 ### Bootstrap version
 

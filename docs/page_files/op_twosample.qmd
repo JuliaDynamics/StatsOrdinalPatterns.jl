@@ -6,8 +6,8 @@ julia:
 
 # Comparing two time series
 
-This page shows how to compare two time series with ordinal patterns, and how to compute a confidence
-interval for the statistic of one series. Which function you need depends on your question.
+This page shows how to compare two time series with ordinal patterns. It also covers confidence intervals
+for the statistic of one series. The right function depends on your question.
 
 | Question | Function | The two series |
 |:---------|:---------|:---------------|
@@ -18,10 +18,7 @@ interval for the statistic of one series. Which function you need depends on you
 
 : {tbl-colwidths="[38,38,24]"}
 
-None of these functions tests whether a single series is white noise. Use [`test_op`](../reference/test_op.qmd)
-for that, see the [tutorial](op_tutorial.qmd).
-
-## Libraries
+To test whether a single series is white noise, see [Testing a time series for dependence](op_tutorial.qmd).
 
 ```{julia}
 #| output: false
@@ -204,7 +201,7 @@ two-sample test.
 
 The pages for [Schnurr (2014)](op_replication_schnurr_2014.qmd),
 [Schnurr and Dehling (2017)](op_replication_schnurr_dehling_2017.qmd), and [Rey et al. (2024)](op_replication_rey_2024.qmd)
-compare the results of this package with the published numbers.
+compare the results of this package with the published numbers. The first two also compare them with the R package ordinalpattern.
 
 ## References
 

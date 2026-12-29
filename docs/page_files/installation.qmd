@@ -1,3 +1,7 @@
+---
+engine: markdown
+---
+
 # Installation
 
 Install the latest release from the General registry:

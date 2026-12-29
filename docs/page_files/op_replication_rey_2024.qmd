@@ -2,91 +2,77 @@
 engine: julia
 julia:
   exeflags: ["--project=../.", "--threads=auto"]
+code-fold: true
 nocite: |
   @rey2024
 ---
 
 # Replication: Rey et al. (2024)
 
-@rey2024 derived the asymptotic distribution of entropies of ordinal patterns and used it to test
-whether two independent time series have the same entropy. This page reproduces
+@rey2024 derived the asymptotic distribution of entropies of ordinal patterns and used it to test whether two independent time series have
+the same entropy. This page reproduces
 
 * **Table 2**, the theoretical entropies and variances,
-* **Table 3** and the Shannon panels of **Figures 1 and 2**, the distribution in simulated series,
+* **Table 3**, the mean and the variance of the Shannon entropy in simulated series,
 * the parts of **Figures 6 and 8** for which the paper defines the processes completely.
 
-## Libraries
-
-```{julia}
-#| output: false
-#| message: false
-using StatsOrdinalPatterns, CairoMakie, DataFrames, Distributions, LinearAlgebra, Printf, Random, Statistics
-```
-
-## Statistics of the paper and their types in the package
-
-| Paper | `chart_choice` | Remark |
-|:------|:---------------|:-------|
-| Shannon entropy $H^{(S)}$ | `Shannon(base=factorial(m))` | The base scales the maximum to 1 |
-| Tsallis entropy $H^{(T_\beta)}$ | `Tsallis(β; k=(β - 1) / (1 - factorial(m)^(1 - β)))` | The factor `k` scales the maximum to 1 |
-| Rényi entropy with index $\beta$ | `Renyi(β, factorial(m))` | The test compares $\sum_i \hat{p}_i^\beta$, as in the paper |
-| Fisher information | not available | |
-
-[`test_op_twosample`](../reference/test_op_twosample.qmd) computes the test, and
-[`confint_op`](../reference/confint_op.qmd) returns the estimate and the standard error for one series. The
-scale of an entropy does not change the result of the test.
-
-```{julia}
-#| output: false
-tsallis(β; m=3) = Tsallis(β; k=(β - 1) / (1 - factorial(m)^(1 - β)))
-shannon = Shannon(base=6)
-```
+All results use patterns of length $m = 3$.
 
 ## Table 2: theoretical values
 
-The paper gives the theoretical values for two processes and patterns of length 3. RW is a Gaussian
-random walk. TS±1 is an independent series of the values 1 and -1, in which one of the six patterns never
-occurs. We estimate the entropy and its asymptotic variance from one long series. The
-variance is the squared standard error times the number of patterns. For Rényi, the paper reports
-$f = \sum_i p_i^\beta$, so we transform our estimates to this scale.
+The paper gives the exact values for two processes. RW is a Gaussian random walk. TS±1 is an independent series of the values 1 and -1.
+We estimate the values with [`confint_op`](../reference/confint_op.qmd) from one series with 5 million observations.
 
 ```{julia}
+#| code-summary: "Setup and estimation"
+#| output: false
+#| message: false
+using StatsOrdinalPatterns, CairoMakie, LinearAlgebra, Random
+include("_replication.jl")   # tables
+
+shannon = Shannon(base=6)                                                  # maximum 1
+tsallis = Tsallis(1 / 2; k=(1 / 2 - 1) / (1 - factorial(3)^(1 - 1 / 2)))   # maximum 1
+
 random_walk(rng, n) = cumsum(randn(rng, n))
 two_values(rng, n) = rand(rng, (-1.0, 1.0), n)
 
+# estimate and asymptotic variance
 function estimate(x, chart_choice)
     res = confint_op(x; chart_choice)
     return res.est, res.se^2 * res.n_patterns
 end
 
-function estimate_f(x, β)
+# for the Rényi entropy, the paper reports the sum of the frequencies to the power β
+function estimate_sum(x, β)
     entropy, variance = estimate(x, Renyi(β, exp(1)))
-    f = exp((1 - β) * entropy)
-    return f, ((1 - β) * f)^2 * variance
+    total = exp((1 - β) * entropy)
+    return total, ((1 - β) * total)^2 * variance
 end
 
-long_rw, long_ts = random_walk(Xoshiro(1), 5_000_000), two_values(Xoshiro(2), 5_000_000)
-results = [estimate(long_rw, shannon), estimate(long_rw, tsallis(1 / 2)), estimate_f(long_rw, 1 / 3),
-    estimate(long_ts, shannon), estimate(long_ts, tsallis(1 / 2)), estimate_f(long_ts, 1 / 3)]
-DataFrame(
-    process=["RW", "RW", "RW", "TS±1", "TS±1", "TS±1"],
-    entropy=repeat(["Shannon", "Tsallis, 1/2", "Rényi, 1/3"], 2),
-    value_paper=[0.9671320, 0.9756630, 3.2599210, 0.7737056, 0.7735966, 2.7937010],
-    value=round.(first.(results); digits=4),
-    variance_paper=[0.0374138, 0.0204154, 0.0608574, 0.1496551, 0.0594949, 0.1616843],
-    variance=round.(last.(results); digits=4))
+results = map((random_walk(Xoshiro(1), 5_000_000), two_values(Xoshiro(2), 5_000_000))) do x
+    [estimate(x, shannon), estimate(x, tsallis), estimate_sum(x, 1 / 3)]
+end
+results = reduce(vcat, results)
 ```
 
-The test suite of the package also inserts the exact pattern probabilities and covariance matrices of
-Equations (42) to (47). All values and variances above then agree with Table 2 up to an error of $10^{-6}$.
+```{julia}
+#| echo: false
+show_table("Process" => repeat(["RW", "TS±1"], inner=3), "Entropy" => repeat(["Shannon", "Tsallis, β = 1/2", "Rényi, β = 1/3"], 2),
+    "Value, paper" => [0.9671320, 0.9756630, 3.2599210, 0.7737056, 0.7735966, 2.7937010], "this package" => first.(results),
+    "Variance, paper" => [0.0374138, 0.0204154, 0.0608574, 0.1496551, 0.0594949, 0.1616843], "this package" => last.(results); digits=4)
+```
 
-## Table 3 and Figures 1 and 2: distribution in simulated series
+The estimates agree with the exact values up to sampling error. The test suite of the package also inserts the exact pattern probabilities and
+covariance matrices of the paper. All values then agree with Table 2 up to $10^{-6}$.
 
-The paper simulates many series of each process and compares the mean and the variance of the
-Shannon entropy with the theory. The text names a length of $10^5$, but the variances in Table 3
-correspond to a length of $10^4$, because $0.0374 / 10^4 = 0.0000037$. We use $10^4$.
+## Table 3: distribution in simulated series
+
+We simulate 50,000 series with 10,000 observations. The text of the paper names a length of $10^5$, but its variances
+correspond to $10^4$, because $0.0374 / 10^4 = 0.0000037$.
 
 ```{julia}
+#| code-summary: "Simulation"
+#| output: false
 function simulate_entropy(process; n=10_000, reps=50_000)
     entropy = zeros(reps)
     Threads.@threads for r in 1:reps
@@ -94,52 +80,51 @@ function simulate_entropy(process; n=10_000, reps=50_000)
     end
     return entropy
 end
-
-h_rw, h_ts = simulate_entropy(random_walk), simulate_entropy(two_values)
-seven(x) = @sprintf("%.7f", x)
-DataFrame(process=["RW", "TS±1"],
-    mean_paper=["0.9669819", "0.7735922"], mean=seven.(mean.([h_rw, h_ts])),
-    variance_paper=["0.0000039", "0.0000150"], variance=seven.(var.([h_rw, h_ts])),
-    variance_theory=seven.([0.0374138, 0.1496551] ./ 9_998))
+entropies = [simulate_entropy(random_walk), simulate_entropy(two_values)]
 ```
 
 ```{julia}
-#| code-fold: true
-#| code-summary: "Code of the figure"
+#| echo: false
+show_table("Process" => ["RW", "TS±1"],
+    "Mean, paper" => [0.9669819, 0.7735922], "this package" => mean.(entropies),
+    "Variance, paper" => [0.0000039, 0.0000150], "this package" => var.(entropies),
+    "Variance, theory" => [0.0374138, 0.1496551] ./ 9_998; digits=7)
+```
+
+```{julia}
+#| echo: false
 fig = Figure(size=(760, 280))
-for (j, (name, h, center, variance)) in enumerate((("RW", h_rw, 0.9671320, 0.0374138), ("TS±1", h_ts, 0.7737056, 0.1496551)))
-    ax = Axis(fig[1, j]; title=name, xlabel="Shannon entropy", ylabel=j == 1 ? "Density" : "")
-    hist!(ax, h; bins=60, normalization=:pdf, color=("#4063d8", 0.4))
+for (j, (title, center, variance)) in enumerate((("RW", 0.9671320, 0.0374138), ("TS±1", 0.7737056, 0.1496551)))
+    ax = Axis(fig[1, j]; title, xlabel="Shannon entropy", ylabel=j == 1 ? "Density" : "")
+    hist!(ax, entropies[j]; bins=60, normalization=:pdf, color=("#4063d8", 0.4))
     theory = Normal(center, sqrt(variance / 9_998))
     lines!(ax, range(quantile(theory, 1e-4), quantile(theory, 1 - 1e-4); length=200), v -> pdf(theory, v); color="#cb3c33", linewidth=2)
 end
 fig
 ```
 
-The red line is the theoretical normal distribution. The mean of the simulated values is slightly
-smaller than the theoretical mean, in the paper and here. The entropy of a finite series is biased
-downward, and the bias disappears with a longer series.
+The figure corresponds to the Shannon panels of Figures 1 and 2. The simulated entropies (blue) follow the theoretical normal
+distribution (red).
 
 ## Figures 6 and 8: rejection rates of the test
 
-The paper simulates 100 series per process, tests every series of one process against every series of
-another one, and reports the share of rejections at the 5 % level. Three of its processes are defined
-completely.
+The paper simulates 100 series per process, tests every series of one process against every series of another one, and reports the share
+of rejections at the 5% level. Three of its processes are defined completely.
 
-* UWN is uniform white noise.
-* CLM is the chaotic logistic map $x_{t+1} = 3.7\, x_t (1 - x_t)$ with a random start between 0.1 and 0.9.
-* FBM is fractional Brownian motion with the Hurst exponent 0.7.
+* **UWN** is uniform white noise.
+* **CLM** is the chaotic logistic map $x_{t+1} = 3.7\, x_t (1 - x_t)$ with a random start between 0.1 and 0.9.
+* **FBM** is fractional Brownian motion with the Hurst exponent 0.7.
 
-The other processes are noises with the spectrum $f^{-k}$. The paper does not say how they were generated,
-and the result depends on it, so we leave them out.
+The other processes have the spectrum $f^{-k}$. We leave them out, because the paper does not say how they were generated and the result
+depends on it.
 
 ```{julia}
+#| code-summary: "Simulation"
 #| output: false
 white_noise(rng, n) = rand(rng, n)
 
 function logistic_map(rng, n)
-    x = zeros(n)
-    x[1] = 0.1 + 0.8 * rand(rng)
+    x = fill(0.1 + 0.8 * rand(rng), n)
     for t in 2:n
         x[t] = 3.7 * x[t-1] * (1 - x[t-1])
     end
@@ -153,69 +138,65 @@ function fractional_brownian_motion(n; H=0.7)
     return (rng, _) -> cumsum(L * randn(rng, n))
 end
 
-function rejection_rates(n, charts; reps=100)
+pairs = ["UWN, UWN" => (1, 1), "UWN, CLM" => (1, 2), "UWN, FBM" => (1, 3), "CLM, CLM" => (2, 2), "CLM, FBM" => (2, 3), "FBM, FBM" => (3, 3)]
+
+# rejection rates in percent
+function rejections(n, charts; reps=100)
     rng = Xoshiro(2024)
-    fbm = fractional_brownian_motion(n)
-    groups = [[process(rng, n) for _ in 1:2reps] for process in (white_noise, logistic_map, fbm)]
-    pairs = [(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)]
-    return [begin
+    groups = [[process(rng, n) for _ in 1:2reps] for process in (white_noise, logistic_map, fractional_brownian_motion(n))]
+    return map(Iterators.product(pairs, charts)) do ((_, (a, b)), chart_choice)
         rejected = zeros(Bool, reps, reps)
         Threads.@threads for i in 1:reps
             for j in 1:reps       # different series, also within one group
                 rejected[i, j] = test_op_twosample(groups[a][i], groups[b][reps+j]; chart_choice).asymp_reject
             end
         end
-        round(100 * mean(rejected); digits=2)
-    end for (a, b) in pairs, chart_choice in charts]
+        100 * mean(rejected)
+    end
 end
+
+short, long = rejections(300, (shannon, Renyi(1 / 3), tsallis)), rejections(3_000, (shannon, Renyi(1 / 3)))
 ```
 
 ```{julia}
-rates = Dict(n => rejection_rates(n, (shannon, Renyi(1 / 3))) for n in (300, 3_000))
-DataFrame(
-    pair=["UWN, UWN", "UWN, CLM", "UWN, FBM", "CLM, CLM", "CLM, FBM", "FBM, FBM"],
-    shannon_300_paper=[0.46, 100.00, 99.98, 0.00, 96.42, 5.86], shannon_300=rates[300][:, 1],
-    shannon_3000_paper=[0.74, 100.00, 100.00, 0.64, 100.00, 11.38], shannon_3000=rates[3_000][:, 1])
+#| echo: false
+show_table("Pair" => first.(pairs),
+    "Shannon, n = 300" => short[:, 1] .=> [0.46, 100.00, 99.98, 0.00, 96.42, 5.86],
+    "Shannon, n = 3,000" => long[:, 1] .=> [0.74, 100.00, 100.00, 0.64, 100.00, 11.38],
+    "Rényi, n = 300" => short[:, 2] .=> [0.34, 100.00, 99.99, 0.00, 100.00, 12.68],
+    "Rényi, n = 3,000" => long[:, 2] .=> [1.06, 100.00, 100.00, 0.40, 100.00, 13.30],
+    "Tsallis, n = 300" => short[:, 3] .=> [0.02, 100.00, 16.70, 0.00, 96.68, 0.00]; digits=2)
 ```
 
-```{julia}
-DataFrame(
-    pair=["UWN, UWN", "UWN, CLM", "UWN, FBM", "CLM, CLM", "CLM, FBM", "FBM, FBM"],
-    renyi_300_paper=[0.34, 100.00, 99.99, 0.00, 100.00, 12.68], renyi_300=rates[300][:, 2],
-    renyi_3000_paper=[1.06, 100.00, 100.00, 0.40, 100.00, 13.30], renyi_3000=rates[3_000][:, 2])
-```
+[Rejections in percent. Black: this package. Gray: paper. Each value uses only 100 series per process, so values that are not close to 0 or
+100 vary from one simulation to the next.]{.table-note}
 
-The tables show the same picture as the paper. The rates are percentages. Each one uses only 100 series
-per process, so rates that are not close to 0 or 100 vary from one simulation to the next.
+For the Shannon and the Rényi entropy, the results show the same picture as the paper.
 
 * **Different processes** are told apart almost always.
-* **Two white noise series** are almost never rejected, which is far below the nominal 5 %. All
-  patterns are then equally likely, and the variance in the denominator of the test is close to zero. The package
-  reports this case in the field `near_uniform`. The rates of the paper are slightly higher, because its
-  R code uses fewer pairs of patterns, see the last section.
-* **Two logistic maps** are also rarely rejected. The series are deterministic, so the entropy varies little.
-* **Two fractional Brownian motions** are rejected in more than 5 % of the cases, in the paper and
-  here. Their increments have a long memory. The asymptotic distribution, however, assumes that the dependence between
-  patterns ends after a few time points.
+* **Two white noise series** and **two logistic maps** are almost never rejected, which is far below the nominal 5%. For white noise, the
+  variance in the denominator of the test is close to zero. The package reports this case in the field `near_uniform`.
+* **Two fractional Brownian motions** are rejected in more than 5% of the cases. Their increments have a long memory, which the asymptotic
+  distribution does not cover.
 
-## Differences from the paper
+There are two differences.
 
-* **Pairs of patterns.** For the covariance at lag 2, the R code of the authors, the package
-  [StatOrdPattHxC](https://github.com/arey1911/StatOrdPattHxC), uses every second pair of patterns only. Our package uses all pairs, so
-  the test statistics differ slightly. The test suite of our package also computes the variance with every
-  second pair. It then agrees with the R code. The difference is visible for white noise only. In a separate simulation with
-  20,000 pairs of white noise series, the test rejected in about 1.8 % of the cases with every second pair and in less than 0.1 % with all
-  pairs.
-* **Tsallis entropy.** Figure 7 of the paper reports much lower rejection rates for the
-  Tsallis entropy than for the other entropies, for example 16.70 % for white noise against
-  fractional Brownian motion and a length of 300. We obtain the values below. In the series that we
-  compared, the current R code of the authors gives almost the same $p$ values as our package.
+* **Tsallis entropy.** Figure 7 of the paper reports far fewer rejections for UWN against FBM than we find. For the series that we compared, the
+  current R code of the authors, [StatOrdPattHxC](https://github.com/arey1911/StatOrdPattHxC), gives almost the same $p$ values as our package.
+* **White noise.** The R code uses only every second pair of patterns for the covariance at lag 2, whereas our package uses all pairs. The
+  variance estimates therefore differ slightly, which is visible for white noise only.
 
-```{julia}
-DataFrame(pair=["UWN, UWN", "UWN, CLM", "UWN, FBM", "CLM, CLM", "CLM, FBM", "FBM, FBM"],
-    tsallis_300_paper=[0.02, 100.00, 16.70, 0.00, 96.68, 0.00],
-    tsallis_300=vec(rejection_rates(300, (tsallis(1 / 2),))))
-```
+## Statistics and functions
+
+[`test_op_twosample`](../reference/test_op_twosample.qmd) computes the test. The Fisher information, which the paper also covers, is not available.
+
+| Paper | `chart_choice` | Remark |
+|:------|:---------------|:-------|
+| Shannon entropy | `Shannon(base=factorial(m))` | the base scales the maximum to 1 |
+| Tsallis entropy | `Tsallis(β; k=(β - 1) / (1 - factorial(m)^(1 - β)))` | the factor `k` scales the maximum to 1 |
+| Rényi entropy | `Renyi(β, factorial(m))` | the test compares $\sum_i \hat{p}_i^\beta$, as in the paper |
+
+The scale of an entropy does not change the result of the test.
 
 ## References
 

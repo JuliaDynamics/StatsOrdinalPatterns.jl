@@ -1,12 +1,17 @@
 ---
 engine: julia
 julia:
-  exeflags: ["--project=../."]
+  exeflags: ["--project=../.", "--threads=auto"]
 ---
 
 # Plotting results
 
-## Libraries
+With Makie or one of its backends loaded, for example CairoMakie, `plot(res)` works for two kinds of results.
+
+- **Control charts.** The plot of a [`ControlChartResult`](../reference/ControlChartResult.qmd) shows the statistics, the control limit, the rejection region, and the first alarm. All `monitor_` functions return this type.
+- **Bootstrap and surrogate tests.** The plot shows a histogram of the resampled statistics, the critical value, the rejection region, and the observed statistic.
+
+The plotting code is a package extension, so the package itself does not depend on Makie.
 
 ```{julia}
 #| output: false
@@ -14,34 +19,10 @@ julia:
 using StatsOrdinalPatterns, CairoMakie, Random
 ```
 
-## What can be plotted
-
-`StatsOrdinalPatterns.jl` does not depend on a plotting library. Plotting support lives in
-a package extension that is loaded automatically as soon as Makie, or one of its backends
-such as `CairoMakie` or `GLMakie`, is loaded next to the package. The extension adds
-methods to `plot` for two kinds of result objects:
-
-- **Control charts.** The `monitor_` functions of all families, such as
-  [`monitor_op`](../reference/monitor_op.qmd) and [`monitor_sop`](../reference/monitor_sop.qmd), run the EWMA chart over an observed series or
-  image sequence and return a [`ControlChartResult`](../reference/ControlChartResult.qmd). Its plot shows the chart
-  statistics against the control limit, shades the rejection region and marks the first
-  alarm.
-- **Resampled null distributions.** The results of the bootstrap tests
-  ([`test_op_bootstrap`](../reference/test_op_bootstrap.qmd), [`test_op_bp_bootstrap`](../reference/test_op_bp_bootstrap.qmd), [`test_sop_bootstrap`](../reference/test_sop_bootstrap.qmd),
-  [`test_sop_bp_bootstrap`](../reference/test_sop_bp_bootstrap.qmd), [`test_acf_bootstrap`](../reference/test_acf_bootstrap.qmd), [`test_sacf_bootstrap`](../reference/test_sacf_bootstrap.qmd),
-  [`test_sacf_bp_bootstrap`](../reference/test_sacf_bp_bootstrap.qmd), [`test_gop_bootstrap`](../reference/test_gop_bootstrap.qmd)) and of the surrogate test [`test_op_surrogate`](../reference/test_op_surrogate.qmd) store the
-  resampled statistics in their `boot_dist` or `surr_dist` field. Their plot is a
-  histogram of that null distribution with the rejection region, the critical value and
-  the observed statistic.
-
-In both cases `plot(res)` returns a `Figure` with a single axis, `plot!(ax, res)` draws into
-an existing axis, and `plot(fig[i, j], res)` draws into a position of a figure layout.
-
 ## Monitoring a time series
 
-The series below is i.i.d. up to $t = 150$ and follows an AR(1) process afterwards. The
-control limit is calibrated to an in-control ARL of 370, as in the
-[sequential tutorial](op_sequential.qmd).
+The series is i.i.d. up to $t = 150$ and follows an AR(1) process afterwards. The page on
+[control charts](op_sequential.qmd) explains the control limit.
 
 ```{julia}
 #| output: false
@@ -62,8 +43,6 @@ for t in (t_change+1):400
 end
 ```
 
-[`monitor_op`](../reference/monitor_op.qmd) applies the chart to the series and records the first alarm:
-
 ```{julia}
 res = monitor_op(x, lam, cl; chart_choice=Persistence())
 ```
@@ -72,11 +51,8 @@ res = monitor_op(x, lam, cl; chart_choice=Persistence())
 plot(res)
 ```
 
-The dashed lines are the control limits, the shaded band is the rejection region and the
-cross marks the first statistic outside the limits. The x axis is the observation index at
-which each statistic becomes available, so the alarm can be read off directly as a time
-point. For the entropy charts the rejection region lies below the limit, and for
-[`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd) above it. The plot picks up the direction from the result:
+The dashed lines are the control limits, the shaded area is the rejection region, and the cross marks the first alarm. The
+entropy charts signal below the limit, and the plot takes this into account.
 
 ```{julia}
 cl_H = cl_op(
@@ -89,8 +65,7 @@ plot(monitor_op(x, lam, cl_H; chart_choice=Shannon(base=exp(1))))
 
 ## Monitoring an image sequence
 
-The image sequence is spatial white noise up to $t = 20$ and spatially dependent afterwards;
-[`monitor_sop`](../reference/monitor_sop.qmd) works on the 3D array and the x axis counts images.
+The images are spatial white noise up to $t = 20$ and spatially dependent afterwards.
 
 ```{julia}
 #| output: false
@@ -118,8 +93,7 @@ plot(res_sop)
 
 ## Bootstrap null distributions
 
-A bootstrap test resamples the data under the null hypothesis and compares the observed
-statistic with the resampled ones. The plot shows exactly this comparison:
+The solid line is the observed statistic, and the dashed lines are the critical values.
 
 ```{julia}
 Random.seed!(42)
@@ -133,24 +107,8 @@ res_boot = test_op_bootstrap(x_ar, 2_000; chart_choice=Persistence())
 plot(res_boot)
 ```
 
-The histogram is the bootstrap null distribution, the dashed lines are the bootstrap
-critical values and the solid line is the observed statistic, which here lies far outside
-the null. The subtitle repeats the fields of the result: the statistic, the critical value,
-the p value, which is the fraction of resampled statistics at least as extreme as the
-observed one, and the reject decision.
-
-A block bootstrap keeps the serial dependence of the data in the resamples, so its null
-distribution is wider and the observed statistic is no longer unusual:
-
-```{julia}
-Random.seed!(42)
-plot(test_op_bootstrap(x_ar, 2_000; chart_choice=Persistence(), block_size=20))
-```
-
-The same plot exists for the spatial tests and for the Box-Pierce type tests. For the
-entropy charts the direction of the rejection region is read from the result, so the
-lower tail is shaded for [`Shannon(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) on a time series and the upper tail for the rescaled
-statistic of [`test_sop_bootstrap`](../reference/test_sop_bootstrap.qmd):
+The plot also works for spatial tests, and several results fit into one figure. The entropy test for time series rejects for small
+values (left), and the one for images rejects for large rescaled values (right).
 
 ```{julia}
 Random.seed!(42)
@@ -165,13 +123,9 @@ plot(fig[1, 2], test_sop_bootstrap(img, 2_000, 1, 1; chart_choice=Shannon(base=e
 fig
 ```
 
-The surrogate test [`test_op_surrogate`](../reference/test_op_surrogate.qmd), available once `TimeseriesSurrogates.jl` is
-loaded, returns an [`OPTestResultSurrogate`](../reference/OPTestResultSurrogate.qmd) that is plotted in the same way.
+## Customizing the figures
 
-## Customising the figures
-
-`plot` accepts keyword arguments for the figure and the axis, and the remaining keywords
-control the drawn elements. `plot!` adds the elements to an axis of your own.
+`plot(res)` returns a `Figure`, `plot(fig[i, j], res)` draws into a position of a figure, and `plot!(ax, res)` draws into an existing axis.
 
 ```{julia}
 fig = Figure(size=(800, 560))
@@ -180,9 +134,9 @@ plot(fig[2, 1], res_boot; axis=(title="Bootstrap null of the same chart",), nbin
 fig
 ```
 
-The keywords of the control chart plot are `color`, `linewidth`, `limit_color`,
-`region_color` and `legend`; those of the null distribution plot are `nbins`, `color`,
-`stat_color`, `crit_color`, `region_color` and `legend`. The legend sits to the right of
-the axis by default. Pass `legend=false` to omit it, or a Makie position such as `:lt` to
-place it inside the axis. `plot!` on an axis of your own always places the legend inside,
-since it has no layout to put it next to.
+| Result | Keywords |
+|:-------|:---------|
+| Control chart | `color`, `linewidth`, `limit_color`, `region_color`, `legend` |
+| Bootstrap or surrogate test | `nbins`, `color`, `stat_color`, `crit_color`, `region_color`, `legend` |
+
+`legend=false` removes the legend, and a position such as `legend=:lt` places it inside the axis. The keywords `figure` and `axis` are passed on to Makie.

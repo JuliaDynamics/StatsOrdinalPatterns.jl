@@ -11,16 +11,23 @@ nocite: |
   @weiss2023
 ---
 
-# Ordinal Patterns
+# Ordinal patterns
 
-Ordinal patterns are a useful tool in time series analysis that convert short segments of data into permutations describing their relative order. This transformation makes it easier to study complex dynamics because ordinal patterns are unaffected by strictly monotonic transformations and are robust to outliers.
+An ordinal pattern is the rank order of a few consecutive values of a time series. The frequencies of these patterns describe the dynamics
+of the series. They do not change under strictly increasing transformations and are robust to outliers.
 
-Ordinal patterns are well suited for distribution-free tests. In statistical process control (SPC), they can also be used to build nonparametric control charts that monitor processes without requiring specific distributional assumptions.
+If the series is i.i.d. with a continuous distribution, all patterns are equally likely, whatever the distribution is. This makes ordinal patterns well suited for distribution-free tests and control charts.
 
-`StatsOrdinalPatterns.jl` provides functions for computing ordinal patterns from time series data and for conducting tests based on these patterns. It also enables the replication of several studies listed below.
+| Question | Page |
+|:---------|:-----|
+| Is a single series serially dependent? | [Testing a time series for dependence](op_tutorial.qmd) |
+| Do two series move together, did their dependence change, and do they have the same entropy? | [Comparing two time series](op_twosample.qmd) |
+| Did a running process change? | [Control charts for time series](op_sequential.qmd) |
 
-- [Tutorial for time series ordinal pattern tests](op_tutorial.qmd): is a single series white noise?
-- [Comparing two time series](op_twosample.qmd): do two series move together, did their dependence change, and do they have the same entropy?
-- [Control charts](op_sequential.qmd): did a running process change?
+If your series contains many equal values, for example counts, see [Generalized ordinal patterns](gop_tutorials.qmd). The replications
+in the sidebar compare the package with published results.
 
+## References
 
+::: {#refs}
+:::

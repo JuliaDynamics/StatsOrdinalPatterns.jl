@@ -155,7 +155,7 @@ do.call(rbind, rows)
 4              Shannon 1.7789   1.7828 1.30e-02   TRUE
 ```
 
-The [tutorial on ordinal pattern tests](op_tutorial.qmd) explains all statistics and their rejection regions.
+The page [Testing a time series for dependence](op_tutorial.qmd) explains all statistics and their rejection regions.
 
 ### Bootstrap version
 
@@ -195,7 +195,7 @@ summary(boot$boot_dist)
 ## Things to know
 
 - **Integers need an `L`.** Julia distinguishes integers from floating point numbers. Write `m = 3L`, `d = 1L`, and `1000L`. With `m = 3`, R sends a floating point number and Julia raises a `TypeError`.
-- **Pass numeric vectors.** Convert `ts` objects and data frame columns with `as.numeric()`. For spatial data, pass a numeric matrix, for example `StatsOP$test_StatsOP(img, 1L, 1L, chart_choice = StatsOP$TauTilde())`.
+- **Pass numeric vectors.** Convert `ts` objects and data frame columns with `as.numeric()`. For spatial data, pass a numeric matrix, for example `StatsOP$test_sop(img, 1L, 1L, chart_choice = StatsOP$TauTilde())`.
 - **Remove missing values first.** The tests expect a complete series without `NA`.
 - **Function names with `!` need backticks**, as in ``Random$`seed!`(42L)``.
 - **Use several threads for simulations.** The functions that start with `arl_`, `cl_`, and `bootstrap_` and the bootstrap tests run in parallel. Call `Sys.setenv(JULIA_NUM_THREADS = "auto")` before the first call to Julia.

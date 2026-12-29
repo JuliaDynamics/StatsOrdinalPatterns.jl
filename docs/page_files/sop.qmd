@@ -5,11 +5,22 @@ nocite: |
   @weiss2025
 ---
 
+# Spatial ordinal patterns
 
-# Spatial Ordinal Patterns
- 
-Spatial ordinal patterns extend the idea of ordinal patterns from time series to spatial data arranged on a grid. Instead of comparing values across time, they compare the relative ordering of values within small spatial neighborhoods (for example a 2×2 block) and encode these order relations as spatial patterns. 
+Spatial ordinal patterns (SOPs) extend ordinal patterns to images and other data on a grid. A pattern is the rank order of the four values in a 2×2 block. The 24 possible
+patterns are grouped into three types.
 
-The frequencies of these patterns summarize the local spatial structure of the data without relying on the exact values themselves. Under spatial independence, the patterns occur with equal probability, so deviations from this uniform distribution can be used for non-parametric tests of spatial dependence. Because the approach only uses ranks, it is robust to outliers and distributional assumptions and can detect complex or nonlinear spatial relationships that traditional measures like spatial autocorrelation might miss.
+If the values are spatially independent with a continuous distribution, all types are equally likely. The type frequencies can therefore be used for distribution-free tests of spatial dependence.
+The tests are robust to outliers and also detect nonlinear dependence that the spatial autocorrelation can miss.
 
-`StatsOrdinalPatterns.jl` provides functions for computing spatial ordinal patterns from gridded data and for conducting (sequential) tests based on these patterns. It also enables the replication of several studies listed below.
+| Question | Page |
+|:---------|:-----|
+| Is an image spatially dependent? | [Testing an image for spatial dependence](sop_tutorial.qmd) |
+| Did a sequence of images change? | [Control charts for images](sop_sequential.qmd) |
+
+The replications in the sidebar compare the package with published results.
+
+## References
+
+::: {#refs}
+:::

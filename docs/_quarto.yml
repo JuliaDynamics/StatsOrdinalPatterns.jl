@@ -1,6 +1,15 @@
 project:
   type: website
   output-dir: site
+  render:
+    - "*.qmd"
+    # Drafts without a link on the website
+    - "!page_files/op_breakpoint.qmd"
+    - "!page_files/op_changepoint.qmd"
+    - "!page_files/op_dependence.qmd"
+    - "!page_files/op_replication.qmd"
+    - "!page_files/sop_replication.qmd"
+    - "!page_files/installation_op.qmd"
 
 bibliography: references.bib
 
@@ -39,7 +48,7 @@ website:
             href: page_files/op.qmd
           - text: "Comparing two time series"
             href: page_files/op_twosample.qmd
-          - text: "Generalized ordinal patterns (time series with ties)"
+          - text: "Generalized ordinal patterns (counts and ties)"
             href: page_files/gop_tutorials.qmd
           - text: "Spatial ordinal patterns (images and grids)"
             href: page_files/sop.qmd
@@ -102,22 +111,127 @@ website:
         - page_files/api_reference.qmd
         - page_files/complexitymeasures_api.qmd
         - page_files/code_structure.qmd
-        - section: "Types for ordinal patterns"
+        - section: "Ordinal patterns"
           contents:
-            - reference/AAR1.qmd
-            - reference/AR1.qmd
-            - reference/MA1.qmd
-            - reference/MA2.qmd
-            - reference/TEAR1.qmd
-            - reference/QAR1.qmd
-        - section: "Types for generalized ordinal patterns"
+            - reference/stat_op.qmd
+            - reference/test_op.qmd
+            - reference/test_op_bootstrap.qmd
+            - reference/test_op_surrogate.qmd
+            - reference/crit_val_op.qmd
+            - reference/bootstrap_op.qmd
+            - reference/count_op.qmd
+            - reference/stat_op_bp.qmd
+            - reference/test_op_bp.qmd
+            - reference/test_op_bp_bootstrap.qmd
+            - reference/crit_val_op_bp.qmd
+            - reference/bootstrap_op_bp.qmd
+            - reference/cl_op.qmd
+            - reference/arl_op_ic.qmd
+            - reference/arl_op_oc.qmd
+            - reference/monitor_op.qmd
+        - section: "Comparing two time series"
           contents:
+            - reference/stat_op_dependence.qmd
+            - reference/count_op_dependence.qmd
+            - reference/test_op_changepoint.qmd
+            - reference/test_op_twosample.qmd
+            - reference/test_op_twosample_bootstrap.qmd
+            - reference/confint_op.qmd
+        - section: "Generalized ordinal patterns"
+          contents:
+            - reference/stat_gop.qmd
+            - reference/test_gop_bootstrap.qmd
+            - reference/bootstrap_gop.qmd
+            - reference/cl_gop.qmd
+            - reference/arl_gop_ic.qmd
+            - reference/arl_gop_oc.qmd
+            - reference/monitor_gop.qmd
+        - section: "Spatial ordinal patterns"
+          contents:
+            - reference/stat_sop.qmd
+            - reference/test_sop.qmd
+            - reference/test_sop_bootstrap.qmd
+            - reference/crit_val_sop.qmd
+            - reference/bootstrap_sop.qmd
+            - reference/stat_sop_bp.qmd
+            - reference/test_sop_bp_bootstrap.qmd
+            - reference/bootstrap_sop_bp.qmd
+            - reference/cl_sop.qmd
+            - reference/cl_sop_bootstrap.qmd
+            - reference/cl_sop_bp.qmd
+            - reference/cl_sop_bp_bootstrap.qmd
+            - reference/arl_sop_ic.qmd
+            - reference/arl_sop_oc.qmd
+            - reference/arl_sop_bootstrap.qmd
+            - reference/arl_sop_bp_ic.qmd
+            - reference/arl_sop_bp_oc.qmd
+            - reference/arl_sop_bp_bootstrap.qmd
+            - reference/monitor_sop.qmd
+            - reference/monitor_sop_bp.qmd
+        - section: "Autocorrelation"
+          contents:
+            - reference/stat_acf.qmd
+            - reference/test_acf.qmd
+            - reference/test_acf_bootstrap.qmd
+            - reference/crit_val_acf.qmd
+            - reference/bootstrap_acf.qmd
+            - reference/cl_acf.qmd
+            - reference/arl_acf_ic.qmd
+            - reference/arl_acf_oc.qmd
+            - reference/monitor_acf.qmd
+        - section: "Spatial autocorrelation"
+          contents:
+            - reference/sacf.qmd
+            - reference/stat_sacf.qmd
+            - reference/test_sacf.qmd
+            - reference/test_sacf_bootstrap.qmd
+            - reference/crit_val_sacf.qmd
+            - reference/bootstrap_sacf.qmd
+            - reference/stat_sacf_bp.qmd
+            - reference/test_sacf_bp.qmd
+            - reference/test_sacf_bp_bootstrap.qmd
+            - reference/crit_val_sacf_bp.qmd
+            - reference/bootstrap_sacf_bp.qmd
+            - reference/cl_sacf.qmd
+            - reference/cl_sacf_bp.qmd
+            - reference/arl_sacf_ic.qmd
+            - reference/arl_sacf_oc.qmd
+            - reference/arl_sacf_bp_ic.qmd
+            - reference/arl_sacf_bp_oc.qmd
+            - reference/monitor_sacf.qmd
+            - reference/monitor_sacf_bp.qmd
+        - section: "Kappa statistics"
+          contents:
+            - reference/stat_kappa.qmd
+            - reference/cl_kappa.qmd
+            - reference/arl_kappa_ic.qmd
+            - reference/arl_kappa_oc.qmd
+            - reference/monitor_kappa.qmd
+        - section: "Statistics (chart types)"
+          contents:
+            - reference/Persistence.qmd
+            - reference/UpDownBalance.qmd
+            - reference/RotationalAsymmetry.qmd
+            - reference/UpDownScaling.qmd
+            - reference/DistanceToWhiteNoise.qmd
             - reference/D_Chart.qmd
             - reference/GOPDistance.qmd
             - reference/L1Distance.qmd
             - reference/L2Distance.qmd
             - reference/HellingerDistance.qmd
-        - section: "SOP classifications"
+            - reference/TauHat.qmd
+            - reference/KappaHat.qmd
+            - reference/TauTilde.qmd
+            - reference/KappaTilde.qmd
+            - reference/KappaN1.qmd
+            - reference/KappaN2.qmd
+            - reference/KappaO1.qmd
+            - reference/KappaO2.qmd
+            - reference/chart_stat_op.qmd
+            - reference/chart_stat_gop.qmd
+            - reference/chart_stat_kappa.qmd
+            - reference/chart_stat_sop.qmd
+        - section: "Classifications of spatial patterns"
           contents:
             - reference/SOPClassification.qmd
             - reference/OrdinaryType.qmd
@@ -125,52 +239,55 @@ website:
             - reference/RotationType.qmd
             - reference/DirectionType.qmd
             - reference/DiagonalType.qmd
-        - section: "Types for spatial ordinal patterns"
+        - section: "Processes for time series"
           contents:
-            - reference/SAR11.qmd
-            - reference/SINAR11.qmd
+            - reference/ContinuousDGPIC.qmd
+            - reference/DiscreteDGPIC.qmd
+            - reference/AR1.qmd
+            - reference/MA1.qmd
+            - reference/MA2.qmd
+            - reference/TEAR1.qmd
+            - reference/AAR1.qmd
+            - reference/QAR1.qmd
+            - reference/INAR1.qmd
+            - reference/SINAR1.qmd
+            - reference/TINAR1.qmd
+            - reference/DAR1.qmd
+            - reference/WDAR1.qmd
+            - reference/BAR1.qmd
+        - section: "Processes for images"
+          contents:
+            - reference/ICSTS.qmd
             - reference/SAR1.qmd
-            - reference/SQINMA11.qmd
+            - reference/SAR11.qmd
+            - reference/SAR22.qmd
+            - reference/SINAR11.qmd
             - reference/SQMA11.qmd
-        - section: "Functions for ordinal patterns"
-          contents:
-            - reference/arl_op_ic.qmd
-            - reference/arl_op_oc.qmd
-            - reference/cl_op.qmd
-            - reference/crit_val_op.qmd
-            - reference/stat_op_dependence.qmd
-            - reference/test_op_changepoint.qmd
-            - reference/test_op_twosample.qmd
-            - reference/test_op_twosample_bootstrap.qmd
-            - reference/confint_op.qmd
-        - section: "Functions for generalized ordinal patterns"
-          contents:
-            - reference/arl_gop_ic.qmd
-            - reference/arl_gop_oc.qmd
-            - reference/cl_gop.qmd
-            - reference/stat_gop.qmd
-            - reference/chart_stat_gop.qmd
-            - reference/test_gop_bootstrap.qmd
-            - reference/bootstrap_gop.qmd
-            - reference/GOPTestResultBoot.qmd
-        - section: "Functions for spatial ordinal patterns"
-          contents:
-            - reference/arl_sop_ic.qmd
-            - reference/arl_sop_oc.qmd
-            - reference/cl_sop.qmd
-            - reference/arl_sacf_ic.qmd
-            - reference/arl_sacf_oc.qmd
-        - section: "Monitoring observed data"
+            - reference/SQMA22.qmd
+            - reference/SQINMA11.qmd
+            - reference/BSQMA11.qmd
+        - section: "Results"
           contents:
             - reference/ControlChartResult.qmd
-            - reference/monitor_op.qmd
-            - reference/monitor_gop.qmd
-            - reference/monitor_acf.qmd
-            - reference/monitor_kappa.qmd
-            - reference/monitor_sop.qmd
-            - reference/monitor_sop_bp.qmd
-            - reference/monitor_sacf.qmd
-            - reference/monitor_sacf_bp.qmd
+            - reference/OPTestResult.qmd
+            - reference/OPTestResultBoot.qmd
+            - reference/OPTestResultSurrogate.qmd
+            - reference/OPBPTestResult.qmd
+            - reference/OPBPTestResultBoot.qmd
+            - reference/OPChangepointTestResult.qmd
+            - reference/OPTwoSampleTestResult.qmd
+            - reference/OPTwoSampleTestResultBoot.qmd
+            - reference/OPConfintResult.qmd
+            - reference/GOPTestResultBoot.qmd
+            - reference/SOPTestResult.qmd
+            - reference/SOPTestResultBoot.qmd
+            - reference/SOPBPTestResultBoot.qmd
+            - reference/ACFTestResult.qmd
+            - reference/ACFTestResultBoot.qmd
+            - reference/SACFTestResult.qmd
+            - reference/SACFTestResultBoot.qmd
+            - reference/SACFBPTestResult.qmd
+            - reference/SACFBPTestResultBoot.qmd
     - title: "SOPs"
       style: "docked"
       background: light
@@ -188,7 +305,6 @@ website:
               href: page_files/sop_replication_weiss_kim_2025.qmd
             - text: "Weiß and Adämmer (2026)"
               href: page_files/sop_replication_weiss_adammer_2026.qmd
-        # - page_files/sop_replication.qmd
     - title: "OPs"
       style: "docked"
       background: light
@@ -212,9 +328,6 @@ website:
               href: page_files/op_replication_rey_2024.qmd
             - text: "Adämmer and Weiß (2027)"
               href: page_files/op_replication_adammer_weiss_2026.qmd
-        #- page_files/op_dependence.qmd
-        #- page_files/op_changepoint.qmd
-        #- page_files/op_replication.qmd
     - title: "GOPs"
       style: "docked"
       background: light

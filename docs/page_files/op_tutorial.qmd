@@ -4,318 +4,175 @@ julia:
   exeflags: ["--project=../."]
 ---
 
-# Tutorial for time series ordinal pattern tests
+# Testing a time series for dependence
 
-## Libraries
+An ordinal pattern describes the rank order of $m$ consecutive values. In an i.i.d. series with a continuous distribution, all $m!$ patterns are equally likely. The
+tests on this page check whether the observed pattern frequencies are consistent with this null hypothesis. A rejection indicates serial dependence.
 
 ```{julia}
 #| output: false
 #| message: false
-using StatsOrdinalPatterns, Random, Statistics, DataFrames, CairoMakie
+using StatsOrdinalPatterns, Random, DataFrames, CairoMakie
 ```
 
-## Hypothesis Testing with Ordinal Patterns
+## A first test
 
-An ordinal pattern test asks whether the frequencies of rank permutations in a time series are consistent with an i.i.d. (white noise) process. For a series $x_1, \ldots, x_n$, overlapping windows of length $m$ are each mapped to the permutation that describes the relative order of the values. The resulting pattern frequency distribution is summarised by a scalar test statistic. Under $H_0$ (i.i.d.) that distribution is uniform across all $m!$ patterns, so the statistic has a known or bootstrap-approximated null distribution.
+We simulate an i.i.d. series and an AR(1) process with the coefficient 0.5.
 
+```{julia}
+#| output: false
+Random.seed!(42)
+x_iid = randn(300)
 
+x_ar1 = randn(300)
+for t in 2:300
+    x_ar1[t] += 0.5 * x_ar1[t-1]
+end
+```
 
-## Key functions
+[`test_op`](../reference/test_op.qmd) runs the asymptotic test. The argument `chart_choice` selects the statistic. The null hypothesis is not rejected for the i.i.d. series.
 
-The key functions in  `StatsOrdinalPatterns.jl` for testing time series regarding dependence using ordinal patterns are:
+```{julia}
+test_op(x_iid; chart_choice=Persistence())
+```
 
-- **Computing the statistic**
-    - [`stat_op(data; chart_choice, m=3, d=1)`](../reference/stat_op.qmd) — computes the chosen test statistic from the observed pattern frequencies.
-        - Returns `[test_statistic, pattern_frequencies]`.
-        - `chart_choice`: one of 
-            - [`Persistence()`](../reference/Persistence.qmd)
-            - [`UpDownBalance()`](../reference/UpDownBalance.qmd)
-            - [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd)
-            - [`UpDownScaling()`](../reference/UpDownScaling.qmd)
-            -  [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd)
-            - [`Shannon(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon)
-            -  [`ShannonExtropy(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy)
-            - [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi), [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis), see [Rényi and Tsallis entropy](#sec-renyi-tsallis)
-        - `m`: pattern length (window size). Not every statistic supports every length, see [Pattern length](#sec-pattern-length).
-        - `d`: delay between observations within a window.
+It is rejected for the AR(1) series.
 
-- **Asymptotic inference**
-    - [`test_op(data; chart_choice, m=3, d=1, alpha=0.05)`](../reference/test_op.qmd)
-        - Returns an [`OPTestResult`](../reference/OPTestResult.qmd) with the test statistic, critical value, p-value, and reject decision.
-        - Critical value, p-value, and rejection direction are chosen automatically from `chart_choice`.
-        - `alpha`: significance level.
-        - Relies on asymptotic limiting distributions; currently supports `m = 2` and `m = 3` only.
+```{julia}
+test_op(x_ar1; chart_choice=Persistence())
+```
 
+The fields of the result can be used in further code, for example `res.stat` and `res.asymp_pval`. The keywords `m=3`, `d=1`, and `alpha=0.05` set the
+pattern length, the delay between the values of a pattern, and the significance level.
 
-- **Bootstrap inference**
-    - [`bootstrap_op(data, n_boot; chart_choice, m=3, d=1, block_size=1)`](../reference/bootstrap_op.qmd)
-        - Returns a length-`n_boot` vector of resampled statistics under $H_0$.
-        - `n_boot`: number of bootstrap replications.
-        - `block_size = 1`: standard i.i.d. bootstrap. `block_size > 1`: block bootstrap that preserves local serial structure.
-        - Works for all pattern lengths of the chosen statistic, see [Pattern length](#sec-pattern-length).
+## Which statistic? {#sec-statistics}
 
-    - [`test_op_bootstrap(data, n_boot; chart_choice, m=3, d=1, alpha=0.05, block_size=1)`](../reference/test_op_bootstrap.qmd)
-        - Returns an [`OPTestResultBoot`](../reference/OPTestResultBoot.qmd) struct with the observed statistic, bootstrap critical value, bootstrap p-value, and reject decision.
-        - Handles the correct bootstrap direction (two-sided, upper-tail, lower-tail) automatically.
-        - `alpha`: significance level. `block_size`: as in [`bootstrap_op()`](../reference/bootstrap_op.qmd).
-        - Works for all pattern lengths of the chosen statistic, see [Pattern length](#sec-pattern-length). It is the only test of a single series when `m > 3`.
+Each statistic answers a different question about the patterns.
 
-This page is about a single series. The page [Comparing two time series](op_twosample.qmd) covers the comparison of two series and confidence intervals.
-
-## Available chart statistics
-
-Seven chart statistics have an asymptotic test. They differ in what they measure, the direction of the rejection region, and the limiting distribution under $H_0$. Two further entropies are described in [Rényi and Tsallis entropy](#sec-renyi-tsallis).
-
-Each statistic answers a different question about the patterns:
-
-| Statistic | What it measures |
-|:----------|:-----------------|
+| `chart_choice` | What it measures |
+|:---------------|:-----------------|
 | [`Persistence()`](../reference/Persistence.qmd) | Are steady rises and falls more frequent than by chance? |
 | [`UpDownBalance()`](../reference/UpDownBalance.qmd) | Are steady rises more frequent than steady falls? |
 | [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) | Is the first value of a pattern the middle one more often than the last value? |
 | [`UpDownScaling()`](../reference/UpDownScaling.qmd) | Do non-monotone patterns end above their first value more often than below it? |
 | [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd) | How far are the frequencies from equal frequencies? |
-| `Shannon()` | How evenly are the patterns spread? |
-| `ShannonExtropy()` | How evenly are the patterns spread? It uses $1 - \hat{p}_i$ instead of $\hat{p}_i$. |
-| `Renyi(q)`, `Tsallis(q)` | How evenly are the patterns spread? The order `q` sets the weight of rare patterns. |
+| [`Shannon()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) | How evenly are the patterns spread? |
+| [`ShannonExtropy()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy) | How evenly are the patterns spread? It uses $1 - \hat{p}_i$ instead of $\hat{p}_i$. |
+| [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi), [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis) | How evenly are the patterns spread? The order `q` sets the weight of rare patterns. |
 
 : {tbl-colwidths="[32,68]"}
 
-The entropies, the extropy, and the distance to white noise do not show which patterns are too frequent. The first four statistics do.
+The first four statistics show which patterns are too frequent. The others react to every deviation from equal frequencies, but do not show its direction.
+[`Persistence()`](../reference/Persistence.qmd) is a good choice for linear dependence such as an AR(1) process.
 
-The next table shows how the tests use the statistics.
+### Definitions and pattern lengths {#sec-pattern-length}
 
-::: {style="font-size: 0.82em;"}
+The tests choose the rejection region and the null distribution automatically.
 
-| Statistic | Constructor | Under $H_0$ | Reject $H_0$ when | Distribution |
-|:----------|:------------|:-----------:|:-----------------:|:------------:|
-| Persistence ($\hat{\tau}$) | [`Persistence()`](../reference/Persistence.qmd) | $\hat{\tau} = 0$ | $\lvert\hat{\tau}\rvert > c$ | Normal |
-| UpDownBalance ($\hat{\beta}$) | [`UpDownBalance()`](../reference/UpDownBalance.qmd) | $\hat{\beta} = 0$ | $\lvert\hat{\beta}\rvert > c$ | Normal |
-| RotationalAsymmetry ($\hat{\gamma}$) | [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) | $\hat{\gamma} = 0$ | $\lvert\hat{\gamma}\rvert > c$ | Normal |
-| UpDownScaling ($\hat{\delta}$) | [`UpDownScaling()`](../reference/UpDownScaling.qmd) | $\hat{\delta} = 0$ | $\lvert\hat{\delta}\rvert > c$ | Normal |
-| DistanceToWhiteNoise ($\hat{\Delta}$) | [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd) | $\hat{\Delta} = 0$ | $\hat{\Delta} > c$ | Generalized $\chi^2$ |
-| Shannon entropy ($\hat{H}$) | [`Shannon(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) | $\hat{H} = \log(m!)$ | $\hat{H} < c$ | Generalized $\chi^2$ |
-| Shannon extropy ($\hat{H}_\text{ex}$) | [`ShannonExtropy(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy) | $\hat{H}_\text{ex} = 5\log(6/5)$ | $\hat{H}_\text{ex} < c$ | Generalized $\chi^2$ |
+| Statistic | Definition | Rejects when | Null distribution | Asymptotic test | Bootstrap test |
+|:----------|:-----------|:-------------|:------------------|:---------------|:---------------|
+| Persistence, $\hat\tau$ | $\hat{p}_1 + \hat{p}_{m!} - 2/m!$ | $\lvert\hat{\tau}\rvert > c$ | normal | $m = 3$ | $m \geq 3$ |
+| Up-down balance, $\hat\beta$ | $\hat{p}_1 - \hat{p}_{m!}$ | $\lvert\hat{\beta}\rvert > c$ | normal | $m = 2, 3$ | $m \geq 2$ |
+| Rotational asymmetry, $\hat\gamma$ | $\hat{p}_3 + \hat{p}_5 - \hat{p}_2 - \hat{p}_4$ | $\lvert\hat{\gamma}\rvert > c$ | normal | $m = 3$ | $m = 3$ |
+| Up-down scaling, $\hat\delta$ | $\hat{p}_2 + \hat{p}_3 - \hat{p}_4 - \hat{p}_5$ | $\lvert\hat{\delta}\rvert > c$ | normal | $m = 3$ | $m = 3$ |
+| Distance to white noise, $\hat\Delta$ | $\sum_i (\hat{p}_i - 1/m!)^2$ | $\hat{\Delta} > c$ | generalized $\chi^2$ | $m = 2, 3$ | any $m$ |
+| Shannon entropy, $\hat H$ | $-\sum_i \hat{p}_i \ln \hat{p}_i$ | $\hat{H} < c$ | generalized $\chi^2$ | $m = 2, 3$ | any $m$ |
+| Shannon extropy, $\hat H_{\text{ex}}$ | $-\sum_i (1 - \hat{p}_i) \ln (1 - \hat{p}_i)$ | $\hat{H}_\text{ex} < c$ | generalized $\chi^2$ | $m = 3$ | any $m$ |
+| Rényi and Tsallis entropy | see [below](#sec-renyi-tsallis) | small values | not available | none | any $m$ |
 
-: {tbl-colwidths="[22,20,14,17,18]"}
+: {tbl-colwidths="[21,25,14,14,13,13]"}
 
-:::
+The patterns are numbered by their Lehmer index. The increasing pattern has the index 1 and the decreasing pattern has the index $m!$. The first four
+statistics are those of @bandt2019. The asymptotic distributions are derived in @weiss2022.
 
-- The first four statistics use a **two-sided** test. [`DistanceToWhiteNoise`](../reference/DistanceToWhiteNoise.qmd) is always
-non-negative — **upper-tail**. 
-- The entropy statistics decrease under non-uniformity — **lower-tail**.
-- The test direction determines how bootstrap p-values are computed (see below).
-- The asymptotic critical values and their limiting distributions are derived in @weiss2022.
+## Bootstrap test
 
-### Pattern length {#sec-pattern-length}
+[`test_op_bootstrap`](../reference/test_op_bootstrap.qmd) resamples the data instead of using asymptotic theory. The second argument is the number of resamples.
 
-The statistics support different pattern lengths `m`. A length that a statistic or a test does
-not support raises an error.
+```{julia}
+Random.seed!(42)
+res = test_op_bootstrap(x_ar1, 2_000; chart_choice=Persistence())
+```
 
-| Statistic | Definition | Pattern length | Asymptotic test |
-|:----------|:-----------|:--------------:|:---------------:|
-| [`Persistence()`](../reference/Persistence.qmd) | $\hat{p}_1 + \hat{p}_{m!} - 2/m!$ | $m \geq 3$ | $m = 3$ |
-| [`UpDownBalance()`](../reference/UpDownBalance.qmd) | $\hat{p}_1 - \hat{p}_{m!}$ | $m \geq 2$ | $m = 2, 3$ |
-| [`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) | $\hat{p}_3 + \hat{p}_5 - \hat{p}_2 - \hat{p}_4$ | $m = 3$ | $m = 3$ |
-| [`UpDownScaling()`](../reference/UpDownScaling.qmd) | $\hat{p}_2 + \hat{p}_3 - \hat{p}_4 - \hat{p}_5$ | $m = 3$ | $m = 3$ |
-| [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd), `Shannon()` | all $m!$ frequencies | any $m$ | $m = 2, 3$ |
-| `ShannonExtropy()` | all $m!$ frequencies | any $m$ | $m = 3$ |
-| `Renyi(q)`, `Tsallis(q)` | all $m!$ frequencies | any $m$ | none |
+With Makie loaded, `plot` shows the resampled statistics, the rejection region, and the observed statistic. The page [Plotting results](plotting.qmd) lists the options.
 
-: {tbl-colwidths="[34,32,17,17]"}
+```{julia}
+plot(res)
+```
 
-The patterns are numbered by their Lehmer index. For every `m`, the increasing pattern has index 1
-and the decreasing pattern has index $m!$. [`Persistence()`](../reference/Persistence.qmd) and [`UpDownBalance()`](../reference/UpDownBalance.qmd) only
-use these two patterns, so their definition carries over to every length. For `m = 3`, all four
-definitions are those of @bandt2019.
+### Longer patterns {#sec-longer-patterns}
+
+For $m > 3$, the bootstrap test is the only test of this package for a single series, apart from the [surrogate test](../reference/test_op_surrogate.qmd).
+
+```{julia}
+Random.seed!(42)
+test_op_bootstrap(x_ar1, 2_000; chart_choice=Persistence(), m=4)
+```
+
+Longer patterns need longer series. Under the null hypothesis, the share of monotone patterns, which [`Persistence()`](../reference/Persistence.qmd) and [`UpDownBalance()`](../reference/UpDownBalance.qmd) use, is
+1/3 for `m = 3`, 1/12 for `m = 4`, and 1/60 for `m = 5`.
+
+## All statistics at a glance
+
+The asymptotic and the bootstrap test lead to similar critical values and $p$ values for the AR(1) series.
+
+```{julia}
+#| code-fold: true
+Random.seed!(42)
+statistics = ["Persistence" => Persistence(), "Up-down balance" => UpDownBalance(), "Rotational asymmetry" => RotationalAsymmetry(),
+    "Up-down scaling" => UpDownScaling(), "Distance to white noise" => DistanceToWhiteNoise(),
+    "Shannon entropy" => Shannon(base=exp(1)), "Shannon extropy" => ShannonExtropy(base=exp(1))]
+
+table = DataFrame()
+for (statistic, chart_choice) in statistics
+    a, b = test_op(x_ar1; chart_choice), test_op_bootstrap(x_ar1, 2_000; chart_choice)
+    push!(table, (; statistic, value=a.stat, crit_asymptotic=a.asymp_crit, crit_bootstrap=b.boot_crit,
+        p_asymptotic=a.asymp_pval, p_bootstrap=b.boot_pval))
+end
+mapcols(c -> eltype(c) <: Real ? round.(c; digits=3) : c, table)
+```
+
+## More on the entropies
 
 ### Rényi and Tsallis entropy {#sec-renyi-tsallis}
 
-[`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi) and [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis) generalize the Shannon entropy by an order $q > 0$:
+Both generalize the Shannon entropy by an order $q > 0$:
 
 $$
 \hat{H}^{R}_q = \frac{1}{1-q} \log \sum_{i=1}^{m!} \hat{p}_i^{\,q}, \qquad
 \hat{H}^{T}_q = \frac{k}{q-1} \Big(1 - \sum_{i=1}^{m!} \hat{p}_i^{\,q}\Big).
 $$
 
-The order controls the weight of rare patterns. With $q < 1$, rare patterns count more than in the Shannon entropy. With $q > 1$, they count less. For $q = 1$, both are the Shannon entropy. Both types come from ComplexityMeasures.jl.
-
-Like the other entropies, they are largest if all patterns are equally likely, so the tests are **lower-tail**. No asymptotic test of a single series is available. Use the bootstrap test instead:
+With $q < 1$, rare patterns count more than in the Shannon entropy. With $q > 1$, they count less. For $q = 1$, both are the Shannon entropy.
 
 ```{julia}
-let x = cumsum(randn(Xoshiro(1), 300))
-    Random.seed!(1)
-    test_op_bootstrap(x, 1_000; chart_choice=Tsallis(0.5))
-end
+Random.seed!(1)
+test_op_bootstrap(x_ar1, 1_000; chart_choice=Tsallis(0.5))
 ```
 
-- `Renyi(q)` uses base 2 by default. `Renyi(q, exp(1))` uses the natural logarithm, and `Renyi(q, factorial(m))` gives values between 0 and 1.
-- `Tsallis(q; k)` has no logarithm base. The factor `k` is 1 by default.
-- With the same order $q$, both entropies lead to the same test decision, because the Rényi entropy is an increasing function of the Tsallis entropy.
-- Different orders $q$ often lead to the same decision as well. For i.i.d. series with $n = 300$, the tests with $q = 0.5$, $q = 2$, and $q = 5$ agreed with the Shannon entropy in at least 98% of 500 simulated series. For an AR(1) process with coefficient 0.5 and $n = 100$, the agreement was 90% for $q = 5$.
+- For the same order, both entropies lead to the same decision. Different orders often do so as well. For i.i.d. series with 300 observations, the
+  tests with $q = 0.5$, $2$, and $5$ agreed with the Shannon entropy in at least 98% of 500 simulated series.
+- `Renyi(q)` uses base 2 by default. `Renyi(q, factorial(m))` gives values between 0 and 1.
+- `Tsallis(q; k)` has a scaling factor `k` instead of a base. It is 1 by default.
 
-## Logarithm base {#sec-log-base}
+### Logarithm base {#sec-log-base}
 
-[`Shannon`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) and [`ShannonExtropy`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy) come from [ComplexityMeasures.jl](https://github.com/JuliaDynamics/ComplexityMeasures.jl), where both use base 2 by default. The papers behind this package use the natural logarithm, and all asymptotic results are derived for it. Write [`Shannon(base=exp(1))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) to obtain the values reported in the papers. The Unicode form [`Shannon(base=ℯ)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon), typed as `\euler` followed by Tab, is equivalent.
+`Shannon`, `ShannonExtropy`, `Renyi`, and `Tsallis` come from [ComplexityMeasures.jl](https://github.com/JuliaDynamics/ComplexityMeasures.jl). The logarithm has base 2 by default. The papers behind this package use
+the natural logarithm. Write `Shannon(base=exp(1))` to obtain their values.
 
-Any base larger than 1 is allowed. An entropy in base $b$ equals the entropy under the natural logarithm divided by $\ln b$. The package applies this conversion as follows.
-
-| Quantity | With base $b$ |
-|:---------|:--------------|
-| Statistic of [`stat_op`](../reference/stat_op.qmd), [`stat_sop`](../reference/stat_sop.qmd) and [`test_op`](../reference/test_op.qmd) | divided by $\ln b$ |
-| Critical value of [`test_op`](../reference/test_op.qmd) and [`crit_val_op`](../reference/crit_val_op.qmd) | divided by $\ln b$ |
-| Control limit `cl` of the EWMA charts | must be given in base $b$ |
-| Box-Pierce statistic and rescaled SOP statistic | unchanged |
-| p-value and test decision | unchanged |
-
-For example, the pattern frequencies $\hat{p} = (0.30, 0.20, 0.15, 0.15, 0.10, 0.10)$ give a Shannon entropy of 1.7127 under the natural logarithm, $1.7127 / \ln 2 = 2.4710$ in base 2, and $1.7127 / \ln 10 = 0.7438$ in base 10.
+An entropy in base $b$ is the entropy under the natural logarithm divided by $\ln b$. The package adjusts the critical values, so the $p$ value and the
+decision do not depend on the base. Only the control limits of the [control charts](op_sequential.qmd) must be given in the same base as the statistic. The base must be larger than 1.
 
 ```{julia}
-p = [0.30, 0.20, 0.15, 0.15, 0.10, 0.10]
+p = [0.30, 0.20, 0.15, 0.15, 0.10, 0.10]     # pattern frequencies
 [chart_stat_op(p, Shannon(base=b)) for b in (exp(1), 2, 10)]
 ```
 
-A base of 1 or smaller raises an error. Base 1 would divide by zero, and a base between 0 and 1 would make the entropy negative and reverse the direction of the tests.
+## Next steps
 
-## Setup
-
-```{julia}
-Random.seed!(42)
-n, m, d = 300, 3, 1
-n_pat = n - (m - 1) * d
-
-```
-
-## Example data
-
-```{julia}
-data_iid = randn(n)   # i.i.d. — H₀ is true
-
-φ = 0.5
-data_ar1 = zeros(n);
-data_ar1[1] = randn();
-for t in 2:n
-    data_ar1[t] = φ * data_ar1[t-1] + randn()
-end   # AR(1) — H₀ is false
-```
-
-## Asymptotic testing: `test_op()`
-
-### Two-sided — Persistence
-
-```{julia}
-test_op(data_iid; chart_choice=Persistence(), m=m, d=d)
-```
-
-```{julia}
-test_op(data_ar1; chart_choice=Persistence(), m=m, d=d)
-```
-
-### Upper-tail — DistanceToWhiteNoise
-
-```{julia}
-test_op(data_iid; chart_choice=DistanceToWhiteNoise(), m=m, d=d)
-```
-
-```{julia}
-test_op(data_ar1; chart_choice=DistanceToWhiteNoise(), m=m, d=d)
-```
-
-### Lower-tail — Shannon entropy
-
-```{julia}
-test_op(data_iid; chart_choice=Shannon(base=exp(1)), m=m, d=d)
-```
-
-```{julia}
-test_op(data_ar1; chart_choice=Shannon(base=exp(1)), m=m, d=d)
-```
-
-The i.i.d. series is not rejected; the AR(1) series is. The critical value is the same for both
-series — it depends only on `n_pat`, `m`, and `alpha`, not on the data.
-
-## Bootstrap testing: `test_op_bootstrap()`
-
-[`test_op_bootstrap()`](../reference/test_op_bootstrap.qmd) generates the empirical null distribution via [`bootstrap_op()`](../reference/bootstrap_op.qmd),
-then computes the bootstrap critical value and p-value in the correct direction for the
-chosen statistic. It also works for `m > 3`, where [`test_op()`](../reference/test_op.qmd) has no
-asymptotic theory (see [Longer patterns](#sec-longer-patterns)).
-
-```{julia}
-Random.seed!(42)
-res_boot = test_op_bootstrap(data_ar1, 2_000; chart_choice=Persistence(), m=m, d=d)
-```
-
-The bootstrap critical value agrees closely with the asymptotic one shown above. The table
-below confirms this across all seven statistics.
-
-The result keeps the resampled statistics in `res_boot.boot_dist`, and with `CairoMakie`
-loaded `plot` draws them as the bootstrap null distribution, with the rejection region
-shaded, the critical values dashed and the observed statistic as a solid line. See the
-[plotting tutorial](plotting.qmd) for the options.
-
-```{julia}
-plot(res_boot)
-```
-
-### Longer patterns {#sec-longer-patterns}
-
-For patterns of length 4, only the argument `m` changes:
-
-```{julia}
-Random.seed!(42)
-test_op_bootstrap(data_ar1, 2_000; chart_choice=Persistence(), m=4, d=d)
-```
-
-[`RotationalAsymmetry()`](../reference/RotationalAsymmetry.qmd) and [`UpDownScaling()`](../reference/UpDownScaling.qmd) are defined for `m = 3` only.
-Other lengths raise an error:
-
-```{julia}
-try
-    test_op_bootstrap(data_ar1, 2_000; chart_choice=UpDownScaling(), m=4, d=d)
-catch err
-    println(err.msg)
-end
-```
-
-Longer patterns need longer time series. There are $m!$ patterns, and [`Persistence()`](../reference/Persistence.qmd) and
-[`UpDownBalance()`](../reference/UpDownBalance.qmd) only use two of them. Under $H_0$, a window is monotone with
-probability $2/m!$, which is 1/3 for `m = 3`, 1/12 for `m = 4`, and 1/60 for `m = 5`.
-
-## Full comparison: asymptotic vs. bootstrap
-
-```{julia}
-#| output: false
-Random.seed!(42)
-chart_list = [
-    ("Persistence (τ)", Persistence(), "two-sided"),
-    ("UpDownBalance (β)", UpDownBalance(), "two-sided"),
-    ("RotationalAsymmetry (γ)", RotationalAsymmetry(), "two-sided"),
-    ("UpDownScaling (δ)", UpDownScaling(), "two-sided"),
-    ("DistanceToWhiteNoise (Δ)", DistanceToWhiteNoise(), "upper-tail"),
-    ("Shannon entropy (H)", Shannon(base=exp(1)), "lower-tail"),
-    ("Shannon extropy (Hex)", ShannonExtropy(base=exp(1)), "lower-tail"),
-]
-asymp_res = [test_op(data_ar1; chart_choice=c, m=m, d=d) for (_, c, _) in chart_list]
-boot_res = [test_op_bootstrap(data_ar1, 2_000; chart_choice=c, m=m, d=d) for (_, c, _) in chart_list]
-```
-
-```{julia}
-DataFrame(
-    Statistic=[t[1] for t in chart_list],
-    Direction=[t[3] for t in chart_list],
-    stat=round.([r.stat for r in asymp_res], digits=3),
-    asymp_crit=round.([r.asymp_crit for r in asymp_res], digits=3),
-    asymp_pval=round.([r.asymp_pval for r in asymp_res], digits=3),
-    boot_crit=round.([r.boot_crit for r in boot_res], digits=3),
-    boot_pval=round.([r.boot_pval for r in boot_res], digits=3),
-    reject=[r.asymp_reject for r in asymp_res],
-)
-```
-
-Across all seven statistics the analytical and bootstrap critical values are close, and the
-bootstrap p-values are consistent with the `reject` column — confirming that [`bootstrap_op()`](../reference/bootstrap_op.qmd)
-is a reliable alternative whenever the limiting distribution is complex or the sample size is small.
+- [Comparing two time series](op_twosample.qmd) covers dependence between two series, tests for equal entropies, and confidence intervals.
+- [Control charts](op_sequential.qmd) monitor a running process.
+- [`stat_op`](../reference/stat_op.qmd) returns the statistic and the pattern frequencies without a test, and [`test_op_bp`](../reference/test_op_bp.qmd) combines several delays in one test.
 
 ## References
 

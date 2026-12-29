@@ -1,134 +1,97 @@
-# API
+# API overview
 
-## Naming
+## Names {#naming}
 
-Function names are built from a *verb* and a *method family*:
+A function name consists of a prefix and a family. For example, [`test_op`](../reference/test_op.qmd) is the asymptotic test for ordinal patterns, and [`cl_sop`](../reference/cl_sop.qmd) computes the control limit of a chart for spatial ordinal patterns.
 
 | Prefix | Returns |
 |:---|:---|
-| `stat_` | the chart statistic itself |
-| `crit_val_` | the asymptotic critical value of a test |
-| `test_` | a result object with statistic, critical value, p-value and reject decision |
-| `confint_` | a result object with estimate, standard error, and confidence interval |
-| `bootstrap_` | the vector of resampled statistics under $H_0$ |
-| `cl_` | a control limit calibrated to a target in-control ARL |
-| `arl_` | an average run length; `rl_` returns the individual run lengths |
-| `monitor_` | a result object with the chart statistics of observed data, the control limit, and the first alarm |
-| `count_` | the frequencies of the ordinal patterns |
+| `stat_` | the statistic |
+| `test_` | a result with statistic, critical value, $p$ value, and decision |
+| `crit_val_` | the asymptotic critical value |
+| `bootstrap_` | the resampled statistics under the null hypothesis |
+| `confint_` | a result with estimate, standard error, and confidence interval |
+| `count_` | the frequencies of the patterns |
+| `cl_` | the control limit for a target in-control average run length |
+| `arl_`, `rl_` | the average run length and the individual run lengths |
+| `monitor_` | a result with the chart statistics, the control limit, and the first alarm |
 
-The family suffixes are `op` (ordinal patterns), `gop` (generalized ordinal patterns,
-for tied/count data), `sop` (spatial ordinal patterns), `acf` (autocorrelation function)
-[`sacf`](../reference/sacf.qmd) (spatial autocorrelation function), and `kappa` (kappa statistics for qualitative data). Further suffixes qualify the variant:
-`_bp` for Box-Pierce type aggregation over several delays, `_bootstrap` for the bootstrap
-counterpart of an asymptotic procedure, `_dependence` for the comparison of the patterns of two
-series, `_changepoint` for the test of a change in this dependence, `_twosample` for the comparison
-of a statistic between two independent series, and `_ic` / `_oc` for
-in-control and out-of-control run lengths.
+| Family | Meaning |
+|:---|:---|
+| `op` | ordinal patterns |
+| `gop` | generalized ordinal patterns, for data with ties |
+| `sop` | spatial ordinal patterns |
+| `acf`, `sacf` | autocorrelation and spatial autocorrelation |
+| `kappa` | kappa statistics for qualitative data |
 
-So [`test_sop_bp_bootstrap`](../reference/test_sop_bp_bootstrap.qmd) is the bootstrap Box-Pierce test for spatial ordinal patterns,
-and [`arl_op_ic`](../reference/arl_op_ic.qmd) is the in-control average run length of an ordinal-pattern control chart.
+| Suffix | Meaning |
+|:---|:---|
+| `_bootstrap`, `_surrogate` | resampling or surrogate series instead of asymptotic theory |
+| `_bp` | Box-Pierce type statistic, which combines several delays |
+| `_dependence`, `_changepoint` | dependence of two series and a change in this dependence |
+| `_twosample` | comparison of a statistic between two independent series |
+| `_ic`, `_oc` | in-control and out-of-control run lengths |
 
-## Argument conventions
+## Arguments
 
-Every user-facing function follows the same rule, so that a call learned for one method
-family transfers to the others:
+The conventions are the same for all families. **Positional arguments** define the task: first the data, then quantities such as the number of resamples `n_boot`, the smoothing parameter `lam`, the
+control limit `cl`, the spatial delays `d1` and `d2`, or the maximal delay `w`. **Keyword arguments** select the statistic and tune the method:
 
-**Positional arguments** are the data and the quantities that define *which* statistic is
-being computed and have no meaningful default:
-
-- the data (`data`, `ts`) — always first;
-- sample dimensions for `crit_val_` functions (`n`, `n_patterns`, or `M` and `N`), which stand in for
-  the data;
-- the null distribution `null_dist`, the smoothing parameter `lam`, and the control limit `cl` of a control chart;
-- the number of replications (`n_boot`, `n_surrogates`, `reps`);
-- delays and window sizes that the procedure is defined in terms of: `h` (ACF lag),
-  `w` (maximal delay of a Box-Pierce statistic), `d1` and `d2` (row and column delays).
-
-**Keyword arguments** are everything that tunes the procedure and has a sensible default:
-
-- `chart_choice` — the statistic to use;
-- `alpha=0.05` — the significance level;
-- `m=3` and `d=1` — ordinal-pattern length and delay;
-- `refinement=OrdinaryType()` — the SOP classification;
-- `block_size=1` — block length of a block bootstrap;
-- `acf_version=1` — the version of the ACF control chart;
-- `add_noise=false`, `ljung_box=false`, `rng`, `rl_max`.
-
-In particular, `alpha` is *always* a keyword and never positional:
+| Keyword | Meaning |
+|:---|:---|
+| `chart_choice` | the statistic |
+| `alpha=0.05` | significance level |
+| `m=3`, `d=1` | pattern length and delay |
+| `refinement=OrdinaryType()` | classification of spatial patterns |
+| `block_size=1` | block length of a block bootstrap |
+| `add_noise=false` | break ties with random noise |
 
 ```julia
-test_op(ts; chart_choice = Shannon(base=exp(1)), alpha = 0.01)
-test_sop(img, 1, 1; chart_choice = TauTilde(), alpha = 0.01)
-test_acf(ts, 1; alpha = 0.01)
-crit_val_op(998; chart_choice = Shannon(base=exp(1)), alpha = 0.01)
-crit_val_sacf(60, 60; alpha = 0.01)
+test_op(x; chart_choice=Persistence(), alpha=0.01)
+test_sop(image, 1, 1; chart_choice=TauTilde())
+test_acf(x, 1)
 ```
 
-## Result objects
+## Results
 
-Every `test_` function returns a struct rather than a bare number, so the components of a
-test can be accessed by name and are shown in a readable form at the REPL:
+Every `test_` function returns a result with named fields. For an asymptotic test, these are
 
 ```julia
-res = test_op(ts; chart_choice = Shannon(base=exp(1)))
-res.stat          # test statistic
+res = test_op(x; chart_choice=Persistence())
+res.stat          # statistic
 res.asymp_crit    # critical value
-res.asymp_pval    # p-value
-res.asymp_reject  # reject decision
+res.asymp_pval    # p value
+res.asymp_reject  # decision
 ```
 
-Bootstrap and surrogate tests return the analogous `…Boot` and `…Surrogate` structs, whose
-fields are prefixed `boot_` and `surr_` instead of `asymp_` and which additionally record
-the number of replications and the resampled statistics themselves (`boot_dist`,
-`surr_dist`).
+For bootstrap and surrogate tests, the prefix is `boot_` or `surr_` instead of `asymp_`, and `boot_dist` or `surr_dist` contains the resampled statistics. If no resampled statistic is as extreme as the observed one, the $p$ value is 0 and is printed, for example, as `< 0.001`.
 
-A p-value below 0.0001 is printed in scientific notation. If none of the resampled
-statistics is as extreme as the observed one, the bootstrap p-value is 0 and is printed as
-less than one divided by the number of replications, for example `< 0.001`.
+With Makie loaded, `plot(res)` draws bootstrap and surrogate results and control charts, see [Plotting results](plotting.qmd).
 
-## Monitoring observed data
+## Monitoring functions {#monitoring-observed-data}
 
-Every family has a function that applies a calibrated chart to observed data and returns a
-[`ControlChartResult`](../reference/ControlChartResult.qmd) with the chart statistics, the control limit and the first alarm. The
-arguments always start with `data, lam, cl`:
+All of them start with the arguments `data, lam, cl` and return a [`ControlChartResult`](../reference/ControlChartResult.qmd).
 
-| Function | Data | Further arguments | Signals when |
+| Function | Data | Further arguments | Alarm when |
 |:---|:---|:---|:---|
-| [`monitor_op`](../reference/monitor_op.qmd) | time series | | depends on the chart |
+| [`monitor_op`](../reference/monitor_op.qmd) | time series | | [depends on the statistic](op_sequential.qmd#which-statistic) |
 | [`monitor_gop`](../reference/monitor_gop.qmd) | count or ordinal series | `null_dist` | `stat > cl` |
 | [`monitor_acf`](../reference/monitor_acf.qmd) | time series | `null_dist` | `abs(stat) > cl` |
 | [`monitor_kappa`](../reference/monitor_kappa.qmd) | qualitative or count series | `null_dist` | `abs(stat) > cl` |
-| [`monitor_sop`](../reference/monitor_sop.qmd) | image sequence | `d1, d2` | `abs(stat - center) > cl` |
-| [`monitor_sop_bp`](../reference/monitor_sop_bp.qmd) | image sequence | `w` | `stat > cl` |
-| [`monitor_sacf`](../reference/monitor_sacf.qmd) | image sequence | `d1, d2` | `abs(stat) > cl` |
-| [`monitor_sacf_bp`](../reference/monitor_sacf_bp.qmd) | image sequence | `w` | `stat > cl` |
+| [`monitor_sop`](../reference/monitor_sop.qmd) | images | `d1, d2` | `abs(stat - center) > cl` |
+| [`monitor_sop_bp`](../reference/monitor_sop_bp.qmd) | images | `w` | `stat > cl` |
+| [`monitor_sacf`](../reference/monitor_sacf.qmd) | images | `d1, d2` | `abs(stat) > cl` |
+| [`monitor_sacf_bp`](../reference/monitor_sacf_bp.qmd) | images | `w` | `stat > cl` |
 
-A chart signals only when the statistic is beyond the limit. A statistic that is equal to the
-limit is no alarm. The `arl_` and `cl_` functions use the same rule.
+- A statistic that is equal to the limit is no alarm.
+- `null_dist` is the in-control distribution for which the limit was computed. It is known or comes from earlier in-control data (Phase I), never from the monitored data.
+- Limits from [`cl_sop_bootstrap`](../reference/cl_sop_bootstrap.qmd) and [`cl_sop_bp_bootstrap`](../reference/cl_sop_bp_bootstrap.qmd) need the Phase I images as the keyword `phase1` of the monitoring function.
 
-`null_dist` is the in-control distribution the limit was computed for. It comes from the
-model of the process or from Phase I data, never from the monitored data. Limits from
-[`cl_sop_bootstrap`](../reference/cl_sop_bootstrap.qmd) and [`cl_sop_bp_bootstrap`](../reference/cl_sop_bp_bootstrap.qmd) need the Phase I images as keyword `phase1` of the
-monitoring function, because the simulated chart starts at the values of these images.
+## Random numbers and threads
 
-## Random numbers
-
-The simulations of the `arl_` and `cl_` functions and the resampling of the `bootstrap_`
-functions and the bootstrap tests run in parallel. The replications are split into 112 chunks
-with their own random numbers, whatever the number of threads. After the same `Random.seed!`,
-or with the same `seed` of a `cl_` function, the results are therefore the same on every
-machine with the same version of Julia and its packages. The `cl_` functions do not change the
-state of the global random number generator, except for drawing one seed if none is given.
-
-## Plotting
-
-With Makie loaded, `plot(res)` works for a [`ControlChartResult`](../reference/ControlChartResult.qmd) and for every bootstrap or
-surrogate result; see the [plotting tutorial](plotting.qmd). The plotting code is a
-package extension, so Makie is not a dependency of `StatsOrdinalPatterns.jl`.
+Simulations and bootstrap tests run in parallel if Julia was started with several threads. After the same `Random.seed!`, or with the same `seed` of a `cl_` function, the results do not depend on the number of threads. They can
+change with the version of Julia or of a package.
 
 ## Distributions
 
-The data-generating-process types take a distribution as an argument, e.g.
-[`AR1(0.5, Normal(0, 1))`](../reference/AR1.qmd) or [`INAR1(0.3, Poisson(5), false)`](../reference/INAR1.qmd). `StatsOrdinalPatterns.jl` therefore
-re-exports `Distributions.jl`, so that `Normal`, `Poisson` and friends are available after
-`using StatsOrdinalPatterns` alone.
+The package re-exports Distributions.jl. After `using StatsOrdinalPatterns`, you can write [`AR1(0.5, Normal(0, 1))`](../reference/AR1.qmd) or [`INAR1(0.3, Poisson(5), false)`](../reference/INAR1.qmd).

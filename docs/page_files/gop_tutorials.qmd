@@ -1,7 +1,7 @@
 ---
 engine: julia
 julia:
-  exeflags: ["--project=../."]
+  exeflags: ["--project=../.", "--threads=auto"]
 nocite: |
   @bandt2002
   @bian2012
@@ -10,27 +10,25 @@ nocite: |
   @weiss2024
 ---
 
-# Generalized Ordinal Patterns
+# Generalized ordinal patterns
 
-Generalized ordinal patterns extend classical ordinal patterns for time-series analysis by allowing ties between observations, which often occur in discrete or rounded data. Instead of simple permutations, they use Cayley permutations to represent the relative ordering of values, including equal ones. This makes it possible to capture the structure of discrete time series without artificially breaking ties. 
+Counts and rounded data contain many equal values. Ordinary ordinal patterns have to break such ties, which hides part of the structure. Generalized ordinal patterns (GOPs) keep
+them. For three consecutive values, there are 13 patterns instead of 6, for example $(1, 1, 2)$ for two equal values followed by a larger one.
 
-The frequencies of these patterns can be used to test for serial dependence: since their theoretical distribution under independence is not uniform, bootstrap methods are used to obtain valid test statistics. The same idea can be applied in statistical process control (SPC) by monitoring changes in the distribution of generalized ordinal patterns over time, which can signal shifts or emerging dependencies in a process.
-
-`StatsOrdinalPatterns.jl` provides functions for computing generalized ordinal patterns from time series data and for conducting (sequential) tests based on these patterns. A simulation study of @weiss2024 is replicated on a [separate page](gop_replication_weiss_schnurr_2024.qmd).
-
-## Testing for serial dependence
+Under independence, these patterns are not equally likely. Their probabilities depend on the distribution of the data, so the test uses a bootstrap.
 
 ```{julia}
 #| output: false
-using StatsOrdinalPatterns, Random
+#| message: false
+using StatsOrdinalPatterns, Random, CairoMakie
 ```
 
-[`test_gop_bootstrap`](../reference/test_gop_bootstrap.qmd) implements the bootstrap test of @weiss2024. The statistic is the
-distance between the observed frequencies of the 13 generalized ordinal patterns and the
-frequencies expected under serial independence. The latter follow from the relative
-frequencies of the observed values, so no distribution has to be specified. The distance is
-[`L1Distance`](../reference/L1Distance.qmd), [`L2Distance`](../reference/L2Distance.qmd), or [`HellingerDistance`](../reference/HellingerDistance.qmd). The counts below follow a
-Poisson INAR(1) process, so they are serially dependent.
+## Testing for serial dependence
+
+[`test_gop_bootstrap`](../reference/test_gop_bootstrap.qmd) implements the test of @weiss2024. The statistic is the distance between the observed pattern frequencies and those expected under independence. The
+expected frequencies follow from the relative frequencies of the observed values, so you do not have to specify a distribution.
+
+The counts in this example follow a Poisson INAR(1) process, so they are serially dependent.
 
 ```{julia}
 Random.seed!(1)
@@ -38,28 +36,31 @@ counts = [2; zeros(Int, 199)]
 for t in 2:200
     counts[t] = rand(Binomial(counts[t-1], 0.5)) + rand(Poisson(1))
 end
-test_gop_bootstrap(counts, 1000; chart_choice=L2Distance())
+res = test_gop_bootstrap(counts, 1_000; chart_choice=L2Distance())
 ```
-
-With `grouped=true`, the 13 patterns are combined into monotone upward, monotone downward,
-and all other patterns:
 
 ```{julia}
-test_gop_bootstrap(counts, 1000; chart_choice=L2Distance(), grouped=true)
+plot(res)
 ```
+
+- `chart_choice` selects the distance, which is [`L1Distance()`](../reference/L1Distance.qmd), [`L2Distance()`](../reference/L2Distance.qmd), or [`HellingerDistance()`](../reference/HellingerDistance.qmd).
+- `grouped=true` combines the 13 patterns into upward, downward, and all other patterns. For data with long runs of equal counts, this version can lose much power, see the [replication](gop_replication_weiss_schnurr_2024.qmd).
 
 ## Monitoring a count process
 
-A control chart needs a control limit for the in-control distribution. Here, the distribution
-is estimated by the relative frequencies of Phase I data. It must not be estimated from the
-monitored series.
+[`cl_gop`](../reference/cl_gop.qmd) computes the control limit for a target in-control average run length, here 200. The [page on control charts](op_sequential.qmd) explains the idea. The chart needs the in-control
+distribution of the counts. We estimate it from earlier in-control data (Phase I). It must not be estimated from the monitored series.
 
 ```{julia}
 phase1 = rand(Poisson(2), 500)
 values = sort(unique(phase1))
 null_dist = DiscreteNonParametric(values, [count(==(v), phase1) / 500 for v in values])
 
-cl = cl_gop(DiscreteDGPIC(null_dist, false), 0.1, 200.0, 0.09;
-    chart_choice=D_Chart(), reps_final=5_000, seed=42)
+cl = cl_gop(DiscreteDGPIC(null_dist, false), 0.1, 200.0, 0.09; chart_choice=D_Chart(), reps_final=5_000, seed=42)
 monitor_gop(counts, 0.1, cl, null_dist; chart_choice=D_Chart())
 ```
+
+## References
+
+::: {#refs}
+:::

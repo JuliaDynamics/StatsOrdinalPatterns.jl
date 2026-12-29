@@ -11,7 +11,7 @@ exist. The figures are plain SVG files in `images/` and can be edited by hand.
 
 This page is for readers who want to understand or extend the source code. You do not need it to use the package.
 
-The package covers six families of statistics. All of them follow the same naming scheme, so a function or file name tells you what it does and where it belongs:
+The package covers six families of statistics. All of them use the same naming scheme, so the name of a function or file tells you what it does and where it belongs:
 
 | Family | Data | Folder |
 |:---|:---|:---|
@@ -56,7 +56,7 @@ The `monitor_` functions apply a chart to observed data. You pass the control li
 
 In the file names below, replace `*` with the family, for example `op_test_functions.jl` for `op`.
 
-### Time series
+### Single time series
 
 | Task and file | OP | GOP | ACF | Kappa |
 |:---|:---|:---|:---|:---|
@@ -68,13 +68,23 @@ In the file names below, replace `*` with the family, for example `op_test_funct
 | **Out-of-control ARL**<br>`*_arl_oc_functions.jl` | [`arl_op_oc`](../reference/arl_op_oc.qmd) | [`arl_gop_oc`](../reference/arl_gop_oc.qmd) | [`arl_acf_oc`](../reference/arl_acf_oc.qmd) | [`arl_kappa_oc`](../reference/arl_kappa_oc.qmd) |
 | **Monitoring**<br>`src/other/control_chart.jl` | [`monitor_op`](../reference/monitor_op.qmd) | [`monitor_gop`](../reference/monitor_gop.qmd) | [`monitor_acf`](../reference/monitor_acf.qmd) | [`monitor_kappa`](../reference/monitor_kappa.qmd) |
 
-Five groups of functions exist for ordinal patterns only:
+The surrogate test [`test_op_surrogate`](../reference/test_op_surrogate.qmd) exists for ordinal patterns only. It is defined in `src/op/op_surrogate_functions.jl`, and the method itself is in the package extension. The function [`count_op`](../reference/count_op.qmd) counts the patterns of one series and is defined in `src/op/op_dependence.jl`. Window length, alarm side, and noise for ties are in `src/op/op_help_functions.jl`.
 
-- `src/op/op_surrogate_functions.jl`: [`test_op_surrogate`](../reference/test_op_surrogate.qmd). The method itself is in the package extension.
-- `src/op/op_dependence.jl`: [`stat_op_dependence`](../reference/stat_op_dependence.qmd), [`test_op_changepoint`](../reference/test_op_changepoint.qmd), [`count_op`](../reference/count_op.qmd), and [`count_op_dependence`](../reference/count_op_dependence.qmd).
-- `src/op/op_twosample_functions.jl`: the test for two independent series [`test_op_twosample`](../reference/test_op_twosample.qmd) and the confidence interval [`confint_op`](../reference/confint_op.qmd). Both use the asymptotic variance of a statistic, from the covariance matrix of the pattern frequencies and the derivatives in `_op_gradient`.
-- `src/op/op_twosample_bootstrap_functions.jl`: the bootstrap version [`test_op_twosample_bootstrap`](../reference/test_op_twosample_bootstrap.qmd), which resamples blocks of patterns.
-- `src/op/op_help_functions.jl`: window length, alarm side, and noise for ties.
+### Comparing two time series {#sec-two-series}
+
+These functions exist for ordinal patterns only. The page [Comparing two time series](op_twosample.qmd) shows how to use them.
+
+| Task | File | Functions |
+|:---|:---|:---|
+| **Dependence of two series** | `src/op/op_dependence.jl` | [`stat_op_dependence`](../reference/stat_op_dependence.qmd)<br>[`count_op_dependence`](../reference/count_op_dependence.qmd) |
+| **Change of this dependence** | `src/op/op_dependence.jl` | [`test_op_changepoint`](../reference/test_op_changepoint.qmd) |
+| **Same entropy or other statistic, asymptotic test** | `src/op/op_twosample_functions.jl` | [`test_op_twosample`](../reference/test_op_twosample.qmd) |
+| **Same entropy or other statistic, bootstrap test** | `src/op/op_twosample_bootstrap_functions.jl` | [`test_op_twosample_bootstrap`](../reference/test_op_twosample_bootstrap.qmd) |
+| **Confidence interval for one series** | `src/op/op_twosample_functions.jl` | [`confint_op`](../reference/confint_op.qmd) |
+
+: {tbl-colwidths="[34,36,30]"}
+
+[`test_op_twosample`](../reference/test_op_twosample.qmd) and [`confint_op`](../reference/confint_op.qmd) use the asymptotic variance of a statistic. It follows from the covariance matrix of the pattern frequencies and from the derivatives in `_op_gradient`. The bootstrap test resamples blocks of patterns instead.
 
 ### Images and grids
 

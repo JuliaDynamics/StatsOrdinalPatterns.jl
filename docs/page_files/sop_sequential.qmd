@@ -1,234 +1,124 @@
 ---
 engine: julia
 julia:
-  exeflags: ["--project=../."]
+  exeflags: ["--project=../.", "--threads=auto"]
+nocite: |
+  @adammer2026
 ---
 
-# Tutorial for sequential spatial ordinal pattern tests
+# Control charts for images
 
-## Libraries
-
-```{julia}
-#| output: false
-#| message: false
-using StatsOrdinalPatterns, Random, Statistics, DataFrames, CairoMakie
-```
-
-## Sequential testing with spatial ordinal patterns
-
-Here, the monitored stream is a sequence of images: at each time $t$ a new $M \times N$
-image arrives, all its $2 \times 2$ windows at delays $(d_1, d_2)$ are classified into SOP
-types, and the resulting type frequencies $\hat{\mathbf{p}}_t$ are smoothed exponentially
-(EWMA),
+A control chart monitors a sequence of images and gives an alarm as soon as their spatial dependence seems to have changed. Each new image updates the smoothed
+frequencies of the three SOP types (EWMA),
 
 $$
 \hat{\mathbf{p}}_t^{\text{EWMA}} = \lambda\,\hat{\mathbf{p}}_t
   + (1 - \lambda)\,\hat{\mathbf{p}}_{t-1}^{\text{EWMA}},
-\qquad \hat{\mathbf{p}}_0^{\text{EWMA}} = (1/3, 1/3, 1/3).
+\qquad \hat{\mathbf{p}}_0^{\text{EWMA}} = (1/3, 1/3, 1/3),
 $$
 
-The chart statistic is computed from the smoothed frequencies and the chart signals as
-soon as $\lvert\text{stat}\rvert > cl$. Unlike the time series case, each single time point
-already contributes $(M-d_1)(N-d_2)$ patterns, so the chart reacts quickly.
-
-Designing the chart means fixing $\lambda$ and choosing `cl` such that the in-control ARL
-matches a target `L0`. See @adammer2026.
-
-## Key functions
-
-- **Critical limit**
-    - [`cl_sop(sop_dgp, lam, L0, cl_init, d1, d2; chart_choice, refinement=OrdinaryType(), reps_bracket, reps_final, bracket_step, seed)`](../reference/cl_sop.qmd)
-        - Returns the `cl` for which the in-control ARL equals `L0`.
-        - `sop_dgp::ICSTS(M_rows, N_cols, dist)`: in-control spatial process (spatial white
-          noise of the given image size).
-        - `cl_init`: rough starting value; the search first brackets the root with
-          `reps_bracket` replications in steps of `bracket_step`, then refines it with
-          `reps_final` replications.
-        - `d1`, `d2`: row and column delays — note they are **positional** arguments here.
-
-- **Chart performance**
-    - [`arl_sop_ic(sop_dgp, lam, cl, d1, d2, reps; chart_choice, refinement=OrdinaryType())`](../reference/arl_sop_ic.qmd) —
-      in-control ARL, returns `(ARL, standard error)`.
-    - [`arl_sop_oc(spatial_dgp, lam, cl, d1, d2, reps; chart_choice, refinement=OrdinaryType())`](../reference/arl_sop_oc.qmd) —
-      out-of-control ARL for a spatially dependent process ([`SAR11`](../reference/SAR11.qmd), [`SAR1`](../reference/SAR1.qmd), [`SQMA11`](../reference/SQMA11.qmd),
-      [`SINAR11`](../reference/SINAR11.qmd), [`SQINMA11`](../reference/SQINMA11.qmd), [`BSQMA11`](../reference/BSQMA11.qmd)).
-
-- **Monitoring observed data**
-    - [`stat_sop(data, lam, d1, d2; chart_choice, refinement=OrdinaryType())`](../reference/stat_sop.qmd) — for a 3D array
-      (rows × columns × time), returns the sequentially computed EWMA chart statistics.
-    - [`monitor_sop(data, lam, cl, d1, d2; chart_choice, refinement=OrdinaryType())`](../reference/monitor_sop.qmd) —
-      applies the alarm rule to these statistics and returns a [`ControlChartResult`](../reference/ControlChartResult.qmd) with
-      the statistics, the limit and the first alarm. With Makie loaded, `plot` draws it.
-
-## Alarm rules
-
-The four Tau/Kappa statistics are used for monitoring; all of them are **two-sided**, so
-the chart signals when $\lvert\text{stat}\rvert > cl$.
-
-::: {style="font-size: 0.82em;"}
-
-| Statistic | Constructor | Definition | Under $H_0$ |
-|:----------|:------------|:----------:|:-----------:|
-| $\hat{\tau}$ | [`TauHat()`](../reference/TauHat.qmd) | $\hat{p}_1 - 1/3$ | $0$ |
-| $\hat{\kappa}$ | [`KappaHat()`](../reference/KappaHat.qmd) | $\hat{p}_2 - \hat{p}_3$ | $0$ |
-| $\tilde{\tau}$ | [`TauTilde()`](../reference/TauTilde.qmd) | $\tilde{p}_3 - 1/3$ | $0$ |
-| $\tilde{\kappa}$ | [`KappaTilde()`](../reference/KappaTilde.qmd) | $\tilde{p}_1 - \tilde{p}_2$ | $0$ |
-
-: {tbl-colwidths="[20,25,30,25]"}
-
-:::
-
-Setting `refinement` to [`RotationType()`](../reference/RotationType.qmd), [`DirectionType()`](../reference/DirectionType.qmd), or [`DiagonalType()`](../reference/DiagonalType.qmd) replaces
-the three classical SOP types by the corresponding six refined types. The `refinement`
-argument must be identical in [`cl_sop`](../reference/cl_sop.qmd), [`arl_sop_ic`](../reference/arl_sop_ic.qmd), and [`arl_sop_oc`](../reference/arl_sop_oc.qmd) — otherwise the
-critical limit does not belong to the monitored statistic.
-
-## Setup
-
-```{julia}
-M, N = 11, 11          # image dimensions
-d1, d2 = 1, 1          # row and column delays
-lam = 0.1              # EWMA smoothing parameter
-L0 = 370.0             # target in-control ARL
-
-ic = ICSTS(M, N, Normal(0, 1))   # in-control: spatial white noise
-```
-
-## Computing the critical limit
-
-```{julia}
-cl = cl_sop(
-    ic, lam, L0, 0.026, d1, d2;
-    chart_choice=TauTilde(),
-    reps_bracket=500, reps_final=2_000, bracket_step=0.002, seed=42,
-    verbose=true
-)
-```
-
-`verbose=true` prints `cl` and the associated ARL at every evaluation, so both phases of the
-search can be followed: the bracketing steps away from `cl_init` until the ARL crosses `L0`,
-then the ITP algorithm refines the bracket. `cl_init = 0.026` only has to be in the right
-ballpark, but it should sit *below* the root, and `bracket_step` should be of the order of
-the remaining distance — otherwise the bracketing crawls.
-
-Increase `reps_final` for a more precise limit, and pass `verbose=false` (the default) to
-get the limit alone.
-
-## Verifying the in-control ARL
-
-```{julia}
-arl_sop_ic(ic, lam, cl, d1, d2, 5_000; chart_choice=TauTilde())
-```
-
-The returned tuple is `(ARL, standard error)`; the ARL is within a few standard errors of
-`L0`.
-
-## Out-of-control performance
-
-The same `cl` is used to monitor spatially dependent images. Note that the out-of-control
-DGP must generate images of the same size as the in-control process.
+where $\hat{\mathbf{p}}_t$ contains the frequencies in image $t$ and $\lambda \in (0, 1]$ controls the smoothing. The chart signals when the absolute value of its
+statistic exceeds the control limit $cl$. The limit is chosen for a target in-control average run length (ARL), as for [time series](op_sequential.qmd). The method was proposed by @adammer2026.
 
 ```{julia}
 #| output: false
-oc_dgps = [
-    ("SAR(1,1), α = (0.1, 0.1, 0.0)", SAR11((0.1, 0.1, 0.0), M, N, Normal(0, 1), nothing, 20)),
-    ("SAR(1,1), α = (0.2, 0.2, 0.0)", SAR11((0.2, 0.2, 0.0), M, N, Normal(0, 1), nothing, 20)),
-    ("SAR(1,1), α = (0.3, 0.3, 0.1)", SAR11((0.3, 0.3, 0.1), M, N, Normal(0, 1), nothing, 20)),
-    ("SQMA(1,1), β = (0.5, 0.3, 0.2)", SQMA11((0.5, 0.3, 0.2), (1, 1, 2), M, N, Normal(0, 1), nothing)),
-]
-oc_res = [
-    arl_sop_oc(dgp, lam, cl, d1, d2, 5_000; chart_choice=TauTilde())
-    for (_, dgp) in oc_dgps
-]
+#| message: false
+using StatsOrdinalPatterns, Random, DataFrames, CairoMakie
 ```
+
+## Step 1: compute the control limit
+
+[`cl_sop`](../reference/cl_sop.qmd) finds the limit for a target in-control ARL, here 370. The in-control process [`ICSTS`](../reference/ICSTS.qmd) describes images with independent values, here of the size $11 \times 11$.
 
 ```{julia}
-DataFrame(
-    Process=[n for (n, _) in oc_dgps],
-    ARL=round.([r[1] for r in oc_res], digits=2),
-    se=round.([r[2] for r in oc_res], digits=3),
-)
+M, N = 11, 11                          # size of the images
+d1, d2 = 1, 1                          # row delay and column delay
+lam = 0.1                              # smoothing parameter
+ic = ICSTS(M, N, Normal(0, 1))         # in-control process
+cl = cl_sop(ic, lam, 370.0, 0.026, d1, d2; chart_choice=TauTilde(), reps_final=2_000, bracket_step=0.002, seed=42)
 ```
 
-Even weak spatial dependence is detected within a few images, because every image
-contributes $(M - d_1)(N - d_2) = 100$ patterns.
+The fourth argument is a starting value for the search. It should lie slightly below the limit, and `bracket_step` should be about as large as the remaining distance. The
+precision of the limit depends on the number of replications `reps_final`.
 
-## Monitoring an observed image sequence
+[`arl_sop_ic`](../reference/arl_sop_ic.qmd) checks the limit. It returns the ARL and its standard error.
 
-[`monitor_sop`](../reference/monitor_sop.qmd) applied to a 3D array computes the EWMA chart statistics of an observed
-image sequence (the same ones [`stat_sop`](../reference/stat_sop.qmd) returns), applies the two sided alarm rule and
-records the first signal. The sequence below is spatial white noise up to $t = 20$ and
-spatially dependent afterwards.
+```{julia}
+Random.seed!(1)
+arl_sop_ic(ic, lam, cl, d1, d2, 5_000; chart_choice=TauTilde())
+```
+
+## Step 2: monitor a sequence of images
+
+The images are stored in an array with three dimensions, and the third one is time. In this example, the values are independent up to $t = 20$ and spatially dependent afterwards.
 
 ```{julia}
 Random.seed!(42)
-T, T_change = 40, 20
-images = randn(M, N, T)
-
-φ = 0.4
-for t in (T_change+1):T, i in 2:M, j in 2:N
-    images[i, j, t] = φ * (images[i-1, j, t] + images[i, j-1, t]) / 2 + randn()
+images = randn(M, N, 40)
+for t in 21:40, i in 2:M, j in 2:N
+    images[i, j, t] = 0.2 * (images[i-1, j, t] + images[i, j-1, t]) + randn()
 end
 
 res = monitor_sop(images, lam, cl, d1, d2; chart_choice=TauTilde())
 ```
 
-Each image contributes one statistic, so `res.alarm` is the index of the first image at
-which the chart signals:
-
-```{julia}
-(first_alarm=res.alarm, delay=res.alarm - T_change,
-    stat_at_alarm=round(res.stats[res.alarm], digits=4))
-```
-
-The chart passes through the white-noise part without a false alarm and signals shortly
-after the change. With `CairoMakie` loaded, `plot` shows the statistics against the
-control limits, shades the rejection region and marks the first alarm. See the
-[plotting tutorial](plotting.qmd) for the options.
-
 ```{julia}
 plot(res)
 ```
 
-## Control limits from Phase I images
+The chart signals shortly after the change. `res.alarm` is the index of the first image with an alarm.
 
-If the images are spatially dependent also when the process is in control,
-[`cl_sop_bootstrap`](../reference/cl_sop_bootstrap.qmd) computes the limit from in-control Phase I images. The simulated chart then
-starts at the mean type frequencies of these images and is centered at their statistic. The
-monitoring function has to do the same and needs the Phase I images as `phase1`:
+## How fast does the chart react?
+
+[`arl_sop_oc`](../reference/arl_sop_oc.qmd) computes the ARL for a spatially dependent process. Even weak dependence is detected quickly, because every image contributes $(M - d_1)(N - d_2) = 100$ patterns.
+
+```{julia}
+#| code-fold: true
+processes = [
+    "SAR(1,1), (0.1, 0.1, 0)" => SAR11((0.1, 0.1, 0.0), M, N, Normal(0, 1), nothing, 20),
+    "SAR(1,1), (0.2, 0.2, 0)" => SAR11((0.2, 0.2, 0.0), M, N, Normal(0, 1), nothing, 20),
+    "SAR(1,1), (0.3, 0.3, 0.1)" => SAR11((0.3, 0.3, 0.1), M, N, Normal(0, 1), nothing, 20),
+    "SQMA(1,1), (0.5, 0.3, 0.2)" => SQMA11((0.5, 0.3, 0.2), (1, 1, 2), M, N, Normal(0, 1), nothing),
+]
+results = [arl_sop_oc(process, lam, cl, d1, d2, 5_000; chart_choice=TauTilde()) for (_, process) in processes]
+DataFrame(process=first.(processes), ARL=round.(first.(results); digits=1), standard_error=round.(last.(results); digits=1))
+```
+
+## Which statistic?
+
+The charts use the statistics [`TauTilde()`](../reference/TauTilde.qmd), [`TauHat()`](../reference/TauHat.qmd), [`KappaTilde()`](../reference/KappaTilde.qmd), and [`KappaHat()`](../reference/KappaHat.qmd). They are
+defined in the [tutorial on tests](sop_tutorial.qmd#which-statistic). With the [refined types](sop_tutorial.qmd#which-statistic), use the same `refinement` in every function, because the limit only holds for this choice.
+
+Two other kinds of charts are available. The Box-Pierce type charts combine all delays up to `w`. Their limits are small, so the search needs a small `bracket_step` and `cl_tol`.
+
+```{julia}
+cl_bp = cl_sop_bp(ic, lam, 100.0, 0.0015, 2; bracket_step=0.0001, cl_tol=1e-6, reps_final=1_000, seed=42)
+monitor_sop_bp(images, lam, cl_bp, 2)
+```
+
+The SACF charts use the spatial autocorrelation instead of ordinal patterns. [`monitor_sacf_bp`](../reference/monitor_sacf_bp.qmd) is their Box-Pierce version.
+
+```{julia}
+cl_s = cl_sacf(ic, lam, 100.0, 0.035, d1, d2; reps_final=1_000, seed=42)
+monitor_sacf(images, lam, cl_s, d1, d2)
+```
+
+## Images that are always dependent
+
+Real images are often spatially dependent even when nothing is wrong. [`cl_sop_bootstrap`](../reference/cl_sop_bootstrap.qmd) then computes the limit from earlier in-control images (Phase I) by resampling. Pass the same
+images to the monitoring function as `phase1`, because the chart is centered at their statistic.
 
 ```{julia}
 Random.seed!(1)
-smooth(T) = (z=randn(M + 1, N + 1, T);
+smooth(T) = (z = randn(M + 1, N + 1, T);
     z[1:M, 1:N, :] .+ z[2:(M+1), 1:N, :] .+ z[1:M, 2:(N+1), :] .+ z[2:(M+1), 2:(N+1), :])
 
 images_phase1 = smooth(500)
 cl_boot = cl_sop_bootstrap(images_phase1, lam, 100.0, 0.015, d1, d2; seed=42)
-res_boot = monitor_sop(smooth(40), lam, cl_boot, d1, d2; phase1=images_phase1)
+monitor_sop(smooth(40), lam, cl_boot, d1, d2; phase1=images_phase1)
 ```
 
-The result shows the center and both limits. Without `phase1`, the chart starts at the values
-for spatially independent images and usually signals within a few images, although nothing has
-changed.
-
-## Box-Pierce type and autocorrelation charts
-
-The Box-Pierce type charts combine all delays up to `w`, and the SACF charts use the spatial
-autocorrelation instead of ordinal patterns. Their monitoring functions are
-[`monitor_sop_bp`](../reference/monitor_sop_bp.qmd), [`monitor_sacf`](../reference/monitor_sacf.qmd), and [`monitor_sacf_bp`](../reference/monitor_sacf_bp.qmd). The limits of the Box-Pierce type charts are
-small and need a small `bracket_step` and `cl_tol`.
-
-```{julia}
-cl_bp = cl_sop_bp(ICSTS(M, N, Normal(0, 1)), lam, 100.0, 0.003, 2;
-    bracket_step=0.0002, cl_tol=1e-6, reps_final=1_000, seed=42)
-monitor_sop_bp(images, lam, cl_bp, 2)
-```
-
-```{julia}
-cl_s = cl_sacf(ICSTS(M, N, Normal(0, 1)), lam, 100.0, 0.035, d1, d2;
-    reps_final=1_000, seed=42)
-monitor_sacf(images, lam, cl_s, d1, d2)
-```
+Without `phase1`, the chart starts at the values for independent images and usually signals within a few images, although nothing has changed.
 
 ## References
 

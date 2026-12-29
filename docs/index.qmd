@@ -16,7 +16,7 @@ julia:
 
 [Distribution-free tests for serial and spatial dependence, built on ordinal patterns.]{.sop-tagline}
 
-[Ordinal patterns replace the values of a data set by the rank order within small windows. The resulting frequencies say a great deal about the dependence structure while staying invariant under monotone transformations and robust to outliers. This package turns that idea into fast tests and control charts for time series, count data and spatial grids.]{.sop-lede}
+[Ordinal patterns describe the rank order of neighboring values. Their frequencies reveal dependence, are robust to outliers, and do not require a distributional assumption. This package provides fast tests and control charts for time series, counts, and images.]{.sop-lede}
 
 ::: {.sop-buttons}
 [Get started](page_files/op_tutorial.qmd){.sop-btn .sop-btn-primary role="button"}
@@ -38,32 +38,32 @@ julia:
 
 [What the package covers]{.sop-section-title}
 
-[Three pattern families, each with descriptive statistics, hypothesis tests and sequential monitoring.]{.sop-section-sub}
+[Three kinds of patterns, each with statistics, tests, and control charts.]{.sop-section-sub}
 
 ::: {.sop-cards}
 
 ::: {.sop-card .sop-card-op}
-[Ordinal Patterns](page_files/op.qmd){.sop-card-title}
+[Ordinal patterns](page_files/op.qmd){.sop-card-title}
 
-Serial dependence in continuous time series. Nine chart statistics, asymptotic and bootstrap inference, the comparison of two series, and EWMA control charts.
+Serial dependence in time series, the comparison of two series, and control charts.
 :::
 
 ::: {.sop-card .sop-card-gop}
-[Generalized Ordinal Patterns](page_files/gop_tutorials.qmd){.sop-card-title}
+[Generalized ordinal patterns](page_files/gop_tutorials.qmd){.sop-card-title}
 
-Discrete and rounded data where ties occur. Cayley permutations keep the ties intact instead of breaking them artificially.
+Counts and rounded data with many equal values. The patterns keep the ties instead of breaking them.
 :::
 
 ::: {.sop-card .sop-card-sop}
-[Spatial Ordinal Patterns](page_files/sop.qmd){.sop-card-title}
+[Spatial ordinal patterns](page_files/sop.qmd){.sop-card-title}
 
-Dependence on gridded data, read off the rank order inside small neighbourhoods such as a 2×2 block.
+Spatial dependence in images and other data on a grid, based on the rank order in 2×2 blocks.
 :::
 
 ::: {.sop-card .sop-card-rep}
-[Reproducible papers](page_files/op_replication_weiss_2022.qmd){.sop-card-title}
+[Replications](page_files/op_replication_schnurr_2014.qmd){.sop-card-title}
 
-A growing set of published studies, replicated from source and re-executed every time the site is built. Ten papers on ordinal, generalized, and spatial ordinal patterns are available now.
+Published results of ten papers, reproduced with this package. Two pages also compare it with the R package ordinalpattern.
 :::
 
 :::
@@ -74,9 +74,9 @@ A growing set of published studies, replicated from source and re-executed every
 ::: {.sop-section}
 ::: {.sop-container}
 
-[A test in five lines]{.sop-section-title}
+[A first test]{.sop-section-title}
 
-[Simulate an AR(1) series and ask whether its ordinal pattern frequencies are consistent with white noise.]{.sop-section-sub}
+[Is this AR(1) series white noise?]{.sop-section-sub}
 
 ::: {.sop-example}
 
@@ -94,10 +94,7 @@ test_op(x; chart_choice=Persistence())
 
 :::
 
-The result object carries the statistic, the critical value, the p-value and the
-decision. Swapping `test_op` for `test_op_bootstrap` replaces the asymptotic
-critical value by a bootstrap one and lifts the restriction to pattern lengths
-`m = 2` and `m = 3`.
+The test rejects the null hypothesis, so the series is not white noise. The [tutorial](page_files/op_tutorial.qmd) explains the statistics and the bootstrap version of the test.
 
 :::
 :::
@@ -114,6 +111,8 @@ using Pkg
 Pkg.add("StatsOrdinalPatterns")
 ```
 
+You can also install the [development version](page_files/installation.qmd).
+
 :::
 :::
 
@@ -122,7 +121,7 @@ Pkg.add("StatsOrdinalPatterns")
 
 [Where to go next]{.sop-section-title}
 
-[Work through a tutorial, or look up a function in the reference.]{.sop-section-sub}
+[Start with a tutorial, or look up a function in the reference.]{.sop-section-sub}
 
 ::: {.sop-buttons}
 [Time series tutorial](page_files/op_tutorial.qmd){.sop-btn .sop-btn-primary role="button"}
