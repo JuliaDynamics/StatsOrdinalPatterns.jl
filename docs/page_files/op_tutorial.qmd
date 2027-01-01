@@ -170,7 +170,7 @@ p = [0.30, 0.20, 0.15, 0.15, 0.10, 0.10]     # pattern frequencies
 
 ## Next steps
 
-- [Comparing two time series](op_twosample.qmd) covers dependence between two series, tests for equal entropies, and confidence intervals.
+- [Comparing two time series](op_twosample.qmd) covers dependence between two series and a test for equal entropies.
 - [Control charts](op_sequential.qmd) monitor a running process.
 - [`stat_op`](../reference/stat_op.qmd) returns the statistic and the pattern frequencies without a test, and [`test_op_bp`](../reference/test_op_bp.qmd) combines several delays in one test.
 

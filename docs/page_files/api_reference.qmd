@@ -10,7 +10,6 @@ A function name consists of a prefix and a family. For example, [`test_op`](../r
 | `test_` | a result with statistic, critical value, $p$ value, and decision |
 | `crit_val_` | the asymptotic critical value |
 | `bootstrap_` | the resampled statistics under the null hypothesis |
-| `confint_` | a result with estimate, standard error, and confidence interval |
 | `count_` | the frequencies of the patterns |
 | `cl_` | the control limit for a target in-control average run length |
 | `arl_`, `rl_` | the average run length and the individual run lengths |
@@ -29,7 +28,7 @@ A function name consists of a prefix and a family. For example, [`test_op`](../r
 | `_bootstrap`, `_surrogate` | resampling or surrogate series instead of asymptotic theory |
 | `_bp` | Box-Pierce type statistic, which combines several delays |
 | `_dependence`, `_changepoint` | dependence of two series and a change in this dependence |
-| `_twosample` | comparison of a statistic between two independent series |
+| `_twosample` | comparison of the entropies of two independent series |
 | `_ic`, `_oc` | in-control and out-of-control run lengths |
 
 ## Arguments

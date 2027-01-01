@@ -78,13 +78,11 @@ These functions exist for ordinal patterns only. The page [Comparing two time se
 |:---|:---|:---|
 | **Dependence of two series** | `src/op/op_dependence.jl` | [`stat_op_dependence`](../reference/stat_op_dependence.qmd)<br>[`count_op_dependence`](../reference/count_op_dependence.qmd) |
 | **Change of this dependence** | `src/op/op_dependence.jl` | [`test_op_changepoint`](../reference/test_op_changepoint.qmd) |
-| **Same entropy or other statistic, asymptotic test** | `src/op/op_twosample_functions.jl` | [`test_op_twosample`](../reference/test_op_twosample.qmd) |
-| **Same entropy or other statistic, bootstrap test** | `src/op/op_twosample_bootstrap_functions.jl` | [`test_op_twosample_bootstrap`](../reference/test_op_twosample_bootstrap.qmd) |
-| **Confidence interval for one series** | `src/op/op_twosample_functions.jl` | [`confint_op`](../reference/confint_op.qmd) |
+| **Same entropy** | `src/op/op_twosample_functions.jl` | [`test_op_twosample`](../reference/test_op_twosample.qmd) |
 
 : {tbl-colwidths="[34,36,30]"}
 
-[`test_op_twosample`](../reference/test_op_twosample.qmd) and [`confint_op`](../reference/confint_op.qmd) use the asymptotic variance of a statistic. It follows from the covariance matrix of the pattern frequencies and from the derivatives in `_op_gradient`. The bootstrap test resamples blocks of patterns instead.
+[`test_op_twosample`](../reference/test_op_twosample.qmd) uses the asymptotic variance of an entropy. It follows from the covariance matrix of the pattern frequencies and from the derivatives in `_op_gradient`.
 
 ### Images and grids
 
@@ -180,7 +178,6 @@ The steps below add a new statistic for ordinal patterns. Every step makes furth
 | 3 | `src/op/op_test_functions.jl` | a method of `_crit_val_op`, which holds the formula of the critical value, and the new type in `_asymp_pval` | [`crit_val_op`](../reference/crit_val_op.qmd), [`test_op`](../reference/test_op.qmd) |
 | 4 | `src/op/op_stat_bp_functions.jl`<br>`src/op/op_test_bp_functions.jl` | the new type in `stat_op_bp`, `crit_val_op_bp`, and the p-value | [`stat_op_bp`](../reference/stat_op_bp.qmd), [`test_op_bp`](../reference/test_op_bp.qmd), [`test_op_bp_bootstrap`](../reference/test_op_bp_bootstrap.qmd) |
 | 5 | `src/other/complexitymeasures_api.jl` | the new type in `OrdinalChart` | `complexity` |
-| 6 | `src/op/op_twosample_functions.jl` | a method of `_op_gradient` with the derivatives of the statistic with respect to the pattern frequencies, and the new type in `_op_degenerate_at_uniform` if these derivatives are not all equal for white noise | [`test_op_twosample`](../reference/test_op_twosample.qmd), [`confint_op`](../reference/confint_op.qmd), [`test_op_twosample_bootstrap`](../reference/test_op_twosample_bootstrap.qmd) |
 
 Finally, export the struct in `src/StatsOrdinalPatterns.jl`.
 

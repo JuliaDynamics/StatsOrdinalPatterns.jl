@@ -135,8 +135,6 @@ website:
             - reference/count_op_dependence.qmd
             - reference/test_op_changepoint.qmd
             - reference/test_op_twosample.qmd
-            - reference/test_op_twosample_bootstrap.qmd
-            - reference/confint_op.qmd
         - section: "Generalized ordinal patterns"
           contents:
             - reference/stat_gop.qmd
@@ -276,8 +274,6 @@ website:
             - reference/OPBPTestResultBoot.qmd
             - reference/OPChangepointTestResult.qmd
             - reference/OPTwoSampleTestResult.qmd
-            - reference/OPTwoSampleTestResultBoot.qmd
-            - reference/OPConfintResult.qmd
             - reference/GOPTestResultBoot.qmd
             - reference/SOPTestResult.qmd
             - reference/SOPTestResultBoot.qmd

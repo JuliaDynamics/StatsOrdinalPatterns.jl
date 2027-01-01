@@ -7,7 +7,7 @@
 
 @testset "function names start with an operation and name the family" begin
   operations = ("arl", "bootstrap", "chart_stat", "cl", "compute_lookup_array", "compute_p_array",
-    "confint", "count", "crit_val", "monitor", "rl", "stat", "test")
+    "count", "crit_val", "monitor", "rl", "stat", "test")
   pattern = Regex("^($(join(operations, '|')))_(op|gop|sop|acf|sacf|kappa)(_[a-z]+)*\$")
   functions = filter(names(StatsOrdinalPatterns)) do name
     f = getfield(StatsOrdinalPatterns, name)
@@ -20,7 +20,7 @@ end
 
 @testset "old names are gone" begin
   for name in (:dependence_op, :changepoint_op, :chart_stat_qual, :count_uv_op, :count_mv_op,
-    :compute_p_array, :compute_p_array_bp)
+    :compute_p_array, :compute_p_array_bp, :confint_op, :test_op_twosample_bootstrap)
     @test !isdefined(StatsOrdinalPatterns, name)
   end
 end

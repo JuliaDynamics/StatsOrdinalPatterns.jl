@@ -81,12 +81,9 @@ PrecompileTools.@setup_workload begin
     end
     cl_op(ic_disc, lam, L0, 0.1; chart_choice=Persistence(),
       reps_final=reps, reps_bracket=reps, bracket_step=0.1)
-    # Two time series and confidence intervals
-    for cc in (Shannon(), shannon_e, ShannonExtropy(), DistanceToWhiteNoise(), Persistence(),
-      UpDownBalance(), Renyi(2), Renyi(0.5), Tsallis(2), Tsallis(0.5))
+    # Two time series
+    for cc in (Shannon(), shannon_e, Renyi(2), Renyi(0.5), Tsallis(2), Tsallis(0.5))
       test_op_twosample(ts, ts2; chart_choice=cc)
-      confint_op(ts; chart_choice=cc)
-      test_op_twosample_bootstrap(ts, ts2, n_boot; chart_choice=cc, block_size=5)
     end
     stat_op_dependence(ts, ts2)
     test_op_changepoint(ts, ts2)
@@ -220,8 +217,7 @@ PrecompileTools.@setup_workload begin
       test_op(ts; chart_choice=Shannon()), test_op(ts; chart_choice=Persistence()),
       test_op_bootstrap(ts, n_boot; chart_choice=Persistence()),
       test_op_bp(ts, 3; chart_choice=Persistence()),
-      test_op_twosample(ts, ts2; chart_choice=Shannon()), confint_op(ts; chart_choice=Shannon()),
-      test_op_twosample_bootstrap(ts, ts2, n_boot; chart_choice=Shannon(), block_size=5),
+      test_op_twosample(ts, ts2; chart_choice=Shannon()),
       test_op_changepoint(ts, ts2),
       test_sop(img, 1, 1; chart_choice=TauTilde()),
       test_sop_bootstrap(img, n_boot, 1, 1),
