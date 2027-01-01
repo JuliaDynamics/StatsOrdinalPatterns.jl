@@ -83,7 +83,7 @@ div.csl-indent {
 }</style>
 
 
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -130,9 +130,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
-
-<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -416,12 +413,8 @@ window.Quarto = {
   <li><a href="#did-the-dependence-change" id="toc-did-the-dependence-change" class="nav-link" data-scroll-target="#did-the-dependence-change">Did the dependence change?</a></li>
   <li><a href="#do-two-series-have-the-same-entropy" id="toc-do-two-series-have-the-same-entropy" class="nav-link" data-scroll-target="#do-two-series-have-the-same-entropy">Do two series have the same entropy?</a>
   <ul class="collapse">
-  <li><a href="#which-statistic" id="toc-which-statistic" class="nav-link" data-scroll-target="#which-statistic">Which statistic?</a></li>
   <li><a href="#what-to-keep-in-mind" id="toc-what-to-keep-in-mind" class="nav-link" data-scroll-target="#what-to-keep-in-mind">What to keep in mind</a></li>
-  <li><a href="#sec-max-lag" id="toc-sec-max-lag" class="nav-link" data-scroll-target="#sec-max-lag">Strong dependence: <code>max_lag</code></a></li>
   </ul></li>
-  <li><a href="#bootstrap-version" id="toc-bootstrap-version" class="nav-link" data-scroll-target="#bootstrap-version">Bootstrap version</a></li>
-  <li><a href="#confidence-interval-for-one-series" id="toc-confidence-interval-for-one-series" class="nav-link" data-scroll-target="#confidence-interval-for-one-series">Confidence interval for one series</a></li>
   <li><a href="#replications" id="toc-replications" class="nav-link" data-scroll-target="#replications">Replications</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></li>
@@ -436,7 +429,7 @@ window.Quarto = {
 
 <section id="comparing-two-time-series" class="level1">
 <h1>Comparing two time series</h1>
-<p>This page shows how to compare two time series with ordinal patterns. It also covers confidence intervals for the statistic of one series. The right function depends on your question.</p>
+<p>This page shows how to compare two time series with ordinal patterns. The right function depends on your question.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 38%">
@@ -462,20 +455,15 @@ window.Quarto = {
 <td style="text-align: left;">observed at the same times</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Does a statistic, such as the entropy, have the same value in both series?</td>
-<td style="text-align: left;"><a href="../reference/test_op_twosample.html"><code>test_op_twosample</code></a>, <a href="../reference/test_op_twosample_bootstrap.html"><code>test_op_twosample_bootstrap</code></a></td>
+<td style="text-align: left;">Do both series have the same entropy?</td>
+<td style="text-align: left;"><a href="../reference/test_op_twosample.html"><code>test_op_twosample</code></a></td>
 <td style="text-align: left;">independent of each other</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">How precise is the statistic of one series?</td>
-<td style="text-align: left;"><a href="../reference/confint_op.html"><code>confint_op</code></a></td>
-<td style="text-align: left;">only one series</td>
 </tr>
 </tbody>
 </table>
 <p>To test whether a single series is white noise, see <a href="../page_files/op_tutorial.html">Testing a time series for dependence</a>.</p>
 <div id="2" class="cell" data-message="false" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">Random</span>, <span class="bu">DataFrames</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsOrdinalPatterns</span>, <span class="bu">Random</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="do-two-series-move-together" class="level2">
 <h2 class="anchored" data-anchor-id="do-two-series-move-together">Do two series move together?</h2>
@@ -551,321 +539,34 @@ W = \frac{\hat{H}_x - \hat{H}_y}{\sqrt{\hat\sigma_x^2 / n_x + \hat\sigma_y^2 / n
 </div>
 </div>
 <p>The two series can have different lengths. <code>Shannon(base=factorial(m))</code> scales the entropy to values between 0 and 1. The scale does not change the test decision.</p>
-<section id="which-statistic" class="level3">
-<h3 class="anchored" data-anchor-id="which-statistic">Which statistic?</h3>
-<p>The argument <code>chart_choice</code> selects the statistic. <span class="citation" data-cites="rey2024">Rey et al. (<a href="#ref-rey2024" role="doc-biblioref">2024</a>)</span> derived the test for the Shannon, the Rényi, and the Tsallis entropy. The other statistics are an extension of this package.</p>
+<p>The argument <code>chart_choice</code> selects the entropy. The paper covers the Shannon entropy, the Rényi entropy <code>Renyi(q)</code>, and the Tsallis entropy <code>Tsallis(q)</code>. Compared with the Shannon entropy, rare patterns count more for orders <code>q</code> below 1 and less for orders above 1.</p>
 <div id="10" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>statistics <span class="op">=</span> (<span class="st">"Shannon"</span> <span class="op">=&gt;</span> <span class="fu">Shannon</span>(), <span class="st">"Rényi, order 2"</span> <span class="op">=&gt;</span> <span class="fu">Renyi</span>(<span class="fl">2</span>), <span class="st">"Tsallis, order 1/2"</span> <span class="op">=&gt;</span> <span class="fu">Tsallis</span>(<span class="fl">0.5</span>),</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Shannon extropy"</span> <span class="op">=&gt;</span> <span class="fu">ShannonExtropy</span>(), <span class="st">"Distance to white noise"</span> <span class="op">=&gt;</span> <span class="fu">DistanceToWhiteNoise</span>(),</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Up-down balance"</span> <span class="op">=&gt;</span> <span class="fu">UpDownBalance</span>(), <span class="st">"Persistence"</span> <span class="op">=&gt;</span> <span class="fu">Persistence</span>(),</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Rotational asymmetry"</span> <span class="op">=&gt;</span> <span class="fu">RotationalAsymmetry</span>(), <span class="st">"Up-down scaling"</span> <span class="op">=&gt;</span> <span class="fu">UpDownScaling</span>())</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> [name <span class="op">=&gt;</span> <span class="fu">test_op_twosample</span>(x, y; chart_choice) for (name, chart_choice) <span class="kw">in</span> statistics]</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">DataFrame</span>(statistic<span class="op">=</span><span class="fu">first</span>.(results),</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    W<span class="op">=</span>[<span class="fu">round</span>(r.stat; digits<span class="op">=</span><span class="fl">2</span>) for (_, r) <span class="kw">in</span> results],</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    p_value<span class="op">=</span>[<span class="fu">round</span>(r.asymp_pval; sigdigits<span class="op">=</span><span class="fl">2</span>) for (_, r) <span class="kw">in</span> results],</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    reject<span class="op">=</span>[r.asymp_reject for (_, r) <span class="kw">in</span> results])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op_twosample</span>(x, y; chart_choice<span class="op">=</span><span class="fu">Renyi</span>(<span class="fl">2</span>, <span class="fu">factorial</span>(<span class="fl">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<div><div style="float: left;"><span>9×4 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
-<table class="data-frame caption-top table table-sm table-striped small">
-<thead>
-<tr class="columnLabelRow header">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;">Row</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">statistic</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">W</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">p_value</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">reject</th>
-</tr>
-<tr class="columnLabelRow even">
-<th class="stubheadLabel" data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold;"></th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="String">String</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Float64">Float64</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th" title="Bool">Bool</th>
-</tr>
-</thead>
-<tbody>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">1</td>
-<td style="text-align: left;">Shannon</td>
-<td style="text-align: right;">-4.29</td>
-<td style="text-align: right;">1.8e-5</td>
-<td style="text-align: right;">true</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">2</td>
-<td style="text-align: left;">Rényi, order 2</td>
-<td style="text-align: right;">-4.19</td>
-<td style="text-align: right;">2.8e-5</td>
-<td style="text-align: right;">true</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">3</td>
-<td style="text-align: left;">Tsallis, order 1/2</td>
-<td style="text-align: right;">-4.3</td>
-<td style="text-align: right;">1.7e-5</td>
-<td style="text-align: right;">true</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">4</td>
-<td style="text-align: left;">Shannon extropy</td>
-<td style="text-align: right;">-4.14</td>
-<td style="text-align: right;">3.4e-5</td>
-<td style="text-align: right;">true</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">5</td>
-<td style="text-align: left;">Distance to white noise</td>
-<td style="text-align: right;">4.19</td>
-<td style="text-align: right;">2.8e-5</td>
-<td style="text-align: right;">true</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">6</td>
-<td style="text-align: left;">Up-down balance</td>
-<td style="text-align: right;">-0.44</td>
-<td style="text-align: right;">0.66</td>
-<td style="text-align: right;">false</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">7</td>
-<td style="text-align: left;">Persistence</td>
-<td style="text-align: right;">5.45</td>
-<td style="text-align: right;">5.0e-8</td>
-<td style="text-align: right;">true</td>
-</tr>
-<tr class="dataRow even">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">8</td>
-<td style="text-align: left;">Rotational asymmetry</td>
-<td style="text-align: right;">0.86</td>
-<td style="text-align: right;">0.39</td>
-<td style="text-align: right;">false</td>
-</tr>
-<tr class="dataRow odd">
-<td class="rowLabel" style="text-align: right; font-weight: bold;">9</td>
-<td style="text-align: left;">Up-down scaling</td>
-<td style="text-align: right;">1.01</td>
-<td style="text-align: right;">0.31</td>
-<td style="text-align: right;">false</td>
-</tr>
-</tbody>
-</table>
+<div class="ansi-escaped-output">
+<pre>OPTwoSampleTestResult
+  Chart:            <span class="ansi-yellow-fg ansi-bold">Renyi</span><span class="ansi-yellow-fg ansi-bold">(</span>q = 2, base = 6<span class="ansi-yellow-fg ansi-bold">)</span>
+  H₀:               the statistic has the same value for both processes
+  First series:     0.9484 (standard error 0.01052, 998 patterns)
+  Second series:    0.9954 (standard error 0.002498, 1498 patterns)
+  Statistic W:      -4.1895
+  ─────────────────────────────
+  Asymptotic test
+    Critical value: 1.96
+    p-value:        2.8e-5
+    Reject H₀:      true</pre>
 </div>
 </div>
 </div>
-<p>Up-down balance, rotational asymmetry, and up-down scaling have the same value for both processes, because Gaussian AR(1) processes are symmetric and reversible. A rejection would be a false alarm. The table below shows how often the test rejected in simulations with two independent series of the same length, in percent, at the 5% level.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 18%">
-<col style="width: 19%">
-<col style="width: 10%">
-<col style="width: 11%">
-<col style="width: 17%">
-<col style="width: 22%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">First series</th>
-<th style="text-align: left;">Second series</th>
-<th style="text-align: right;">Length</th>
-<th style="text-align: right;">Shannon</th>
-<th style="text-align: right;">Persistence</th>
-<th style="text-align: right;">Up-down balance</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Random walk</td>
-<td style="text-align: left;">Random walk</td>
-<td style="text-align: right;">1,000</td>
-<td style="text-align: right;">4.5</td>
-<td style="text-align: right;">5.1</td>
-<td style="text-align: right;">4.2</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">White noise</td>
-<td style="text-align: left;">AR(1), 0.5</td>
-<td style="text-align: right;">300</td>
-<td style="text-align: right;">14.8</td>
-<td style="text-align: right;">68.8</td>
-<td style="text-align: right;">3.6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">White noise</td>
-<td style="text-align: left;">AR(1), 0.5</td>
-<td style="text-align: right;">1,000</td>
-<td style="text-align: right;">86.7</td>
-<td style="text-align: right;">99.2</td>
-<td style="text-align: right;">2.3</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">White noise</td>
-<td style="text-align: left;">Skewed AR(1), 0.5</td>
-<td style="text-align: right;">300</td>
-<td style="text-align: right;">79.0</td>
-<td style="text-align: right;">85.9</td>
-<td style="text-align: right;">88.1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">AR(1), 0.5</td>
-<td style="text-align: left;">Skewed AR(1), 0.5</td>
-<td style="text-align: right;">300</td>
-<td style="text-align: right;">37.2</td>
-<td style="text-align: right;">9.2</td>
-<td style="text-align: right;">82.3</td>
-</tr>
-</tbody>
-</table>
-<p>The skewed processes have exponential errors. Each row uses 2,000 pairs of series.</p>
-<ul>
-<li><strong><a href="../reference/Persistence.html"><code>Persistence()</code></a></strong> is the best choice for differences in the strength of linear dependence.</li>
-<li><strong><a href="../reference/UpDownBalance.html"><code>UpDownBalance()</code></a></strong> finds differences between the lengths of upward and downward movements.</li>
-<li><strong>The entropies, the extropy, and <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a></strong> react to all kinds of differences, but they need longer series. Their results are usually very similar.</li>
-</ul>
-</section>
 <section id="what-to-keep-in-mind" class="level3">
 <h3 class="anchored" data-anchor-id="what-to-keep-in-mind">What to keep in mind</h3>
 <ul>
 <li><strong>Not rejected does not mean equal.</strong> Two different processes can have the same entropy.</li>
 <li><strong>The two series must be independent of each other.</strong> The test is not valid for two series that were recorded at the same time and influence each other.</li>
-<li><strong>Two series close to white noise</strong> are almost never rejected with the entropies, the extropy, and <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a>, because the variance of these statistics is then zero. The field <code>near_uniform</code> is <code>true</code> in this case. The four other statistics do not have this problem.</li>
-<li><strong>Length.</strong> Each series should have at least about <span class="math inline">\(40 \cdot m!\)</span> patterns, which is 240 for <code>m = 3</code> and 960 for <code>m = 4</code>. With shorter series, <code>Tsallis(q)</code> with a small order rejects too often if <code>m</code> is 4 or larger.</li>
-<li><strong>Long memory.</strong> The test is not suitable for processes with a long memory. For fractional Brownian motion with Hurst exponent 0.7, two series of the same process were rejected in about 8% to 14% of the cases.</li>
+<li><strong>Two series close to white noise</strong> are almost never rejected. All patterns are then equally likely, and the variance of the entropy is zero, so the normal distribution does not apply. Use <a href="../reference/test_op.html"><code>test_op</code></a> to check a single series for serial dependence.</li>
+<li><strong>Long memory.</strong> In the simulations of the paper, two series of the same fractional Brownian motion are rejected in more than 5% of the cases, see the <a href="../page_files/op_replication_rey_2024.html">replication</a>.</li>
 </ul>
-<div id="12" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">3</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op_twosample</span>(<span class="fu">randn</span>(<span class="fl">1_000</span>), <span class="fu">randn</span>(<span class="fl">1_000</span>); chart_choice<span class="op">=</span><span class="fu">Shannon</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div class="ansi-escaped-output">
-<pre>OPTwoSampleTestResult
-  Chart:            <span class="ansi-yellow-fg ansi-bold">Shannon</span><span class="ansi-yellow-fg ansi-bold">(</span>base = 2<span class="ansi-yellow-fg ansi-bold">)</span>
-  H₀:               the statistic has the same value for both processes
-  First series:     2.5826 (standard error 0.002173, 998 patterns)
-  Second series:    2.5828 (standard error 0.002852, 998 patterns)
-  Statistic W:      -0.0545
-  ─────────────────────────────
-  Asymptotic test
-    Critical value: 1.96
-    p-value:        0.9565
-    Reject H₀:      false
-  Note: The patterns are close to equally likely, as for white noise. The
-        normal approximation does not hold for this statistic.</pre>
-</div>
-</div>
-</div>
 </section>
-<section id="sec-max-lag" class="level3">
-<h3 class="anchored" data-anchor-id="sec-max-lag">Strong dependence: <code>max_lag</code></h3>
-<p>By default, the variance accounts for the dependence of patterns that share observations. These are the lags up to <span class="math inline">\((m-1)d\)</span>. Patterns further apart can also be dependent. For most processes in our simulations, the default worked well. For strongly dependent and skewed processes, it made the test too cautious. A larger <code>max_lag</code> repairs this, but it needs long series.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Skewed AR(1), 0.8</th>
-<th style="text-align: left;"><code>max_lag</code></th>
-<th style="text-align: right;">2 (default)</th>
-<th style="text-align: right;">5</th>
-<th style="text-align: right;">10</th>
-<th style="text-align: right;">20</th>
-<th style="text-align: right;">40</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Shannon</td>
-<td style="text-align: left;">Length 300</td>
-<td style="text-align: right;">2.5</td>
-<td style="text-align: right;">4.3</td>
-<td style="text-align: right;">6.2</td>
-<td style="text-align: right;">7.8</td>
-<td style="text-align: right;">9.4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Shannon</td>
-<td style="text-align: left;">Length 1,000</td>
-<td style="text-align: right;">1.5</td>
-<td style="text-align: right;">2.9</td>
-<td style="text-align: right;">4.3</td>
-<td style="text-align: right;">5.6</td>
-<td style="text-align: right;">7.1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Up-down balance</td>
-<td style="text-align: left;">Length 300</td>
-<td style="text-align: right;">0.7</td>
-<td style="text-align: right;">2.3</td>
-<td style="text-align: right;">5.4</td>
-<td style="text-align: right;">8.1</td>
-<td style="text-align: right;">7.4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Up-down balance</td>
-<td style="text-align: left;">Length 1,000</td>
-<td style="text-align: right;">0.7</td>
-<td style="text-align: right;">1.8</td>
-<td style="text-align: right;">3.5</td>
-<td style="text-align: right;">5.8</td>
-<td style="text-align: right;">7.2</td>
-</tr>
-</tbody>
-</table>
-<p>The table shows the rejections in percent for two series of the same process. The target is 5%. Values of 10 to 20 are a good start for series with at least 1,000 observations.</p>
-</section>
-</section>
-<section id="bootstrap-version" class="level2">
-<h2 class="anchored" data-anchor-id="bootstrap-version">Bootstrap version</h2>
-<p><a href="../reference/test_op_twosample_bootstrap.html"><code>test_op_twosample_bootstrap</code></a> tests the same null hypothesis without the asymptotic variance. It resamples blocks of consecutive patterns within each series. This version is an extension of this package and not part of <span class="citation" data-cites="rey2024">Rey et al. (<a href="#ref-rey2024" role="doc-biblioref">2024</a>)</span>.</p>
-<div id="14" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">4</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op_twosample_bootstrap</span>(x, y, <span class="fl">2_000</span>; chart_choice<span class="op">=</span><span class="fu">Shannon</span>(base<span class="op">=</span><span class="fl">6</span>), block_size<span class="op">=</span><span class="fl">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div class="ansi-escaped-output">
-<pre>OPTwoSampleTestResultBoot
-  Chart:            <span class="ansi-yellow-fg ansi-bold">Shannon</span><span class="ansi-yellow-fg ansi-bold">(</span>base = 6<span class="ansi-yellow-fg ansi-bold">)</span>
-  H₀:               the statistic has the same value for both processes
-  First series:     0.9741
-  Second series:    0.9977
-  Difference:       -0.0236
-  ─────────────────────────────
-  Bootstrap  (n_boot = 2000)
-    Critical value: 0.0098
-    p-value:        &lt; 0.0005
-    Reject H₀:      true</pre>
-</div>
-</div>
-</div>
-<p>The block length <code>block_size</code> has no default, because a suitable value depends on the data. In our simulations, 10 to 20 worked well for series with 300 observations, and 20 to 40 for 1,000 observations. Longer blocks capture more dependence, but too long blocks cause false alarms. We recommend trying several values.</p>
-</section>
-<section id="confidence-interval-for-one-series" class="level2">
-<h2 class="anchored" data-anchor-id="confidence-interval-for-one-series">Confidence interval for one series</h2>
-<p><a href="../reference/confint_op.html"><code>confint_op</code></a> returns the estimate, its standard error, and an asymptotic confidence interval for one series.</p>
-<div id="16" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint_op</span>(x; chart_choice<span class="op">=</span><span class="fu">Shannon</span>(base<span class="op">=</span><span class="fl">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div class="ansi-escaped-output">
-<pre>OPConfintResult
-  Chart:            <span class="ansi-yellow-fg ansi-bold">Shannon</span><span class="ansi-yellow-fg ansi-bold">(</span>base = 6<span class="ansi-yellow-fg ansi-bold">)</span>
-  Estimate:         0.9741
-  Standard error:   0.005357
-  Patterns:         998
-  95.0% interval:   [0.9636, 0.9846]</pre>
-</div>
-</div>
-</div>
-<div id="18" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint_op</span>(x; chart_choice<span class="op">=</span><span class="fu">Persistence</span>(), alpha<span class="op">=</span><span class="fl">0.01</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="1">
-<div class="ansi-escaped-output">
-<pre>OPConfintResult
-  Chart:            <span class="ansi-red-fg ansi-bold">Persistence</span><span class="ansi-red-fg ansi-bold">(</span><span class="ansi-red-fg ansi-bold">)</span>
-  Estimate:         0.1416
-  Standard error:   0.01506
-  Patterns:         998
-  99.0% interval:   [0.1028, 0.1804]</pre>
-</div>
-</div>
-</div>
-<p>In a simulation with random walks, the 95% interval for the Shannon entropy contained the true value in 95.0% of the cases for 100 observations and in 95.4% for 500 observations. For <a href="../reference/Persistence.html"><code>Persistence()</code></a>, it was 92.7% and 94.6%.</p>
-<p>The interval is not reliable if the series is close to white noise. The field <code>near_uniform</code> then warns you, as in the two-sample test.</p>
 </section>
 <section id="replications" class="level2">
 <h2 class="anchored" data-anchor-id="replications">Replications</h2>

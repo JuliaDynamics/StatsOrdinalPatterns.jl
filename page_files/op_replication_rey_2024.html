@@ -438,7 +438,7 @@ window.Quarto = {
 <p>All results use patterns of length <span class="math inline">\(m = 3\)</span>.</p>
 <section id="table-2-theoretical-values" class="level2">
 <h2 class="anchored" data-anchor-id="table-2-theoretical-values">Table 2: theoretical values</h2>
-<p>The paper gives the exact values for two processes. RW is a Gaussian random walk. TS±1 is an independent series of the values 1 and -1. We estimate the values with <a href="../reference/confint_op.html"><code>confint_op</code></a> from one series with 5 million observations.</p>
+<p>The paper gives the exact values for two processes. RW is a Gaussian random walk. TS±1 is an independent series of the values 1 and -1. We estimate the values with <a href="../reference/test_op_twosample.html"><code>test_op_twosample</code></a> from one series of each process with 5 million observations.</p>
 <div id="2" class="cell" data-message="false" data-execution_count="1">
 <details class="code-fold">
 <summary>Setup and estimation</summary>
@@ -451,23 +451,19 @@ window.Quarto = {
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">random_walk</span>(rng, n) <span class="op">=</span> <span class="fu">cumsum</span>(<span class="fu">randn</span>(rng, n))</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">two_values</span>(rng, n) <span class="op">=</span> <span class="fu">rand</span>(rng, (<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">1.0</span>), n)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># estimate and asymptotic variance</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">estimate</span>(x, chart_choice)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> <span class="fu">confint_op</span>(x; chart_choice)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> res.est, res.se<span class="op">^</span><span class="fl">2</span> <span class="op">*</span> res.n_patterns</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># for the Rényi entropy, the paper reports the sum of the frequencies to the power β</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">estimate_sum</span>(x, β)</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    entropy, variance <span class="op">=</span> <span class="fu">estimate</span>(x, <span class="fu">Renyi</span>(β, <span class="fu">exp</span>(<span class="fl">1</span>)))</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="fu">exp</span>((<span class="fl">1</span> <span class="op">-</span> β) <span class="op">*</span> entropy)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total, ((<span class="fl">1</span> <span class="op">-</span> β) <span class="op">*</span> total)<span class="op">^</span><span class="fl">2</span> <span class="op">*</span> variance</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> <span class="fu">map</span>((<span class="fu">random_walk</span>(<span class="fu">Xoshiro</span>(<span class="fl">1</span>), <span class="fl">5_000_000</span>), <span class="fu">two_values</span>(<span class="fu">Xoshiro</span>(<span class="fl">2</span>), <span class="fl">5_000_000</span>))) <span class="cf">do</span> x</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    [<span class="fu">estimate</span>(x, shannon), <span class="fu">estimate</span>(x, tsallis), <span class="fu">estimate_sum</span>(x, <span class="fl">1</span> <span class="op">/</span> <span class="fl">3</span>)]</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> <span class="fu">reduce</span>(vcat, results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># estimate and asymptotic variance, which is the squared standard error times the number of patterns</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">estimates</span>(res) <span class="op">=</span> [(res.est_x, res.se_x<span class="op">^</span><span class="fl">2</span> <span class="op">*</span> res.n_x), (res.est_y, res.se_y<span class="op">^</span><span class="fl">2</span> <span class="op">*</span> res.n_y)]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># for the Rényi entropy, the paper reports the sum of the frequencies to the power β</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">to_sum</span>((entropy, variance), β)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="fu">exp</span>((<span class="fl">1</span> <span class="op">-</span> β) <span class="op">*</span> entropy)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total, ((<span class="fl">1</span> <span class="op">-</span> β) <span class="op">*</span> total)<span class="op">^</span><span class="fl">2</span> <span class="op">*</span> variance</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> <span class="fu">random_walk</span>(<span class="fu">Xoshiro</span>(<span class="fl">1</span>), <span class="fl">5_000_000</span>), <span class="fu">two_values</span>(<span class="fu">Xoshiro</span>(<span class="fl">2</span>), <span class="fl">5_000_000</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>by_entropy <span class="op">=</span> [<span class="fu">estimates</span>(<span class="fu">test_op_twosample</span>(x, y; chart_choice<span class="op">=</span>shannon)), <span class="fu">estimates</span>(<span class="fu">test_op_twosample</span>(x, y; chart_choice<span class="op">=</span>tsallis)),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">to_sum</span>.(<span class="fu">estimates</span>(<span class="fu">test_op_twosample</span>(x, y; chart_choice<span class="op">=</span><span class="fu">Renyi</span>(<span class="fl">1</span> <span class="op">/</span> <span class="fl">3</span>, <span class="fu">exp</span>(<span class="fl">1</span>)))), <span class="fl">1</span> <span class="op">/</span> <span class="fl">3</span>)]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> [by_entropy[i][j] for j <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span> for i <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="4" class="cell" data-execution_count="1">
@@ -752,7 +748,7 @@ window.Quarto = {
 <p>For the Shannon and the Rényi entropy, the results show the same picture as the paper.</p>
 <ul>
 <li><strong>Different processes</strong> are told apart almost always.</li>
-<li><strong>Two white noise series</strong> and <strong>two logistic maps</strong> are almost never rejected, which is far below the nominal 5%. For white noise, the variance in the denominator of the test is close to zero. The package reports this case in the field <code>near_uniform</code>.</li>
+<li><strong>Two white noise series</strong> and <strong>two logistic maps</strong> are almost never rejected, which is far below the nominal 5%. For white noise, the variance in the denominator of the test is close to zero.</li>
 <li><strong>Two fractional Brownian motions</strong> are rejected in more than 5% of the cases. Their increments have a long memory, which the asymptotic distribution does not cover.</li>
 </ul>
 <p>There are two differences.</p>

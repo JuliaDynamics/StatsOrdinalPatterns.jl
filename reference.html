@@ -517,29 +517,9 @@ window.Quarto = {
 <p>Result of the asymptotic test for two independent time series <code>test_op_twosample</code>.</p>
 </blockquote>
 <hr>
-<p><a href="./reference/test_op_twosample.html">test_op_twosample(ts_x, ts_y; chart_choice, m=3, d=1, alpha=0.05, max_lag=(m - 1) * d, add_noise=false)</a></p>
+<p><a href="./reference/test_op_twosample.html">test_op_twosample(ts_x, ts_y; chart_choice, m=3, alpha=0.05, add_noise=false)</a></p>
 <blockquote class="blockquote">
-<p>Test whether a statistic based on ordinal patterns has the same value for the processes behind two independent time series, and return an <code>OPTwoSampleTestResult</code>. The test is two-sided.</p>
-</blockquote>
-<hr>
-<p><a href="./reference/OPTwoSampleTestResultBoot.html">OPTwoSampleTestResultBoot</a></p>
-<blockquote class="blockquote">
-<p>Result of the bootstrap test for two independent time series <code>test_op_twosample_bootstrap</code>.</p>
-</blockquote>
-<hr>
-<p><a href="./reference/test_op_twosample_bootstrap.html">test_op_twosample_bootstrap(ts_x, ts_y, n_boot; chart_choice, block_size, m=3, d=1, alpha=0.05, add_noise=false)</a></p>
-<blockquote class="blockquote">
-<p>Test with a block bootstrap whether a statistic based on ordinal patterns has the same value for the processes behind two independent time series, and return an <code>OPTwoSampleTestResultBoot</code>. Th…</p>
-</blockquote>
-<hr>
-<p><a href="./reference/OPConfintResult.html">OPConfintResult</a></p>
-<blockquote class="blockquote">
-<p>Asymptotic confidence interval for a statistic based on ordinal patterns, see <code>confint_op</code>.</p>
-</blockquote>
-<hr>
-<p><a href="./reference/confint_op.html">confint_op(ts; chart_choice, m=3, d=1, alpha=0.05, max_lag=(m - 1) * d, add_noise=false)</a></p>
-<blockquote class="blockquote">
-<p>Compute an asymptotic confidence interval with level <code>1 - alpha</code> for a statistic based on ordinal patterns, and return an <code>OPConfintResult</code>. It shows how precisely the statistic is estimated f…</p>
+<p>Test whether the ordinal patterns of two independent time series have the same entropy, and return an <code>OPTwoSampleTestResult</code>. The test is two-sided.</p>
 </blockquote>
 <hr>
 <p><a href="./reference/OPChangepointTestResult.html">OPChangepointTestResult</a></p>

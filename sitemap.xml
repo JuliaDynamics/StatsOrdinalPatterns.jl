@@ -2,395 +2,387 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_sop_bp_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.565Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_sop.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.565Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_sacf_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_sacf.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_twosample.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_surrogate.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_changepoint.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_bp_bootstrap.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_bootstrap.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_gop_bootstrap.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_acf_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_acf.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_sop_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_sop.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_sacf_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_sacf.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_op_dependence.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_op_bp.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_op.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_kappa.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_gop.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_acf.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/sop_frequencies!.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/sacf.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_ic.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_bp_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_bp_ic.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_bp_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_bootstrap.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sacf_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sacf_ic.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sacf_bp_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sacf_bp.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_op_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_op_ic.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_kappa_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_kappa_ic.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_gop_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_gop_ic.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_acf_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_acf_ic.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/perm_to_lehm_idx.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/perm_to_lehm_idx!.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_sop_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_sop.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_sacf_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_sacf.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_op.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_kappa.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_gop.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_acf.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/init_mat!.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/find_effective_support.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/fill_p0!.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/fill_mat_dgp_sop!.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_sop.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_sacf_bp.html</loc>
+    <lastmod>2027-01-01T16:04:10.561Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_sacf.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_op_bp.html</loc>
+    <lastmod>2027-01-01T16:04:10.561Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_op.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_acf.html</loc>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/create_index_sop.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/count_op.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/count_op_dependence.html</loc>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/compute_p_array_sop_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/compute_lookup_array_sop.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/competerank!.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/cl_sop_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/cl_sop.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/cl_sacf.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/cl_kappa.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/cl_acf.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/chart_stat_op.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/chart_stat_gop.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/bootstrap_sop_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/bootstrap_sacf_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/bootstrap_op_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/bootstrap_gop.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_sop_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_sop_bp_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_sop_bp_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_sacf_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_sacf_bp_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_op_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_kappa_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_gop_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_acf_oc.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/add_noise!.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/ZIP.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/UpDownScaling.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/TauTilde.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/TINAR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SQMA22.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SQINMA11.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SOPTestResult.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SOPBPTestResultBoot.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SINAR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SAR11.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SACFTestResultBoot.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SACFBPTestResultBoot.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/RotationalAsymmetry.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/RefinedType.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/PoiBin.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OrdinaryType.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPTwoSampleTestResult.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPTestResultSurrogate.html</loc>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPTestResultBoot.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPConfintResult.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPTestResult.html</loc>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPBPTestResultBoot.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/MA2.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/L2Distance.html</loc>
-    <lastmod>2026-12-28T21:11:48.600Z</lastmod>
+    <lastmod>2027-01-01T16:04:22.091Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/KappaTilde.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/KappaO1.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/KappaN2.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/KappaN.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/INAR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/HellingerDistance.html</loc>
-    <lastmod>2026-12-28T21:11:48.600Z</lastmod>
+    <lastmod>2027-01-01T16:04:22.090Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/GOPDistance.html</loc>
-    <lastmod>2026-12-28T21:11:48.600Z</lastmod>
+    <lastmod>2027-01-01T16:04:22.089Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/DiscreteDGPIC.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/DiagonalType.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/DAR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/ContinuousDGPIC.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/BinomialC.html</loc>
-    <lastmod>2026-12-28T21:11:29.778Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/BSQMA11.html</loc>
-    <lastmod>2026-12-28T21:11:29.778Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/AR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.778Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/ACFTestResult.html</loc>
-    <lastmod>2026-12-28T21:11:29.778Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.550Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference.html</loc>
-    <lastmod>2026-12-28T21:11:48.631Z</lastmod>
+    <lastmod>2027-01-01T17:43:43.254Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/sop_sequential.html</loc>
@@ -410,7 +402,7 @@
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_twosample.html</loc>
-    <lastmod>2026-12-29T14:17:16.690Z</lastmod>
+    <lastmod>2027-01-01T17:43:43.254Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_sequential.html</loc>
@@ -438,7 +430,7 @@
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/code_structure.html</loc>
-    <lastmod>2026-12-29T14:14:48.346Z</lastmod>
+    <lastmod>2027-01-01T17:43:43.253Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/index.html</loc>
@@ -446,7 +438,7 @@
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/api_reference.html</loc>
-    <lastmod>2026-12-29T14:20:11.197Z</lastmod>
+    <lastmod>2027-01-01T17:43:43.252Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/complexitymeasures_api.html</loc>
@@ -462,11 +454,11 @@
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication_rey_2024.html</loc>
-    <lastmod>2026-12-29T14:20:11.166Z</lastmod>
+    <lastmod>2027-01-01T17:43:43.253Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication_schnurr_dehling_2017.html</loc>
-    <lastmod>2026-12-29T14:20:11.166Z</lastmod>
+    <lastmod>2027-01-01T17:43:43.253Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_replication_weiss_testik_2023.html</loc>
@@ -474,7 +466,7 @@
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/op_tutorial.html</loc>
-    <lastmod>2026-12-29T14:30:24.160Z</lastmod>
+    <lastmod>2027-01-01T17:43:43.254Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/page_files/plotting.html</loc>
@@ -498,390 +490,382 @@
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/AAR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.778Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.550Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/ACFTestResultBoot.html</loc>
-    <lastmod>2026-12-28T21:11:29.778Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/BAR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.778Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/BinNorm.html</loc>
-    <lastmod>2026-12-28T21:11:29.778Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/BinomialCvec.html</loc>
-    <lastmod>2026-12-28T21:11:29.778Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/ControlChartResult.html</loc>
-    <lastmod>2026-12-28T21:11:48.600Z</lastmod>
+    <lastmod>2027-01-01T16:04:22.089Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/D_Chart.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/DirectionType.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/DistanceToWhiteNoise.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/GOPTestResultBoot.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/ICSTS.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/KappaHat.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/KappaN1.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/KappaO.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/KappaO2.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.551Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/L1Distance.html</loc>
-    <lastmod>2026-12-28T21:11:48.600Z</lastmod>
+    <lastmod>2027-01-01T16:04:22.091Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/MA1.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPBPTestResult.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPChangepointTestResult.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPTestResult.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPTestResultBoot.html</loc>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPTestResultSurrogate.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPTwoSampleTestResultBoot.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/OPTwoSampleTestResult.html</loc>
+    <lastmod>2027-01-01T17:43:43.255Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/Persistence.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/QAR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.779Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/RotationType.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SACFBPTestResult.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SACFTestResult.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SAR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SAR22.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SINAR11.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SOPClassification.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SOPTestResultBoot.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/SQMA11.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.552Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/TEAR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/TauHat.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/UpDownBalance.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/WDAR1.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/abort_criterium_gop.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_acf_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_gop_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_kappa_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_op_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.780Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_sacf_bp_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_sacf_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_sop_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_sop_bp_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.553Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/arl_sop_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/bootstrap_acf.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/bootstrap_op.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/bootstrap_sacf.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/bootstrap_sop.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/build_sar1_matrix.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/chart_stat_kappa.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/chart_stat_sop.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/cl_gop.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/cl_op.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/cl_sacf_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.781Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.554Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/cl_sop_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/cl_sop_bp_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/compute_lookup_array_gop.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/compute_p_array_sop.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/confint_op.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/count_op.html</loc>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/count_op_dependence.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/create_index_sop.html</loc>
+    <lastmod>2027-01-01T16:04:10.555Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_acf.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_op.html</loc>
+    <lastmod>2027-01-01T16:04:10.561Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_op_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_sacf.html</loc>
+    <lastmod>2027-01-01T16:04:10.561Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_sacf_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/crit_val_sop.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/fill_mat_dgp_sop!.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/fill_p0!.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/find_effective_support.html</loc>
-    <lastmod>2026-12-28T21:11:29.782Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/init_mat!.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_acf.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_gop.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_kappa.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_op.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_sacf.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_sacf_bp.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_sop.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/monitor_sop_bp.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/perm_to_lehm_idx!.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/perm_to_lehm_idx.html</loc>
+    <lastmod>2027-01-01T16:04:10.562Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_acf_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_acf_oc.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_gop_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_gop_oc.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_kappa_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_kappa_oc.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_op_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_op_oc.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sacf_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sacf_bp_ic.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sacf_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sacf_oc.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_bp_bootstrap.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_bp_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_bp_oc.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_ic.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/rl_sop_oc.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/sacf.html</loc>
-    <lastmod>2026-12-28T21:11:29.783Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/sop_frequencies!.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_acf.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_gop.html</loc>
+    <lastmod>2027-01-01T16:04:10.563Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_kappa.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_op.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_op_bp.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_op_dependence.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_sacf.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_sacf_bp.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_sop.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/stat_sop_bp.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_acf.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_acf_bootstrap.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_gop_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_bp.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_bp_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_changepoint.html</loc>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_surrogate.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
-  </url>
-  <url>
-    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_twosample_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_op_twosample.html</loc>
+    <lastmod>2027-01-01T17:43:43.255Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_sacf_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.564Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_sacf_bp_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.565Z</lastmod>
   </url>
   <url>
     <loc>https://juliadynamics.github.io/StatsOrdinalPatterns.jl/reference/test_sop_bootstrap.html</loc>
-    <lastmod>2026-12-28T21:11:29.784Z</lastmod>
+    <lastmod>2027-01-01T16:04:10.565Z</lastmod>
   </url>
 </urlset>

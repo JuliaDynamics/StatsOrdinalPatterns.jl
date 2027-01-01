@@ -427,18 +427,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">test_op_twosample</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../reference/test_op_twosample_bootstrap.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">test_op_twosample_bootstrap</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../reference/confint_op.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">confint_op</span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -1235,18 +1223,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../reference/OPTwoSampleTestResultBoot.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">OPTwoSampleTestResultBoot</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../reference/OPConfintResult.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">OPConfintResult</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../reference/GOPTestResultBoot.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">GOPTestResultBoot</span></a>
   </div>
@@ -1546,23 +1522,13 @@ exist. The figures are plain SVG files in `images/` and can be edited by hand.
 <td style="text-align: left;"><a href="../reference/test_op_changepoint.html"><code>test_op_changepoint</code></a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Same entropy or other statistic, asymptotic test</strong></td>
+<td style="text-align: left;"><strong>Same entropy</strong></td>
 <td style="text-align: left;"><code>src/op/op_twosample_functions.jl</code></td>
 <td style="text-align: left;"><a href="../reference/test_op_twosample.html"><code>test_op_twosample</code></a></td>
 </tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Same entropy or other statistic, bootstrap test</strong></td>
-<td style="text-align: left;"><code>src/op/op_twosample_bootstrap_functions.jl</code></td>
-<td style="text-align: left;"><a href="../reference/test_op_twosample_bootstrap.html"><code>test_op_twosample_bootstrap</code></a></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Confidence interval for one series</strong></td>
-<td style="text-align: left;"><code>src/op/op_twosample_functions.jl</code></td>
-<td style="text-align: left;"><a href="../reference/confint_op.html"><code>confint_op</code></a></td>
-</tr>
 </tbody>
 </table>
-<p><a href="../reference/test_op_twosample.html"><code>test_op_twosample</code></a> and <a href="../reference/confint_op.html"><code>confint_op</code></a> use the asymptotic variance of a statistic. It follows from the covariance matrix of the pattern frequencies and from the derivatives in <code>_op_gradient</code>. The bootstrap test resamples blocks of patterns instead.</p>
+<p><a href="../reference/test_op_twosample.html"><code>test_op_twosample</code></a> uses the asymptotic variance of an entropy. It follows from the covariance matrix of the pattern frequencies and from the derivatives in <code>_op_gradient</code>.</p>
 </section>
 <section id="images-and-grids" class="level3">
 <h3 class="anchored" data-anchor-id="images-and-grids">Images and grids</h3>
@@ -1890,12 +1856,6 @@ exist. The figures are plain SVG files in `images/` and can be edited by hand.
 <td style="text-align: left;"><code>src/other/complexitymeasures_api.jl</code></td>
 <td style="text-align: left;">the new type in <code>OrdinalChart</code></td>
 <td style="text-align: left;"><code>complexity</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">6</td>
-<td style="text-align: left;"><code>src/op/op_twosample_functions.jl</code></td>
-<td style="text-align: left;">a method of <code>_op_gradient</code> with the derivatives of the statistic with respect to the pattern frequencies, and the new type in <code>_op_degenerate_at_uniform</code> if these derivatives are not all equal for white noise</td>
-<td style="text-align: left;"><a href="../reference/test_op_twosample.html"><code>test_op_twosample</code></a>, <a href="../reference/confint_op.html"><code>confint_op</code></a>, <a href="../reference/test_op_twosample_bootstrap.html"><code>test_op_twosample_bootstrap</code></a></td>
 </tr>
 </tbody>
 </table>

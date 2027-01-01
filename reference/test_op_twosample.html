@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../reference/test_op_twosample_bootstrap.html" rel="next">
+<link href="../reference/stat_gop.html" rel="next">
 <link href="../reference/test_op_changepoint.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -454,18 +454,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../reference/test_op_twosample.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">test_op_twosample</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../reference/test_op_twosample_bootstrap.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">test_op_twosample_bootstrap</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../reference/confint_op.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">confint_op</span></a>
   </div>
 </li>
       </ul>
@@ -1264,18 +1252,6 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../reference/OPTwoSampleTestResultBoot.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">OPTwoSampleTestResultBoot</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../reference/OPConfintResult.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">OPConfintResult</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../reference/GOPTestResultBoot.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">GOPTestResultBoot</span></a>
   </div>
@@ -1370,30 +1346,24 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op_twosample</span>(ts_x, ts_y; chart_choice, m<span class="op">=</span><span class="fl">3</span>, d<span class="op">=</span><span class="fl">1</span>, alpha<span class="op">=</span><span class="fl">0.05</span>,</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                  max_lag<span class="op">=</span>(m <span class="op">-</span> <span class="fl">1</span>) <span class="op">*</span> d, add_noise<span class="op">=</span><span class="cn">false</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Test whether a statistic based on ordinal patterns has the same value for the processes behind two independent time series, and return an <a href="../reference/OPTwoSampleTestResult.html"><code>OPTwoSampleTestResult</code></a>. The test is two-sided.</p>
-<p>The method was proposed by Rey, Frery, Gambini, and Lucini (2024) <a href="doi:10.1016/j.chaos.2024.115481" class="uri">doi:10.1016/j.chaos.2024.115481</a> for the Shannon, the Rényi, and the Tsallis entropy. The other statistics are an extension of this package. The test statistic is</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op_twosample</span>(ts_x, ts_y; chart_choice, m<span class="op">=</span><span class="fl">3</span>, alpha<span class="op">=</span><span class="fl">0.05</span>, add_noise<span class="op">=</span><span class="cn">false</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Test whether the ordinal patterns of two independent time series have the same entropy, and return an <a href="../reference/OPTwoSampleTestResult.html"><code>OPTwoSampleTestResult</code></a>. The test is two-sided.</p>
+<p>The method was proposed by Rey, Frery, Gambini, and Lucini (2024) <a href="doi:10.1016/j.chaos.2024.115481" class="uri">doi:10.1016/j.chaos.2024.115481</a>. The test statistic is</p>
 <p><span class="math inline">\(W = \frac{\hat{H}_x - \hat{H}_y}{\sqrt{\hat{\sigma}^2_x / n_x + \hat{\sigma}^2_y / n_y}}\)</span></p>
-<p>and is compared with the standard normal distribution. The variances account for the dependence between neighboring patterns. For <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi"><code>Renyi(q)</code></a>, the sum <span class="math inline">\(\sum_i \hat{p}_i^q\)</span> takes the place of the entropy, as in the paper. The sign of <code>W</code> is always the sign of the difference of the two entropies.</p>
+<p>and is compared with the standard normal distribution. The variances account for the dependence between patterns that share observations. For <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi"><code>Renyi(q)</code></a>, the sum <span class="math inline">\(\sum_i \hat{p}_i^q\)</span> takes the place of the entropy, as in the paper. The sign of <code>W</code> is always the sign of the difference of the two entropies.</p>
 <ul>
 <li><p><code>ts_x</code>, <code>ts_y</code>: the two time series. Their lengths can differ.</p></li>
-<li><p><code>chart_choice</code>: one of <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon()</code></a>, <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy"><code>ShannonExtropy()</code></a>, <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi"><code>Renyi(q)</code></a>, <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis"><code>Tsallis(q)</code></a>, <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a>, <a href="../reference/UpDownBalance.html"><code>UpDownBalance()</code></a>, <a href="../reference/Persistence.html"><code>Persistence()</code></a>, <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry()</code></a>, <a href="../reference/UpDownScaling.html"><code>UpDownScaling()</code></a>. The logarithm base has no effect on <code>W</code>. <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon(base=factorial(m))</code></a> gives entropies between 0 and 1.</p></li>
-<li><p><code>m::Int=3</code>: length of the ordinal patterns, from 2 to 6. <a href="../reference/RotationalAsymmetry.html"><code>RotationalAsymmetry()</code></a> and <a href="../reference/UpDownScaling.html"><code>UpDownScaling()</code></a> require <code>m = 3</code>, and <a href="../reference/Persistence.html"><code>Persistence()</code></a> requires <code>m ≥ 3</code>.</p></li>
-<li><p><code>d::Int=1</code>: delay between observations of a pattern.</p></li>
+<li><p><code>chart_choice</code>: one of <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon()</code></a>, <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi"><code>Renyi(q)</code></a>, <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis"><code>Tsallis(q)</code></a>. The logarithm base has no effect on <code>W</code>. <a href="https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon"><code>Shannon(base=factorial(m))</code></a> gives entropies between 0 and 1.</p></li>
+<li><p><code>m::Int=3</code>: length of the ordinal patterns, from 2 to 6.</p></li>
 <li><p><code>alpha=0.05</code>: significance level.</p></li>
-<li><p><code>max_lag::Int=(m - 1) * d</code>: largest lag at which patterns are treated as dependent. The default is the largest lag at which two patterns share observations, as in the paper. A larger value can be necessary for processes with strong dependence.</p></li>
 <li><p><code>add_noise::Bool=false</code>: add uniform noise to both series to break ties. It is only suitable for integer data. Please note the following points:</p></li>
 <li><p>The two series must be independent of each other. Use <a href="../reference/stat_op_dependence.html"><code>stat_op_dependence</code></a> to measure whether two series move together.</p></li>
 <li><p>Two different processes can have the same entropy. If the test does not reject, the series need not behave alike.</p></li>
-<li><p>If all patterns are equally likely, as for white noise, the variance of the entropies, of the extropy, and of <a href="../reference/DistanceToWhiteNoise.html"><code>DistanceToWhiteNoise()</code></a> is zero. For two such series, the test almost never rejects, and the field <code>near_uniform</code> is <code>true</code>. The other four statistics do not have this problem. Use <a href="../reference/test_op.html"><code>test_op</code></a> to test a single series for serial dependence.</p></li>
-<li><p>The test needs long series. As a rough guide, each series should have at least <code>40 * m!</code> patterns.</p></li>
-<li><p>The test is not suitable for processes with a long memory. For fractional Brownian motion with Hurst exponent 0.7, it rejected a true null hypothesis in about 8% to 14% of the cases instead of 5%.</p></li>
+<li><p>The test is not suitable for two series that are close to white noise. All patterns are then equally likely, the variance of the entropy is zero, and the test almost never rejects. Use <a href="../reference/test_op.html"><code>test_op</code></a> to test a single series for serial dependence.</p></li>
 <li><p><code>W</code> and the p-value are <code>NaN</code> if an estimated variance is negative or if both are zero. The null hypothesis is then not rejected.</p></li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>x, y <span class="op">=</span> <span class="fu">cumsum</span>(<span class="fu">randn</span>(<span class="fl">1000</span>)), <span class="fu">randn</span>(<span class="fl">1000</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op_twosample</span>(x, y; chart_choice<span class="op">=</span><span class="fu">Shannon</span>())</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op_twosample</span>(x, y; chart_choice<span class="op">=</span><span class="fu">Persistence</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">test_op_twosample</span>(x, y; chart_choice<span class="op">=</span><span class="fu">Shannon</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1885,8 +1855,8 @@ window.Quarto = {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../reference/test_op_twosample_bootstrap.html" class="pagination-link" aria-label="test_op_twosample_bootstrap">
-        <span class="nav-page-text">test_op_twosample_bootstrap</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../reference/stat_gop.html" class="pagination-link" aria-label="stat_gop">
+        <span class="nav-page-text">stat_gop</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
