@@ -9,37 +9,31 @@ engine: markdown
 
 
 ```julia
-test_op_twosample(ts_x, ts_y; chart_choice, m=3, d=1, alpha=0.05,
-                  max_lag=(m - 1) * d, add_noise=false)
+test_op_twosample(ts_x, ts_y; chart_choice, m=3, alpha=0.05, add_noise=false)
 ```
-Test whether a statistic based on ordinal patterns has the same value for the processes behind two independent time series, and return an [`OPTwoSampleTestResult`](OPTwoSampleTestResult.qmd). The test is two-sided.
+Test whether the ordinal patterns of two independent time series have the same entropy, and return an [`OPTwoSampleTestResult`](OPTwoSampleTestResult.qmd). The test is two-sided.
  
-The method was proposed by Rey, Frery, Gambini, and Lucini (2024) <doi:10.1016/j.chaos.2024.115481> for the Shannon, the Rényi, and the Tsallis entropy. The other statistics are an extension of this package. The test statistic is
+The method was proposed by Rey, Frery, Gambini, and Lucini (2024) <doi:10.1016/j.chaos.2024.115481>. The test statistic is
  
 $W = \frac{\hat{H}_x - \hat{H}_y}{\sqrt{\hat{\sigma}^2_x / n_x + \hat{\sigma}^2_y / n_y}}$
  
-and is compared with the standard normal distribution. The variances account for the dependence between neighboring patterns. For [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi), the sum $\sum_i \hat{p}_i^q$ takes the place of the entropy, as in the paper. The sign of `W` is always the sign of the difference of the two entropies.
+and is compared with the standard normal distribution. The variances account for the dependence between patterns that share observations. For [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi), the sum $\sum_i \hat{p}_i^q$ takes the place of the entropy, as in the paper. The sign of `W` is always the sign of the difference of the two entropies.
  
   * `ts_x`, `ts_y`: the two time series. Their lengths can differ.
-  * `chart_choice`: one of [`Shannon()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon), [`ShannonExtropy()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.ShannonExtropy), [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi), [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis), [`DistanceToWhiteNoise()`](DistanceToWhiteNoise.qmd), [`UpDownBalance()`](UpDownBalance.qmd), [`Persistence()`](Persistence.qmd), [`RotationalAsymmetry()`](RotationalAsymmetry.qmd), [`UpDownScaling()`](UpDownScaling.qmd). The logarithm base has no effect on `W`. [`Shannon(base=factorial(m))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) gives entropies between 0 and 1.
-  * `m::Int=3`: length of the ordinal patterns, from 2 to 6. [`RotationalAsymmetry()`](RotationalAsymmetry.qmd) and [`UpDownScaling()`](UpDownScaling.qmd) require `m = 3`, and [`Persistence()`](Persistence.qmd) requires `m ≥ 3`.
-  * `d::Int=1`: delay between observations of a pattern.
+  * `chart_choice`: one of [`Shannon()`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon), [`Renyi(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Renyi), [`Tsallis(q)`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Tsallis). The logarithm base has no effect on `W`. [`Shannon(base=factorial(m))`](https://juliadynamics.github.io/ComplexityMeasures.jl/stable/information_measures/#ComplexityMeasures.Shannon) gives entropies between 0 and 1.
+  * `m::Int=3`: length of the ordinal patterns, from 2 to 6.
   * `alpha=0.05`: significance level.
-  * `max_lag::Int=(m - 1) * d`: largest lag at which patterns are treated as dependent. The default is the largest lag at which two patterns share observations, as in the paper. A larger value can be necessary for processes with strong dependence.
   * `add_noise::Bool=false`: add uniform noise to both series to break ties. It is only suitable for integer data.
 Please note the following points:
  
   * The two series must be independent of each other. Use [`stat_op_dependence`](stat_op_dependence.qmd) to measure whether two series move together.
   * Two different processes can have the same entropy. If the test does not reject, the series need not behave alike.
-  * If all patterns are equally likely, as for white noise, the variance of the entropies, of the extropy, and of [`DistanceToWhiteNoise()`](DistanceToWhiteNoise.qmd) is zero. For two such series, the test almost never rejects, and the field `near_uniform` is `true`. The other four statistics do not have this problem. Use [`test_op`](test_op.qmd) to test a single series for serial dependence.
-  * The test needs long series. As a rough guide, each series should have at least `40 * m!` patterns.
-  * The test is not suitable for processes with a long memory. For fractional Brownian motion with Hurst exponent 0.7, it rejected a true null hypothesis in about 8% to 14% of the cases instead of 5%.
+  * The test is not suitable for two series that are close to white noise. All patterns are then equally likely, the variance of the entropy is zero, and the test almost never rejects. Use [`test_op`](test_op.qmd) to test a single series for serial dependence.
   * `W` and the p-value are `NaN` if an estimated variance is negative or if both are zero. The null hypothesis is then not rejected.
 
 ```julia
 x, y = cumsum(randn(1000)), randn(1000)
 test_op_twosample(x, y; chart_choice=Shannon())
-test_op_twosample(x, y; chart_choice=Persistence())
 ```
 
 

@@ -21,7 +21,7 @@ All results use patterns of length $m = 3$.
 ## Table 2: theoretical values
 
 The paper gives the exact values for two processes. RW is a Gaussian random walk. TS±1 is an independent series of the values 1 and -1.
-We estimate the values with [`confint_op`](../reference/confint_op.qmd) from one series with 5 million observations.
+We estimate the values with [`test_op_twosample`](../reference/test_op_twosample.qmd) from one series of each process with 5 million observations.
 
 ```{julia}
 #| code-summary: "Setup and estimation"
@@ -36,23 +36,19 @@ tsallis = Tsallis(1 / 2; k=(1 / 2 - 1) / (1 - factorial(3)^(1 - 1 / 2)))   # max
 random_walk(rng, n) = cumsum(randn(rng, n))
 two_values(rng, n) = rand(rng, (-1.0, 1.0), n)
 
-# estimate and asymptotic variance
-function estimate(x, chart_choice)
-    res = confint_op(x; chart_choice)
-    return res.est, res.se^2 * res.n_patterns
-end
+# estimate and asymptotic variance, which is the squared standard error times the number of patterns
+estimates(res) = [(res.est_x, res.se_x^2 * res.n_x), (res.est_y, res.se_y^2 * res.n_y)]
 
 # for the Rényi entropy, the paper reports the sum of the frequencies to the power β
-function estimate_sum(x, β)
-    entropy, variance = estimate(x, Renyi(β, exp(1)))
+function to_sum((entropy, variance), β)
     total = exp((1 - β) * entropy)
     return total, ((1 - β) * total)^2 * variance
 end
 
-results = map((random_walk(Xoshiro(1), 5_000_000), two_values(Xoshiro(2), 5_000_000))) do x
-    [estimate(x, shannon), estimate(x, tsallis), estimate_sum(x, 1 / 3)]
-end
-results = reduce(vcat, results)
+x, y = random_walk(Xoshiro(1), 5_000_000), two_values(Xoshiro(2), 5_000_000)
+by_entropy = [estimates(test_op_twosample(x, y; chart_choice=shannon)), estimates(test_op_twosample(x, y; chart_choice=tsallis)),
+    to_sum.(estimates(test_op_twosample(x, y; chart_choice=Renyi(1 / 3, exp(1)))), 1 / 3)]
+results = [by_entropy[i][j] for j in 1:2 for i in 1:3]
 ```
 
 ```{julia}
@@ -175,7 +171,7 @@ For the Shannon and the Rényi entropy, the results show the same picture as the
 
 * **Different processes** are told apart almost always.
 * **Two white noise series** and **two logistic maps** are almost never rejected, which is far below the nominal 5%. For white noise, the
-  variance in the denominator of the test is close to zero. The package reports this case in the field `near_uniform`.
+  variance in the denominator of the test is close to zero.
 * **Two fractional Brownian motions** are rejected in more than 5% of the cases. Their increments have a long memory, which the asymptotic
   distribution does not cover.
 

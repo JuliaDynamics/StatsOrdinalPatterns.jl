@@ -86,8 +86,6 @@ end
     test_sacf_bp_bootstrap(img, n_boot, 2),
     test_gop_bootstrap(rand(Xoshiro(7), Poisson(2), 200), n_boot),
     test_gop_bootstrap(rand(Xoshiro(7), Poisson(2), 200), n_boot; chart_choice=L1Distance(), grouped=true),
-    # Two-sided, although Shannon() is lower tailed in the other tests
-    test_op_twosample_bootstrap(x, cumsum(x), n_boot; chart_choice=Shannon(), block_size=10),
   ]
 
   for r in results
@@ -120,7 +118,6 @@ end
   @test StatsOrdinalPatterns.rejection_tail(results[3]) === :upper
   @test StatsOrdinalPatterns.rejection_tail(results[8]) === :upper   # SOP Shannon is rescaled
   @test StatsOrdinalPatterns.rejection_tail(results[10]) === :two_sided
-  @test StatsOrdinalPatterns.rejection_tail(results[end]) === :two_sided
 
   # The stored sample is the one the critical value was computed from
   r = results[3]

@@ -6,15 +6,13 @@ julia:
 
 # Comparing two time series
 
-This page shows how to compare two time series with ordinal patterns. It also covers confidence intervals
-for the statistic of one series. The right function depends on your question.
+This page shows how to compare two time series with ordinal patterns. The right function depends on your question.
 
 | Question | Function | The two series |
 |:---------|:---------|:---------------|
 | Do the two series move together? | [`stat_op_dependence`](../reference/stat_op_dependence.qmd) | observed at the same times |
 | Did this dependence change over time? | [`test_op_changepoint`](../reference/test_op_changepoint.qmd) | observed at the same times |
-| Does a statistic, such as the entropy, have the same value in both series? | [`test_op_twosample`](../reference/test_op_twosample.qmd), [`test_op_twosample_bootstrap`](../reference/test_op_twosample_bootstrap.qmd) | independent of each other |
-| How precise is the statistic of one series? | [`confint_op`](../reference/confint_op.qmd) | only one series |
+| Do both series have the same entropy? | [`test_op_twosample`](../reference/test_op_twosample.qmd) | independent of each other |
 
 : {tbl-colwidths="[38,38,24]"}
 
@@ -23,7 +21,7 @@ To test whether a single series is white noise, see [Testing a time series for d
 ```{julia}
 #| output: false
 #| message: false
-using StatsOrdinalPatterns, Random, DataFrames
+using StatsOrdinalPatterns, Random
 ```
 
 ## Do two series move together?
@@ -94,108 +92,24 @@ test_op_twosample(x, y; chart_choice=Shannon(base=6))
 The two series can have different lengths. `Shannon(base=factorial(m))` scales the entropy to values between 0
 and 1. The scale does not change the test decision.
 
-### Which statistic?
-
-The argument `chart_choice` selects the statistic. @rey2024 derived the test for the Shannon, the Rényi, and the Tsallis
-entropy. The other statistics are an extension of this package.
+The argument `chart_choice` selects the entropy. The paper covers the Shannon entropy, the Rényi entropy `Renyi(q)`, and the
+Tsallis entropy `Tsallis(q)`. Compared with the Shannon entropy, rare patterns count more for orders `q` below 1 and less for orders
+above 1.
 
 ```{julia}
-statistics = ("Shannon" => Shannon(), "Rényi, order 2" => Renyi(2), "Tsallis, order 1/2" => Tsallis(0.5),
-    "Shannon extropy" => ShannonExtropy(), "Distance to white noise" => DistanceToWhiteNoise(),
-    "Up-down balance" => UpDownBalance(), "Persistence" => Persistence(),
-    "Rotational asymmetry" => RotationalAsymmetry(), "Up-down scaling" => UpDownScaling())
-
-results = [name => test_op_twosample(x, y; chart_choice) for (name, chart_choice) in statistics]
-DataFrame(statistic=first.(results),
-    W=[round(r.stat; digits=2) for (_, r) in results],
-    p_value=[round(r.asymp_pval; sigdigits=2) for (_, r) in results],
-    reject=[r.asymp_reject for (_, r) in results])
+test_op_twosample(x, y; chart_choice=Renyi(2, factorial(3)))
 ```
-
-Up-down balance, rotational asymmetry, and up-down scaling have the same value for both processes, because Gaussian AR(1) processes are symmetric and
-reversible. A rejection would be a false alarm. The table below shows how often the test rejected in simulations with
-two independent series of the same length, in percent, at the 5% level.
-
-| First series | Second series | Length | Shannon | Persistence | Up-down balance |
-|:-------------|:--------------|-------:|--------:|------------:|----------------:|
-| Random walk | Random walk | 1,000 | 4.5 | 5.1 | 4.2 |
-| White noise | AR(1), 0.5 | 300 | 14.8 | 68.8 | 3.6 |
-| White noise | AR(1), 0.5 | 1,000 | 86.7 | 99.2 | 2.3 |
-| White noise | Skewed AR(1), 0.5 | 300 | 79.0 | 85.9 | 88.1 |
-| AR(1), 0.5 | Skewed AR(1), 0.5 | 300 | 37.2 | 9.2 | 82.3 |
-
-The skewed processes have exponential errors. Each row uses 2,000 pairs of series.
-
-* **[`Persistence()`](../reference/Persistence.qmd)** is the best choice for differences in the strength of linear dependence.
-* **[`UpDownBalance()`](../reference/UpDownBalance.qmd)** finds differences between the lengths of upward and downward movements.
-* **The entropies, the extropy, and [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd)** react to all kinds of differences, but they need longer series. Their
-  results are usually very similar.
 
 ### What to keep in mind
 
 * **Not rejected does not mean equal.** Two different processes can have the same entropy.
 * **The two series must be independent of each other.** The test is not valid for two series that were recorded at the
   same time and influence each other.
-* **Two series close to white noise** are almost never rejected with the entropies, the extropy, and
-  [`DistanceToWhiteNoise()`](../reference/DistanceToWhiteNoise.qmd), because the variance of these statistics is then zero. The field
-  `near_uniform` is `true` in this case. The four other statistics do not have this problem.
-* **Length.** Each series should have at least about $40 \cdot m!$ patterns, which is 240 for `m = 3` and 960 for `m = 4`. With
-  shorter series, `Tsallis(q)` with a small order rejects too often if `m` is 4 or larger.
-* **Long memory.** The test is not suitable for processes with a long memory. For fractional Brownian motion with
-  Hurst exponent 0.7, two series of the same process were rejected in about 8% to 14% of the cases.
-
-```{julia}
-Random.seed!(3)
-test_op_twosample(randn(1_000), randn(1_000); chart_choice=Shannon())
-```
-
-### Strong dependence: `max_lag` {#sec-max-lag}
-
-By default, the variance accounts for the dependence of patterns that share observations. These are the lags up to
-$(m-1)d$. Patterns further apart can also be dependent. For most processes in our simulations, the default worked well. For strongly dependent and skewed
-processes, it made the test too cautious. A larger `max_lag` repairs this, but it needs long series.
-
-| Skewed AR(1), 0.8 | `max_lag` | 2 (default) | 5 | 10 | 20 | 40 |
-|:--|:--|--:|--:|--:|--:|--:|
-| Shannon | Length 300 | 2.5 | 4.3 | 6.2 | 7.8 | 9.4 |
-| Shannon | Length 1,000 | 1.5 | 2.9 | 4.3 | 5.6 | 7.1 |
-| Up-down balance | Length 300 | 0.7 | 2.3 | 5.4 | 8.1 | 7.4 |
-| Up-down balance | Length 1,000 | 0.7 | 1.8 | 3.5 | 5.8 | 7.2 |
-
-The table shows the rejections in percent for two series of the same process. The target is 5%. Values of 10 to 20 are a good start for series
-with at least 1,000 observations.
-
-## Bootstrap version
-
-[`test_op_twosample_bootstrap`](../reference/test_op_twosample_bootstrap.qmd) tests the same null hypothesis without the asymptotic variance. It resamples blocks of
-consecutive patterns within each series. This version is an extension of this package and not part of @rey2024.
-
-```{julia}
-Random.seed!(4)
-test_op_twosample_bootstrap(x, y, 2_000; chart_choice=Shannon(base=6), block_size=20)
-```
-
-The block length `block_size` has no default, because a suitable value depends on the data. In our simulations, 10 to 20 worked well
-for series with 300 observations, and 20 to 40 for 1,000 observations. Longer blocks capture more dependence, but
-too long blocks cause false alarms. We recommend trying several values.
-
-## Confidence interval for one series
-
-[`confint_op`](../reference/confint_op.qmd) returns the estimate, its standard error, and an asymptotic confidence interval for one series.
-
-```{julia}
-confint_op(x; chart_choice=Shannon(base=6))
-```
-
-```{julia}
-confint_op(x; chart_choice=Persistence(), alpha=0.01)
-```
-
-In a simulation with random walks, the 95% interval for the Shannon entropy contained the true value in 95.0% of the cases for 100 observations and
-in 95.4% for 500 observations. For [`Persistence()`](../reference/Persistence.qmd), it was 92.7% and 94.6%.
-
-The interval is not reliable if the series is close to white noise. The field `near_uniform` then warns you, as in the
-two-sample test.
+* **Two series close to white noise** are almost never rejected. All patterns are then equally likely, and the variance of the
+  entropy is zero, so the normal distribution does not apply. Use [`test_op`](../reference/test_op.qmd) to check a single series
+  for serial dependence.
+* **Long memory.** In the simulations of the paper, two series of the same fractional Brownian motion are rejected in more than 5% of
+  the cases, see the [replication](op_replication_rey_2024.qmd).
 
 ## Replications
 

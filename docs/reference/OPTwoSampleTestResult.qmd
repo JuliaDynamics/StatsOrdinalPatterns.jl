@@ -23,7 +23,6 @@ Fields:
   * `est_x::Float64`, `est_y::Float64`: estimates of the two series, as returned by [`stat_op`](stat_op.qmd).
   * `se_x::Float64`, `se_y::Float64`: standard errors of the two estimates. A standard error is `NaN` if the estimated variance is negative.
   * `n_x::Int`, `n_y::Int`: number of ordinal patterns of the two series.
-  * `near_uniform::Bool`: whether both series are close to equally likely patterns, for example because they are white noise. The entropies, the extropy, and [`DistanceToWhiteNoise()`](DistanceToWhiteNoise.qmd) then almost never reject.
 
 
 :::

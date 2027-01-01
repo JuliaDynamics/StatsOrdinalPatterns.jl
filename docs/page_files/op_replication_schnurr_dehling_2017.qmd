@@ -62,23 +62,35 @@ n, k, paper = Int.(published[:, 1]), Int.(published[:, 2]), published[:, 3:5]
 
 Random.seed!(1)
 detected(n, k, setting) = test_op_changepoint(ar1_pair(n, k, setting...)...; weight=false).asymp_reject
-rates = [rejection_rates(() -> detected(n, k, setting), 5_000) for (n, k) in zip(n, k), (_, setting) in noise]
+rates = [rejection_rates(() -> detected(n, k, setting), 10_000) for (n, k) in zip(n, k), (_, setting) in noise]
+
+# difference divided by its standard error: simulation error of both studies and rounding of the published value
+function standardized(rate, paper; reps=10_000, reps_paper=1_000)
+    p = (reps * rate + reps_paper * paper) / (reps + reps_paper)
+    return (rate - paper) / sqrt(p * (1 - p) * (1 / reps + 1 / reps_paper) + 0.001^2 / 12)
+end
+z = standardized.(rates, paper)
 ```
 
 ```{julia}
 #| echo: false
-show_table("Length" => n, "Break at" => k, (name => rates[:, j] .=> paper[:, j] for (j, (name, _)) in enumerate(noise))...)
+show_table("Length" => n, "Break at" => k,
+    Iterators.flatten((name => rates[:, j] .=> paper[:, j], "z" => cell.(z[:, j], 1)) for (j, (name, _)) in enumerate(noise))...)
 ```
 
-[Rate of detected breaks at the 5% level. Black: this package. Gray: paper.]{.table-note}
+[Rate of detected breaks at the 5% level. Black: this package, 10,000 repetitions. Gray: paper. The column z is the difference divided by its
+standard error.]{.table-note}
 
 ```{julia}
 #| echo: false
 agreement(rates, paper)
 ```
 
-The published rates come from 1,000 repetitions and have a standard error of up to 0.016. Only one
-difference is clearly larger, the one for Student-t noise, 1,000 observations, and a break at 250.
+The published rates come from 1,000 repetitions and have a standard error of up to 0.016. For normal noise, all rates agree up to
+simulation error. For Student-t and Cauchy noise, our rates tend to be slightly higher, and three differences exceed three standard
+errors. The largest one is for Student-t noise, 1,000 observations, and a break at 250. A possible reason is that the
+paper does not describe every detail of the simulated noise. The comparison with the R package below shows that the test statistic itself is
+the same.
 
 ## Comparison with the R package
 
